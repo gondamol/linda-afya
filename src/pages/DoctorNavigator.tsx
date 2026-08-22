@@ -77,20 +77,31 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
           setProfile(JSON.parse(local))
         } else {
           // Check IndexedDB for recent self-screens
-          const recentScreens = await db.selfScreens.orderBy('createdAt').reverse().first()
+          const recentScreens = await db.selfScreens.orderBy('created_at').reverse().first()
           if (recentScreens) {
+            const ageFromDob = recentScreens.dob
+              ? Math.max(18, Math.floor((Date.now() - new Date(recentScreens.dob).getTime()) / (365.25 * 24 * 3600 * 1000)))
+              : undefined
+
+            const bandMap: Record<string, UserBiometricProfile['riskCategory']> = {
+              low: 'Low Risk',
+              borderline: 'Moderate Risk',
+              raised: 'Moderate Risk',
+              high: 'High Risk',
+              very_high: 'Very High Risk',
+            }
+
             setProfile((prev) => ({
               ...prev,
-              age: recentScreens.answers.age ? Number(recentScreens.answers.age) : prev.age,
-              sex: recentScreens.answers.sex || prev.sex,
-              heightCm: recentScreens.answers.heightCm || prev.heightCm,
-              weightKg: recentScreens.answers.weightKg || prev.weightKg,
-              waistCm: recentScreens.answers.waistCm || prev.waistCm,
-              bpSystolic: recentScreens.answers.bpSystolic || prev.bpSystolic,
-              bpDiastolic: recentScreens.answers.bpDiastolic || prev.bpDiastolic,
-              findriscScore: recentScreens.result.findriscScore || prev.findriscScore,
-              cvdRiskScore: recentScreens.result.cvdScore || prev.cvdRiskScore,
-              riskCategory: (recentScreens.result.combinedBand as UserBiometricProfile['riskCategory']) || prev.riskCategory,
+              age: ageFromDob ?? prev.age,
+              sex: recentScreens.sex || prev.sex,
+              heightCm: recentScreens.height || prev.heightCm,
+              weightKg: recentScreens.weight || prev.weightKg,
+              waistCm: recentScreens.waist ?? prev.waistCm,
+              bpSystolic: recentScreens.sbp ?? prev.bpSystolic,
+              bpDiastolic: recentScreens.dbp ?? prev.bpDiastolic,
+              findriscScore: recentScreens.findrisc_score || prev.findriscScore,
+              riskCategory: (recentScreens.worst_band ? bandMap[recentScreens.worst_band] : undefined) || prev.riskCategory,
             }))
           }
         }
