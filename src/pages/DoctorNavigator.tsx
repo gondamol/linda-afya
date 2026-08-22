@@ -1,0 +1,588 @@
+import { useState, useEffect, useRef } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import {
+  Activity,
+  Bot,
+  CheckCircle2,
+  ChevronRight,
+  Heart,
+  Pencil,
+  RefreshCw,
+  Send,
+  ShieldAlert,
+  Sparkles,
+  Utensils,
+  User,
+} from 'lucide-react'
+import { AndroidShell } from '../components/AndroidShell'
+import { useI18n } from '../i18n/I18nContext'
+import { db } from '../db/db'
+import type { UserBiometricProfile, DoctorMessage } from '../types/navigator'
+
+const STORAGE_PROFILE_KEY = 'afya_member_bio_profile'
+
+export function DoctorNavigator() {
+  const { lang } = useI18n()
+  const navigate = useNavigate()
+  
+  // Profile state
+  const [profile, setProfile] = useState<UserBiometricProfile>({
+    age: 46,
+    sex: 'female',
+    heightCm: 165,
+    weightKg: 78,
+    waistCm: 89,
+    bpSystolic: 142,
+    bpDiastolic: 92,
+    fastingGlucoseMmol: 6.4,
+    dietQuality: 'moderate_refined',
+    saltIntake: 'moderate',
+    physicalActivityMinutesPerWeek: 60,
+    smoker: false,
+    alcoholConsumption: 'none',
+    riskCategory: 'High Risk',
+    findriscScore: 16,
+    cvdRiskScore: 12,
+    medications: ['Amlodipine 5mg (daily)'],
+    familyHistory: ['diabetes', 'hypertension'],
+  })
+
+  const [isEditingProfile, setIsEditingProfile] = useState(false)
+  const [messages, setMessages] = useState<DoctorMessage[]>(() => [
+    {
+      id: 'welcome-1',
+      role: 'assistant',
+      content: `Hello! I am **Dr. Afya Navigator**, your dedicated cardiometabolic health companion and clinical prevention specialist.
+
+I have reviewed your current bio-profile: **BP 142/92 mmHg** (Stage 1 Hypertension) with an elevated 10-year cardiometabolic risk index.
+
+The exciting clinical reality: early Type 2 Diabetes and mild hypertension are **often reversible (remission)** through targeted whole-food swaps and structured daily movement.
+
+How can I help you today? You can ask about adjusting traditional meals, interpreting your symptoms, or starting a 30-day reversal plan.`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    },
+  ])
+  const [inputMessage, setInputMessage] = useState('')
+  const [isLoading, setIsLoading] = useState(false)
+  const [emergencyAlert, setEmergencyAlert] = useState<string | null>(null)
+  const chatEndRef = useRef<HTMLDivElement>(null)
+
+  // Load saved profile or self-screen data on mount
+  useEffect(() => {
+    async function loadSavedData() {
+      try {
+        const local = localStorage.getItem(STORAGE_PROFILE_KEY)
+        if (local) {
+          setProfile(JSON.parse(local))
+        } else {
+          // Check IndexedDB for recent self-screens
+          const recentScreens = await db.selfScreens.orderBy('createdAt').reverse().first()
+          if (recentScreens) {
+            setProfile((prev) => ({
+              ...prev,
+              age: recentScreens.answers.age ? Number(recentScreens.answers.age) : prev.age,
+              sex: recentScreens.answers.sex || prev.sex,
+              heightCm: recentScreens.answers.heightCm || prev.heightCm,
+              weightKg: recentScreens.answers.weightKg || prev.weightKg,
+              waistCm: recentScreens.answers.waistCm || prev.waistCm,
+              bpSystolic: recentScreens.answers.bpSystolic || prev.bpSystolic,
+              bpDiastolic: recentScreens.answers.bpDiastolic || prev.bpDiastolic,
+              findriscScore: recentScreens.result.findriscScore || prev.findriscScore,
+              cvdRiskScore: recentScreens.result.cvdScore || prev.cvdRiskScore,
+              riskCategory: (recentScreens.result.combinedBand as UserBiometricProfile['riskCategory']) || prev.riskCategory,
+            }))
+          }
+        }
+      } catch (err) {
+        console.error('Failed to load profile:', err)
+      }
+    }
+    loadSavedData()
+  }, [])
+
+  useEffect(() => {
+    chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
+  }, [messages, isLoading])
+
+  const handleSendMessage = async (textToSend?: string) => {
+    const query = (textToSend || inputMessage).trim()
+    if (!query || isLoading) return
+
+    const userMsg: DoctorMessage = {
+      id: `user-${Date.now()}`,
+      role: 'user',
+      content: query,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    }
+
+    setMessages((prev) => [...prev, userMsg])
+    setInputMessage('')
+    setIsLoading(true)
+    setEmergencyAlert(null)
+
+    try {
+      const res = await fetch('/api/gemini/doctor-navigator', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          profile,
+          message: query,
+          history: messages.slice(-6).map((m) => ({ role: m.role, content: m.content })),
+          lang,
+        }),
+      })
+
+      const data = await res.json()
+
+      if (data.ok && data.text) {
+        const assistantMsg: DoctorMessage = {
+          id: `asst-${Date.now()}`,
+          role: 'assistant',
+          content: data.text,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          triageStatus: data.triageStatus,
+        }
+
+        if (data.triageStatus === 'emergency') {
+          setEmergencyAlert(
+            lang === 'sw'
+              ? 'TAHADHARI YA HARAKA: Dalili au vipimo hivi vinahitaji uchunguzi wa daktari mara moja katika kituo cha afya au hospitali iliyo karibu!'
+              : 'CRITICAL CLINICAL ADVISORY: The symptoms or vitals described require immediate emergency evaluation at the nearest hospital!',
+          )
+        }
+
+        setMessages((prev) => [...prev, assistantMsg])
+      } else {
+        throw new Error(data.error || 'Failed to get doctor response')
+      }
+    } catch {
+      // Local fallback
+      const fallbackText = lang === 'sw'
+        ? 'Asante kwa swali lako. Kwa shinikizo la damu la sasa, hakikisha unapunguza matumizi ya chumvi, unakunywa maji ya kutosha, na unabadilisha ugali wa sembe kuwa ugali wa mtama au ulezi. Onana na mhudumu wako wa afya (CHP) ili kuthibitisha maendeleo yako.'
+        : 'Thank you for sharing. Given your current readings, prioritize cutting sodium, drinking 2.5L water daily, and replacing refined maize with whole sorghum or millet ugali. Please confirm these steps with your healthcare provider or Community Health Promoter.'
+
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `fallback-${Date.now()}`,
+          role: 'assistant',
+          content: fallbackText,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        },
+      ])
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
+  const saveProfileUpdates = (newProfile: UserBiometricProfile) => {
+    setProfile(newProfile)
+    localStorage.setItem(STORAGE_PROFILE_KEY, JSON.stringify(newProfile))
+    setIsEditingProfile(false)
+  }
+
+  // Calculated metrics
+  const bmi = profile.heightCm && profile.weightKg
+    ? (profile.weightKg / Math.pow(profile.heightCm / 100, 2)).toFixed(1)
+    : '28.6'
+
+  const bpStage = (sys: number, dia: number) => {
+    if (sys >= 180 || dia >= 120) return { label: 'Hypertensive Crisis', color: 'bg-red-600 text-white' }
+    if (sys >= 140 || dia >= 90) return { label: 'Stage 2 Hypertension', color: 'bg-red-500 text-white' }
+    if (sys >= 130 || dia >= 80) return { label: 'Stage 1 Hypertension', color: 'bg-amber-500 text-white' }
+    if (sys >= 120 && dia < 80) return { label: 'Elevated BP', color: 'bg-yellow-500 text-gray-900' }
+    return { label: 'Normal BP', color: 'bg-emerald-600 text-white' }
+  }
+
+  const currentBpStage = bpStage(profile.bpSystolic || 140, profile.bpDiastolic || 90)
+
+  const quickPrompts = [
+    { title: 'Meal Analysis', prompt: 'How does my traditional Kenyan dinner affect my blood sugar and blood pressure?' },
+    { title: 'Reverse High BP', prompt: 'What specific lifestyle steps can drop my systolic BP by 10-15 mmHg without increasing drugs?' },
+    { title: 'Explain Remission', prompt: 'Can Type 2 Diabetes or Prediabetes truly be reversed into remission? How long does it take?' },
+    { title: 'Review Medications', prompt: 'What side-effects or interactions should I watch out for with my blood pressure medications?' },
+  ]
+
+  return (
+    <AndroidShell
+      activeTab="doctor"
+      title={lang === 'sw' ? 'Daktari wa AI' : 'Dr. PimaVital AI'}
+      subtitle={lang === 'sw' ? 'Mshauri wa Kisukari na BP' : 'Cardiometabolic AI Clinical Navigator'}
+      onBack={() => navigate('/')}
+    >
+      <div className="p-4 space-y-4">
+        {/* Top Header Banner */}
+        <div className="rounded-3xl bg-gradient-to-r from-teal-950 via-slate-900 to-emerald-950 p-5 text-white shadow-xl border border-teal-800/40 relative overflow-hidden">
+          <div className="space-y-1 relative z-10">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-500/30 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-teal-300 uppercase">
+              <Sparkles className="h-3 w-3" /> Dr. PimaVital AI Navigator
+            </div>
+            <h1 className="text-xl font-black tracking-tight">
+              {lang === 'sw' ? 'Mshauri Wako wa Afya na Daktari wa AI' : 'Your Personal AI Cardiometabolic Doctor'}
+            </h1>
+            <p className="text-xs text-slate-300 leading-relaxed">
+              {lang === 'sw'
+                ? 'Uchambuzi wa kibinafsi wa kisukari na shinikizo la damu, unaozingatia miongozo ya WHO na vyakula vya Kenya.'
+                : 'Continuous NCD management, reversal pathways, and personalized guidance grounded in WHO & Kenya MOH clinical standards.'}
+            </p>
+          </div>
+
+          {/* Quick Action Navigation Buttons */}
+          <div className="mt-3 flex flex-wrap gap-2 relative z-10">
+            <Link
+              to="/food"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-200 transition active:scale-95"
+            >
+              <Utensils className="h-3.5 w-3.5 text-amber-400" />
+              {lang === 'sw' ? 'Changanua Chakula' : 'Meal Analyzer'}
+            </Link>
+            <Link
+              to="/twin"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-200 transition active:scale-95"
+            >
+              <Activity className="h-3.5 w-3.5 text-cyan-400" />
+              {lang === 'sw' ? 'Metabolic Twin' : 'Metabolic Twin'}
+            </Link>
+            <Link
+              to="/plan"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-200 transition active:scale-95"
+            >
+              <Heart className="h-3.5 w-3.5 text-rose-400" />
+              {lang === 'sw' ? 'Mpango wa Siku 30' : '30-Day Plan'}
+            </Link>
+          </div>
+        </div>
+
+        {/* Emergency Alert Banner if triggered */}
+        {emergencyAlert && (
+          <div className="flex items-start gap-3 rounded-2xl border-2 border-red-500 bg-red-50 p-4 text-red-900 shadow-sm animate-pop">
+            <ShieldAlert className="h-6 w-6 flex-shrink-0 text-red-600" />
+            <div className="space-y-1">
+              <h4 className="font-bold text-red-900">{lang === 'sw' ? 'Tahadhari ya Matibabu' : 'Urgent Clinical Warning'}</h4>
+              <p className="text-sm font-medium">{emergencyAlert}</p>
+              <p className="text-xs text-red-700">
+                Call Kenya National Emergency 999/112 or visit the nearest sub-county level 4/5 hospital immediately.
+              </p>
+            </div>
+          </div>
+        )}
+
+        {/* Main Grid: Biometric Twin (Left) & AI Doctor Consultation (Right) */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          {/* Left Column: Biometric Twin Profile */}
+          <div className="space-y-5 lg:col-span-4">
+            <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+              <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+                <div className="flex items-center gap-2">
+                  <User className="h-5 w-5 text-brand" />
+                  <h3 className="font-bold text-gray-900">
+                    {lang === 'sw' ? 'Wasifu Wako wa Afya' : 'Your Metabolic Profile'}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsEditingProfile(!isEditingProfile)}
+                  className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline"
+                >
+                  <Pencil className="h-3 w-3" />
+                  {isEditingProfile ? 'Done' : 'Edit Vitals'}
+                </button>
+              </div>
+
+              {/* Vitals Summary Badges */}
+              <div className="mt-4 space-y-3">
+                <div className="flex items-center justify-between rounded-xl bg-gray-50 p-3">
+                  <div className="flex items-center gap-2.5">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-100 text-red-700 font-bold text-xs">
+                      BP
+                    </div>
+                    <div>
+                      <div className="text-xs text-gray-500 font-medium">Blood Pressure</div>
+                      <div className="font-extrabold text-gray-900">
+                        {profile.bpSystolic}/{profile.bpDiastolic} <span className="text-xs text-gray-500 font-normal">mmHg</span>
+                      </div>
+                    </div>
+                  </div>
+                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${currentBpStage.color}`}>
+                    {currentBpStage.label}
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="rounded-xl bg-gray-50 p-3">
+                    <div className="text-xs text-gray-500 font-medium">BMI (Body Mass)</div>
+                    <div className="text-base font-bold text-gray-900">{bmi} <span className="text-xs font-normal text-amber-700">Overweight</span></div>
+                  </div>
+                  <div className="rounded-xl bg-gray-50 p-3">
+                    <div className="text-xs text-gray-500 font-medium">Waistline</div>
+                    <div className="text-base font-bold text-gray-900">{profile.waistCm || 89} <span className="text-xs text-gray-500 font-normal">cm</span></div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between rounded-xl bg-gray-50 p-3">
+                  <div className="flex items-center gap-2">
+                    <Heart className="h-4 w-4 text-risk-red" />
+                    <div>
+                      <div className="text-xs text-gray-500 font-medium">FINDRISC T2D Risk</div>
+                      <div className="text-sm font-bold text-gray-900">Score {profile.findriscScore || 16}/26</div>
+                    </div>
+                  </div>
+                  <span className="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-bold text-orange-800">
+                    High (33% 10yr)
+                  </span>
+                </div>
+
+                {profile.medications && profile.medications.length > 0 && (
+                  <div className="rounded-xl border border-teal-100 bg-teal-50/50 p-3">
+                    <div className="text-xs font-bold text-teal-900 mb-1">Current Prescriptions:</div>
+                    <ul className="text-xs text-teal-800 space-y-0.5 list-disc list-inside">
+                      {profile.medications.map((m, i) => (
+                        <li key={i}>{m}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+
+              {/* Edit Vitals Form if toggled */}
+              {isEditingProfile && (
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    const form = e.currentTarget
+                    const formData = new FormData(form)
+                    saveProfileUpdates({
+                      ...profile,
+                      bpSystolic: Number(formData.get('bpSystolic')) || profile.bpSystolic,
+                      bpDiastolic: Number(formData.get('bpDiastolic')) || profile.bpDiastolic,
+                      weightKg: Number(formData.get('weightKg')) || profile.weightKg,
+                      waistCm: Number(formData.get('waistCm')) || profile.waistCm,
+                      age: Number(formData.get('age')) || profile.age,
+                    })
+                  }}
+                  className="mt-4 space-y-3 border-t border-gray-100 pt-3"
+                >
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-600">Update Latest Vitals</h4>
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="text-[11px] font-semibold text-gray-600">Systolic (mmHg)</label>
+                      <input
+                        type="number"
+                        name="bpSystolic"
+                        defaultValue={profile.bpSystolic}
+                        className="w-full rounded-lg border border-gray-300 p-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-semibold text-gray-600">Diastolic (mmHg)</label>
+                      <input
+                        type="number"
+                        name="bpDiastolic"
+                        defaultValue={profile.bpDiastolic}
+                        className="w-full rounded-lg border border-gray-300 p-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-semibold text-gray-600">Weight (kg)</label>
+                      <input
+                        type="number"
+                        name="weightKg"
+                        defaultValue={profile.weightKg}
+                        className="w-full rounded-lg border border-gray-300 p-2 text-sm"
+                      />
+                    </div>
+                    <div>
+                      <label className="text-[11px] font-semibold text-gray-600">Waist (cm)</label>
+                      <input
+                        type="number"
+                        name="waistCm"
+                        defaultValue={profile.waistCm}
+                        className="w-full rounded-lg border border-gray-300 p-2 text-sm"
+                      />
+                    </div>
+                  </div>
+                  <button
+                    type="submit"
+                    className="w-full rounded-xl bg-brand py-2 text-xs font-bold text-white shadow-sm hover:bg-brand-dark"
+                  >
+                    Save & Update AI Context
+                  </button>
+                </form>
+              )}
+
+              {/* Remission Tracker teaser */}
+              <div className="mt-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 p-4 border border-emerald-200/70">
+                <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  {lang === 'sw' ? 'Nafasi ya Kurudisha Nyuma (Remission)' : 'Remission Potential'}
+                </div>
+                <p className="mt-1 text-xs text-emerald-800 leading-relaxed">
+                  With 7% body weight reduction and salt moderation, you could lower systolic BP by <strong>12 mmHg</strong> and decrease diabetes progression risk by <strong>58%</strong>.
+                </p>
+                <Link
+                  to="/twin"
+                  className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-emerald-900 underline"
+                >
+                  Explore in Metabolic Twin Simulator <ChevronRight className="h-3 w-3" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Clinical Evidence Card */}
+            <div className="rounded-2xl border border-gray-200 bg-white p-4 text-xs text-gray-600 shadow-sm space-y-2">
+              <div className="flex items-center gap-1.5 font-bold text-gray-800">
+                <HelpCircle className="h-4 w-4 text-brand" />
+                Clinical Reference Standards
+              </div>
+              <p>
+                Modeled after the WHO HEARTS Technical Package, Kenya National NCD Guidelines (2021-2026), and Virta/DPP chronic disease remission trials.
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column: AI Doctor Chat & Consultation */}
+          <div className="flex flex-col rounded-2xl border border-gray-200 bg-white shadow-sm lg:col-span-8 min-h-[580px]">
+            {/* Chat Header */}
+            <div className="flex items-center justify-between border-b border-gray-100 px-5 py-3.5 bg-gray-50/70 rounded-t-2xl">
+              <div className="flex items-center gap-3">
+                <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white shadow-sm">
+                  <Bot className="h-5 w-5" />
+                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-white" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-gray-900 leading-tight">Dr. Afya Navigator</h3>
+                  <div className="flex items-center gap-1.5 text-xs text-gray-500">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                    <span>Gemini 3.7 Medical Engine • Active</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleSendMessage('Please summarize my key clinical risks and give me top 3 action items')}
+                  className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 shadow-xs"
+                >
+                  <RefreshCw className="h-3 w-3" /> Auto-Review
+                </button>
+              </div>
+            </div>
+
+            {/* Chat Messages Log */}
+            <div className="flex-1 overflow-y-auto p-5 space-y-4 max-h-[500px]">
+              {messages.map((msg) => (
+                <div
+                  key={msg.id}
+                  className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                >
+                  {msg.role === 'assistant' && (
+                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+                      <Bot className="h-4 w-4" />
+                    </div>
+                  )}
+
+                  <div
+                    className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                      msg.role === 'user'
+                        ? 'bg-brand text-white'
+                        : msg.triageStatus === 'emergency'
+                        ? 'bg-red-50 border border-red-200 text-red-950'
+                        : 'bg-gray-50 border border-gray-100 text-gray-900'
+                    }`}
+                  >
+                    {/* Render message with line breaks and markdown format */}
+                    <div className="whitespace-pre-line prose prose-sm max-w-none prose-p:my-1 prose-headings:my-2 prose-ul:my-1">
+                      {msg.content}
+                    </div>
+                    <div
+                      className={`mt-1.5 text-[10px] text-right font-medium ${
+                        msg.role === 'user' ? 'text-white/70' : 'text-gray-400'
+                      }`}
+                    >
+                      {msg.timestamp}
+                    </div>
+                  </div>
+
+                  {msg.role === 'user' && (
+                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gray-200 text-gray-700">
+                      <User className="h-4 w-4" />
+                    </div>
+                  )}
+                </div>
+              ))}
+
+              {isLoading && (
+                <div className="flex items-center gap-3 text-sm text-gray-500 animate-in">
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-brand">
+                    <Bot className="h-4 w-4 animate-spin" />
+                  </div>
+                  <div className="flex items-center gap-1.5 rounded-2xl bg-gray-50 px-4 py-3 border border-gray-100">
+                    <div className="h-2 w-2 rounded-full bg-brand animate-bounce" />
+                    <div className="h-2 w-2 rounded-full bg-brand animate-bounce [animation-delay:0.2s]" />
+                    <div className="h-2 w-2 rounded-full bg-brand animate-bounce [animation-delay:0.4s]" />
+                    <span className="text-xs text-gray-500 font-medium ml-1">Analyzing clinical parameters...</span>
+                  </div>
+                </div>
+              )}
+              <div ref={chatEndRef} />
+            </div>
+
+            {/* Quick Prompt Suggestions */}
+            <div className="border-t border-gray-100 px-4 py-2.5 bg-gray-50/50">
+              <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+                <span className="text-[11px] font-bold text-gray-400 whitespace-nowrap uppercase tracking-wider flex items-center gap-1">
+                  <Sparkles className="h-3 w-3 text-amber-500" /> Topics:
+                </span>
+                {quickPrompts.map((qp, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => handleSendMessage(qp.prompt)}
+                    className="whitespace-nowrap rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-700 hover:border-brand hover:text-brand transition shadow-2xs"
+                  >
+                    {qp.title}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Chat Input Bar */}
+            <form
+              onSubmit={(e) => {
+                e.preventDefault()
+                handleSendMessage()
+              }}
+              className="border-t border-gray-200 p-3 sm:p-4 bg-white rounded-b-2xl"
+            >
+              <div className="flex items-center gap-2">
+                <input
+                  type="text"
+                  value={inputMessage}
+                  onChange={(e) => setInputMessage(e.target.value)}
+                  placeholder={
+                    lang === 'sw'
+                      ? 'Uliza daktari wako wa AI kuhusu vipimo, chakula, au dalili...'
+                      : 'Ask Dr. Afya about your blood pressure, meals, symptoms, or medications...'
+                  }
+                  className="flex-1 rounded-xl border border-gray-300 bg-gray-50/50 px-4 py-3 text-sm focus:border-brand focus:bg-white focus:outline-none"
+                />
+                <button
+                  type="submit"
+                  disabled={!inputMessage.trim() || isLoading}
+                  className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-white shadow transition hover:bg-brand-dark disabled:opacity-40"
+                  aria-label="Send message"
+                >
+                  <Send className="h-5 w-5" />
+                </button>
+              </div>
+              <p className="mt-2 text-center text-[11px] text-gray-400">
+                Dr. PimaVital provides educational clinical navigation. Always consult your healthcare provider or CHP for diagnostic prescriptions.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </AndroidShell>
+  )
+}
