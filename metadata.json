@@ -1,6 +1,0 @@
-{
-  "name": "PimaVital",
-  "description": "Android & Offline Cardiometabolic Screening, AI Doctor Navigator, and CHP Household Care for Kenya",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
