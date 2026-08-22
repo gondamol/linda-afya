@@ -1,0 +1,69 @@
+# --- Dependencies ---
+node_modules/
+.pnp
+.pnp.js
+
+# --- Build output ---
+dist/
+dist-ssr/
+*.local
+build/
+coverage/
+
+# --- Environment / secrets ---
+.env
+.env.*
+!.env.example
+
+# --- Logs ---
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# --- Python (any tooling/scripts) ---
+__pycache__/
+*.pyc
+.venv/
+venv/
+research/.venv/
+
+# --- Research microdata & restricted survey files (NEVER commit) ---
+# Kenya STEPS / DHS / any DUA-bound individual-level data stay local only.
+research/data/
+*.dta
+*.sav
+*.sas7bdat
+# Zone.Identifier junk from Windows copies
+*:Zone.Identifier
+
+# --- Internal working documents (NEVER commit) ---
+# Strategy, vision, grants, design notes, concept notes — local only.
+# The only public markdown in this repo is README.md.
+*.md
+!README.md
+research_*.txt
+*_notes.*
+*.docx
+*.doc
+
+# Local design-tooling state (impeccable skill: PRODUCT.md/DESIGN.md/sidecar/live).
+.impeccable/
+
+# --- Editor / OS ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+.vercel
+.env*.local
+.vercel_token
+.env

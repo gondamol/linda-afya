@@ -1,0 +1,16 @@
+{
+  "_comment": "Template for the DHIS2_MAPPING server env var (set it as a single-line JSON string in Vercel project settings). Replace the placeholder UIDs with the real DHIS2/KHIS dataElement, orgUnit and categoryOptionCombo UIDs from your instance. Map your local ward ids (left) to DHIS2 orgUnit UIDs (right); wards/metrics omitted here are simply skipped on push. Only aggregate counts are ever sent — no PII.",
+  "orgUnits": {
+    "<local-ward-id-1>": "<dhis2-orgUnit-UID-1>",
+    "<local-ward-id-2>": "<dhis2-orgUnit-UID-2>"
+  },
+  "dataElements": {
+    "screened": "<dhis2-dataElement-UID>",
+    "high_risk": "<dhis2-dataElement-UID>",
+    "referred": "<dhis2-dataElement-UID>",
+    "linked": "<dhis2-dataElement-UID>",
+    "treated": "<dhis2-dataElement-UID>",
+    "controlled": "<dhis2-dataElement-UID>"
+  },
+  "categoryOptionCombo": "<optional-default-categoryOptionCombo-UID>"
+}

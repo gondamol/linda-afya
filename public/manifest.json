@@ -1,0 +1,53 @@
+{
+  "name": "PimaVital — NCD & Metabolic Screening",
+  "short_name": "PimaVital",
+  "description": "Offline-first cardiometabolic risk screening, African meal analysis, and AI Doctor companion for Kenya",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#064e3b",
+  "theme_color": "#0d7d56",
+  "categories": ["health", "medical"],
+  "icons": [
+    {
+      "src": "/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Start Self-Test (Pima Afya)",
+      "short_name": "Self-Test",
+      "description": "Fast 3-minute cardiometabolic and diabetes risk test",
+      "url": "/screen/new",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "AI Doctor Navigator",
+      "short_name": "AI Doctor",
+      "description": "Consult Dr. PimaVital for cardiometabolic advice",
+      "url": "/doctor",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "CHP Field Screening",
+      "short_name": "CHP Screen",
+      "description": "Community health worker offline household assessment",
+      "url": "/app",
+      "icons": [{ "src": "/pwa-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
