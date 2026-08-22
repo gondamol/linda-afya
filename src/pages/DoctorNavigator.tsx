@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   ChevronRight,
   Heart,
+  HelpCircle,
   Pencil,
   RefreshCw,
   Send,
