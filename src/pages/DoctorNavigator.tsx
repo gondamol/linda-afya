@@ -14,8 +14,10 @@ import {
   Sparkles,
   Utensils,
   User,
+  WifiOff,
 } from 'lucide-react'
 import { AndroidShell } from '../components/AndroidShell'
+import { AskExpertSection } from '../components/doctor/AskExpertSection'
 import { useI18n } from '../i18n/I18nContext'
 import { db } from '../db/db'
 import type { UserBiometricProfile, DoctorMessage } from '../types/navigator'
@@ -49,6 +51,29 @@ export function DoctorNavigator() {
   })
 
   const [isEditingProfile, setIsEditingProfile] = useState(false)
+  const [activeMode, setActiveMode] = useState<'chat' | 'expert'>('chat')
+  const [queuedCount, setQueuedCount] = useState(0)
+
+  // Track queued count
+  useEffect(() => {
+    const updateCount = () => {
+      try {
+        const raw = localStorage.getItem('afya_expert_offline_queue')
+        if (raw) {
+          const list = JSON.parse(raw)
+          setQueuedCount(list.filter((q: { status: string }) => q.status === 'queued_offline' || q.status === 'sending').length)
+        } else {
+          setQueuedCount(0)
+        }
+      } catch {
+        setQueuedCount(0)
+      }
+    }
+    updateCount()
+    const interval = setInterval(updateCount, 3000)
+    return () => clearInterval(interval)
+  }, [])
+
   const [messages, setMessages] = useState<DoctorMessage[]>(() => [
     {
       id: 'welcome-1',
@@ -193,6 +218,25 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
     setIsEditingProfile(false)
   }
 
+  const handleTransferToChat = (question: string, answer: string) => {
+    const userMsg: DoctorMessage = {
+      id: `user-transfer-${Date.now()}`,
+      role: 'user',
+      content: `[Transferred from Expert Queue]\n${question}`,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    }
+
+    const asstMsg: DoctorMessage = {
+      id: `asst-transfer-${Date.now()}`,
+      role: 'assistant',
+      content: answer,
+      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    }
+
+    setMessages((prev) => [...prev, userMsg, asstMsg])
+    setActiveMode('chat')
+  }
+
   // Calculated metrics
   const bmi = profile.heightCm && profile.weightKg
     ? (profile.weightKg / Math.pow(profile.heightCm / 100, 2)).toFixed(1)
@@ -240,7 +284,38 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
           </div>
 
           {/* Quick Action Navigation Buttons */}
-          <div className="mt-3 flex flex-wrap gap-2 relative z-10">
+          <div className="mt-3 flex flex-wrap items-center gap-2 relative z-10">
+            <button
+              type="button"
+              onClick={() => setActiveMode('chat')}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
+                activeMode === 'chat'
+                  ? 'bg-teal-500 text-slate-950 shadow-md ring-2 ring-teal-400/50'
+                  : 'bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200'
+              }`}
+            >
+              <Bot className="h-3.5 w-3.5" />
+              {lang === 'sw' ? 'Daktari wa AI (Chat)' : 'AI Doctor Chat'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveMode('expert')}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
+                activeMode === 'expert'
+                  ? 'bg-emerald-400 text-slate-950 shadow-md ring-2 ring-emerald-300/50'
+                  : 'bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200'
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+              <span>{lang === 'sw' ? 'Uliza Mtaalamu (Queue)' : 'Ask an Expert (Queue)'}</span>
+              {queuedCount > 0 && (
+                <span className="rounded-full bg-amber-500 text-slate-950 px-1.5 py-0.2 text-[10px] font-black animate-pulse">
+                  {queuedCount}
+                </span>
+              )}
+            </button>
+
             <Link
               to="/food"
               className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-200 transition active:scale-95"
@@ -452,146 +527,186 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
             </div>
           </div>
 
-          {/* Right Column: AI Doctor Chat & Consultation */}
+          {/* Right Column: AI Doctor Consultation / Ask an Expert */}
           <div className="flex flex-col rounded-2xl border border-gray-200 bg-white shadow-sm lg:col-span-8 min-h-[580px]">
-            {/* Chat Header */}
-            <div className="flex items-center justify-between border-b border-gray-100 px-5 py-3.5 bg-gray-50/70 rounded-t-2xl">
-              <div className="flex items-center gap-3">
-                <div className="relative flex h-10 w-10 items-center justify-center rounded-full bg-brand text-white shadow-sm">
-                  <Bot className="h-5 w-5" />
-                  <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full bg-emerald-400 ring-2 ring-white" />
-                </div>
-                <div>
-                  <h3 className="font-bold text-gray-900 leading-tight">Dr. Afya Navigator</h3>
-                  <div className="flex items-center gap-1.5 text-xs text-gray-500">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                    <span>Gemini 3.7 Medical Engine • Active</span>
-                  </div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-2">
+            {/* Header Tabs: Live Chat vs Ask an Expert (Offline Queue) */}
+            <div className="flex flex-wrap items-center justify-between border-b border-gray-100 px-4 py-3 bg-gray-50/80 rounded-t-2xl gap-3">
+              {/* Tab Selector */}
+              <div className="flex items-center gap-1.5 p-1 bg-gray-200/70 rounded-xl">
                 <button
                   type="button"
-                  onClick={() => handleSendMessage('Please summarize my key clinical risks and give me top 3 action items')}
-                  className="hidden sm:inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 shadow-xs"
+                  onClick={() => setActiveMode('chat')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                    activeMode === 'chat'
+                      ? 'bg-white text-gray-900 shadow-xs'
+                      : 'text-gray-600 hover:text-gray-900'
+                  }`}
                 >
-                  <RefreshCw className="h-3 w-3" /> Auto-Review
+                  <Bot className="h-3.5 w-3.5 text-brand" />
+                  <span>{lang === 'sw' ? 'Mazungumzo ya Daktari' : 'Live AI Consultation'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveMode('expert')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                    activeMode === 'expert'
+                      ? 'bg-white text-teal-800 shadow-xs'
+                      : 'text-gray-600 hover:text-teal-800'
+                  }`}
+                >
+                  <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                  <span>{lang === 'sw' ? 'Uliza Mtaalamu (Offline Queue)' : 'Ask an Expert (Queue)'}</span>
+                  {queuedCount > 0 && (
+                    <span className="rounded-full bg-amber-500 text-slate-950 px-1.5 py-0.2 text-[10px] font-black animate-pulse">
+                      {queuedCount}
+                    </span>
+                  )}
                 </button>
               </div>
-            </div>
 
-            {/* Chat Messages Log */}
-            <div className="flex-1 overflow-y-auto p-5 space-y-4 max-h-[500px]">
-              {messages.map((msg) => (
-                <div
-                  key={msg.id}
-                  className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                >
-                  {msg.role === 'assistant' && (
-                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
-                      <Bot className="h-4 w-4" />
-                    </div>
-                  )}
-
-                  <div
-                    className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                      msg.role === 'user'
-                        ? 'bg-brand text-white'
-                        : msg.triageStatus === 'emergency'
-                        ? 'bg-red-50 border border-red-200 text-red-950'
-                        : 'bg-gray-50 border border-gray-100 text-gray-900'
-                    }`}
+              {activeMode === 'chat' && (
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleSendMessage('Please summarize my key clinical risks and give me top 3 action items')}
+                    className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 shadow-xs"
                   >
-                    {/* Render message with line breaks and markdown format */}
-                    <div className="whitespace-pre-line prose prose-sm max-w-none prose-p:my-1 prose-headings:my-2 prose-ul:my-1">
-                      {msg.content}
-                    </div>
-                    <div
-                      className={`mt-1.5 text-[10px] text-right font-medium ${
-                        msg.role === 'user' ? 'text-white/70' : 'text-gray-400'
-                      }`}
-                    >
-                      {msg.timestamp}
-                    </div>
-                  </div>
-
-                  {msg.role === 'user' && (
-                    <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gray-200 text-gray-700">
-                      <User className="h-4 w-4" />
-                    </div>
-                  )}
-                </div>
-              ))}
-
-              {isLoading && (
-                <div className="flex items-center gap-3 text-sm text-gray-500 animate-in">
-                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-brand">
-                    <Bot className="h-4 w-4 animate-spin" />
-                  </div>
-                  <div className="flex items-center gap-1.5 rounded-2xl bg-gray-50 px-4 py-3 border border-gray-100">
-                    <div className="h-2 w-2 rounded-full bg-brand animate-bounce" />
-                    <div className="h-2 w-2 rounded-full bg-brand animate-bounce [animation-delay:0.2s]" />
-                    <div className="h-2 w-2 rounded-full bg-brand animate-bounce [animation-delay:0.4s]" />
-                    <span className="text-xs text-gray-500 font-medium ml-1">Analyzing clinical parameters...</span>
-                  </div>
+                    <RefreshCw className="h-3 w-3 text-brand" /> Auto-Review
+                  </button>
                 </div>
               )}
-              <div ref={chatEndRef} />
             </div>
 
-            {/* Quick Prompt Suggestions */}
-            <div className="border-t border-gray-100 px-4 py-2.5 bg-gray-50/50">
-              <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                <span className="text-[11px] font-bold text-gray-400 whitespace-nowrap uppercase tracking-wider flex items-center gap-1">
-                  <Sparkles className="h-3 w-3 text-amber-500" /> Topics:
-                </span>
-                {quickPrompts.map((qp, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => handleSendMessage(qp.prompt)}
-                    className="whitespace-nowrap rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-700 hover:border-brand hover:text-brand transition shadow-2xs"
-                  >
-                    {qp.title}
-                  </button>
-                ))}
+            {/* Render Ask Expert Section */}
+            {activeMode === 'expert' ? (
+              <div className="p-4 sm:p-5">
+                <AskExpertSection profile={profile} onTransferToChat={handleTransferToChat} />
               </div>
-            </div>
+            ) : (
+              <>
+                {/* Chat Messages Log */}
+                <div className="flex-1 overflow-y-auto p-5 space-y-4 max-h-[500px]">
+                  {messages.map((msg) => (
+                    <div
+                      key={msg.id}
+                      className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
+                    >
+                      {msg.role === 'assistant' && (
+                        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+                          <Bot className="h-4 w-4" />
+                        </div>
+                      )}
 
-            {/* Chat Input Bar */}
-            <form
-              onSubmit={(e) => {
-                e.preventDefault()
-                handleSendMessage()
-              }}
-              className="border-t border-gray-200 p-3 sm:p-4 bg-white rounded-b-2xl"
-            >
-              <div className="flex items-center gap-2">
-                <input
-                  type="text"
-                  value={inputMessage}
-                  onChange={(e) => setInputMessage(e.target.value)}
-                  placeholder={
-                    lang === 'sw'
-                      ? 'Uliza daktari wako wa AI kuhusu vipimo, chakula, au dalili...'
-                      : 'Ask Dr. Afya about your blood pressure, meals, symptoms, or medications...'
-                  }
-                  className="flex-1 rounded-xl border border-gray-300 bg-gray-50/50 px-4 py-3 text-sm focus:border-brand focus:bg-white focus:outline-none"
-                />
-                <button
-                  type="submit"
-                  disabled={!inputMessage.trim() || isLoading}
-                  className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-white shadow transition hover:bg-brand-dark disabled:opacity-40"
-                  aria-label="Send message"
+                      <div
+                        className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
+                          msg.role === 'user'
+                            ? 'bg-brand text-white'
+                            : msg.triageStatus === 'emergency'
+                            ? 'bg-red-50 border border-red-200 text-red-950'
+                            : 'bg-gray-50 border border-gray-100 text-gray-900'
+                        }`}
+                      >
+                        {/* Render message with line breaks and markdown format */}
+                        <div className="whitespace-pre-line prose prose-sm max-w-none prose-p:my-1 prose-headings:my-2 prose-ul:my-1">
+                          {msg.content}
+                        </div>
+                        <div
+                          className={`mt-1.5 text-[10px] text-right font-medium ${
+                            msg.role === 'user' ? 'text-white/70' : 'text-gray-400'
+                          }`}
+                        >
+                          {msg.timestamp}
+                        </div>
+                      </div>
+
+                      {msg.role === 'user' && (
+                        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gray-200 text-gray-700">
+                          <User className="h-4 w-4" />
+                        </div>
+                      )}
+                    </div>
+                  ))}
+
+                  {isLoading && (
+                    <div className="flex items-center gap-3 text-sm text-gray-500 animate-in">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-brand">
+                        <Bot className="h-4 w-4 animate-spin" />
+                      </div>
+                      <div className="flex items-center gap-1.5 rounded-2xl bg-gray-50 px-4 py-3 border border-gray-100">
+                        <div className="h-2 w-2 rounded-full bg-brand animate-bounce" />
+                        <div className="h-2 w-2 rounded-full bg-brand animate-bounce [animation-delay:0.2s]" />
+                        <div className="h-2 w-2 rounded-full bg-brand animate-bounce [animation-delay:0.4s]" />
+                        <span className="text-xs text-gray-500 font-medium ml-1">Analyzing clinical parameters...</span>
+                      </div>
+                    </div>
+                  )}
+                  <div ref={chatEndRef} />
+                </div>
+
+                {/* Quick Prompt Suggestions */}
+                <div className="border-t border-gray-100 px-4 py-2.5 bg-gray-50/50">
+                  <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
+                    <span className="text-[11px] font-bold text-gray-400 whitespace-nowrap uppercase tracking-wider flex items-center gap-1">
+                      <Sparkles className="h-3 w-3 text-amber-500" /> Topics:
+                    </span>
+                    {quickPrompts.map((qp, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        onClick={() => handleSendMessage(qp.prompt)}
+                        className="whitespace-nowrap rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-700 hover:border-brand hover:text-brand transition shadow-2xs"
+                      >
+                        {qp.title}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Chat Input Bar */}
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault()
+                    handleSendMessage()
+                  }}
+                  className="border-t border-gray-200 p-3 sm:p-4 bg-white rounded-b-2xl"
                 >
-                  <Send className="h-5 w-5" />
-                </button>
-              </div>
-              <p className="mt-2 text-center text-[11px] text-gray-400">
-                Dr. PimaVital provides educational clinical navigation. Always consult your healthcare provider or CHP for diagnostic prescriptions.
-              </p>
-            </form>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="text"
+                      value={inputMessage}
+                      onChange={(e) => setInputMessage(e.target.value)}
+                      placeholder={
+                        lang === 'sw'
+                          ? 'Uliza daktari wako wa AI kuhusu vipimo, chakula, au dalili...'
+                          : 'Ask Dr. Afya about your blood pressure, meals, symptoms, or medications...'
+                      }
+                      className="flex-1 rounded-xl border border-gray-300 bg-gray-50/50 px-4 py-3 text-sm focus:border-brand focus:bg-white focus:outline-none"
+                    />
+                    <button
+                      type="submit"
+                      disabled={!inputMessage.trim() || isLoading}
+                      className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-white shadow transition hover:bg-brand-dark disabled:opacity-40"
+                      aria-label="Send message"
+                    >
+                      <Send className="h-5 w-5" />
+                    </button>
+                  </div>
+                  <div className="mt-2 flex items-center justify-between text-[11px] text-gray-400 px-1">
+                    <span>
+                      Dr. PimaVital provides educational clinical navigation. Always consult your CHP.
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveMode('expert')}
+                      className="font-bold text-teal-600 hover:underline inline-flex items-center gap-1"
+                    >
+                      <WifiOff className="h-3 w-3" /> Offline Question Queue
+                    </button>
+                  </div>
+                </form>
+              </>
+            )}
           </div>
         </div>
       </div>

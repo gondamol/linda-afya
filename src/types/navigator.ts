@@ -28,6 +28,23 @@ export interface DoctorMessage {
   triageStatus?: 'routine' | 'urgent' | 'emergency'
 }
 
+export interface QueuedExpertQuestion {
+  id: string
+  question: string
+  category: 'hypertension' | 'diabetes' | 'nutrition' | 'medication' | 'general'
+  createdAt: string
+  status: 'queued_offline' | 'sending' | 'answered' | 'failed'
+  biometricSnapshot?: {
+    bp?: string
+    riskCategory?: string
+    findriscScore?: number
+    bmi?: string
+  }
+  answer?: string
+  answeredAt?: string
+  errorMessage?: string
+}
+
 export interface MealSwap {
   original: string
   alternative: string
