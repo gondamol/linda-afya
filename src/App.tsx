@@ -1,6 +1,8 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
+import { useLiveQuery } from 'dexie-react-hooks'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { AndroidHome } from './pages/AndroidHome'
+import { Welcome } from './pages/Welcome'
 import { DoctorNavigator } from './pages/DoctorNavigator'
 import { AfricanMealAnalyzer } from './pages/AfricanMealAnalyzer'
 import { MetabolicTwin } from './pages/MetabolicTwin'
@@ -23,16 +25,48 @@ import { Register } from './pages/Register'
 import { Saved } from './pages/Saved'
 import { More } from './pages/More'
 import { SupervisorDashboard } from './pages/SupervisorDashboard'
+import { useAuth } from './auth/AuthContext'
+import { usePublicSession } from './auth/usePublicSession'
+import { listSelfScreens } from './db/selfScreen'
 
 function Protected({ children, roles }: { children: React.ReactNode; roles?: ('chp' | 'supervisor' | 'admin')[] }) {
   return <ProtectedRoute roles={roles}>{children}</ProtectedRoute>
+}
+
+/** Root Gateway: Routes first-time visitors to Welcome and returning/screened/logged-in users to AndroidHome Dashboard */
+function HomeGateway() {
+  const { user: chpUser } = useAuth()
+  const { user: publicUser } = usePublicSession()
+  const screens = useLiveQuery(() => listSelfScreens(), [], null)
+
+  // Loading state while checking local DB
+  if (screens === null) {
+    return (
+      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
+        <div className="flex flex-col items-center gap-3">
+          <div className="h-8 w-8 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin" />
+          <span className="text-xs text-slate-500">PimaVital...</span>
+        </div>
+      </div>
+    )
+  }
+
+  // If user has screened before, or is authenticated (public or CHP), show the personalized Dashboard
+  if (screens.length > 0 || publicUser || chpUser) {
+    return <AndroidHome />
+  }
+
+  // First time visitor with no local data
+  return <Welcome />
 }
 
 export default function App() {
   return (
     <Routes>
       {/* PimaVital Android Mobile Root */}
-      <Route path="/" element={<AndroidHome />} />
+      <Route path="/" element={<HomeGateway />} />
+      <Route path="/welcome" element={<Welcome />} />
+      <Route path="/dashboard" element={<AndroidHome />} />
       <Route path="/screen" element={<Navigate to="/" replace />} />
       <Route path="/screen/new" element={<SelfScreen />} />
       <Route path="/screen/result/:id" element={<SelfResult />} />
@@ -79,3 +113,4 @@ export default function App() {
     </Routes>
   )
 }
+
