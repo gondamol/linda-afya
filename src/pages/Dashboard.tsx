@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useAuth } from '../auth/AuthContext'
 import { Layout } from '../components/Layout'
 import { DailyHealthByte } from '../components/DailyHealthByte'
+import { ExpandableTips } from '../components/ExpandableTips'
 import { db } from '../db/db'
 import { followupStatus, memberNextFollowup } from '../db/longitudinal'
 import { isUncontrolledOnTreatment, needsLinkage } from '../db/careCascade'
@@ -181,6 +182,15 @@ export function Dashboard() {
 
       {/* Daily Clinical Health Byte */}
       <DailyHealthByte className="mt-6" />
+
+      {/* Expandable Clinical Guidance & Lifestyle Tips */}
+      <ExpandableTips
+        className="mt-6"
+        maxItems={3}
+        allowFilter={true}
+        title={t('lang_swahili') === 'Kiswahili' ? 'Dondoo za Afya za Kitabibu (Panua)' : 'Clinical Health Bytes (Expandable)'}
+        id="dashboard-expandable-tips"
+      />
 
       {/* Learn + supervisor */}
       <Link to="/learn" className="card mt-6 flex items-center gap-3 active:bg-gray-50">

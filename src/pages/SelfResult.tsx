@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { AndroidShell } from '../components/AndroidShell'
 import { RiskLenses } from '../components/RiskLenses'
+import { ExpandableTips } from '../components/ExpandableTips'
 import { guidanceEngine } from '../ai/guidance'
 import { ageFromDob } from '../db/ids'
 import { followupStatus } from '../db/longitudinal'
@@ -30,6 +31,7 @@ import { scoreCvd } from '../scoring/cvd'
 import { bmiFromMeasurements, scoreFindrisc } from '../scoring/findrisc'
 import { triageBp } from '../scoring/htn'
 import { combineRisk } from '../scoring/combined'
+import { getRecommendedHealthBytes } from '../data/dailyHealthBytes'
 import type { RiskBand } from '../scoring/perCondition'
 import { useI18n } from '../i18n/I18nContext'
 
@@ -187,6 +189,14 @@ export function SelfResult() {
       riskFactors: {},
     })
     .slice(0, 4)
+
+  const tailoredHealthBytes = getRecommendedHealthBytes({
+    hasDiabetes: rec.has_diabetes,
+    findriscScore: rec.findrisc_score,
+    sbp: rec.sbp,
+    dbp: rec.dbp,
+    worstBand: rec.worst_band,
+  })
 
   const hero = HERO_MAP[rec.worst_band] || HERO_MAP.low
   const dueDate = rec.next_screen_at.slice(0, 10)
@@ -462,7 +472,18 @@ export function SelfResult() {
           </ul>
         </section>
 
-        {/* 5. Health Education Topics */}
+        {/* 5. In-Depth Expandable Health Tips (Tap to view actionable mechanisms without leaving page) */}
+        <ExpandableTips
+          tips={tailoredHealthBytes}
+          title={lang === 'sw' ? 'Dondoo za Afya Zilizoboreshwa Kwako' : 'Tailored Health Tips (Tap to Expand)'}
+          subtitle={lang === 'sw' ? 'Gusa kuona sayansi, vitendo vya leo na mlo wa kienyeji' : 'Tap to reveal biological mechanisms & daily action items'}
+          defaultExpandedId={tailoredHealthBytes[0]?.id}
+          maxItems={4}
+          theme="dark"
+          id="self-result-expandable-tips"
+        />
+
+        {/* 6. Health Education Topics */}
         <section className="space-y-2">
           <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 px-1">
             {t('self_learn_title')}

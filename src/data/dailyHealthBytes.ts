@@ -264,6 +264,78 @@ export const DAILY_HEALTH_BYTES: HealthByte[] = [
     evidenceBadgeSw: 'Utafiti wa Sayansi ya Mazoezi',
     doctorPrompt: 'How do simple bodyweight squats or stair climbing help clear glucose in people with metabolic syndrome?',
   },
+  {
+    id: 'hibiscus-karkadeh-bp',
+    category: 'blood_pressure',
+    categoryLabelEn: 'Herbal & Vascular Health',
+    categoryLabelSw: 'Mimea & Mishipa ya Damu',
+    icon: '🌺',
+    badgeColor: {
+      bg: 'bg-rose-500/15',
+      border: 'border-rose-500/30',
+      text: 'text-rose-300',
+      glow: 'from-rose-500/10',
+    },
+    titleEn: 'Hibiscus (Karkadeh) Lowers Blood Pressure',
+    titleSw: 'Chai ya Rosella / Karkadeh Hushusha Shinikizo',
+    tipEn: 'Drinking 2 cups of unsweetened brewed dried hibiscus flower tea daily can lower systolic blood pressure by 7 mmHg, comparable to low-dose ACE inhibitors.',
+    tipSw: 'Kunywa vikombe 2 vya chai ya maua ya rosella (hibiscus/karkadeh) bila sukari kila siku hushusha shinikizo la damu kwa pointi 7.',
+    mechanismEn: 'Anthocyanins in hibiscus naturally inhibit angiotensin-converting enzyme (ACE) and stimulate nitric oxide release from vascular endothelium.',
+    mechanismSw: 'Virutubisho vya anthocyanin hufanya kazi kama dawa ya asili ya kutanua mishipa ya damu na kusaidia figo kutoa maji ya ziada.',
+    actionItemEn: 'Steep 2 tablespoons of dried hibiscus calyces in boiling water for 10 minutes; drink warm or chilled with fresh lime and ginger.',
+    actionItemSw: 'Loweka vijiko 2 vya maua makavu ya rosella kwenye maji moto kwa dakika 10; kunywa ikiwa vuguvugu au baridi na tangawizi.',
+    evidenceBadgeEn: 'Journal of Nutrition Clinical Trial',
+    evidenceBadgeSw: 'Utafiti wa Kitabibu wa Jarida la Lishe',
+    doctorPrompt: 'How effective is Hibiscus sabdariffa tea in lowering systolic blood pressure compared to lifestyle changes?',
+  },
+  {
+    id: 'portion-plate-ugali',
+    category: 'nutrition',
+    categoryLabelEn: 'African Healthy Plate',
+    categoryLabelSw: 'Muundo wa Sahani Bora',
+    icon: '🍽️',
+    badgeColor: {
+      bg: 'bg-amber-500/15',
+      border: 'border-amber-500/30',
+      text: 'text-amber-300',
+      glow: 'from-amber-500/10',
+    },
+    titleEn: 'The Half-Plate Vegetable Rule',
+    titleSw: 'Kanuni ya Nusu Sahani ya Mboga',
+    tipEn: 'Restricting the starch portion (Ugali, Rice, Chapati) to one-quarter of your plate and filling half with vegetables halts post-prandial insulin spikes.',
+    tipSw: 'Kupunguza kiwango cha ugali au wali hadi robo ya sahani na kujaza nusu nzima na mboga za asili huzuia sukari kupanda kwa kasi.',
+    mechanismEn: 'Limiting high-glycemic carbohydrates to 1 fist-sized portion prevents pancreas overstimulation and reduces liver triglyceride synthesis.',
+    mechanismSw: 'Kudhibiti ukubwa wa tonge la ugali kiasi cha ngumi moja huzuia kongosho kuchoka na kuzuia mafuta kujilimbikiza kwenye ini.',
+    actionItemEn: 'Divide your plate visually: 1/2 for leafy greens, 1/4 for protein (beans/fish/chicken), and 1/4 for your whole-grain carbohydrate.',
+    actionItemSw: 'Gawa sahani yako: 1/2 mboga za majani (k.m. sukuma au managu), 1/4 protini (maharagwe/samaki), na 1/4 ugali wa dona.',
+    evidenceBadgeEn: 'WHO Diabetes Nutrition Standard',
+    evidenceBadgeSw: 'Kiwango cha Lishe ya Kisukari cha WHO',
+    doctorPrompt: 'How can the healthy plate method be adapted to traditional East African staple meals?',
+  },
+  {
+    id: 'lemon-vinegar-glucose',
+    category: 'glucose',
+    categoryLabelEn: 'Glycemic Hacks',
+    categoryLabelSw: 'Mbinu za Kudhibiti Sukari',
+    icon: '🍋',
+    badgeColor: {
+      bg: 'bg-teal-500/15',
+      border: 'border-teal-500/30',
+      text: 'text-teal-300',
+      glow: 'from-teal-500/10',
+    },
+    titleEn: 'Lemon Juice or Vinegar Before Meals',
+    titleSw: 'Juisi ya Ndimu au Siki Kabla ya Mlo',
+    tipEn: 'Adding 1 tablespoon of fresh lemon juice or organic vinegar to water before a carbohydrate meal lowers glucose surge by 20–30%.',
+    tipSw: 'Kunywa kijiko 1 cha maji ya ndimu safi au siki ya tufaha kwenye glasi ya maji kabla ya kula ugali hupunguza kupanda kwa sukari kwa 20–30%.',
+    mechanismEn: 'Acetic and citric acids temporarily deactivate salivary and pancreatic alpha-amylase enzymes, delaying starch breakdown into simple sugars.',
+    mechanismSw: 'Asidi ya asili ya ndimu huchelewesha vimeng’enya vya mate na tumbo kuvunja wanga kuwa sukari ghafla.',
+    actionItemEn: 'Squeeze half a fresh lemon into a glass of water and sip 5–10 minutes before eating your main lunch or dinner.',
+    actionItemSw: 'Kamua nusu ndimu safi kwenye glasi ya maji na unywe dakika 5 hadi 10 kabla ya kuanza kula chakula cha mchana au usiku.',
+    evidenceBadgeEn: 'European Journal of Clinical Nutrition',
+    evidenceBadgeSw: 'Jarida la Ulaya la Lishe ya Kitabibu',
+    doctorPrompt: 'What is the physiological mechanism behind lemon juice or acetic acid blunting blood glucose spikes?',
+  },
 ]
 
 /** Returns the deterministic daily health byte based on the day of the year (0 - 365) */
@@ -281,4 +353,65 @@ export function getRandomHealthByte(currentId?: string): HealthByte {
   const pool = currentId ? DAILY_HEALTH_BYTES.filter((b) => b.id !== currentId) : DAILY_HEALTH_BYTES
   const randomIndex = Math.floor(Math.random() * pool.length)
   return pool[randomIndex] || DAILY_HEALTH_BYTES[0]
+}
+
+/** Returns a health byte by ID */
+export function getHealthByteById(id: string): HealthByte | undefined {
+  return DAILY_HEALTH_BYTES.find((b) => b.id === id)
+}
+
+/** Returns health bytes filtered by category */
+export function getHealthBytesByCategory(category: string): HealthByte[] {
+  if (category === 'all' || !category) return DAILY_HEALTH_BYTES
+  return DAILY_HEALTH_BYTES.filter((b) => b.category === category)
+}
+
+/** Returns prioritized health bytes customized to a patient's screening results */
+export function getRecommendedHealthBytes(options?: {
+  hasDiabetes?: boolean
+  findriscScore?: number
+  sbp?: number | null
+  dbp?: number | null
+  worstBand?: string
+}): HealthByte[] {
+  if (!options) return DAILY_HEALTH_BYTES
+
+  const { hasDiabetes, findriscScore = 0, sbp, dbp, worstBand } = options
+  const hasHighBp = (sbp != null && sbp >= 135) || (dbp != null && dbp >= 85)
+  const hasHighGlucoseRisk = hasDiabetes || findriscScore >= 12 || worstBand === 'high' || worstBand === 'very_high'
+
+  const prioritizedIds: string[] = []
+
+  if (hasHighGlucoseRisk) {
+    prioritizedIds.push('food-sequencing', 'post-meal-walk', 'portion-plate-ugali', 'whole-grain-sorghum', 'lemon-vinegar-glucose', 'liquid-sugar-danger')
+  }
+
+  if (hasHighBp) {
+    prioritizedIds.push('potassium-indigenous-greens', 'hibiscus-karkadeh-bp', 'morning-bp-consistency', 'deep-breathing-vagus')
+  }
+
+  // General healthy recommendations
+  prioritizedIds.push('leg-muscle-glucose-sink', 'visceral-fat-waist', 'sleep-insulin-resistance')
+
+  // Remove duplicates while preserving order
+  const orderedList: HealthByte[] = []
+  const seen = new Set<string>()
+
+  for (const id of prioritizedIds) {
+    if (!seen.has(id)) {
+      seen.add(id)
+      const found = DAILY_HEALTH_BYTES.find((b) => b.id === id)
+      if (found) orderedList.push(found)
+    }
+  }
+
+  // Append any remaining bytes
+  for (const byte of DAILY_HEALTH_BYTES) {
+    if (!seen.has(byte.id)) {
+      seen.add(byte.id)
+      orderedList.push(byte)
+    }
+  }
+
+  return orderedList
 }

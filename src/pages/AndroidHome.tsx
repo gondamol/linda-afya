@@ -101,16 +101,16 @@ export function AndroidHome() {
 
   return (
     <AndroidShell>
-      <div className="p-4 space-y-4 text-slate-100 pb-20">
+      <div className="p-3 sm:p-4 space-y-3 sm:space-y-3.5 text-slate-100 pb-20 max-w-5xl mx-auto">
         
         {/* User Greeting Bar */}
-        <div className="flex items-center justify-between pt-1 px-1">
-          <div className="flex items-center gap-2.5">
-            <div className="h-9 w-9 rounded-full bg-emerald-950 border border-emerald-700/60 flex items-center justify-center text-emerald-400 font-black text-sm">
+        <div className="flex items-center justify-between pt-0.5 px-0.5">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-full bg-emerald-950 border border-emerald-700/60 flex items-center justify-center text-emerald-400 font-black text-xs sm:text-sm shrink-0">
               {publicUser?.email ? '📧' : chpUser ? '🩺' : '👤'}
             </div>
-            <div>
-              <div className="text-xs font-bold text-white flex items-center gap-1.5">
+            <div className="min-w-0">
+              <div className="text-xs sm:text-sm font-bold text-white flex items-center gap-1.5 truncate">
                 <span>
                   {publicUser?.email
                     ? `${lang === 'sw' ? 'Habari' : 'Welcome'}, ${publicUser.email.split('@')[0]}`
@@ -119,7 +119,7 @@ export function AndroidHome() {
                     : (lang === 'sw' ? 'Wasifu Wangu wa Afya' : 'My Health Profile')}
                 </span>
               </div>
-              <span className="text-[11px] text-slate-400">
+              <span className="text-[10.5px] sm:text-[11px] text-slate-400 block truncate">
                 {latestScreen
                   ? (lang === 'sw' ? `Vipimo vya mwisho: ${latestScreen.created_at.slice(0, 10)}` : `Last screened: ${latestScreen.created_at.slice(0, 10)}`)
                   : (lang === 'sw' ? 'Bado hujapima afya' : 'No screening recorded yet')}
@@ -129,210 +129,227 @@ export function AndroidHome() {
 
           <Link
             to={chpUser ? '/app' : '/screen/account'}
-            className="p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-xs font-semibold flex items-center gap-1"
+            className="p-1.5 sm:p-2 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white text-xs font-semibold flex items-center gap-1 shrink-0 active:scale-95 transition"
           >
             <User className="h-3.5 w-3.5 text-emerald-400" />
             <span className="hidden sm:inline">{lang === 'sw' ? 'Akaunti' : 'Account'}</span>
           </Link>
         </div>
 
-        {/* 1. Personalized Health Status Hero Card (or First Screen Prompt) */}
-        {latestScreen && latestBand ? (
-          <div className={`rounded-3xl bg-gradient-to-br ${latestBand.bg} p-5 border ${latestBand.border} shadow-2xl relative overflow-hidden`}>
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-black/40 border border-white/20 uppercase tracking-wider text-white">
-                <span>{latestBand.icon}</span>
-                <span>{lang === 'sw' ? latestBand.labelSw : latestBand.labelEn}</span>
-              </span>
+        {/* Primary Row: Personalized Risk Status & Daily Health Byte */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-3.5 items-stretch">
+          
+          {/* 1. Personalized Health Status Hero Card (or First Screen Prompt) */}
+          {latestScreen && latestBand ? (
+            <div className={`rounded-2xl sm:rounded-3xl bg-gradient-to-br ${latestBand.bg} p-4 sm:p-4.5 border ${latestBand.border} shadow-xl relative overflow-hidden flex flex-col justify-between`}>
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-black bg-black/40 border border-white/20 uppercase tracking-wider text-white">
+                    <span>{latestBand.icon}</span>
+                    <span>{lang === 'sw' ? latestBand.labelSw : latestBand.labelEn}</span>
+                  </span>
 
-              {/* Countdown badge */}
-              <div className="flex items-center gap-1 text-xs font-bold px-2.5 py-1 rounded-full bg-slate-950/70 border border-slate-800 text-slate-300">
-                <Clock className="h-3 w-3 text-emerald-400" />
-                <span>
-                  {due === 'overdue'
-                    ? (lang === 'sw' ? 'Imechelewa!' : 'Overdue')
-                    : daysDue > 0
-                    ? (lang === 'sw' ? `Siku ${daysDue} zimebaki` : `Due in ${daysDue} days`)
-                    : (lang === 'sw' ? 'Leo!' : 'Due today')}
-                </span>
+                  {/* Countdown badge */}
+                  <div className="flex items-center gap-1 text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-slate-950/70 border border-slate-800 text-slate-300">
+                    <Clock className="h-3 w-3 text-emerald-400" />
+                    <span>
+                      {due === 'overdue'
+                        ? (lang === 'sw' ? 'Imechelewa!' : 'Overdue')
+                        : daysDue > 0
+                        ? (lang === 'sw' ? `Siku ${daysDue} zimebaki` : `Due in ${daysDue} d`)
+                        : (lang === 'sw' ? 'Leo!' : 'Due today')}
+                    </span>
+                  </div>
+                </div>
+
+                <div className="mt-3 sm:mt-3.5 space-y-1">
+                  <h2 className="text-lg sm:text-xl font-black text-white tracking-tight leading-snug">
+                    {lang === 'sw' ? latestBand.descSw : latestBand.descEn}
+                  </h2>
+                  <div className="flex flex-wrap gap-1.5 text-[11px] sm:text-xs text-slate-300 pt-0.5">
+                    <span className="bg-black/35 px-2 py-0.5 rounded-md font-semibold">FINDRISC: {latestScreen.findrisc_score} pts</span>
+                    <span className="bg-black/35 px-2 py-0.5 rounded-md font-semibold">CVD: {latestScreen.cvd_colour}</span>
+                    {latestScreen.sbp && latestScreen.dbp && (
+                      <span className="bg-black/35 px-2 py-0.5 rounded-md font-semibold">BP: {latestScreen.sbp}/{latestScreen.dbp}</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* Prominent Action Buttons */}
+              <div className="mt-3.5 sm:mt-4 grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate(`/screen/result/${latestScreen.id}`)}
+                  className="py-2.5 px-2.5 rounded-xl sm:rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-1 active:scale-95 transition"
+                >
+                  <span className="truncate">{lang === 'sw' ? 'Tazama Matokeo' : 'Full Report'}</span>
+                  <ChevronRight className="h-3.5 w-3.5 shrink-0" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => navigate('/screen/new')}
+                  className="py-2.5 px-2.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1 shadow-md active:scale-95 transition"
+                >
+                  <RotateCcw className="h-3.5 w-3.5 shrink-0" />
+                  <span className="truncate">{lang === 'sw' ? 'Pima Tena' : 'Re-screen'}</span>
+                </button>
               </div>
             </div>
+          ) : (
+            /* First-Time User Prompt */
+            <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 p-4 sm:p-4.5 border border-emerald-500/40 shadow-xl relative overflow-hidden flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-700/60 text-[10.5px] sm:text-[11px] font-bold text-emerald-300">
+                    <Sparkles className="h-3 w-3 text-emerald-400" />
+                    {lang === 'sw' ? 'Uchunguzi wa Bure' : 'Free 3-Min Check'}
+                  </span>
+                  <span className="text-[10.5px] sm:text-[11px] text-slate-400">100% Offline</span>
+                </div>
 
-            <div className="mt-4 space-y-1">
-              <h2 className="text-xl font-black text-white tracking-tight">
-                {lang === 'sw' ? latestBand.descSw : latestBand.descEn}
-              </h2>
-              <div className="flex flex-wrap gap-2 text-xs text-slate-300 pt-1">
-                <span className="bg-black/30 px-2 py-0.5 rounded-lg">FINDRISC: {latestScreen.findrisc_score} pts</span>
-                <span className="bg-black/30 px-2 py-0.5 rounded-lg">CVD: {latestScreen.cvd_colour}</span>
-                {latestScreen.sbp && latestScreen.dbp && (
-                  <span className="bg-black/30 px-2 py-0.5 rounded-lg">BP: {latestScreen.sbp}/{latestScreen.dbp}</span>
-                )}
+                <h2 className="mt-2.5 text-base sm:text-lg font-black text-white tracking-tight leading-snug">
+                  {lang === 'sw'
+                    ? 'Jua Hatari Yako ya Kisukari na Shinikizo la Damu'
+                    : 'Check Your Heart & Diabetes Risk Score in 3 Minutes'}
+                </h2>
+                <p className="mt-1 text-[11.5px] sm:text-xs text-slate-300 leading-relaxed">
+                  {lang === 'sw'
+                    ? 'Pata alama yako ya FINDRISC na WHO CVD bila vipimo vya damu maabara, kisha uone mwongozo wa vyakula na daktari wa AI.'
+                    : 'Get your personalized FINDRISC & WHO CVD score, African meal guidelines, & 24/7 AI doctor insights.'}
+                </p>
+              </div>
+
+              <div className="mt-3.5 sm:mt-4">
+                <button
+                  type="button"
+                  onClick={() => navigate('/screen/new')}
+                  className="w-full py-3 px-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/80 active:scale-[0.98] transition"
+                >
+                  <Activity className="h-4.5 w-4.5" />
+                  <span>{lang === 'sw' ? 'Anza Uchunguzi wa Bure' : 'Start Free 3-Min Screening'}</span>
+                  <ArrowRight className="h-4 w-4" />
+                </button>
               </div>
             </div>
+          )}
 
-            {/* Prominent Action Buttons */}
-            <div className="mt-5 grid grid-cols-2 gap-2.5">
-              <button
-                type="button"
-                onClick={() => navigate(`/screen/result/${latestScreen.id}`)}
-                className="py-3 px-3 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition"
-              >
-                <span>{lang === 'sw' ? 'Tazama Matokeo' : 'View Full Report'}</span>
-                <ChevronRight className="h-3.5 w-3.5" />
-              </button>
+          {/* Daily High-Impact Clinical Health Byte */}
+          <DailyHealthByte className="h-full flex flex-col justify-between" />
+        </div>
 
-              <button
-                type="button"
-                onClick={() => navigate('/screen/new')}
-                className="py-3 px-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-lg active:scale-95 transition"
-              >
-                <RotateCcw className="h-3.5 w-3.5" />
-                <span>{lang === 'sw' ? 'Pima Tena Sasa' : 'Update Numbers'}</span>
-              </button>
-            </div>
-          </div>
-        ) : (
-          /* First-Time User Prompt */
-          <div className="rounded-3xl bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 p-5 border border-emerald-500/40 shadow-2xl relative overflow-hidden">
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-950/90 border border-emerald-700/60 text-[11px] font-bold text-emerald-300">
-                <Sparkles className="h-3 w-3 text-emerald-400" />
-                {lang === 'sw' ? 'Uchunguzi wa Bure' : 'Free 3-Minute Screening'}
-              </span>
-              <span className="text-[11px] text-slate-400">100% Offline</span>
-            </div>
-
-            <h2 className="mt-3 text-xl font-black text-white tracking-tight leading-snug">
-              {lang === 'sw'
-                ? 'Jua Hatari Yako ya Kisukari na Shinikizo la Damu'
-                : 'Check Your Heart & Diabetes Risk Score in Minutes'}
-            </h2>
-            <p className="mt-1 text-xs text-slate-300 leading-relaxed">
-              {lang === 'sw'
-                ? 'Pata alama yako ya FINDRISC na WHO CVD bila vipimo vya damu maabara, kisha uone mwongozo wa vyakula na daktari wa AI.'
-                : 'Take your first 3-minute risk screening to unlock your personalized health score, African diet guide, & AI doctor advice.'}
-            </p>
-
-            <div className="mt-5">
-              <button
-                type="button"
-                onClick={() => navigate('/screen/new')}
-                className="w-full py-4 px-5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-xl shadow-emerald-950/80 active:scale-[0.98] transition"
-              >
-                <Activity className="h-5 w-5" />
-                <span>{lang === 'sw' ? 'Anza Uchunguzi wa Bure' : 'Start Free 3-Min Screening'}</span>
-                <ArrowRight className="h-4 w-4" />
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Daily High-Impact Clinical Health Byte */}
-        <DailyHealthByte />
-
-        {/* 2. Action Chips / Quick Shortcuts Row (Horizontal Scroll on Mobile) */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between px-1">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400">
-              {lang === 'sw' ? 'Huduma za Haraka' : 'Quick Actions'}
+        {/* 2. High-Value Personalized Tools & Quick Services (Optimized 2-Col/3-Col CSS Grid) */}
+        <div className="space-y-2 pt-0.5">
+          <div className="flex items-center justify-between px-0.5">
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+              <Sparkles className="h-3.5 w-3.5 text-emerald-400" />
+              <span>{lang === 'sw' ? 'Huduma Zako Binafsi' : 'Personalized Health Tools'}</span>
             </h3>
-            <span className="text-[11px] text-slate-500">{lang === 'sw' ? 'Telezesha' : 'Swipe'}</span>
+            <span className="text-[10.5px] text-slate-500 font-medium">
+              {lang === 'sw' ? 'Vipengele 5 vya Bure' : '5 Core Tools'}
+            </span>
           </div>
 
-          <div className="flex gap-2.5 overflow-x-auto pb-2 scrollbar-none -mx-4 px-4">
+          {/* Responsive CSS Grid ensuring all personalized cards are visible even on small viewports */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5">
             
-            {/* Chip 1: African Meal Analyzer */}
+            {/* Card 1: African Meal Analyzer */}
             <button
               type="button"
               onClick={() => navigate('/food')}
-              className="min-w-[155px] p-3 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-500/50 active:scale-95 transition flex flex-col justify-between text-left shrink-0 shadow-sm"
+              className="p-3 sm:p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800/90 hover:border-amber-500/50 active:scale-[0.98] transition flex flex-col justify-between text-left shadow-sm group min-h-[108px] sm:min-h-[120px]"
             >
-              <div className="h-8 w-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-2">
-                <Utensils className="h-4 w-4" />
+              <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+                <Utensils className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </div>
               <div>
-                <h4 className="font-bold text-xs text-white">
-                  {lang === 'sw' ? '🥘 Vyakula vya Asili' : '🥘 Meal Analyzer'}
+                <h4 className="font-bold text-xs sm:text-[13px] text-white flex items-center gap-1">
+                  <span>🥘</span>
+                  <span className="truncate">{lang === 'sw' ? 'Vyakula vya Asili' : 'Meal Analyzer'}</span>
                 </h4>
-                <p className="text-[10px] text-slate-400 mt-0.5">
-                  {lang === 'sw' ? 'Ugali, Chapati, Githeri' : 'Kenyan food glycemic load'}
+                <p className="text-[10px] sm:text-[10.5px] text-slate-400 mt-0.5 line-clamp-2">
+                  {lang === 'sw' ? 'Ugali, Chapati, Githeri' : 'African glycemic guide'}
                 </p>
               </div>
             </button>
 
-            {/* Chip 2: AI Doctor Navigator */}
+            {/* Card 2: AI Doctor Navigator */}
             <button
               type="button"
               onClick={() => navigate('/doctor')}
-              className="min-w-[155px] p-3 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-teal-500/50 active:scale-95 transition flex flex-col justify-between text-left shrink-0 shadow-sm"
+              className="p-3 sm:p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800/90 hover:border-teal-500/50 active:scale-[0.98] transition flex flex-col justify-between text-left shadow-sm group min-h-[108px] sm:min-h-[120px]"
             >
-              <div className="h-8 w-8 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center mb-2">
-                <Bot className="h-4 w-4" />
+              <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-teal-500/15 text-teal-400 flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+                <Bot className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </div>
               <div>
-                <h4 className="font-bold text-xs text-white">
-                  {lang === 'sw' ? '🤖 Daktari wa AI' : '🤖 Dr. PimaVital AI'}
+                <h4 className="font-bold text-xs sm:text-[13px] text-white flex items-center gap-1">
+                  <span>🤖</span>
+                  <span className="truncate">{lang === 'sw' ? 'Daktari wa AI' : 'Dr. Afya AI'}</span>
                 </h4>
-                <p className="text-[10px] text-slate-400 mt-0.5">
-                  {lang === 'sw' ? 'Endocrinology 24/7' : 'Clinical triage & tips'}
+                <p className="text-[10px] sm:text-[10.5px] text-slate-400 mt-0.5 line-clamp-2">
+                  {lang === 'sw' ? 'Tathmini ya daktari 24/7' : 'Endocrinology chat'}
                 </p>
               </div>
             </button>
 
-            {/* Chip 3: Metabolic Twin Simulator */}
+            {/* Card 3: Metabolic Twin Simulator */}
             <button
               type="button"
               onClick={() => navigate('/twin')}
-              className="min-w-[155px] p-3 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-indigo-500/50 active:scale-95 transition flex flex-col justify-between text-left shrink-0 shadow-sm"
+              className="p-3 sm:p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800/90 hover:border-indigo-500/50 active:scale-[0.98] transition flex flex-col justify-between text-left shadow-sm group min-h-[108px] sm:min-h-[120px]"
             >
-              <div className="h-8 w-8 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-2">
-                <Zap className="h-4 w-4" />
+              <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+                <Zap className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </div>
               <div>
-                <h4 className="font-bold text-xs text-white">
-                  {lang === 'sw' ? '🧬 Pacha wa Mwili' : '🧬 Metabolic Twin'}
+                <h4 className="font-bold text-xs sm:text-[13px] text-white flex items-center gap-1">
+                  <span>🧬</span>
+                  <span className="truncate">{lang === 'sw' ? 'Pacha wa Mwili' : 'Metabolic Twin'}</span>
                 </h4>
-                <p className="text-[10px] text-slate-400 mt-0.5">
-                  {lang === 'sw' ? 'Tazama miaka 10 mbele' : '10-year CVD trajectory'}
+                <p className="text-[10px] sm:text-[10.5px] text-slate-400 mt-0.5 line-clamp-2">
+                  {lang === 'sw' ? 'Tazama miaka 10 mbele' : '10-yr CVD trajectory'}
                 </p>
               </div>
             </button>
 
-            {/* Chip 4: 30-Day BP Plan */}
+            {/* Card 4: 30-Day BP Plan */}
             <button
               type="button"
               onClick={() => navigate('/plan')}
-              className="min-w-[155px] p-3 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-emerald-500/50 active:scale-95 transition flex flex-col justify-between text-left shrink-0 shadow-sm"
+              className="p-3 sm:p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800/90 hover:border-emerald-500/50 active:scale-[0.98] transition flex flex-col justify-between text-left shadow-sm group min-h-[108px] sm:min-h-[120px]"
             >
-              <div className="h-8 w-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-2">
-                <Calendar className="h-4 w-4" />
+              <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+                <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </div>
               <div>
-                <h4 className="font-bold text-xs text-white">
-                  {lang === 'sw' ? '📅 Mpango wa Siku 30' : '📅 30-Day Protocol'}
+                <h4 className="font-bold text-xs sm:text-[13px] text-white flex items-center gap-1">
+                  <span>📅</span>
+                  <span className="truncate">{lang === 'sw' ? 'Mpango wa Siku 30' : '30-Day Plan'}</span>
                 </h4>
-                <p className="text-[10px] text-slate-400 mt-0.5">
-                  {lang === 'sw' ? 'Kurudisha nyuma BP' : 'Hypertension remission'}
+                <p className="text-[10px] sm:text-[10.5px] text-slate-400 mt-0.5 line-clamp-2">
+                  {lang === 'sw' ? 'Kurudisha nyuma BP' : 'BP & glucose remission'}
                 </p>
               </div>
             </button>
 
-            {/* Chip 5: Health Library */}
+            {/* Card 5: Health Library */}
             <button
               type="button"
               onClick={() => navigate('/library')}
-              className="min-w-[155px] p-3 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-purple-500/50 active:scale-95 transition flex flex-col justify-between text-left shrink-0 shadow-sm"
+              className="p-3 sm:p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800/90 hover:border-purple-500/50 active:scale-[0.98] transition flex flex-col justify-between text-left shadow-sm group min-h-[108px] sm:min-h-[120px] col-span-2 sm:col-span-1"
             >
-              <div className="h-8 w-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-2">
-                <Sparkles className="h-4 w-4" />
+              <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+                <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </div>
               <div>
-                <h4 className="font-bold text-xs text-white">
-                  {lang === 'sw' ? '📚 Maktaba ya Afya' : '📚 Health Library'}
+                <h4 className="font-bold text-xs sm:text-[13px] text-white flex items-center gap-1">
+                  <span>📚</span>
+                  <span className="truncate">{lang === 'sw' ? 'Maktaba ya Afya' : 'Health Library'}</span>
                 </h4>
-                <p className="text-[10px] text-slate-400 mt-0.5">
-                  {lang === 'sw' ? 'Miongozo ya WHO' : 'WHO guidelines in EN/SW'}
+                <p className="text-[10px] sm:text-[10.5px] text-slate-400 mt-0.5 line-clamp-2">
+                  {lang === 'sw' ? 'Miongozo ya WHO/MoH' : 'WHO clinical evidence'}
                 </p>
               </div>
             </button>
@@ -342,16 +359,16 @@ export function AndroidHome() {
 
         {/* 3. Recent Screening History summary (if screened) */}
         {history && history.length > 0 && (
-          <div className="space-y-2">
-            <div className="flex items-center justify-between px-1">
+          <div className="space-y-2 pt-0.5">
+            <div className="flex items-center justify-between px-0.5">
               <h3 className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                 <History className="h-3.5 w-3.5 text-emerald-400" />
                 <span>{lang === 'sw' ? 'Historia ya Vipimo' : 'Screening History'}</span>
               </h3>
-              <span className="text-[11px] text-slate-500">{history.length} {lang === 'sw' ? 'rekodi' : 'tests'}</span>
+              <span className="text-[10.5px] text-slate-500">{history.length} {lang === 'sw' ? 'rekodi' : 'tests'}</span>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5 sm:space-y-2">
               {history.slice(0, 3).map((item) => {
                 const b = BAND_META[item.worst_band] || BAND_META.low
                 return (
@@ -359,20 +376,20 @@ export function AndroidHome() {
                     key={item.id}
                     type="button"
                     onClick={() => navigate(`/screen/result/${item.id}`)}
-                    className="w-full p-3 rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 flex items-center justify-between text-left active:scale-98 transition"
+                    className="w-full p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-slate-900/80 border border-slate-800 hover:border-slate-700 flex items-center justify-between text-left active:scale-[0.99] transition"
                   >
-                    <div className="flex items-center gap-2.5">
-                      <span className="text-base">{b.icon}</span>
-                      <div>
-                        <div className="text-xs font-bold text-white">
+                    <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                      <span className="text-base shrink-0">{b.icon}</span>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-white truncate">
                           {lang === 'sw' ? b.labelSw : b.labelEn} • {item.findrisc_score} pts
                         </div>
-                        <div className="text-[11px] text-slate-400">
+                        <div className="text-[10.5px] text-slate-400 truncate">
                           {item.created_at.slice(0, 10)} {item.sbp && item.dbp ? `• BP ${item.sbp}/${item.dbp}` : ''}
                         </div>
                       </div>
                     </div>
-                    <ChevronRight className="h-4 w-4 text-slate-500" />
+                    <ChevronRight className="h-4 w-4 text-slate-500 shrink-0" />
                   </button>
                 )
               })}
@@ -381,28 +398,28 @@ export function AndroidHome() {
         )}
 
         {/* 4. CHP Field Station Card */}
-        <div className="rounded-2xl bg-gradient-to-r from-sky-950 via-slate-900 to-indigo-950 p-4 border border-sky-800/40 space-y-3 shadow-md">
+        <div className="rounded-2xl bg-gradient-to-r from-sky-950/90 via-slate-900 to-indigo-950/90 p-3.5 sm:p-4 border border-sky-800/40 space-y-2.5 sm:space-y-3 shadow-md">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="h-9 w-9 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0">
-                <Users className="h-5 w-5" />
+              <div className="h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0">
+                <Users className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
               </div>
               <div>
-                <h4 className="font-bold text-sm text-white">
+                <h4 className="font-bold text-xs sm:text-sm text-white">
                   {lang === 'sw' ? 'Kitengo cha Mhudumu wa Afya (CHP)' : 'CHP Household Field Station'}
                 </h4>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[10px] sm:text-[11px] text-slate-400">
                   {lang === 'sw' ? 'Sajili na upime wananchi vijijini bila mtandao' : 'Household screening, offline registry & sync queue'}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="pt-1">
+          <div className="pt-0.5">
             <button
               type="button"
               onClick={() => navigate(chpUser ? '/app' : '/login')}
-              className="w-full py-2.5 px-3 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 text-sky-200 border border-sky-500/30 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition"
+              className="w-full py-2 sm:py-2.5 px-3 rounded-xl bg-sky-600/20 hover:bg-sky-600/30 text-sky-200 border border-sky-500/30 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition"
             >
               <span>{chpUser ? (lang === 'sw' ? 'Fungua Dashibodi ya CHP' : 'Open CHP Station') : (lang === 'sw' ? 'Ingia kama Mhudumu (CHP Login)' : 'CHP Field Worker Login')}</span>
               <ChevronRight className="h-3.5 w-3.5" />
