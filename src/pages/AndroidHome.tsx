@@ -16,6 +16,7 @@ import {
   Zap,
 } from 'lucide-react'
 import { AndroidShell } from '../components/AndroidShell'
+import { DailyHealthByte } from '../components/DailyHealthByte'
 import { useI18n } from '../i18n/I18nContext'
 import { useAuth } from '../auth/AuthContext'
 import { usePublicSession } from '../auth/usePublicSession'
@@ -226,6 +227,9 @@ export function AndroidHome() {
             </div>
           </div>
         )}
+
+        {/* Daily High-Impact Clinical Health Byte */}
+        <DailyHealthByte />
 
         {/* 2. Action Chips / Quick Shortcuts Row (Horizontal Scroll on Mobile) */}
         <div className="space-y-2">

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useAuth } from '../auth/AuthContext'
 import { Layout } from '../components/Layout'
+import { DailyHealthByte } from '../components/DailyHealthByte'
 import { db } from '../db/db'
 import { followupStatus, memberNextFollowup } from '../db/longitudinal'
 import { isUncontrolledOnTreatment, needsLinkage } from '../db/careCascade'
@@ -177,6 +178,9 @@ export function Dashboard() {
       ) : (
         <p className="mt-2 text-sm text-gray-500">{t('no_members')}</p>
       )}
+
+      {/* Daily Clinical Health Byte */}
+      <DailyHealthByte className="mt-6" />
 
       {/* Learn + supervisor */}
       <Link to="/learn" className="card mt-6 flex items-center gap-3 active:bg-gray-50">
