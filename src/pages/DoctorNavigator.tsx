@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Activity,
+  BookOpen,
   Bot,
   CheckCircle2,
   ChevronRight,
@@ -18,6 +19,7 @@ import {
 } from 'lucide-react'
 import { AndroidShell } from '../components/AndroidShell'
 import { AskExpertSection } from '../components/doctor/AskExpertSection'
+import { CommonHealthQuestions } from '../components/doctor/CommonHealthQuestions'
 import { useI18n } from '../i18n/I18nContext'
 import { db } from '../db/db'
 import type { UserBiometricProfile, DoctorMessage } from '../types/navigator'
@@ -51,7 +53,7 @@ export function DoctorNavigator() {
   })
 
   const [isEditingProfile, setIsEditingProfile] = useState(false)
-  const [activeMode, setActiveMode] = useState<'chat' | 'expert'>('chat')
+  const [activeMode, setActiveMode] = useState<'chat' | 'faq' | 'expert'>('chat')
   const [queuedCount, setQueuedCount] = useState(0)
 
   // Track queued count
@@ -237,6 +239,11 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
     setActiveMode('chat')
   }
 
+  const handleConsultAIFromFAQ = (prompt: string) => {
+    setActiveMode('chat')
+    handleSendMessage(prompt)
+  }
+
   // Calculated metrics
   const bmi = profile.heightCm && profile.weightKg
     ? (profile.weightKg / Math.pow(profile.heightCm / 100, 2)).toFixed(1)
@@ -296,6 +303,19 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
             >
               <Bot className="h-3.5 w-3.5" />
               {lang === 'sw' ? 'Daktari wa AI (Chat)' : 'AI Doctor Chat'}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setActiveMode('faq')}
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
+                activeMode === 'faq'
+                  ? 'bg-amber-400 text-slate-950 shadow-md ring-2 ring-amber-300/50'
+                  : 'bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200'
+              }`}
+            >
+              <BookOpen className="h-3.5 w-3.5" />
+              <span>{lang === 'sw' ? 'Maswali ya Kawaida (Offline)' : 'Common Questions (Offline)'}</span>
             </button>
 
             <button
@@ -527,16 +547,16 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
             </div>
           </div>
 
-          {/* Right Column: AI Doctor Consultation / Ask an Expert */}
+          {/* Right Column: AI Doctor Consultation / Ask an Expert / Common Questions */}
           <div className="flex flex-col rounded-2xl border border-gray-200 bg-white shadow-sm lg:col-span-8 min-h-[580px]">
-            {/* Header Tabs: Live Chat vs Ask an Expert (Offline Queue) */}
+            {/* Header Tabs: Live Chat vs Common Questions (Offline) vs Ask an Expert (Offline Queue) */}
             <div className="flex flex-wrap items-center justify-between border-b border-gray-100 px-4 py-3 bg-gray-50/80 rounded-t-2xl gap-3">
               {/* Tab Selector */}
-              <div className="flex items-center gap-1.5 p-1 bg-gray-200/70 rounded-xl">
+              <div className="flex items-center gap-1.5 p-1 bg-gray-200/70 rounded-xl overflow-x-auto">
                 <button
                   type="button"
                   onClick={() => setActiveMode('chat')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
                     activeMode === 'chat'
                       ? 'bg-white text-gray-900 shadow-xs'
                       : 'text-gray-600 hover:text-gray-900'
@@ -548,15 +568,28 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
 
                 <button
                   type="button"
+                  onClick={() => setActiveMode('faq')}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
+                    activeMode === 'faq'
+                      ? 'bg-white text-amber-900 shadow-xs'
+                      : 'text-gray-600 hover:text-amber-900'
+                  }`}
+                >
+                  <BookOpen className="h-3.5 w-3.5 text-amber-600" />
+                  <span>{lang === 'sw' ? 'Maswali ya Kawaida' : 'Common Questions'}</span>
+                </button>
+
+                <button
+                  type="button"
                   onClick={() => setActiveMode('expert')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
                     activeMode === 'expert'
                       ? 'bg-white text-teal-800 shadow-xs'
                       : 'text-gray-600 hover:text-teal-800'
                   }`}
                 >
                   <Sparkles className="h-3.5 w-3.5 text-amber-500" />
-                  <span>{lang === 'sw' ? 'Uliza Mtaalamu (Offline Queue)' : 'Ask an Expert (Queue)'}</span>
+                  <span>{lang === 'sw' ? 'Uliza Mtaalamu (Queue)' : 'Ask an Expert'}</span>
                   {queuedCount > 0 && (
                     <span className="rounded-full bg-amber-500 text-slate-950 px-1.5 py-0.2 text-[10px] font-black animate-pulse">
                       {queuedCount}
@@ -578,8 +611,12 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
               )}
             </div>
 
-            {/* Render Ask Expert Section */}
-            {activeMode === 'expert' ? (
+            {/* Render Tab Content */}
+            {activeMode === 'faq' ? (
+              <div className="p-4 sm:p-5">
+                <CommonHealthQuestions profile={profile} onConsultAI={handleConsultAIFromFAQ} />
+              </div>
+            ) : activeMode === 'expert' ? (
               <div className="p-4 sm:p-5">
                 <AskExpertSection profile={profile} onTransferToChat={handleTransferToChat} />
               </div>
@@ -692,17 +729,26 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
                       <Send className="h-5 w-5" />
                     </button>
                   </div>
-                  <div className="mt-2 flex items-center justify-between text-[11px] text-gray-400 px-1">
+                  <div className="mt-2 flex items-center justify-between text-[11px] text-gray-500 px-1 gap-2 flex-wrap">
                     <span>
-                      Dr. PimaVital provides educational clinical navigation. Always consult your CHP.
+                      Dr. PimaVital provides educational clinical navigation.
                     </span>
-                    <button
-                      type="button"
-                      onClick={() => setActiveMode('expert')}
-                      className="font-bold text-teal-600 hover:underline inline-flex items-center gap-1"
-                    >
-                      <WifiOff className="h-3 w-3" /> Offline Question Queue
-                    </button>
+                    <div className="flex items-center gap-3 font-semibold">
+                      <button
+                        type="button"
+                        onClick={() => setActiveMode('faq')}
+                        className="text-amber-700 hover:underline inline-flex items-center gap-1"
+                      >
+                        <BookOpen className="h-3 w-3" /> {lang === 'sw' ? 'Miongozo ya Offline' : 'Offline Q&A'}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveMode('expert')}
+                        className="text-teal-700 hover:underline inline-flex items-center gap-1"
+                      >
+                        <WifiOff className="h-3 w-3" /> {lang === 'sw' ? 'Foleni ya Maswali' : 'Expert Queue'}
+                      </button>
+                    </div>
                   </div>
                 </form>
               </>
