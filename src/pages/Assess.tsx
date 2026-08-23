@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
+import { Check } from 'lucide-react'
 import { Layout } from '../components/Layout'
 import { CvdStep } from '../components/assess/CvdStep'
 import { FindriscStep } from '../components/assess/FindriscStep'
@@ -85,14 +86,46 @@ export function Assess() {
 }
 
 function StepDots({ step }: { step: number }) {
+  const labels = ['Member', 'FINDRISC', 'CVD BP', 'Lifestyle', 'Outcomes', 'Results']
+
   return (
-    <div className="mb-4 flex justify-center gap-2">
-      {[0, 1, 2, 3, 4, 5].map((i) => (
-        <span
-          key={i}
-          className={`h-2 w-6 rounded-full ${i <= step ? 'bg-brand' : 'bg-gray-300'}`}
+    <div className="mb-6 space-y-2">
+      <div className="flex items-center justify-between">
+        {[0, 1, 2, 3, 4, 5].map((i) => {
+          const isDone = i < step
+          const isCurrent = i === step
+
+          return (
+            <div key={i} className="flex flex-col items-center">
+              <div
+                className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
+                  isDone
+                    ? 'bg-emerald-600 text-white shadow-sm'
+                    : isCurrent
+                    ? 'bg-brand text-white ring-4 ring-brand/20 shadow-sm'
+                    : 'bg-gray-200 text-gray-500'
+                }`}
+              >
+                {isDone ? <Check className="h-3.5 w-3.5" /> : i + 1}
+              </div>
+              <span
+                className={`hidden sm:inline-block text-[10px] mt-1 font-semibold ${
+                  isCurrent ? 'text-brand font-bold' : isDone ? 'text-emerald-700' : 'text-gray-400'
+                }`}
+              >
+                {labels[i]}
+              </span>
+            </div>
+          )
+        })}
+      </div>
+
+      <div className="h-1.5 w-full bg-gray-200 rounded-full overflow-hidden">
+        <div
+          className="h-full bg-gradient-to-r from-emerald-500 to-brand transition-all duration-300"
+          style={{ width: `${(step / 5) * 100}%` }}
         />
-      ))}
+      </div>
     </div>
   )
 }
