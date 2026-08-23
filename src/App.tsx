@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { ProtectedRoute } from './components/ProtectedRoute'
+import { OfflineQueueToast } from './components/OfflineQueueToast'
 import { AndroidHome } from './pages/AndroidHome'
 import { Welcome } from './pages/Welcome'
 import { DoctorNavigator } from './pages/DoctorNavigator'
@@ -62,8 +63,10 @@ function HomeGateway() {
 
 export default function App() {
   return (
-    <Routes>
-      {/* PimaVital Android Mobile Root */}
+    <>
+      <OfflineQueueToast />
+      <Routes>
+        {/* PimaVital Android Mobile Root */}
       <Route path="/" element={<HomeGateway />} />
       <Route path="/welcome" element={<Welcome />} />
       <Route path="/dashboard" element={<AndroidHome />} />
@@ -111,6 +114,7 @@ export default function App() {
       {/* Fallback */}
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </>
   )
 }
 
