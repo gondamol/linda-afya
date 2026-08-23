@@ -6,12 +6,11 @@ import {
   ChevronRight,
   Download,
   Heart,
-  Layers,
+  Home,
   Share2,
   Sparkles,
   User,
   Users,
-  Utensils,
   WifiOff,
   X,
 } from 'lucide-react'
@@ -86,11 +85,22 @@ export function AndroidShell({
   }
 
   // Active navigation helper
-  const isSelfActive = location.pathname === '/' || location.pathname.startsWith('/screen')
+  const isHomeActive = location.pathname === '/' || location.pathname === '/dashboard'
+  const isScreenActive = location.pathname.startsWith('/screen/new') || location.pathname.startsWith('/screen/result')
   const isDoctorActive = location.pathname.startsWith('/doctor') || location.pathname.startsWith('/coach')
-  const isMealsActive = location.pathname.startsWith('/food') || location.pathname.startsWith('/twin') || location.pathname.startsWith('/plan')
-  const isChpActive = location.pathname.startsWith('/app') || location.pathname.startsWith('/assess') || location.pathname.startsWith('/members') || location.pathname.startsWith('/find') || location.pathname.startsWith('/supervisor')
-  const isMoreActive = location.pathname.startsWith('/more') || location.pathname.startsWith('/library') || location.pathname.startsWith('/learn')
+  const isChpActive =
+    location.pathname.startsWith('/app') ||
+    location.pathname.startsWith('/assess') ||
+    location.pathname.startsWith('/members') ||
+    location.pathname.startsWith('/find') ||
+    location.pathname.startsWith('/supervisor')
+  const isProfileActive =
+    location.pathname.startsWith('/screen/account') ||
+    location.pathname.startsWith('/login') ||
+    location.pathname.startsWith('/register') ||
+    isChpActive ||
+    location.pathname.startsWith('/more') ||
+    location.pathname.startsWith('/saved')
 
   return (
     <div className="min-h-screen bg-slate-900 text-slate-100 flex justify-center">
@@ -237,88 +247,72 @@ export function AndroidShell({
           {children}
         </main>
 
-        {/* Native Android Material 3 Bottom Navigation Bar */}
+        {/* Native Android Material 3 Bottom Navigation Bar (4 Tabs) */}
         {showBottomNav && (
           <nav className="fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 py-1.5 px-3">
-            <div className="max-w-md mx-auto grid grid-cols-5 items-center justify-items-center">
+            <div className="max-w-md mx-auto grid grid-cols-4 items-center justify-items-center">
               
-              {/* 1. Self-Test / Home */}
+              {/* 1. Home */}
               <button
                 type="button"
                 onClick={() => navigate('/')}
                 className={`flex flex-col items-center justify-center w-full py-1 rounded-xl transition ${
-                  isSelfActive ? 'text-emerald-400' : 'text-slate-400 hover:text-slate-200'
+                  isHomeActive ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
-                <div className={`px-3 py-0.5 rounded-full transition ${isSelfActive ? 'bg-emerald-950/80 border border-emerald-800/50' : ''}`}>
-                  <Activity className="h-5 w-5" />
+                <div className={`px-4 py-0.5 rounded-full transition ${isHomeActive ? 'bg-emerald-950/80 border border-emerald-800/50' : ''}`}>
+                  <Home className="h-5 w-5" />
                 </div>
                 <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
-                  {lang === 'sw' ? 'Pima Afya' : 'Self-Test'}
+                  {lang === 'sw' ? 'Nyumbani' : 'Home'}
                 </span>
               </button>
 
-              {/* 2. AI Doctor */}
+              {/* 2. Screen */}
+              <button
+                type="button"
+                onClick={() => navigate('/screen/new')}
+                className={`flex flex-col items-center justify-center w-full py-1 rounded-xl transition ${
+                  isScreenActive ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <div className={`px-4 py-0.5 rounded-full transition ${isScreenActive ? 'bg-emerald-950/80 border border-emerald-800/50' : ''}`}>
+                  <Activity className="h-5 w-5" />
+                </div>
+                <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
+                  {lang === 'sw' ? 'Pima Afya' : 'Screen'}
+                </span>
+              </button>
+
+              {/* 3. AI Doctor */}
               <button
                 type="button"
                 onClick={() => navigate('/doctor')}
                 className={`flex flex-col items-center justify-center w-full py-1 rounded-xl transition ${
-                  isDoctorActive ? 'text-teal-400' : 'text-slate-400 hover:text-slate-200'
+                  isDoctorActive ? 'text-teal-400 font-bold' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
-                <div className={`px-3 py-0.5 rounded-full transition ${isDoctorActive ? 'bg-teal-950/80 border border-teal-800/50' : ''}`}>
+                <div className={`px-4 py-0.5 rounded-full transition ${isDoctorActive ? 'bg-teal-950/80 border border-teal-800/50' : ''}`}>
                   <Bot className="h-5 w-5" />
                 </div>
                 <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
-                  {lang === 'sw' ? 'Daktari AI' : 'AI Doctor'}
+                  {lang === 'sw' ? 'Daktari' : 'Doctor'}
                 </span>
               </button>
 
-              {/* 3. Nutrition & Twin */}
+              {/* 4. Profile / Account */}
               <button
                 type="button"
-                onClick={() => navigate('/food')}
+                onClick={() => navigate(user ? '/app' : '/screen/account')}
                 className={`flex flex-col items-center justify-center w-full py-1 rounded-xl transition ${
-                  isMealsActive ? 'text-amber-400' : 'text-slate-400 hover:text-slate-200'
+                  isProfileActive ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
-                <div className={`px-3 py-0.5 rounded-full transition ${isMealsActive ? 'bg-amber-950/80 border border-amber-800/50' : ''}`}>
-                  <Utensils className="h-5 w-5" />
+                <div className={`px-4 py-0.5 rounded-full transition ${isProfileActive ? 'bg-emerald-950/80 border border-emerald-800/50' : ''}`}>
+                  <User className="h-5 w-5" />
                 </div>
                 <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
-                  {lang === 'sw' ? 'Chakula' : 'Meals & Twin'}
-                </span>
-              </button>
-
-              {/* 4. CHP Field Station */}
-              <button
-                type="button"
-                onClick={() => navigate(user ? '/app' : '/login')}
-                className={`flex flex-col items-center justify-center w-full py-1 rounded-xl transition ${
-                  isChpActive ? 'text-sky-400' : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <div className={`px-3 py-0.5 rounded-full transition ${isChpActive ? 'bg-sky-950/80 border border-sky-800/50' : ''}`}>
-                  <Users className="h-5 w-5" />
-                </div>
-                <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
-                  {lang === 'sw' ? 'Kitengo CHP' : 'CHP Field'}
-                </span>
-              </button>
-
-              {/* 5. More & Education */}
-              <button
-                type="button"
-                onClick={() => navigate('/more')}
-                className={`flex flex-col items-center justify-center w-full py-1 rounded-xl transition ${
-                  isMoreActive ? 'text-purple-400' : 'text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <div className={`px-3 py-0.5 rounded-full transition ${isMoreActive ? 'bg-purple-950/80 border border-purple-800/50' : ''}`}>
-                  <Layers className="h-5 w-5" />
-                </div>
-                <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
-                  {lang === 'sw' ? 'Zaidi' : 'More'}
+                  {lang === 'sw' ? 'Wasifu' : 'Profile'}
                 </span>
               </button>
 
