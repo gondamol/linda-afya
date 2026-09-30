@@ -1,10 +1,10 @@
 import { GoogleGenAI } from '@google/genai'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { clampObject, geminiKey, pickLang } from '../_lib/limits'
 
 function getGenAI(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || process.env.ANTHROPIC_API_KEY
-  if (!apiKey) return null
-  return new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' })
+  const apiKey = geminiKey()
+  return apiKey ? new GoogleGenAI({ apiKey }) : null
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -13,10 +13,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const { profile, goals, lang = 'en' } = req.body || {}
+    const body = req.body || {}
+    const profile = clampObject(body.profile)
+    const goals = Array.isArray(body.goals)
+      ? body.goals.filter((g: unknown): g is string => typeof g === 'string').slice(0, 5).map((g: string) => g.slice(0, 120))
+      : undefined
+    const lang = pickLang(body.lang)
     const ai = getGenAI()
 
-    if (!ai || !process.env.GEMINI_API_KEY) {
+    if (!ai) {
       return res.json({
         ok: true,
         planTitle: lang === 'sw' ? 'Mpango wa Siku 30 wa Kurudisha Nyuma Hatari' : '30-Day Cardiometabolic Reset & Remission Protocol',
@@ -75,7 +80,7 @@ Return a structured JSON with:
     })
 
     const data = JSON.parse(response.text || '{}')
-    return res.json({ ok: true, ...data })
+    return res.json({ ...data, ok: true })
   } catch (error) {
     console.error('Error in /api/gemini/reversal-plan:', error)
     return res.status(500).json({ ok: false, error: 'Failed to generate reversal plan' })

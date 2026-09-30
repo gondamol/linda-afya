@@ -1,10 +1,11 @@
 import { GoogleGenAI } from '@google/genai'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { emergencyAdvisory, navigatorTriage } from '../../src/ai/triage'
+import { clampHistory, clampObject, clampText, geminiKey, pickLang } from '../_lib/limits'
 
 function getGenAI(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || process.env.ANTHROPIC_API_KEY
-  if (!apiKey) return null
-  return new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' })
+  const apiKey = geminiKey()
+  return apiKey ? new GoogleGenAI({ apiKey }) : null
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -13,8 +14,21 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const { profile, message, history = [], lang = 'en' } = req.body || {}
+    const body = req.body || {}
+    const profile = clampObject(body.profile)
+    const message = clampText(body.message, 2000)
+    const history = clampHistory(body.history)
+    const lang = pickLang(body.lang)
     const ai = getGenAI()
+
+    // Deterministic safety check first — never delegated to the model.
+    const triage = navigatorTriage({
+      message,
+      bpSystolic: Number(profile.bpSystolic),
+      bpDiastolic: Number(profile.bpDiastolic),
+    })
+    const withAdvisory = (text: string) =>
+      triage.status === 'emergency' ? `${emergencyAdvisory(lang)}\n\n${text}` : text
 
     const systemInstruction = `You are "Dr. Afya Navigator", an advanced clinical AI health assistant and personalized NCD (Non-Communicable Disease) prevention and management specialist.
 You specialize in Type 2 Diabetes (T2DM), Hypertension (High Blood Pressure), and Cardiovascular Disease (CVD) management and lifestyle-induced remission, adapted specifically for individuals in Kenya and Sub-Saharan Africa.
@@ -32,13 +46,13 @@ Your Clinical Guidelines:
 ${JSON.stringify(profile || {}, null, 2)}
 
 Conversation History:
-${history.map((h: { role: string; content: string }) => `${h.role}: ${h.content}`).join('\n')}
+${history.map((h) => `${h.role}: ${h.content}`).join('\n')}
 
 User Message:
-${message || 'Please analyze my health profile and provide personalized doctor-level clinical guidance, risk interpretation, and a tailored action plan.'}
+${message || 'Please analyze my health profile and provide personalized, guideline-based health education, risk interpretation, and a tailored lifestyle action plan.'}
 `
 
-    if (!ai || !process.env.GEMINI_API_KEY) {
+    if (!ai) {
       const bp = profile?.bpSystolic ? `${profile.bpSystolic}/${profile.bpDiastolic || 80} mmHg` : 'Not provided'
       const risk = profile?.riskCategory || 'Moderate Risk'
       
@@ -71,9 +85,10 @@ ${message || 'Please analyze my health profile and provide personalized doctor-l
 
       return res.json({
         ok: true,
-        text: fallbackResponse,
+        text: withAdvisory(fallbackResponse),
         provider: 'offline-guideline-engine',
-        triageStatus: 'routine',
+        triageStatus: triage.status,
+        triageReasons: triage.reasons,
       })
     }
 
@@ -87,19 +102,21 @@ ${message || 'Please analyze my health profile and provide personalized doctor-l
     })
 
     const text = response.text || ''
-    const isEmergency = /EMERGENCY|HOSPITAL IMMEDIATELY|AMBULANCE|HARAKA HOSPITALINI/i.test(text)
+    // The model may escalate (it saw the full conversation) but never downgrade.
+    const modelEscalated = /EMERGENCY|HOSPITAL IMMEDIATELY|AMBULANCE|HARAKA HOSPITALINI/i.test(text)
 
     return res.json({
       ok: true,
-      text,
+      text: withAdvisory(text),
       provider: 'gemini-3.7-flash',
-      triageStatus: isEmergency ? 'emergency' : 'routine',
+      triageStatus: triage.status === 'emergency' || modelEscalated ? 'emergency' : 'routine',
+      triageReasons: triage.reasons,
     })
   } catch (error) {
     console.error('Error in /api/gemini/doctor-navigator:', error)
     return res.status(500).json({
       ok: false,
-      error: error instanceof Error ? error.message : 'Unknown error occurred in AI navigator',
+      error: 'navigator_unavailable',
     })
   }
 }
