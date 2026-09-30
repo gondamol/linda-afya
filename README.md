@@ -1,63 +1,258 @@
-# PimaVital — Android Cardiometabolic Health App 🇰🇪
+# PimaVital
 
-PimaVital is an offline-first Android Progressive Web App (PWA) engineered for community health promoters (CHPs), clinicians, and citizens in Kenya and Sub-Saharan Africa.
+**Offline-first cardiometabolic (type 2 diabetes, hypertension, CVD) screening and self-care for Kenya.**
+A Progressive Web App that installs on low-cost Android phones and works with zero connectivity after first load.
 
-## 🌟 Key Features
+PimaVital serves three audiences from one codebase:
 
-1. **⚡ 3-Minute Offline Self-Screening**:
-   - FINDRISC type 2 diabetes score & WHO/ISH non-laboratory cardiovascular risk estimation.
-   - 100% offline persistence using indexed IndexedDB (Dexie.js). Zero mobile data required.
-2. **🤖 Dr. PimaVital AI Clinical Navigator**:
-   - Conversational endocrinology & cardiology clinical triage powered by Google Gemini.
-   - Dual-language support (Kiswahili & English) with localized drug interaction checks and red flag emergency triage.
-3. **🍲 African Meal Glycemic Analyzer**:
-   - Glycemic load breakdown for Kenyan staples (Ugali, Chapati, Githeri, Sukuma Wiki, Mukimo) with indigenous grain swaps (millet, sorghum).
-4. **🧬 10-Year Digital Metabolic Twin Simulator**:
-   - Interactive trajectory modeling with live lifestyle sliders (BP, HbA1c, daily steps).
-5. **📅 30-Day Cardiometabolic Remission Roadmap**:
-   - Structured week-by-week protocol with daily task verification.
-6. **👥 CHP Household Field Station**:
-   - Community Health Promoter portal with household registry, screening queue, and cloud sync.
+| Audience | Entry point | What they get |
+|---|---|---|
+| **Members of the public** | `/`, `/screen/new` | 3-minute self-screen (FINDRISC + WHO/ISH non-lab CVD risk), result with next steps, library, bilingual AI coach |
+| **Community Health Promoters (CHPs)** | `/app` (login) | Household registry, offline assessments, follow-up queue, SMS recall, cloud sync |
+| **Supervisors / county teams** | `/supervisor`, `/insights` | Care-cascade dashboard, de-identified aggregates, DHIS2 (KHIS) push |
+
+Languages: Kiswahili (default) and English.
 
 ---
 
-## 🚀 How to Create a New Standalone GitHub Repository
+## Contents
 
-To push this standalone app into its own independent GitHub repository:
+- [Features](#features)
+- [Architecture](#architecture)
+- [Offline behaviour & the service worker](#offline-behaviour--the-service-worker)
+- [Getting started](#getting-started)
+- [Configuration](#configuration)
+- [API reference](#api-reference)
+- [Deployment](#deployment)
+- [Clinical safety](#clinical-safety)
+- [Privacy & data protection](#privacy--data-protection)
+- [Testing & CI](#testing--ci)
+- [Known gaps before commercial launch](#known-gaps-before-commercial-launch)
+- [Project layout](#project-layout)
 
-```bash
-# 1. Navigate to the standalone directory
-cd pimavital-android-app
+---
 
-# 2. Initialize a new Git repository
-git init
-git add .
-git commit -m "feat: initial commit for standalone PimaVital Android App"
+## Features
 
-# 3. Create a new repo on GitHub (e.g. 'pimavital-android') and link it:
-git branch -M main
-git remote add origin https://github.com/YOUR_GITHUB_USERNAME/pimavital-android.git
-git push -u origin main
+**Screening (fully offline)**
+- FINDRISC type 2 diabetes score and WHO/ISH non-laboratory 10-year CVD risk (`src/scoring/`).
+- Blood-pressure triage using ACC/AHA 2017 categories; hypertensive crisis (SBP > 180 or DBP > 120) forces same-day referral regardless of other scores.
+- Combined risk level, per-condition lenses, and a rules-based guidance engine (`src/ai/guidance.ts`) that works without any network.
+
+**CHP field workflow**
+- Household/member registry, repeat assessments, longitudinal trajectories and remission tracking (`src/db/longitudinal.ts`).
+- Care cascade: screened → at risk → referred → linked to care → controlled (`src/db/careCascade.ts`).
+- Consent-gated SMS recall via Africa's Talking, including inbound `STOP` handling.
+- Offline queue in IndexedDB (Dexie), synced to Supabase when connectivity returns.
+
+**Self-care (public)**
+- Bilingual AI coach and health navigator with deterministic emergency triage (see [Clinical safety](#clinical-safety)).
+- African meal glycaemic analyser (ugali, chapati, githeri, sukuma wiki, mukimo) with local swaps.
+- 30-day lifestyle plan and a 10-year "metabolic twin" trajectory simulator.
+- Optional web-push reminders.
+
+**Interoperability**
+- FHIR R4 export of observations and bundles (`src/db/fhir.ts`).
+- DHIS2 aggregate push to KHIS with configurable data-element mapping (`src/db/dhis2.ts`, `src/db/dhis2.mapping.example.json`).
+- CSV export for research (`src/db/export.ts`).
+
+---
+
+## Architecture
+
+```
+ Android phone (PWA)                                 Vercel
+┌──────────────────────────────────────┐        ┌──────────────────────────────┐
+│ React 19 + React Router 7 (Vite)     │  HTTPS │ /api/*  serverless functions │
+│  ├─ scoring/  (pure, offline)        │ ─────▶ │  ├─ coach, guidance (Claude) │
+│  ├─ ai/guidance + ai/triage (offline)│        │  ├─ gemini/* (Gemini)        │
+│  ├─ db/  Dexie → IndexedDB           │        │  ├─ sms/* (Africa's Talking) │
+│  └─ Service worker (Workbox)         │        │  ├─ dhis2/push (KHIS)        │
+│      precaches the full app shell    │        │  ├─ push/dispatch (Web Push) │
+└──────────────┬───────────────────────┘        │  └─ insights (aggregates)    │
+               │ sync when online               └──────────────┬───────────────┘
+               ▼                                               ▼
+        Supabase (Postgres + Auth + RLS)  ◀──── service role (server only)
 ```
 
+Design rules that the code follows:
+
+1. **Offline is the default path.** Scoring, guidance, triage and data capture never require a network. AI features enhance, they never gate.
+2. **Secrets live only on the server.** LLM, SMS, DHIS2 and Supabase service-role keys are read in `api/` from environment variables. Nothing secret is prefixed `VITE_`.
+3. **De-identify before leaving the device.** Payloads sent to LLMs are built by `src/ai/payload.ts` and contain risk bands and a few measurements, never names, phone numbers, IDs, dates of birth or GPS.
+4. **Small-cell suppression server-side.** `/api/insights` drops wards with fewer than 10 people screened before anything reaches a browser.
+
+`server.ts` is a local Express server for development (Vite middleware plus some API routes). Production on Vercel uses the `api/` functions instead. See the [known gaps](#known-gaps-before-commercial-launch) about parity between the two.
+
 ---
 
-## 💻 Local Development
+## Offline behaviour & the service worker
+
+The service worker is generated by `vite-plugin-pwa` (Workbox `generateSW`). Configuration lives in `vite.config.ts`.
+
+- **Precache:** every built JS/CSS chunk, `index.html`, icons, favicon and `manifest.webmanifest`. Routes are code-split, but *all* chunks are precached, so every screen works offline after the first visit.
+- **Navigation fallback:** SPA routes resolve to `index.html` offline. `/api/*` and requests for files (paths with an extension) are excluded.
+- **Updates:** `registerType: 'autoUpdate'` with `skipWaiting` + `clientsClaim`. Outdated caches are cleaned on activation.
+- **Push:** `public/push-sw.js` is pulled in through `importScripts`. It is deliberately *not* precached, because the browser already caches and update-checks imported scripts.
+- **Manifest:** there is exactly one, generated from `vite.config.ts`. Don't add a `public/manifest.json`; a second manifest caused the wrong one to be used and left it uncached.
+
+**Guard rail:** `npm run build` runs `scripts/check-sw.mjs`, which fails the build if the precache list has duplicates, is missing any app chunk, includes server files or source maps, or if `index.html` links anything other than the single generated manifest. Workbox otherwise fails silently: for example, it quietly skips files over `maximumFileSizeToCacheInBytes` (set to 3 MiB).
+
+To test offline: `npm run build && npm run preview`, open DevTools → Application → Service Workers, tick **Offline**, and reload.
+
+---
+
+## Getting started
+
+Requires **Node.js ≥ 20.19** (22 LTS recommended).
 
 ```bash
-# Install dependencies
 npm install
-
-# Run dev server (Express + Vite)
-npm run dev
-
-# Build for production
-npm run build
-
-# Start production server
-npm start
+cp .env.example .env      # fill in what you need; everything is optional for local dev
+npm run dev               # http://localhost:3000 (Express + Vite)
 ```
 
-## 📱 Android Installation
+With no keys configured, the app still runs completely: AI endpoints return guideline-based fallback text, and sync, SMS and insights report "not configured" so the client uses local data and labelled demo data.
 
-Open the deployed app in Chrome for Android, tap **Options (⋮)** -> **"Install App"** (or **"Add to Home screen"**). The app will install as a native standalone Android APK-like application with offline capabilities.
+| Script | Purpose |
+|---|---|
+| `npm run dev` | Local dev server (Express + Vite HMR) |
+| `npm run build` | Client build → `dist/`, service-worker check, Node server bundle → `dist-server/` |
+| `npm start` | Run the production Express server (`dist-server/server.cjs`, serves `dist/`) |
+| `npm run preview` | Serve `dist/` statically (good for offline testing) |
+| `npm test` | Vitest suite |
+| `npm run typecheck` | App (`tsconfig.app.json`) and API (`tsconfig.api.json`) |
+| `npm run lint` | ESLint |
+| `npm run ci` | Everything CI runs, in order |
+
+---
+
+## Configuration
+
+All variables are listed in `.env.example`. Variables prefixed `VITE_` are embedded in the client bundle and **must not be secret**.
+
+| Variable | Where | Purpose |
+|---|---|---|
+| `ANTHROPIC_API_KEY` | server | `/api/coach`, `/api/guidance` (Claude). Unset → 503, client falls back offline |
+| `LLM_MODEL` | server | Override the Claude model ID |
+| `GEMINI_API_KEY` | server | `/api/gemini/*`. Unset → guideline fallback responses |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | server | Verify caller tokens in authenticated endpoints |
+| `SUPABASE_SERVICE_ROLE_KEY` | server | Cross-user reads for cron jobs and aggregates. **Never expose.** |
+| `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | client | Auth and sync (protected by RLS) |
+| `VITE_CHP_EMAIL_DOMAIN` | client | Synthetic email domain for CHP phone-number logins (no mail is sent) |
+| `AT_USERNAME`, `AT_API_KEY`, `AT_SENDER_ID`, `AT_BASE_URL` | server | Africa's Talking SMS |
+| `CRON_SECRET` | server | Bearer secret for `/api/sms/dispatch` and `/api/push/dispatch` |
+| `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `VITE_VAPID_PUBLIC_KEY` | both | Web Push |
+| `DHIS2_BASE_URL`, `DHIS2_PAT` *or* `DHIS2_USERNAME`/`DHIS2_PASSWORD`, `DHIS2_MAPPING` | server | KHIS aggregate push |
+
+---
+
+## API reference
+
+All routes are Vercel functions under `api/`. Shared helpers live in `api/_lib/`; the underscore prefix means Vercel does not deploy them as routes.
+
+| Route | Auth | Notes |
+|---|---|---|
+| `POST /api/coach` | none | Public self-care coach (Claude). De-identified context only. Last 12 turns. |
+| `POST /api/guidance` | none | Enriches offline CHP guidance (Claude). Never contradicts the referral level. |
+| `POST /api/gemini/doctor-navigator` | none | Health navigator. **Deterministic triage runs first** and cannot be downgraded by the model. Inputs are bounded. |
+| `POST /api/gemini/meal-analysis` | none | Meal glycaemic/sodium analysis. Description capped at 500 chars. |
+| `POST /api/gemini/reversal-plan` | none | 30-day plan. Profile and goals bounded. |
+| `POST /api/gemini/enterprise-roi` | none | Illustrative payer ROI model. **Assumption-driven, not observed outcomes.** |
+| `GET /api/insights` | none | De-identified aggregates with small-cell suppression (n < 10). |
+| `POST /api/sms/send` | Supabase user | Send a recall SMS to a consented number. |
+| `POST /api/sms/dispatch` | `CRON_SECRET` | Batch recall. |
+| `POST /api/sms/inbound` | none (AT callback) | Handles `STOP`/opt-out. |
+| `POST /api/push/dispatch` | `CRON_SECRET` | Batch web-push reminders. |
+| `POST /api/dhis2/push` | Supabase user | Push per-ward counts to KHIS. |
+
+Error responses never include upstream error messages or stack traces.
+
+---
+
+## Deployment
+
+**Vercel (primary).** `vercel.json` builds with `npm run build`, serves `dist/`, and routes `/api/*` to functions. It also sets:
+
+- `sw.js` → `no-cache` so clients pick up new releases promptly
+- `/assets/*` → one-year `immutable` (hashed filenames)
+- `/api/*` → `no-store`
+- Baseline security headers: `nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`, and a `Permissions-Policy` that allows geolocation only for this origin (used when a CHP records a household location)
+
+Set the environment variables in the Vercel project for Production and Preview separately. To run the dispatch jobs on a schedule, add a `crons` entry to `vercel.json` and set `CRON_SECRET`; Vercel Cron sends it as a bearer token.
+
+**Self-hosted.** `npm run build && npm start` runs Express on port 3000, serving `dist/` plus the dev API routes in `server.ts`. The server bundle is written to `dist-server/`, not `dist/`, so it is never published as a static file.
+
+`public/_redirects` provides SPA fallback for Netlify/Cloudflare Pages-style hosts.
+
+---
+
+## Clinical safety
+
+PimaVital provides **screening and health education, not diagnosis or prescribing.**
+
+- **Validated instruments only for scoring.** FINDRISC and the WHO/ISH non-lab CVD charts are implemented as pure functions with unit tests against published reference values (`src/scoring/__tests__/`).
+- **Deterministic emergency triage.** `src/ai/triage.ts` combines bilingual red-flag symptom patterns (chest pain, breathing difficulty, stroke signs, fainting) with the same BP-crisis threshold as the screening engine. It runs on the server *before* any model call and on the phone when offline. On a positive result a fixed advisory (999 / 112) is shown ahead of any generated text. The model can escalate, never downgrade.
+- **LLM guardrails.** System prompts forbid diagnosis and naming drugs or doses, require referral to a health worker, and keep the offline engine's referral level authoritative.
+- **Regulatory note.** In Kenya, software that makes diagnostic or treatment claims may be regulated as a medical device by the Pharmacy and Poisons Board. Keep product copy within "screening, education, referral" until a regulatory pathway is decided.
+
+---
+
+## Privacy & data protection
+
+Designed for the **Kenya Data Protection Act 2019** and the **Digital Health Act 2023**:
+
+- Health data is sensitive personal data. Collection is consent-based, and SMS consent is recorded explicitly with an opt-out path (`src/db/smsConsent.ts`).
+- Data minimisation: LLM payloads are de-identified; public aggregates are small-cell suppressed.
+- Row-level security in Supabase scopes each CHP to their own records; the service role is used only in server functions.
+- Before processing real patient data at scale, register with the ODPC as a data controller/processor and complete a Data Protection Impact Assessment.
+
+---
+
+## Testing & CI
+
+- **Vitest + Testing Library + fake-indexeddb.** 250+ tests cover scoring, triage, guidance, longitudinal logic, FHIR/DHIS2 mapping, SMS commands, export and auth helpers.
+- **GitHub Actions** (`.github/workflows/ci.yml`) runs typecheck, lint, tests and build (including the service-worker check) on every push to `main` and on every pull request.
+
+---
+
+## Known gaps before commercial launch
+
+Tracked honestly so reviewers and funders see the real state:
+
+1. **Database schema is not in the repo.** Supabase tables and RLS policies (`community_members`, `assessments`, `self_screens`, `sms_consents`, `sms_inbound`, `push_subscriptions`, `users`, `wards`) need versioned SQL migrations and RLS tests.
+2. **No rate limiting on public AI endpoints.** Inputs are bounded, but add Vercel WAF rate-limit rules (or per-user quotas) on `/api/coach`, `/api/guidance` and `/api/gemini/*` before public launch.
+3. **Dev/prod API parity.** `server.ts` implements `/api/coach` and `/api/guidance` with Gemini, while production uses Claude via `api/`. Local behaviour can differ from production.
+4. **`/api/sms/inbound` is unauthenticated.** Add a shared-secret query parameter or source verification for Africa's Talking callbacks.
+5. **No Content-Security-Policy yet.** Add one once all third-party origins (Supabase project URL, push endpoints) are enumerated.
+6. **Observability.** No error tracking or uptime monitoring. Add Sentry (or similar) with PII scrubbing.
+7. **Brand/asset polish.** PWA icons are placeholders.
+8. **Clinical validation.** Screening performance (sensitivity, specificity, referral completion) has not yet been measured in a Kenyan field cohort.
+
+---
+
+## Project layout
+
+```
+api/                 Vercel serverless functions (see API reference)
+  _lib/              Shared request hardening (not deployed as routes)
+public/              Static files copied as-is (icons, push-sw.js, _redirects)
+scripts/check-sw.mjs Post-build precache guard
+server.ts            Local/self-hosted Express server
+src/
+  ai/                Offline guidance, triage, LLM client + de-identified payloads
+  auth/              CHP (Supabase) and public session handling
+  components/        UI components; assess/ = the screening wizard steps
+  db/                Dexie schema, sync, FHIR, DHIS2, SMS, cascade, longitudinal
+  i18n/              sw/en strings
+  pages/             Route screens (all but the screening path are lazy-loaded)
+  scoring/           FINDRISC, WHO/ISH CVD, BP triage, combined risk
+vite.config.ts       Build + PWA/service-worker configuration
+vercel.json          Deployment, rewrites, headers
+```
+
+---
+
+## Installing on Android
+
+Open the deployed URL in Chrome, then tap **⋮ → Install app** (or **Add to Home screen**). Long-press the icon for shortcuts: *Self-Test*, *AI Navigator*, *CHP Screen*.
