@@ -1,34 +1,42 @@
+import { lazy, Suspense, type ComponentType } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { ProtectedRoute } from './components/ProtectedRoute'
 import { OfflineQueueToast } from './components/OfflineQueueToast'
 import { AndroidHome } from './pages/AndroidHome'
 import { Welcome } from './pages/Welcome'
-import { DoctorNavigator } from './pages/DoctorNavigator'
-import { AfricanMealAnalyzer } from './pages/AfricanMealAnalyzer'
-import { MetabolicTwin } from './pages/MetabolicTwin'
-import { ReversalPlan } from './pages/ReversalPlan'
-import { SelfScreen } from './pages/SelfScreen'
-import { SelfResult } from './pages/SelfResult'
-import { SelfAccount } from './pages/SelfAccount'
-import { Assess } from './pages/Assess'
-import { Dashboard } from './pages/Dashboard'
-import { Find } from './pages/Find'
-import { MemberList } from './pages/MemberList'
-import { MemberDetail } from './pages/MemberDetail'
-import { EditMember } from './pages/EditMember'
-import { Learn } from './pages/Learn'
-import { LearnTopic } from './pages/LearnTopic'
-import { PublicLibrary } from './pages/PublicLibrary'
-import { PublicTopic } from './pages/PublicTopic'
-import { Login } from './pages/Login'
-import { Register } from './pages/Register'
-import { Saved } from './pages/Saved'
-import { More } from './pages/More'
-import { SupervisorDashboard } from './pages/SupervisorDashboard'
 import { useAuth } from './auth/AuthContext'
 import { usePublicSession } from './auth/usePublicSession'
 import { listSelfScreens } from './db/selfScreen'
+import { SelfScreen } from './pages/SelfScreen'
+import { SelfResult } from './pages/SelfResult'
+
+// Route-level code splitting: only the home + self-screening path ships in the
+// entry chunk; everything else loads on demand. All chunks are still precached
+// by the service worker, so every route keeps working offline after first load.
+function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, name: K) {
+  return lazy(() => load().then((m) => ({ default: m[name] })))
+}
+const DoctorNavigator = page(() => import('./pages/DoctorNavigator'), 'DoctorNavigator')
+const AfricanMealAnalyzer = page(() => import('./pages/AfricanMealAnalyzer'), 'AfricanMealAnalyzer')
+const MetabolicTwin = page(() => import('./pages/MetabolicTwin'), 'MetabolicTwin')
+const ReversalPlan = page(() => import('./pages/ReversalPlan'), 'ReversalPlan')
+const SelfAccount = page(() => import('./pages/SelfAccount'), 'SelfAccount')
+const Assess = page(() => import('./pages/Assess'), 'Assess')
+const Dashboard = page(() => import('./pages/Dashboard'), 'Dashboard')
+const Find = page(() => import('./pages/Find'), 'Find')
+const MemberList = page(() => import('./pages/MemberList'), 'MemberList')
+const MemberDetail = page(() => import('./pages/MemberDetail'), 'MemberDetail')
+const EditMember = page(() => import('./pages/EditMember'), 'EditMember')
+const Learn = page(() => import('./pages/Learn'), 'Learn')
+const LearnTopic = page(() => import('./pages/LearnTopic'), 'LearnTopic')
+const PublicLibrary = page(() => import('./pages/PublicLibrary'), 'PublicLibrary')
+const PublicTopic = page(() => import('./pages/PublicTopic'), 'PublicTopic')
+const Login = page(() => import('./pages/Login'), 'Login')
+const Register = page(() => import('./pages/Register'), 'Register')
+const Saved = page(() => import('./pages/Saved'), 'Saved')
+const More = page(() => import('./pages/More'), 'More')
+const SupervisorDashboard = page(() => import('./pages/SupervisorDashboard'), 'SupervisorDashboard')
 
 function Protected({ children, roles }: { children: React.ReactNode; roles?: ('chp' | 'supervisor' | 'admin')[] }) {
   return <ProtectedRoute roles={roles}>{children}</ProtectedRoute>
@@ -61,60 +69,68 @@ function HomeGateway() {
   return <Welcome />
 }
 
+function RouteFallback() {
+  return (
+    <div role="status" aria-live="polite" className="flex min-h-screen items-center justify-center text-sm text-gray-500">
+      Loading…
+    </div>
+  )
+}
+
 export default function App() {
   return (
-    <>
+    <Suspense fallback={<RouteFallback />}>
       <OfflineQueueToast />
       <Routes>
         {/* PimaVital Android Mobile Root */}
-      <Route path="/" element={<HomeGateway />} />
-      <Route path="/welcome" element={<Welcome />} />
-      <Route path="/dashboard" element={<AndroidHome />} />
-      <Route path="/screen" element={<Navigate to="/" replace />} />
-      <Route path="/screen/new" element={<SelfScreen />} />
-      <Route path="/screen/result/:id" element={<SelfResult />} />
-      <Route path="/screen/account" element={<SelfAccount />} />
+        <Route path="/" element={<HomeGateway />} />
+        <Route path="/welcome" element={<Welcome />} />
+        <Route path="/dashboard" element={<AndroidHome />} />
+        <Route path="/screen" element={<Navigate to="/" replace />} />
+        <Route path="/screen/new" element={<SelfScreen />} />
+        <Route path="/screen/result/:id" element={<SelfResult />} />
+        <Route path="/screen/account" element={<SelfAccount />} />
       
-      {/* AI Doctor Clinical Navigator */}
-      <Route path="/doctor" element={<DoctorNavigator />} />
-      <Route path="/coach" element={<DoctorNavigator />} />
+        {/* AI Doctor Clinical Navigator */}
+        <Route path="/doctor" element={<DoctorNavigator />} />
+        <Route path="/coach" element={<DoctorNavigator />} />
 
-      {/* Nutrition & Metabolic Reversal */}
-      <Route path="/food" element={<AfricanMealAnalyzer />} />
-      <Route path="/twin" element={<MetabolicTwin />} />
-      <Route path="/plan" element={<ReversalPlan />} />
+        {/* Nutrition & Metabolic Reversal */}
+        <Route path="/food" element={<AfricanMealAnalyzer />} />
+        <Route path="/twin" element={<MetabolicTwin />} />
+        <Route path="/plan" element={<ReversalPlan />} />
 
-      {/* Health Education Library */}
-      <Route path="/library" element={<PublicLibrary />} />
-      <Route path="/library/:topicId" element={<PublicTopic />} />
+        {/* Health Education Library */}
+        <Route path="/library" element={<PublicLibrary />} />
+        <Route path="/library/:topicId" element={<PublicTopic />} />
 
-      {/* CHP Community Health Promoter Station */}
-      <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
-      <Route path="/app" element={<Protected><Dashboard /></Protected>} />
-      <Route path="/find" element={<Protected><Find /></Protected>} />
-      <Route path="/assess" element={<Protected><Assess /></Protected>} />
-      <Route path="/assess/:memberId" element={<Protected><Assess /></Protected>} />
-      <Route path="/saved" element={<Protected><Saved /></Protected>} />
-      <Route path="/members" element={<Protected><MemberList /></Protected>} />
-      <Route path="/member/:memberId" element={<Protected><MemberDetail /></Protected>} />
-      <Route path="/member/:memberId/edit" element={<Protected><EditMember /></Protected>} />
-      <Route path="/learn" element={<Protected><Learn /></Protected>} />
-      <Route path="/learn/:topicId" element={<Protected><LearnTopic /></Protected>} />
-      <Route path="/more" element={<Protected><More /></Protected>} />
-      <Route
-        path="/supervisor"
-        element={
-          <Protected roles={['supervisor', 'admin']}>
-            <SupervisorDashboard />
-          </Protected>
-        }
-      />
+        {/* CHP Community Health Promoter Station */}
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/app" element={<Protected><Dashboard /></Protected>} />
+        <Route path="/find" element={<Protected><Find /></Protected>} />
+        <Route path="/assess" element={<Protected><Assess /></Protected>} />
+        <Route path="/assess/:memberId" element={<Protected><Assess /></Protected>} />
+        <Route path="/saved" element={<Protected><Saved /></Protected>} />
+        <Route path="/members" element={<Protected><MemberList /></Protected>} />
+        <Route path="/member/:memberId" element={<Protected><MemberDetail /></Protected>} />
+        <Route path="/member/:memberId/edit" element={<Protected><EditMember /></Protected>} />
+        <Route path="/learn" element={<Protected><Learn /></Protected>} />
+        <Route path="/learn/:topicId" element={<Protected><LearnTopic /></Protected>} />
+        <Route path="/more" element={<Protected><More /></Protected>} />
+        <Route
+          path="/supervisor"
+          element={
+            <Protected roles={['supervisor', 'admin']}>
+              <SupervisorDashboard />
+            </Protected>
+          }
+        />
       
-      {/* Fallback */}
-      <Route path="*" element={<Navigate to="/" replace />} />
-    </Routes>
-    </>
+        {/* Fallback */}
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
+    </Suspense>
   )
 }
 

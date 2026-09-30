@@ -1,10 +1,10 @@
 import { GoogleGenAI } from '@google/genai'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { clampText, geminiKey, pickLang } from '../_lib/limits'
 
 function getGenAI(): GoogleGenAI | null {
-  const apiKey = process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || process.env.ANTHROPIC_API_KEY
-  if (!apiKey) return null
-  return new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY || '' })
+  const apiKey = geminiKey()
+  return apiKey ? new GoogleGenAI({ apiKey }) : null
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
@@ -13,10 +13,13 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   try {
-    const { mealDescription, lang = 'en', userCondition = 'T2DM & Hypertension' } = req.body || {}
+    const body = req.body || {}
+    const mealDescription = clampText(body.mealDescription, 500)
+    const lang = pickLang(body.lang)
+    const userCondition = clampText(body.userCondition, 80) || 'T2DM & Hypertension'
     const ai = getGenAI()
 
-    if (!ai || !process.env.GEMINI_API_KEY) {
+    if (!ai) {
       const lower = (mealDescription || '').toLowerCase()
       const isUgali = lower.includes('ugali')
       const isChapati = lower.includes('chapati')
@@ -76,7 +79,7 @@ Provide a structured JSON output with:
     })
 
     const data = JSON.parse(response.text || '{}')
-    return res.json({ ok: true, ...data })
+    return res.json({ ...data, ok: true })
   } catch (error) {
     console.error('Error in /api/gemini/meal-analysis:', error)
     return res.status(500).json({ ok: false, error: 'Failed to analyze meal' })

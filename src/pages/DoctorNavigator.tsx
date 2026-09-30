@@ -23,6 +23,7 @@ import { CommonHealthQuestions } from '../components/doctor/CommonHealthQuestion
 import { useI18n } from '../i18n/I18nContext'
 import { db } from '../db/db'
 import type { UserBiometricProfile, DoctorMessage } from '../types/navigator'
+import { emergencyAdvisory, navigatorTriage } from '../ai/triage'
 
 const STORAGE_PROFILE_KEY = 'afya_member_bio_profile'
 
@@ -195,8 +196,18 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
         throw new Error(data.error || 'Failed to get doctor response')
       }
     } catch {
-      // Local fallback
-      const fallbackText = lang === 'sw'
+      // Local fallback (offline / server error). Run the same deterministic
+      // red-flag + BP-crisis triage the server uses so emergencies are still
+      // escalated with no connectivity.
+      const triage = navigatorTriage({
+        message: query,
+        bpSystolic: profile.bpSystolic,
+        bpDiastolic: profile.bpDiastolic,
+      })
+      if (triage.status === 'emergency') {
+        setEmergencyAlert(emergencyAdvisory(lang === 'sw' ? 'sw' : 'en').replace(/\*\*/g, ''))
+      }
+      const routineText = lang === 'sw'
         ? 'Asante kwa swali lako. Kwa shinikizo la damu la sasa, hakikisha unapunguza matumizi ya chumvi, unakunywa maji ya kutosha, na unabadilisha ugali wa sembe kuwa ugali wa mtama au ulezi. Onana na mhudumu wako wa afya (CHP) ili kuthibitisha maendeleo yako.'
         : 'Thank you for sharing. Given your current readings, prioritize cutting sodium, drinking 2.5L water daily, and replacing refined maize with whole sorghum or millet ugali. Please confirm these steps with your healthcare provider or Community Health Promoter.'
 
@@ -205,8 +216,12 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
         {
           id: `fallback-${Date.now()}`,
           role: 'assistant',
-          content: fallbackText,
+          content:
+            triage.status === 'emergency'
+              ? `${emergencyAdvisory(lang === 'sw' ? 'sw' : 'en')}\n\n${routineText}`
+              : routineText,
           timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          triageStatus: triage.status,
         },
       ])
     } finally {
