@@ -11,7 +11,8 @@
 // Requires (one-time, in the Supabase dashboard):
 //   • Authentication → Email provider → turn OFF "Confirm email" (synthetic
 //     addresses can't receive mail), and
-//   • run migration 0003 (makes pin_hash nullable + adds users self-policies).
+//   • apply supabase/migrations (0003 makes pin_hash nullable + adds users
+//     self-policies; 0012 makes `role` server-controlled).
 
 import { isSupabaseConfigured, supabase } from './supabase'
 import { isOnline } from './sync'
@@ -65,7 +66,9 @@ export async function ensureCloudSession(p: CloudSignInParams): Promise<string |
     const uid =
       (await supabase.auth.getSession()).data.session?.user?.id ?? null
     if (uid) {
-      // Upsert the cloud profile so supervisor RLS role checks resolve.
+      // Upsert the cloud profile so supervisor RLS role checks resolve. The
+      // server ignores `role` from clients (migration 0012): new rows are
+      // always 'chp' and supervisors/admins are promoted server-side.
       await supabase.from('users').upsert({
         id: uid,
         phone: p.phone.replace(/\s+/g, ''),

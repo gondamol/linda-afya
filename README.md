@@ -24,6 +24,7 @@ Languages: Kiswahili (default) and English.
 - [Configuration](#configuration)
 - [API reference](#api-reference)
 - [Deployment](#deployment)
+- [Database (Supabase)](#database-supabase)
 - [Clinical safety](#clinical-safety)
 - [Privacy & data protection](#privacy--data-protection)
 - [Testing & CI](#testing--ci)
@@ -121,6 +122,7 @@ With no keys configured, the app still runs completely: AI endpoints return guid
 | `npm start` | Run the production Express server (`dist-server/server.cjs`, serves `dist/`) |
 | `npm run preview` | Serve `dist/` statically (good for offline testing) |
 | `npm test` | Vitest suite |
+| `npm run test:rls` | Apply all Supabase migrations to a throwaway Postgres (Docker) and run the RLS tests |
 | `npm run typecheck` | App (`tsconfig.app.json`) and API (`tsconfig.api.json`) |
 | `npm run lint` | ESLint |
 | `npm run ci` | Everything CI runs, in order |
@@ -187,6 +189,38 @@ Set the environment variables in the Vercel project for Production and Preview s
 
 ---
 
+## Database (Supabase)
+
+The schema and every Row Level Security policy are versioned in `supabase/migrations/` (`0001`–`0012`) and applied in filename order. They are the single source of truth for the cloud database. Never change policies in the dashboard without adding a migration.
+
+| Table | Who can access it (RLS) |
+|---|---|
+| `users` | Own row, plus supervisors/admins read all. **`role` is server-controlled** (see below). |
+| `community_members`, `assessments` | Owning CHP has full access (`chp_id = auth.uid()`). Supervisors/admins read and delete. |
+| `member_pii` | Owning CHP + admins. The current app keeps member PII on the device and does not sync this table. |
+| `wards` | Read-only for any signed-in user. |
+| `self_screens`, `push_subscriptions`, `sms_consents` | Strictly own rows (`user_id = auth.uid()`). |
+| `sms_inbound` | No user access. Written and read only by server functions (service role). |
+
+**Roles.** Accounts sign up as `chp` no matter what the client sends. A trigger added in `0012` pins `role` on insert and update for any request made with a user token. To promote someone, run this in the SQL editor (or from a service-role context):
+
+```sql
+update public.users set role = 'supervisor' where phone = '+2547XXXXXXXX';
+```
+
+**Applying migrations.** For a new project, run the files in order in the SQL editor, or use the Supabase CLI (`supabase link` then `supabase db push`). For an **existing** project that already has `0001`–`0011`, apply only `0012_lock_user_roles.sql`, then audit accounts that may have given themselves a role before the fix:
+
+```sql
+select id, phone, name, role, created_at from public.users
+where role in ('supervisor', 'admin') order by created_at;
+```
+
+One-time dashboard settings: **Authentication → Email**: enable sign-ups and turn **off** "Confirm email". CHP logins use synthetic addresses on `VITE_CHP_EMAIL_DOMAIN` that cannot receive mail.
+
+**Testing.** `npm run test:rls` starts a disposable `postgres:16-alpine` container and loads `supabase/tests/00_supabase_stub.sql`, a test-only imitation of Supabase's `auth` schema and API roles. It then applies every migration and runs `supabase/tests/rls.test.sql`, which impersonates CHPs, a supervisor, public users, anonymous callers and the service role, and asserts what each can read and write. CI runs it on every push.
+
+---
+
 ## Clinical safety
 
 PimaVital provides **screening and health education, not diagnosis or prescribing.**
@@ -212,7 +246,8 @@ Designed for the **Kenya Data Protection Act 2019** and the **Digital Health Act
 ## Testing & CI
 
 - **Vitest + Testing Library + fake-indexeddb.** 250+ tests cover scoring, triage, guidance, longitudinal logic, FHIR/DHIS2 mapping, SMS commands, export and auth helpers.
-- **GitHub Actions** (`.github/workflows/ci.yml`) runs typecheck, lint, tests and build (including the service-worker check) on every push to `main` and on every pull request.
+- **RLS tests** (`npm run test:rls`) apply all migrations to a real Postgres and check every access rule: CHP isolation, supervisor scope, role escalation, public-user isolation, and server-only tables.
+- **GitHub Actions** (`.github/workflows/ci.yml`) runs typecheck, lint, tests and build (including the service-worker check), plus the RLS suite as a separate job, on every push to `main` and on every pull request.
 
 ---
 
@@ -220,14 +255,15 @@ Designed for the **Kenya Data Protection Act 2019** and the **Digital Health Act
 
 Tracked honestly so reviewers and funders see the real state:
 
-1. **Database schema is not in the repo.** Supabase tables and RLS policies (`community_members`, `assessments`, `self_screens`, `sms_consents`, `sms_inbound`, `push_subscriptions`, `users`, `wards`) need versioned SQL migrations and RLS tests.
+1. **CHP vs public accounts are not separated in the database.** Any signed-in account, including a public self-screen user, can create its own `users` row as a `chp` and write members and assessments under its own id. It can never see anyone else's data, but such rows would be counted by `/api/insights`. Fix: invite-only CHP onboarding (server-created accounts) and an `is_verified_chp` flag checked by the write policies.
 2. **No rate limiting on public AI endpoints.** Inputs are bounded, but add Vercel WAF rate-limit rules (or per-user quotas) on `/api/coach`, `/api/guidance` and `/api/gemini/*` before public launch.
 3. **Dev/prod API parity.** `server.ts` implements `/api/coach` and `/api/guidance` with Gemini, while production uses Claude via `api/`. Local behaviour can differ from production.
 4. **`/api/sms/inbound` is unauthenticated.** Add a shared-secret query parameter or source verification for Africa's Talking callbacks.
 5. **No Content-Security-Policy yet.** Add one once all third-party origins (Supabase project URL, push endpoints) are enumerated.
 6. **Observability.** No error tracking or uptime monitoring. Add Sentry (or similar) with PII scrubbing.
 7. **Brand/asset polish.** PWA icons are placeholders.
-8. **Clinical validation.** Screening performance (sensitivity, specificity, referral completion) has not yet been measured in a Kenyan field cohort.
+8. **Wards are not synced.** Sync nulls `ward_id` because ward ids are generated per device, so per-ward cloud aggregates are empty until a canonical server-side ward list exists.
+9. **Clinical validation.** Screening performance (sensitivity, specificity, referral completion) has not yet been measured in a Kenyan field cohort.
 
 ---
 
@@ -238,6 +274,7 @@ api/                 Vercel serverless functions (see API reference)
   _lib/              Shared request hardening (not deployed as routes)
 public/              Static files copied as-is (icons, push-sw.js, _redirects)
 scripts/check-sw.mjs Post-build precache guard
+scripts/test-rls.sh  Run Supabase migrations + RLS tests in Docker
 server.ts            Local/self-hosted Express server
 src/
   ai/                Offline guidance, triage, LLM client + de-identified payloads
@@ -247,6 +284,9 @@ src/
   i18n/              sw/en strings
   pages/             Route screens (all but the screening path are lazy-loaded)
   scoring/           FINDRISC, WHO/ISH CVD, BP triage, combined risk
+supabase/
+  migrations/        Schema + RLS policies, applied in order
+  tests/             RLS test suite and test-only Supabase stub
 vite.config.ts       Build + PWA/service-worker configuration
 vercel.json          Deployment, rewrites, headers
 ```

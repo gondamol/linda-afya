@@ -20,3 +20,11 @@ jobs:
       - run: npm test
       # Build also runs scripts/check-sw.mjs, which fails on a broken precache list.
       - run: npm run build
+
+  rls:
+    # Applies every Supabase migration to a throwaway Postgres (Docker) and
+    # runs the Row Level Security tests in supabase/tests.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash scripts/test-rls.sh

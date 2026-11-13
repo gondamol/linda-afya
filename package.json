@@ -13,7 +13,8 @@
     "typecheck": "tsc -b --noEmit && tsc -p tsconfig.api.json",
     "test": "vitest run",
     "check:sw": "node scripts/check-sw.mjs",
-    "ci": "npm run typecheck && npm run lint && npm test && npm run build"
+    "ci": "npm run typecheck && npm run lint && npm test && npm run build",
+    "test:rls": "bash scripts/test-rls.sh"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.104.1",
