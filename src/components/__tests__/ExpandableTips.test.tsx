@@ -110,7 +110,7 @@ describe('ExpandableTips Component', () => {
     expect(screen.queryByText(/10-Minute Post-Meal Walk/i)).not.toBeInTheDocument()
   })
 
-  it('triggers Dr. Afya AI consultation when clicking "Ask Dr. Afya"', async () => {
+  it('triggers PimaVital Coach consultation when clicking "Ask the PimaVital Coach"', async () => {
     const user = userEvent.setup()
     render(
       <MemoryRouter>
@@ -120,7 +120,7 @@ describe('ExpandableTips Component', () => {
       </MemoryRouter>
     )
 
-    const askDoctorBtn = screen.getByRole('button', { name: /Ask Dr. Afya/i })
+    const askDoctorBtn = screen.getByRole('button', { name: /Ask the PimaVital Coach/i })
     await user.click(askDoctorBtn)
 
     expect(mockNavigate).toHaveBeenCalledWith(
@@ -141,6 +141,6 @@ describe('ExpandableTips Component', () => {
     expect(screen.getByText(/Dondoo za Afya Zinazopanuka/i)).toBeInTheDocument()
     expect(screen.getByText(/Matembezi ya Dakika 10 Baada ya Mlo/i)).toBeInTheDocument()
     expect(screen.getByText(/⚡ Kitendo cha Leo \(Action Item\):/i)).toBeInTheDocument()
-    expect(screen.getByText(/Muulize Daktari wa AI/i)).toBeInTheDocument()
+    expect(screen.getByText(/Muulize Kocha wa PimaVital/i)).toBeInTheDocument()
   })
 })

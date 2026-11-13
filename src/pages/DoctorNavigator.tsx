@@ -32,26 +32,8 @@ export function DoctorNavigator() {
   const navigate = useNavigate()
   
   // Profile state
-  const [profile, setProfile] = useState<UserBiometricProfile>({
-    age: 46,
-    sex: 'female',
-    heightCm: 165,
-    weightKg: 78,
-    waistCm: 89,
-    bpSystolic: 142,
-    bpDiastolic: 92,
-    fastingGlucoseMmol: 6.4,
-    dietQuality: 'moderate_refined',
-    saltIntake: 'moderate',
-    physicalActivityMinutesPerWeek: 60,
-    smoker: false,
-    alcoholConsumption: 'none',
-    riskCategory: 'High Risk',
-    findriscScore: 16,
-    cvdRiskScore: 12,
-    medications: ['Amlodipine 5mg (daily)'],
-    familyHistory: ['diabetes', 'hypertension'],
-  })
+  // Start empty: the coach only ever talks about readings this person has actually entered.
+  const [profile, setProfile] = useState<UserBiometricProfile>({})
 
   const [isEditingProfile, setIsEditingProfile] = useState(false)
   const [activeMode, setActiveMode] = useState<'chat' | 'faq' | 'expert'>('chat')
@@ -77,20 +59,7 @@ export function DoctorNavigator() {
     return () => clearInterval(interval)
   }, [])
 
-  const [messages, setMessages] = useState<DoctorMessage[]>(() => [
-    {
-      id: 'welcome-1',
-      role: 'assistant',
-      content: `Hello! I am **Dr. Afya Navigator**, your dedicated cardiometabolic health companion and clinical prevention specialist.
-
-I have reviewed your current bio-profile: **BP 142/92 mmHg** (Stage 1 Hypertension) with an elevated 10-year cardiometabolic risk index.
-
-The exciting clinical reality: early Type 2 Diabetes and mild hypertension are **often reversible (remission)** through targeted whole-food swaps and structured daily movement.
-
-How can I help you today? You can ask about adjusting traditional meals, interpreting your symptoms, or starting a 30-day reversal plan.`,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-    },
-  ])
+  const [messages, setMessages] = useState<DoctorMessage[]>(() => [welcomeMessage({}, lang)])
   const [inputMessage, setInputMessage] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [emergencyAlert, setEmergencyAlert] = useState<string | null>(null)
@@ -139,6 +108,11 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
     }
     loadSavedData()
   }, [])
+
+  // Refresh the greeting once the saved profile loads, as long as the chat has not started.
+  useEffect(() => {
+    setMessages((prev) => (prev.length === 1 && prev[0].id === 'welcome-1' ? [welcomeMessage(profile, lang)] : prev))
+  }, [profile, lang])
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -262,7 +236,7 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
   // Calculated metrics
   const bmi = profile.heightCm && profile.weightKg
     ? (profile.weightKg / Math.pow(profile.heightCm / 100, 2)).toFixed(1)
-    : '28.6'
+    : null
 
   const bpStage = (sys: number, dia: number) => {
     if (sys >= 180 || dia >= 120) return { label: 'Hypertensive Crisis', color: 'bg-red-600 text-white' }
@@ -272,11 +246,12 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
     return { label: 'Normal BP', color: 'bg-emerald-600 text-white' }
   }
 
-  const currentBpStage = bpStage(profile.bpSystolic || 140, profile.bpDiastolic || 90)
+  const hasBp = Boolean(profile.bpSystolic && profile.bpDiastolic)
+  const currentBpStage = hasBp ? bpStage(profile.bpSystolic!, profile.bpDiastolic!) : null
 
   const quickPrompts = [
     { title: 'Meal Analysis', prompt: 'How does my traditional Kenyan dinner affect my blood sugar and blood pressure?' },
-    { title: 'Reverse High BP', prompt: 'What specific lifestyle steps can drop my systolic BP by 10-15 mmHg without increasing drugs?' },
+    { title: 'Lower my BP', prompt: 'What specific lifestyle steps can drop my systolic BP by 10-15 mmHg without increasing drugs?' },
     { title: 'Explain Remission', prompt: 'Can Type 2 Diabetes or Prediabetes truly be reversed into remission? How long does it take?' },
     { title: 'Review Medications', prompt: 'What side-effects or interactions should I watch out for with my blood pressure medications?' },
   ]
@@ -284,8 +259,8 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
   return (
     <AndroidShell
       activeTab="doctor"
-      title={lang === 'sw' ? 'Daktari wa AI' : 'Dr. PimaVital AI'}
-      subtitle={lang === 'sw' ? 'Mshauri wa Kisukari na BP' : 'Cardiometabolic AI Clinical Navigator'}
+      title={lang === 'sw' ? 'Kocha wa PimaVital' : 'PimaVital Coach'}
+      subtitle={lang === 'sw' ? 'Taarifa za afya, si utambuzi' : 'Health information, not a diagnosis'}
       onBack={() => navigate('/')}
     >
       <div className="p-4 space-y-4">
@@ -293,10 +268,10 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
         <div className="rounded-3xl bg-gradient-to-r from-teal-950 via-slate-900 to-emerald-950 p-5 text-white shadow-xl border border-teal-800/40 relative overflow-hidden">
           <div className="space-y-1 relative z-10">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-500/30 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-teal-300 uppercase">
-              <Sparkles className="h-3 w-3" /> Dr. PimaVital AI Navigator
+              <Sparkles className="h-3 w-3" /> PimaVital Coach
             </div>
             <h1 className="text-xl font-black tracking-tight">
-              {lang === 'sw' ? 'Mshauri Wako wa Afya na Daktari wa AI' : 'Your Personal AI Cardiometabolic Doctor'}
+              {lang === 'sw' ? 'Kocha Wako wa Afya ya Moyo na Kisukari' : 'Your heart and diabetes health coach'}
             </h1>
             <p className="text-xs text-slate-300 leading-relaxed">
               {lang === 'sw'
@@ -317,7 +292,7 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
               }`}
             >
               <Bot className="h-3.5 w-3.5" />
-              {lang === 'sw' ? 'Daktari wa AI (Chat)' : 'AI Doctor Chat'}
+              {lang === 'sw' ? 'Ongea na Kocha' : 'Coach chat'}
             </button>
 
             <button
@@ -421,23 +396,33 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
                     <div>
                       <div className="text-xs text-gray-500 font-medium">Blood Pressure</div>
                       <div className="font-extrabold text-gray-900">
-                        {profile.bpSystolic}/{profile.bpDiastolic} <span className="text-xs text-gray-500 font-normal">mmHg</span>
+                        {hasBp ? (
+                          <>
+                            {profile.bpSystolic}/{profile.bpDiastolic} <span className="text-xs text-gray-500 font-normal">mmHg</span>
+                          </>
+                        ) : (
+                          <span className="text-sm font-medium text-gray-500">Not recorded yet</span>
+                        )}
                       </div>
                     </div>
                   </div>
-                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${currentBpStage.color}`}>
-                    {currentBpStage.label}
-                  </span>
+                  {currentBpStage && (
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${currentBpStage.color}`}>
+                      {currentBpStage.label}
+                    </span>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
                   <div className="rounded-xl bg-gray-50 p-3">
                     <div className="text-xs text-gray-500 font-medium">BMI (Body Mass)</div>
-                    <div className="text-base font-bold text-gray-900">{bmi} <span className="text-xs font-normal text-amber-700">Overweight</span></div>
+                    <div className="text-base font-bold text-gray-900">
+                      {bmi ?? '—'} {bmi && <span className="text-xs font-normal text-amber-700">{bmiLabel(Number(bmi))}</span>}
+                    </div>
                   </div>
                   <div className="rounded-xl bg-gray-50 p-3">
                     <div className="text-xs text-gray-500 font-medium">Waistline</div>
-                    <div className="text-base font-bold text-gray-900">{profile.waistCm || 89} <span className="text-xs text-gray-500 font-normal">cm</span></div>
+                    <div className="text-base font-bold text-gray-900">{profile.waistCm ?? '—'} <span className="text-xs text-gray-500 font-normal">cm</span></div>
                   </div>
                 </div>
 
@@ -446,12 +431,12 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
                     <Heart className="h-4 w-4 text-risk-red" />
                     <div>
                       <div className="text-xs text-gray-500 font-medium">FINDRISC T2D Risk</div>
-                      <div className="text-sm font-bold text-gray-900">Score {profile.findriscScore || 16}/26</div>
+                      <div className="text-sm font-bold text-gray-900">{profile.findriscScore != null ? `Score ${profile.findriscScore}` : 'Not screened yet'}</div>
                     </div>
                   </div>
-                  <span className="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-bold text-orange-800">
-                    High (33% 10yr)
-                  </span>
+                  {profile.riskCategory && (
+                    <span className="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-bold text-orange-800">{profile.riskCategory}</span>
+                  )}
                 </div>
 
                 {profile.medications && profile.medications.length > 0 && (
@@ -536,10 +521,10 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
               <div className="mt-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 p-4 border border-emerald-200/70">
                 <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                  {lang === 'sw' ? 'Nafasi ya Kurudisha Nyuma (Remission)' : 'Remission Potential'}
+                  {lang === 'sw' ? 'Kinga kupitia mtindo wa maisha' : 'Prevention through lifestyle'}
                 </div>
                 <p className="mt-1 text-xs text-emerald-800 leading-relaxed">
-                  With 7% body weight reduction and salt moderation, you could lower systolic BP by <strong>12 mmHg</strong> and decrease diabetes progression risk by <strong>58%</strong>.
+                  {lang === 'sw' ? 'Katika utafiti wa Diabetes Prevention Program, watu wenye dalili za awali za kisukari waliopunguza karibu asilimia 7 ya uzito wao walipunguza hatari ya kupata kisukari kwa asilimia 58.' : 'In the Diabetes Prevention Program, people with prediabetes who lost about 7% of their body weight cut their risk of developing diabetes by 58%.'}
                 </p>
                 <Link
                   to="/twin"
@@ -578,7 +563,7 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
                   }`}
                 >
                   <Bot className="h-3.5 w-3.5 text-brand" />
-                  <span>{lang === 'sw' ? 'Mazungumzo ya Daktari' : 'Live AI Consultation'}</span>
+                  <span>{lang === 'sw' ? 'Ongea na Kocha' : 'Coach chat'}</span>
                 </button>
 
                 <button
@@ -731,7 +716,7 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
                       placeholder={
                         lang === 'sw'
                           ? 'Uliza daktari wako wa AI kuhusu vipimo, chakula, au dalili...'
-                          : 'Ask Dr. Afya about your blood pressure, meals, symptoms, or medications...'
+                          : 'Ask the PimaVital Coach about your blood pressure, meals, symptoms, or medications...'
                       }
                       className="flex-1 rounded-xl border border-gray-300 bg-gray-50/50 px-4 py-3 text-sm focus:border-brand focus:bg-white focus:outline-none"
                     />
@@ -746,7 +731,7 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
                   </div>
                   <div className="mt-2 flex items-center justify-between text-[11px] text-gray-500 px-1 gap-2 flex-wrap">
                     <span>
-                      Dr. PimaVital provides educational clinical navigation.
+                      The PimaVital Coach gives health information, not a diagnosis. Check any change to treatment with your health worker.
                     </span>
                     <div className="flex items-center gap-3 font-semibold">
                       <button
@@ -773,4 +758,39 @@ How can I help you today? You can ask about adjusting traditional meals, interpr
       </div>
     </AndroidShell>
   )
+}
+
+function bmiLabel(b: number) {
+  if (b < 18.5) return 'Underweight'
+  if (b < 25) return 'Healthy'
+  if (b < 30) return 'Overweight'
+  return 'Obesity'
+}
+
+// The opening message. It quotes only readings the person has entered, and it never promises
+// remission or replaces a clinician.
+function welcomeMessage(p: UserBiometricProfile, lang: string): DoctorMessage {
+  const bp = p.bpSystolic && p.bpDiastolic ? `${p.bpSystolic}/${p.bpDiastolic} mmHg` : null
+  const sw = lang === 'sw'
+  const content = sw
+    ? [
+        'Habari. Mimi ni Kocha wa PimaVital. Ninatoa taarifa za afya, si utambuzi wa ugonjwa. Kwa uamuzi wowote wa matibabu, ongea na mhudumu wako wa afya.',
+        bp
+          ? `Shinikizo la damu lako la mwisho lililorekodiwa ni ${bp}.`
+          : 'Bado sina vipimo vyako. Fanya uchunguzi wa dakika 3 ili ushauri wangu ulingane nawe.',
+        'Watu wengi hupunguza shinikizo la damu na sukari kwa kubadilisha chakula na kuongeza mazoezi. Niulize kuhusu chakula, dalili au mpango wa kila siku.',
+      ]
+    : [
+        'Hello. I am the PimaVital Coach. I give health information, not a diagnosis. For any decision about treatment, talk to your health worker.',
+        bp
+          ? `Your last recorded blood pressure is ${bp}.`
+          : 'I do not have your readings yet. Take the three-minute screen so my suggestions fit you.',
+        'Many people bring their blood pressure and blood sugar down by changing what they eat and moving more. Ask me about meals, symptoms or a daily plan.',
+      ]
+  return {
+    id: 'welcome-1',
+    role: 'assistant',
+    content: content.join('\n\n'),
+    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+  }
 }

@@ -226,7 +226,7 @@ export function ReversalPlan() {
               to="/doctor"
               className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white hover:bg-brand-dark shadow transition"
             >
-              Ask Dr. PimaVital <ChevronRight className="h-3.5 w-3.5" />
+              Ask the PimaVital Coach <ChevronRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               to="/food"

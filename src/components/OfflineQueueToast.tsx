@@ -158,11 +158,11 @@ export function OfflineQueueToast() {
                   {toastState === 'offline' ? (
                     lang === 'sw' ? (
                       <>
-                        Huna mtandao wa intaneti kwa sasa. Maswali yako kwa <strong>Dr. Afya AI</strong> na vipimo vimehifadhiwa salama kwenye simu na <strong>vitajibiwa kiotomatiki</strong> mara tu mtandao utakapopatikana.
+                        Huna mtandao wa intaneti kwa sasa. Maswali yako kwa <strong>Kocha wa PimaVital</strong> na vipimo vimehifadhiwa salama kwenye simu na <strong>vitajibiwa kiotomatiki</strong> mara tu mtandao utakapopatikana.
                       </>
                     ) : (
                       <>
-                        You are currently offline. Any clinical questions for <strong>Dr. Afya AI</strong> are safely queued on this device and will <strong>automatically sync</strong> as soon as your connection is restored.
+                        You are currently offline. Any clinical questions for <strong>the PimaVital Coach</strong> are safely queued on this device and will <strong>automatically sync</strong> as soon as your connection is restored.
                       </>
                     )
                   ) : (
@@ -172,7 +172,7 @@ export function OfflineQueueToast() {
                       </>
                     ) : (
                       <>
-                        Internet connection restored. Your queued questions and screenings are now synchronizing with Dr. Afya AI.
+                        Internet connection restored. Your queued questions and screenings are now synchronizing with the PimaVital Coach.
                       </>
                     )
                   )}
@@ -187,7 +187,7 @@ export function OfflineQueueToast() {
                   >
                     <Bot className="h-3 w-3" />
                     <span>
-                      {lang === 'sw' ? 'Fungua Foleni ya Daktari' : 'Open Doctor Queue'}
+                      {lang === 'sw' ? 'Fungua Foleni ya Maswali' : 'Open question queue'}
                     </span>
                     {queuedCount > 0 && (
                       <span className="rounded-full bg-amber-500 text-slate-950 px-1.5 py-0.2 text-[9px] font-black">

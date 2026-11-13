@@ -145,7 +145,7 @@ export function CommonHealthQuestions({ profile, onConsultAI }: Props) {
             <p className="text-xs text-gray-400">
               {lang === 'sw'
                 ? 'Unaweza kumuuliza daktari wa AI swali hili maalum moja kwa moja.'
-                : 'You can ask Dr. Afya AI this specific inquiry directly.'}
+                : 'You can ask the PimaVital Coach this specific inquiry directly.'}
             </p>
             <button
               type="button"
@@ -153,7 +153,7 @@ export function CommonHealthQuestions({ profile, onConsultAI }: Props) {
               className="mt-2 inline-flex items-center gap-1.5 rounded-xl bg-teal-600 px-4 py-2 text-xs font-bold text-white shadow-xs hover:bg-teal-700"
             >
               <Bot className="h-3.5 w-3.5" />
-              <span>{lang === 'sw' ? 'Uliza Daktari wa AI Sasa' : 'Consult AI Doctor Now'}</span>
+              <span>{lang === 'sw' ? 'Muulize Kocha Sasa' : 'Ask the Coach now'}</span>
             </button>
           </div>
         ) : (
@@ -273,7 +273,7 @@ export function CommonHealthQuestions({ profile, onConsultAI }: Props) {
                         >
                           <Bot className="h-3.5 w-3.5" />
                           <span>
-                            {lang === 'sw' ? 'Muulize Daktari wa AI (Vipimo Vyangu)' : 'Consult AI with My Vitals'}
+                            {lang === 'sw' ? 'Muulize Kocha (Vipimo Vyangu)' : 'Ask the Coach with my readings'}
                           </span>
                         </button>
                       </div>

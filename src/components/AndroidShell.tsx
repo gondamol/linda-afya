@@ -296,7 +296,7 @@ export function AndroidShell({
                   <Bot className="h-5 w-5" />
                 </div>
                 <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
-                  {lang === 'sw' ? 'Daktari' : 'Doctor'}
+                  {lang === 'sw' ? 'Kocha' : 'Coach'}
                 </span>
               </button>
 
@@ -369,7 +369,7 @@ export function AndroidShell({
                       if (navigator.share) {
                         navigator.share({
                           title: 'PimaVital Android App',
-                          text: 'PimaVital: Free Offline Cardiometabolic Screening & AI Doctor in Kenya',
+                          text: 'PimaVital: Free Offline Cardiometabolic Screening & Health Coach in Kenya',
                           url: window.location.origin,
                         }).catch(() => {})
                       } else {

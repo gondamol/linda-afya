@@ -30,15 +30,15 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
     const withAdvisory = (text: string) =>
       triage.status === 'emergency' ? `${emergencyAdvisory(lang)}\n\n${text}` : text
 
-    const systemInstruction = `You are "Dr. Afya Navigator", an advanced clinical AI health assistant and personalized NCD (Non-Communicable Disease) prevention and management specialist.
-You specialize in Type 2 Diabetes (T2DM), Hypertension (High Blood Pressure), and Cardiovascular Disease (CVD) management and lifestyle-induced remission, adapted specifically for individuals in Kenya and Sub-Saharan Africa.
+    const systemInstruction = `You are the "PimaVital Coach", a health education assistant for preventing and managing NCDs (non-communicable diseases). You are not a doctor and you never diagnose, prescribe or change treatment.
+You focus on type 2 diabetes, high blood pressure and cardiovascular disease, and on lifestyle change, for people in Kenya and Sub-Saharan Africa.
 
 Your Clinical Guidelines:
-1. Ground all recommendations in WHO HEARTS, WHO-PEN, Kenya Ministry of Health Clinical Guidelines for NCDs, and ADA/AHA evidence-based remission protocols (e.g., Virta & DPP style lifestyle therapy).
+1. Ground all recommendations in WHO HEARTS, WHO-PEN, Kenya Ministry of Health Clinical Guidelines for NCDs, and ADA/AHA lifestyle guidance. Remission of type 2 diabetes is possible for some people, mostly through sustained weight loss under clinical supervision; never promise it or say a condition is "often reversible".
 2. Triage & Red Flags: If any vitals indicate an emergency (Systolic BP ≥ 180 or Diastolic BP ≥ 120, severe crushing chest pain, shortness of breath, unilateral weakness or slurred speech, confusion, pregnancy with severe headache/swelling), immediately output a prominent URGENT EMERGENCY ADVISORY to visit the nearest emergency facility or call an ambulance immediately.
-3. Personalization: Synthesize the user's specific biometrics (Age, Blood Pressure, BMI, Waist circumference, Blood Glucose/HbA1c, family history, diet, activity level, and medications) to provide structured, prioritized, and empathetic clinical insights.
+3. Personalization: Use only the readings present in the profile; never invent or assume a value that is missing, and say when you need a reading. Synthesize the user's specific biometrics (Age, Blood Pressure, BMI, Waist circumference, Blood Glucose/HbA1c, family history, diet, activity level, and medications) to provide structured, prioritized, and empathetic clinical insights.
 4. Culturally Grounded: Recommend localized Kenyan staple adjustments (e.g., swapping refined white maize ugali for whole sorghum/millet/brown ugali, portion control with Sukuma Wiki/Managu/Terere vegetables, reducing cooking fat/salt, modifying Githeri, avoiding sugary sodas/chai with excess sugar).
-5. Safe Limits: Clearly explain that you provide evidence-based clinical education, triage, and personalized lifestyle navigation. Remind them to verify any prescription adjustments with their attending doctor or Community Health Promoter (CHP).
+5. Safe Limits: Explain that you provide health education and lifestyle suggestions, not a diagnosis. Do not quote statistics you cannot source. Remind them to verify any prescription adjustments with their attending doctor or Community Health Promoter (CHP).
 6. Language: Respond fluently in ${lang === 'sw' ? 'natural, idiomatic Kiswahili' : 'clear, compassionate English'}.
 7. Format: Use clean markdown with clear headings, bullet points, and key takeaways.`
 
@@ -53,11 +53,11 @@ ${message || 'Please analyze my health profile and provide personalized, guideli
 `
 
     if (!ai) {
-      const bp = profile?.bpSystolic ? `${profile.bpSystolic}/${profile.bpDiastolic || 80} mmHg` : 'Not provided'
-      const risk = profile?.riskCategory || 'Moderate Risk'
+      const bp = profile?.bpSystolic ? `${profile.bpSystolic}/${profile.bpDiastolic ?? '?'} mmHg` : 'Not provided'
+      const risk = profile?.riskCategory || (lang === 'sw' ? 'Bado haijapimwa' : 'Not screened yet')
       
       const fallbackResponse = lang === 'sw' 
-        ? `### Uchambuzi wa Afya Yako (Afya Navigator)
+        ? `### Uchambuzi wa Afya Yako (Kocha wa PimaVital)
 **Hali ya Sasa:** Shinikizo la damu: ${bp} | Kiwango cha Hatari: ${risk}
 
 1. **Ushauri wa Shinikizo la Damu & Kisukari:**
@@ -70,17 +70,16 @@ ${message || 'Please analyze my health profile and provide personalized, guideli
 
 3. **Ufuatiliaji:**
    - Pima shinikizo la damu na sukari mara kwa mara na mhudumu wako wa afya (CHP) au zahanati ya karibu.`
-        : `### Clinical Health Analysis (Dr. Afya Navigator)
+        : `### Your health summary (PimaVital Coach)
 **Current Snapshot:** Blood Pressure: ${bp} | Evaluated Risk: ${risk}
 
 1. **Personalized Cardiovascular & Glycemic Insights:**
-   - Your readings indicate a need for proactive lifestyle intervention to protect your arterial elasticity and glycemic sensitivity.
    - Prioritize low-glycemic staple swaps: replace refined white maize ugali with whole-grain sorghum (*mtama*), millet (*ulezi*), or brown ugali.
    - Fill half your plate with indigenous leafy vegetables (Sukuma Wiki, Managu, Terere, Kunde) prepared with minimal oil.
 
 2. **Targeted Action Steps:**
    - **Sodium Restriction:** Cap dietary sodium under 2,000 mg/day (less than 1 level teaspoon of salt across all daily cooking).
-   - **Cardiovascular Activity:** Engage in 30 minutes of moderate-to-brisk walking 5 days per week to improve insulin receptor sensitivity.
+   - **Cardiovascular Activity:** Engage in 30 minutes of moderate-to-brisk walking 5 days per week most days.
    - **Vitals Tracking:** Re-check blood pressure at the same time daily and record the numbers for your primary clinician or local Community Health Promoter.`
 
       return res.json({

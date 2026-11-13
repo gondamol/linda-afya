@@ -10,8 +10,8 @@ type Entry = { en: string; sw: string }
 export const STRINGS = {
   app_name: { en: 'PimaVital', sw: 'PimaVital' },
   app_tagline: {
-    en: 'Cardiometabolic & NCD Screening, AI Doctor & CHP Field App',
-    sw: 'Uchunguzi wa Moyo, Kisukari, Daktari wa AI na Huduma za CHP',
+    en: 'Cardiometabolic & NCD Screening, Health Coach & CHP Field App',
+    sw: 'Uchunguzi wa Moyo, Kisukari, Kocha wa Afya na Huduma za CHP',
   },
 
   // --- Language / generic ---

@@ -40,25 +40,8 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
     } catch (e) {
       console.error('Failed to load queued questions:', e)
     }
-    return [
-      {
-        id: 'sample-1',
-        question:
-          'What are the best low-glycemic Kenyan vegetable and whole-grain swaps for someone with stage 1 hypertension and prediabetes?',
-        category: 'nutrition',
-        createdAt: new Date(Date.now() - 3600000 * 2).toISOString(),
-        status: 'answered',
-        biometricSnapshot: {
-          bp: '142/92 mmHg',
-          riskCategory: 'High Risk',
-          findriscScore: 16,
-          bmi: '28.6',
-        },
-        answer:
-          '### Clinical Nutritional Guidance for Hypertension & Prediabetes\n\n1. **Whole-Grain Ugali Swaps:** Replace white sifted maize (*sembe*) with whole sorghum (*mtama*), finger millet (*ulezi*), or unrefined maize (*dona*). This cuts the post-meal glucose spike by up to 45%.\n2. **Indigenous Greens:** Increase intake of *Managu* (African nightshade), *Terere* (amaranth), and *Sukuma Wiki*. Prepare with minimal salt and sauté with light vegetable/olive oil rather than solid fats.\n3. **Sodium Reduction:** Keep daily salt under 1 teaspoon across all meals. Use lemon juice, ginger, garlic, and fresh coriander (*dhania*) for flavor.\n4. **Hydration:** Aim for 2.5 Liters of pure water daily.',
-        answeredAt: new Date(Date.now() - 3600000).toISOString(),
-      },
-    ]
+    // No seeded example: an answered question here would look like real expert advice.
+    return []
   })
 
   const [newQuestion, setNewQuestion] = useState('')
@@ -120,7 +103,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
     setSyncFeedback(
       lang === 'sw'
         ? `Inatuma maswali ${pending.length} yaliyokuwa kwenye foleni kwa daktari wa AI...`
-        : `Transmitting ${pending.length} queued question(s) to Dr. Afya AI...`
+        : `Transmitting ${pending.length} queued question(s) to the PimaVital Coach...`
     )
 
     let successCount = 0
@@ -183,7 +166,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
       setSyncFeedback(
         lang === 'sw'
           ? `✓ Maswali ${successCount} yamejibiwa na mtaalamu wa AI!`
-          : `✓ ${successCount} queued question(s) successfully answered by Dr. Afya Specialist!`
+          : `✓ ${successCount} queued question(s) answered by the PimaVital Coach.`
       )
       setTimeout(() => setSyncFeedback(null), 6000)
     } else {
@@ -375,7 +358,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
               </span>
               {lang === 'sw'
                 ? 'Unaweza kuandika na kuhifadhi maswali yako sasa. Yatahifadhiwa salama kwenye simu hii na yatasasishwa na daktari wa AI mara tu utakapo unganishwa na mtandao.'
-                : 'You can write and submit your clinical questions now. They are stored locally on your device and will automatically sync with Dr. Afya AI when internet is detected.'}
+                : 'You can write and submit your clinical questions now. They are stored locally on your device and will automatically sync with the PimaVital Coach when internet is detected.'}
             </div>
           </div>
         )}
@@ -569,7 +552,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
                       {q.status === 'answered' ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300 px-2.5 py-0.5 text-[10px] font-bold">
                           <CheckCircle2 className="h-3 w-3 text-emerald-600" />
-                          {lang === 'sw' ? 'Imejibiwa na Daktari' : 'Answered by AI Doctor'}
+                          {lang === 'sw' ? 'Imejibiwa na Kocha' : 'Answered by the Coach'}
                         </span>
                       ) : q.status === 'sending' ? (
                         <span className="inline-flex items-center gap-1 rounded-full bg-teal-100 text-teal-800 border border-teal-300 px-2.5 py-0.5 text-[10px] font-bold animate-pulse">
@@ -625,7 +608,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
                       <div className="flex items-center justify-between border-b border-gray-100 pb-1.5">
                         <div className="flex items-center gap-1.5 font-bold text-emerald-950">
                           <Bot className="h-3.5 w-3.5 text-emerald-700" />
-                          <span>{lang === 'sw' ? 'Ushauri wa Kitabibu wa Daktari' : 'Specialist Clinical Response'}</span>
+                          <span>{lang === 'sw' ? 'Jibu la Kocha' : 'Coach response'}</span>
                         </div>
 
                         <div className="flex items-center gap-2">

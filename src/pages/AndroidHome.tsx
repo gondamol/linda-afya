@@ -286,7 +286,7 @@ export function AndroidHome() {
               <div>
                 <h4 className="font-bold text-xs sm:text-[13px] text-white flex items-center gap-1">
                   <span>🤖</span>
-                  <span className="truncate">{lang === 'sw' ? 'Daktari wa AI' : 'Dr. Afya AI'}</span>
+                  <span className="truncate">{lang === 'sw' ? 'Kocha wa Afya' : 'Health Coach'}</span>
                 </h4>
                 <p className="text-[10px] sm:text-[10.5px] text-slate-400 mt-0.5 line-clamp-2">
                   {lang === 'sw' ? 'Tathmini ya daktari 24/7' : 'Endocrinology chat'}

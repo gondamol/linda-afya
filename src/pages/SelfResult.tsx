@@ -366,7 +366,7 @@ export function SelfResult() {
                 </div>
                 <div>
                   <h4 className="font-bold text-sm text-white">
-                    {lang === 'sw' ? 'Ongea na Dr. PimaVital AI' : 'Consult Dr. PimaVital AI'}
+                    {lang === 'sw' ? 'Ongea na Kocha wa PimaVital' : 'Ask the PimaVital Coach'}
                   </h4>
                   <p className="text-xs text-slate-300 mt-0.5">
                     {lang === 'sw'

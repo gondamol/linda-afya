@@ -264,7 +264,7 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
           className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 font-bold text-[10.5px] sm:text-[11px] active:scale-95 transition"
         >
           <Bot className="h-3.5 w-3.5 text-teal-400" />
-          <span>{lang === 'sw' ? 'Muulize Daktari wa AI' : 'Ask Dr. Afya AI'}</span>
+          <span>{lang === 'sw' ? 'Muulize Kocha wa PimaVital' : 'Ask the PimaVital Coach'}</span>
         </button>
       </div>
     </div>

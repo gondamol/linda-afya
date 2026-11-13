@@ -90,7 +90,7 @@ describe('CommonHealthQuestions Component', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('triggers onConsultAI when clicking "Consult AI with My Vitals"', async () => {
+  it('triggers onConsultAI when clicking "Ask the Coach with my readings"', async () => {
     const user = userEvent.setup()
     const onConsultAI = vi.fn()
     render(
@@ -100,7 +100,7 @@ describe('CommonHealthQuestions Component', () => {
     )
 
     // The first item (bp-reading-meaning) is expanded by default
-    const consultBtn = screen.getByRole('button', { name: /Consult AI with My Vitals/i })
+    const consultBtn = screen.getByRole('button', { name: /Ask the Coach with my readings/i })
     await user.click(consultBtn)
 
     expect(onConsultAI).toHaveBeenCalledTimes(1)
