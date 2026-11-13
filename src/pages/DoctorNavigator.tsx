@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from 'react'
+import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
   Activity,
@@ -59,7 +59,10 @@ export function DoctorNavigator() {
     return () => clearInterval(interval)
   }, [])
 
-  const [messages, setMessages] = useState<DoctorMessage[]>(() => [welcomeMessage({}, lang)])
+  // The greeting is derived from the saved profile, so it always quotes the latest real readings.
+  const [openedAt] = useState(() => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }))
+  const [chat, setMessages] = useState<DoctorMessage[]>([])
+  const messages = useMemo(() => [welcomeMessage(profile, lang, openedAt), ...chat], [profile, lang, openedAt, chat])
   const [inputMessage, setInputMessage] = useState('')
   const [isLoading, setIsLoading] = useState(false)
   const [emergencyAlert, setEmergencyAlert] = useState<string | null>(null)
@@ -108,11 +111,6 @@ export function DoctorNavigator() {
     }
     loadSavedData()
   }, [])
-
-  // Refresh the greeting once the saved profile loads, as long as the chat has not started.
-  useEffect(() => {
-    setMessages((prev) => (prev.length === 1 && prev[0].id === 'welcome-1' ? [welcomeMessage(profile, lang)] : prev))
-  }, [profile, lang])
 
   useEffect(() => {
     chatEndRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -769,7 +767,7 @@ function bmiLabel(b: number) {
 
 // The opening message. It quotes only readings the person has entered, and it never promises
 // remission or replaces a clinician.
-function welcomeMessage(p: UserBiometricProfile, lang: string): DoctorMessage {
+function welcomeMessage(p: UserBiometricProfile, lang: string, timestamp: string): DoctorMessage {
   const bp = p.bpSystolic && p.bpDiastolic ? `${p.bpSystolic}/${p.bpDiastolic} mmHg` : null
   const sw = lang === 'sw'
   const content = sw
@@ -791,6 +789,6 @@ function welcomeMessage(p: UserBiometricProfile, lang: string): DoctorMessage {
     id: 'welcome-1',
     role: 'assistant',
     content: content.join('\n\n'),
-    timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    timestamp,
   }
 }
