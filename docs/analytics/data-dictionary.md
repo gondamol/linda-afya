@@ -10,13 +10,18 @@ From `src/indicators/definitions.json` (version `indicators-2026.12`), shared wi
 
 | Indicator | Numerator | Denominator | Unit |
 |---|---|---|---|
+| **Screening coverage** (`screening_coverage`) | People screened (indicator: screened) | Adults 18+ living in the community health unit catchment, from the household register or KHIS population estimates. Not held in the app, so not computed by the pipeline. | proportion |
 | **People screened** (`screened`) | People with at least one screening visit or danger-sign check | - | people |
 | **Screened at raised risk** (`at_risk`) | Screened people with any visit at combined risk 'elevated' or 'high' | screened | people |
+| **Screening yield** (`screening_yield`) | People at combined risk 'elevated' or 'high' at their first screening visit | People screened (first visits) | proportion |
 | **Referred** (`referred`) | Screened people with any visit that made a referral, or a danger-sign check at REFER_24H or URGENT_REFERRAL | screened | people |
+| **Referral rate** (`referral_rate`) | Screened people ever referred (indicator: referred) | screened | proportion |
 | **Linked to care (referral completion)** (`linked`) | People recorded as reaching care: referralCompleted, on BP or diabetes medicine, a clinician-confirmed diagnosis at any visit, or a danger-sign referral marked reached_care. Includes everyone treated or controlled. | referred | people |
 | **On treatment** (`treated`) | People whose latest visit records BP or diabetes medicine | linked | people |
 | **Controlled** (`controlled`) | People on treatment whose latest visit is controlled on every treated condition: BP below bp_control (measured) and, if on diabetes medicine, clinician-reported diabetes control | treated | people |
 | **BP control among people on BP medicine** (`bp_control_rate`) | People on BP medicine at their latest visit with measured BP below bp_control | People on BP medicine at their latest visit with BP measured | proportion |
+| **BP control 3 months after starting BP medicine** (`bp_control_3m`) | People whose measured BP at the visit closest to 3 months after their first visit recorded on BP medicine (within ± bp_control_window_months) is below bp_control | People first recorded on BP medicine whose 3-month window closed before the cut-off (people with no measured visit in the window count as not controlled, as in WHO HEARTS reporting; the measured-only rate is reported beside it) | proportion |
+| **BP control 6 months after starting BP medicine** (`bp_control_6m`) | As bp_control_3m, at 6 months | As bp_control_3m, with the 6-month window | proportion |
 | **Time to follow-up after referral** (`time_to_followup`) | Days from a person's first referral to their next visit | Referred people with a later visit | days (median) |
 | **Time to linkage** (`time_to_linkage`) | Days from first referral to the first record of reaching care (the visit that records it, or the danger-sign outcome date) | People linked after their first referral (people already in care when first referred are excluded) | days (median) |
 | **Lost to follow-up** (`lost_to_followup`) | Referred people not linked whose next visit was due more than lost_to_followup_grace_days before the data cut-off and who have no later visit | referred | people |
@@ -25,7 +30,7 @@ From `src/indicators/definitions.json` (version `indicators-2026.12`), shared wi
 
 BP control threshold: SBP < 140 and DBP < 90 mmHg (WHO HEARTS technical package: controlled = BP below 140/90).
 Plausible ranges used by quality checks: SBP 70–260 mmHg, DBP 30–150 mmHg, glucose 1.0–50 mmol/L, waist 50–200 cm, BMI 10–70 kg/m² (sbp, dbp, glucose: src/scoring/dangerSigns.ts PLAUSIBLE; waist and bmi: assumption (data-entry plausibility only)).
-Duplicate visit: same person and readings within 30 minutes. Lost to follow-up grace period: 90 days.
+Duplicate visit: same person and readings within 30 minutes. Lost to follow-up grace period: 90 days. BP control at 3 and 6 months: visit closest to the horizon within ± 1 month (analysis choice).
 
 Quarantine reasons: `orphan_member`, `future_date`, `implausible_bp`, `implausible_bmi`, `implausible_waist`, `duplicate_visit`, `implausible_glucose`.
 
@@ -111,6 +116,42 @@ Exported with suppression.
 
 Tests: `not_null month`; `expression controlled within reported`; `range median_glucose_mmol`.
 
+### `marts.fct_bp_control_cohort`
+
+BP control 3 and 6 months after a person is first recorded on BP medicine, by ward, start month, sex and age band (indicators bp_control_3m and bp_control_6m).  
+Exported with suppression.
+
+| Column | Description | Unit |
+|---|---|---|
+| `ward_id` | Ward (join to dim_ward) |  |
+| `start_month` | Month first recorded on BP medicine | date (first of month) |
+| `sex` | Sex as recorded at registration | male / female |
+| `age_band` | Age band at first screening | years: 18-29, 30-44, 45-59, 60+, unknown |
+| `months_after_start` | Horizon | 3 or 6 months |
+| `eligible` | People whose window (horizon ± bp_control_window_months) closed before the cut-off | people |
+| `measured_in_window` | Of those, BP measured at a visit in the window | people |
+| `controlled` | Of those, BP below the shared threshold at the visit closest to the horizon | people |
+
+Tests: `accepted_values months_after_start`; `expression controlled within measured within eligible`.
+
+### `marts.fct_risk_profile`
+
+Risk at first screening by ward, sex, age band, combined risk level and WHO/ISH chart colour (screening yield and equity checks). Levels are the app's own.  
+Exported with suppression.
+
+| Column | Description | Unit |
+|---|---|---|
+| `ward_id` | Ward (join to dim_ward) |  |
+| `sex` | Sex as recorded at registration | male / female |
+| `age_band` | Age band at first screening | years: 18-29, 30-44, 45-59, 60+, unknown |
+| `combined_risk_level` | Combined risk level at the first visit | low / elevated / high |
+| `cvd_risk_colour` | WHO/ISH chart colour at the first visit | green / yellow / orange / red / deepred |
+| `people` | People | people |
+| `referred_at_first_visit` | Referred at the first visit | people |
+| `mean_findrisc_score` | Mean FINDRISC score | points |
+
+Tests: `accepted_values combined_risk_level`; `accepted_values cvd_risk_colour`; `expression referred within people`.
+
 ### `marts.dim_ward`
 
 Wards with their CHP count and people screened.  
@@ -159,6 +200,8 @@ One row per person per screening visit, with outcome fields unpacked.
 | `member_id` | Member (internal only) |  |
 | `visit_month` | Calendar month of the visit | date (first of month) |
 | `age_band` | Age band at this visit | 18-29, 30-44, 45-59, 60+ |
+| `findrisc_score` | FINDRISC score at this visit | points, 0-18 |
+| `cvd_risk_colour` | WHO/ISH chart colour at this visit | green ... deepred |
 | `bp_measured` | Both BP values recorded | boolean |
 | `bp_controlled` | BP below the shared control threshold; null if not measured | boolean |
 | `referral_completed` | Visit records that a referral reached care | boolean |

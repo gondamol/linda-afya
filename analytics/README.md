@@ -20,7 +20,7 @@ source (Supabase export | synthetic generator)
   → raw: Parquet, partitioned by month of updated_at   warehouse/raw/<table>/month=YYYY-MM/
   → staging: latest version per row, typed, units fixed; bad rows → staging.quarantine (with reason)
   → intermediate: one row per person per visit; one row per person with care status
-  → marts: fct_care_cascade, fct_followup, fct_bp_control, fct_glucose_control, dim_ward, dim_chp
+  → marts: fct_care_cascade, fct_followup, fct_bp_control, fct_bp_control_cohort, fct_glucose_control, fct_risk_profile, dim_ward, dim_chp
   → data-quality tests on every model → warehouse/dq_report.md (+ .json)
   → export with small-cell suppression → warehouse/export/<mart>.parquet / .csv
 ```
@@ -54,7 +54,7 @@ Seed 20261205, 3,000 members, 18 months. Every planted problem is caught: tests 
 | orphan visit (member never synced) | 24 | glucose unit mix-up | 5 |
 | visit dated after it reached the server | 8 | BP missing (kept, counted in completeness) | 272 |
 
-All 54 quality tests pass. The full run takes about a second.
+All 59 quality tests pass. The full run takes about a second.
 
 The data dictionary, with every table, column, unit and indicator definition, is in [`docs/analytics/data-dictionary.md`](../docs/analytics/data-dictionary.md).
 
