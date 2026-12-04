@@ -1,6 +1,8 @@
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { enforceRateLimit } from '../_lib/rateLimit'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (!enforceRateLimit(req, res, 'gemini')) return
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' })
   }

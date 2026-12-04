@@ -10,6 +10,7 @@
 import Anthropic from '@anthropic-ai/sdk'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { referralSummaryHandler } from './_lib/referralSummary'
+import { enforceRateLimit } from './_lib/rateLimit'
 
 const MODEL = process.env.LLM_MODEL || 'claude-opus-4-8'
 
@@ -39,6 +40,7 @@ interface ReqBody {
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   // /api/referral-summary is rewritten here (vercel.json) to stay within the
   // Hobby plan's 12-function limit.
+  if (!enforceRateLimit(req, res, 'guidance')) return
   if (req.query?.task === 'referral-summary') return referralSummaryHandler(req, res)
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method_not_allowed' })

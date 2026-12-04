@@ -168,7 +168,7 @@ describe('production routing', () => {
     const { default: guidance } = await import('../../../api/guidance')
     const prev = process.env.ANTHROPIC_API_KEY
     delete process.env.ANTHROPIC_API_KEY
-    const res = { statusCode: 0, body: undefined as unknown, status(c: number) { this.statusCode = c; return this }, json(b: unknown) { this.body = b; return this } }
+    const res = { statusCode: 0, body: undefined as unknown, setHeader() { return this }, status(c: number) { this.statusCode = c; return this }, json(b: unknown) { this.body = b; return this } }
     await guidance({ method: 'POST', query: { task: 'referral-summary' }, body: req } as never, res as never)
     expect(res.statusCode).toBe(503)
     expect(res.body).toEqual({ error: 'llm_not_configured' })

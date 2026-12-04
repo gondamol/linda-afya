@@ -9,6 +9,7 @@
 
 import Anthropic from '@anthropic-ai/sdk'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { enforceRateLimit } from './_lib/rateLimit'
 
 const MODEL = process.env.LLM_MODEL || 'claude-opus-4-8'
 
@@ -47,6 +48,7 @@ interface ReqBody {
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (!enforceRateLimit(req, res, 'coach')) return
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method_not_allowed' })
     return
