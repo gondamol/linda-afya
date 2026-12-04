@@ -266,8 +266,9 @@ Designed for the **Kenya Data Protection Act 2019** and the **Digital Health Act
 
 ## Testing & CI
 
-- **Vitest + Testing Library + fake-indexeddb.** 700+ tests cover scoring, danger-sign rules, referral notes, triage, guidance, longitudinal logic, FHIR/DHIS2 mapping, SMS commands, export and auth helpers.
+- **Vitest + Testing Library + fake-indexeddb.** 740+ tests cover scoring, danger-sign rules, referral notes, triage, guidance, longitudinal logic, FHIR/DHIS2 mapping, SMS commands, export and auth helpers.
 - **Accessibility.** `src/design/__tests__/tokens.test.ts` checks every text/background colour pair against WCAG 2.1 AA in both themes and that `src/index.css` matches the tokens; `src/test/__tests__/a11y.site.test.tsx`, `a11y.app.test.tsx` and `a11y.chp.test.tsx` run axe-core on the public site, public app and CHP/supervisor screens in light and dark.
+- **Synthetic data** (`data/synthetic/`): `npm run synth` writes a seeded, fully fake population (wards, CHPs, members, repeat visits over 12–24 months, referrals, linkage, BP and glucose trajectories, danger-sign checks, drop-out), calibrated by sex and age band to Kenya STEPS 2015, with planted data problems for quality checks to catch. Every parameter and its source is in [`data/synthetic/PARAMETERS.md`](data/synthetic/PARAMETERS.md). No real person's data is used anywhere in the repo.
 - **RLS tests** (`npm run test:rls`) apply all migrations to a real Postgres and check every access rule: CHP isolation, supervisor scope, role escalation, public-user isolation, and server-only tables.
 - **GitHub Actions** (`.github/workflows/ci.yml`) runs typecheck, lint, tests and build (including the service-worker check), plus the RLS suite as a separate job, on every push to `main` and on every pull request.
 
@@ -294,6 +295,7 @@ Resolved: authentication on `/api/sms/inbound` (shared secret), per-client rate 
 api/                 Vercel serverless functions (see API reference)
   _lib/              Shared request hardening (not deployed as routes)
 assets/brand/        Icon SVG sources (rendered by npm run icons)
+data/synthetic/      Seeded synthetic population generator (npm run synth) + PARAMETERS.md
 public/              Static files copied as-is (icons, push-sw.js, _redirects)
 scripts/check-sw.mjs Post-build precache guard
 scripts/test-rls.sh  Run Supabase migrations + RLS tests in Docker
