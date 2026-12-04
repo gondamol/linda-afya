@@ -16,7 +16,7 @@ async function seedMemberWithAssessment() {
     sex: 'male',
     ward_id: null,
     name: 'Test Person',
-    phone: '0712000000',
+    phone: '0700000100',
     consented: true,
   })
   await saveAssessment({

@@ -62,8 +62,8 @@ describe('national_id (local-only PII)', () => {
       dob: '1980-01-01',
       sex: 'male',
       ward_id: null,
-      name: 'Jane Doe',
-      phone: '0712000000',
+      name: 'Member 00100',
+      phone: '0700000100',
       national_id: '12345678',
       consented: true,
     })
@@ -100,8 +100,8 @@ describe('findMembers', () => {
       dob: '1980-01-01',
       sex: 'male',
       ward_id: null,
-      name: 'Achieng Otieno',
-      phone: '0722111222',
+      name: 'Member 00101',
+      phone: '0700000101',
       national_id: '30303030',
       consented: true,
     })
@@ -111,16 +111,16 @@ describe('findMembers', () => {
       dob: '1990-01-01',
       sex: 'female',
       ward_id: null,
-      name: 'Brian Were',
-      phone: '0733444555',
+      name: 'Member 00102',
+      phone: '0700000102',
       national_id: '40404040',
       consented: true,
     })
 
     expect((await findMembers('chp1', '')).length).toBe(2)
     expect((await findMembers('chp1', 'cord01')).map((h) => h.member.study_id)).toEqual(['AR-CORD01'])
-    expect((await findMembers('chp1', 'achieng')).length).toBe(1)
-    expect((await findMembers('chp1', '0733')).map((h) => h.pii?.name)).toEqual(['Brian Were'])
+    expect((await findMembers('chp1', 'member 00101')).length).toBe(1)
+    expect((await findMembers('chp1', '0700000102')).map((h) => h.pii?.name)).toEqual(['Member 00102'])
     expect((await findMembers('chp1', '40404040')).length).toBe(1)
     expect((await findMembers('chp1', 'nomatch')).length).toBe(0)
   })

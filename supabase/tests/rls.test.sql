@@ -176,10 +176,10 @@ select set_config('request.jwt.claim.sub', :pub_1, false);
 set role authenticated;
 insert into self_screens (id, user_id, payload) values (gen_random_uuid(), :pub_1, '{"x":1}');
 insert into push_subscriptions (user_id, endpoint, p256dh, auth) values (:pub_1, 'https://push/1', 'k', 'a');
-insert into sms_consents (user_id, phone) values (:pub_1, '+254711111111');
+insert into sms_consents (user_id, phone) values (:pub_1, '+254700000111');
 select test.fails(format($$insert into self_screens (id, user_id) values (gen_random_uuid(), %L)$$, :pub_2),
   'user cannot write a self-screen for someone else');
-select test.fails(format($$insert into sms_consents (user_id, phone) values (%L, '+254722222222')$$, :pub_2),
+select test.fails(format($$insert into sms_consents (user_id, phone) values (%L, '+254700000222')$$, :pub_2),
   'user cannot record SMS consent for someone else');
 reset role;
 
@@ -199,7 +199,7 @@ reset role;
 -- 6. Server-only tables
 -- ===========================================================================
 set role service_role;
-insert into sms_inbound (phone, text) values ('+254711111111', 'STOP');
+insert into sms_inbound (phone, text) values ('+254700000111', 'STOP');
 reset role;
 
 select set_config('request.jwt.claim.sub', :pub_1, false);

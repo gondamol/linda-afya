@@ -47,14 +47,14 @@ describe('buildLlmRequest — privacy guard', () => {
     // Simulate an accidental leak: extra identifier fields on the input.
     const dirty = {
       ...input,
-      name: 'Asha Otieno',
-      phone: '0712345678',
+      name: 'Member 00201',
+      phone: '0700000123',
       study_id: 'STUDY-042',
       gps_lat: -0.06,
     } as unknown as BuildPayloadInput
     const out = JSON.stringify(buildLlmRequest(dirty))
-    expect(out).not.toContain('Asha Otieno')
-    expect(out).not.toContain('0712345678')
+    expect(out).not.toContain('Member 00201')
+    expect(out).not.toContain('0700000123')
     expect(out).not.toContain('STUDY-042')
     expect(out).not.toContain('-0.06')
   })

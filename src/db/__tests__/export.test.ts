@@ -17,8 +17,8 @@ describe('buildAssessmentsCsv — de-identification', () => {
       dob: '1970-01-01',
       sex: 'female',
       ward_id: null,
-      name: 'Asha Otieno', // PII — must NOT appear
-      phone: '0712345678', // PII — must NOT appear
+      name: 'Member 00201', // PII — must NOT appear
+      phone: '0700000123', // PII — must NOT appear
       consented: true,
     })
     await saveAssessment({
@@ -48,8 +48,8 @@ describe('buildAssessmentsCsv — de-identification', () => {
     expect(row).toContain('STUDY-042')
     expect(row).toContain('elevated')
     expect(row).toContain('weekly') // captured risk factor
-    expect(csv).not.toContain('Asha Otieno')
-    expect(csv).not.toContain('0712345678')
+    expect(csv).not.toContain('Member 00201')
+    expect(csv).not.toContain('0700000123')
     // One header + one data row.
     expect(csv.trim().split('\n')).toHaveLength(2)
   })
