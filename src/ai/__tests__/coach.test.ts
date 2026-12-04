@@ -22,3 +22,22 @@ describe('detectEmergency', () => {
     expect(detectEmergency('what should I eat for breakfast?')).toBe(false)
   })
 })
+
+describe('askCoach — identifiers never leave the device', () => {
+  it('redacts typed names and phone numbers before sending', async () => {
+    const { askCoach } = await import('../coach')
+    let sent = ''
+    const original = globalThis.fetch
+    globalThis.fetch = (async (_url: unknown, init?: RequestInit) => {
+      sent = String(init?.body ?? '')
+      return new Response(JSON.stringify({ text: 'ok' }), { status: 200 })
+    }) as typeof fetch
+    try {
+      await askCoach([{ role: 'user', content: 'My name is Juma Otieno, 0712345678. Is 150/95 high?' }], 'en')
+    } finally {
+      globalThis.fetch = original
+    }
+    expect(sent).not.toMatch(/Juma|Otieno|0712345678/)
+    expect(sent).toContain('150/95')
+  })
+})
