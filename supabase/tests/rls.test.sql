@@ -238,4 +238,16 @@ select test.ok((select count(*) from self_screens) = 1 and (select count(*) from
 reset role;
 
 
+-- ===========================================================================
+-- 7. updated_at (incremental-load key, migration 0014)
+-- ===========================================================================
+set role service_role;
+select test.assessment('a1000000-0000-0000-0000-000000000077', 'a0000000-0000-0000-0000-000000000077', :chp_a);
+update assessments set updated_at = '2000-01-01' where id = 'a1000000-0000-0000-0000-000000000077';
+select test.ok((select updated_at from assessments where id = 'a1000000-0000-0000-0000-000000000077') > '2020-01-01',
+  'updated_at is set by the database on every update, whatever the client sends');
+select test.ok((select count(*) from assessments) > 0 and (select count(*) from assessments where updated_at is null) = 0,
+  'every row has an updated_at');
+reset role;
+
 \echo 'All RLS tests passed.'
