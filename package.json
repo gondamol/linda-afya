@@ -14,6 +14,8 @@
     "test": "vitest run",
     "synth": "esbuild data/synthetic/src/cli.ts --bundle --platform=node --format=esm --outfile=dist-synth/cli.mjs --log-level=warning && node dist-synth/cli.mjs",
     "synth:reference": "esbuild data/synthetic/src/reference.ts --bundle --platform=node --format=esm --outfile=dist-synth/reference.mjs --log-level=warning && node dist-synth/reference.mjs",
+    "evals": "esbuild evals/src/cli.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-synth/evals.mjs --log-level=warning && node dist-synth/evals.mjs",
+    "evals:live": "npm run -s evals -- --live",
     "pipeline": "uv run --directory analytics python -m linda_pipeline run",
     "pipeline:test": "uv run --directory analytics pytest -q",
     "pipeline:docs": "uv run --directory analytics python -m linda_pipeline docs",

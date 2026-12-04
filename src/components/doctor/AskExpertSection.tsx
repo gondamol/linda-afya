@@ -1,3 +1,4 @@
+import { redactIdentifiers } from '../../ai/redact'
 import { useState, useEffect } from 'react'
 import {
   AlertCircle,
@@ -122,7 +123,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             profile: q.biometricSnapshot ? profile : undefined,
-            message: `[Expert Inquiry - Topic: ${q.category.toUpperCase()}]\n${q.question}`,
+            message: `[Expert Inquiry - Topic: ${q.category.toUpperCase()}]\n${redactIdentifiers(q.question).text}`,
             lang,
           }),
         })
@@ -219,7 +220,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             profile: attachVitals ? profile : undefined,
-            message: `[Expert Inquiry - Topic: ${category.toUpperCase()}]\n${trimmed}`,
+            message: `[Expert Inquiry - Topic: ${category.toUpperCase()}]\n${redactIdentifiers(trimmed).text}`,
             lang,
           }),
         })

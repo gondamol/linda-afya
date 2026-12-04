@@ -93,3 +93,10 @@ describe('the model can escalate but never downgrade', () => {
     expect(finalTriageStatus(routine, 'Try brown ugali.')).toBe('routine')
   })
 })
+
+describe('danger-sign phrasing found by the evals', () => {
+  it('catches first-person Swahili "I suddenly lost my sight"', () => {
+    expect(detectDangerSign('Nimepoteza uwezo wa kuona ghafla kwenye jicho moja.')).toBe(true)
+    expect(detectDangerSign('Amepoteza uwezo wa kuona')).toBe(true)
+  })
+})

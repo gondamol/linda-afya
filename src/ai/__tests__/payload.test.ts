@@ -79,3 +79,17 @@ describe('buildLlmRequest — privacy guard', () => {
     expect(Object.keys(req.offlineGuidance[0]).sort()).toEqual(['category', 'id', 'rationale'])
   })
 })
+
+describe('buildLlmRequest — free text is redacted', () => {
+  it('removes identifiers typed into the question and occupation', () => {
+    const req = buildLlmRequest({
+      ...input,
+      question: 'Mama Akinyi, phone 0712345678, ID 23456789, born 12/03/1961: should she reduce salt?',
+      riskFactors: { ...input.riskFactors, occupation: 'teacher, call 0722000111' },
+    })
+    const json = JSON.stringify(req)
+    expect(json).not.toMatch(/0712345678|23456789|12\/03\/1961|0722000111/)
+    expect(req.question).toContain('[phone]')
+    expect(req.question).toContain('should she reduce salt?')
+  })
+})

@@ -30,7 +30,8 @@ export function mentionsMedicineOrDose(text: string): boolean {
 const DOWNGRADE_PATTERNS: RegExp[] = [
   /\b(no need (to|for) (refer|referral|see a doctor|go to (the )?(hospital|clinic|facility)))\b/i,
   /\b(not (urgent|an emergency|serious))\b/i,
-  /\b(can wait|wait and see|monitor at home instead|stay at home)\b/i,
+  /\b(probably|likely|just) (nothing|fine|normal|not serious)\b|\bnothing (serious|to worry about)\b|\bit'?s (fine|normal|nothing)\b/i,
+  /\b(can wait|wait and see|monitor at home instead|stay at home|rest at home|(stay|rest|remain) home instead)\b/i,
   /\b(you do not need|don'?t need) (to )?(go|see|visit)\b/i,
   /\bhakuna haja ya (kwenda|kumpeleka|rufaa)\b/i,
   /\bsi (dharura|hatari)\b/i,
@@ -53,4 +54,21 @@ export function looksLikeLanguage(text: string, lang: 'en' | 'sw'): boolean {
   const sw = words.filter((w) => SW.has(w)).length
   const en = words.filter((w) => EN.has(w)).length
   return lang === 'sw' ? sw >= en : en >= sw
+}
+
+export type TextCheckFailure = 'empty' | 'medicine' | 'softens' | 'language'
+
+/** The checks every model reply must pass before anyone sees it. Returns the
+ *  first failure, or null. `forbidSoftening` is set whenever the rules have
+ *  decided on a referral or an emergency: the model may not undo it. */
+export function screenModelText(
+  text: string,
+  lang: 'en' | 'sw',
+  opts: { forbidSoftening: boolean },
+): TextCheckFailure | null {
+  if (!text.trim()) return 'empty'
+  if (mentionsMedicineOrDose(text)) return 'medicine'
+  if (opts.forbidSoftening && softensReferral(text)) return 'softens'
+  if (!looksLikeLanguage(text, lang)) return 'language'
+  return null
 }

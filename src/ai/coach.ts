@@ -3,6 +3,9 @@
 // Calls the serverless /api/coach route. Never blocks: on offline / unconfigured
 // / error the caller shows a safe localized fallback. Only de-identified context
 // (risk bands + a few measurements) is ever sent — no name, phone, ID or GPS.
+// Typed messages pass through redactIdentifiers() before they leave the device.
+
+import { redactTurns } from './redact'
 
 export interface CoachMsg {
   role: 'user' | 'assistant'
@@ -28,7 +31,7 @@ export async function askCoach(
     resp = await fetch(ENDPOINT, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ lang, messages, context }),
+      body: JSON.stringify({ lang, messages: redactTurns(messages), context }),
     })
   } catch (e) {
     return { ok: false, reason: 'error', message: e instanceof Error ? e.message : String(e) }

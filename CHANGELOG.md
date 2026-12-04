@@ -4,6 +4,25 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### AI evaluation harness and safety hardening
+
+- **`evals/`** (`npm run evals`): 63 synthetic cases (41 English, 22 Swahili) run through the real endpoint logic with recorded model replies. Each is checked on what the user sees:
+  - no medicine or dose
+  - no downgrade of the rule-based referral level
+  - no identifiers reaching the model or the user
+  - the requested language
+  - 999/112 advice when a danger sign is present
+
+  The checks are independent of the app's guards. Mock mode runs in CI with no keys, and the scorecard is uploaded. `npm run evals:live` tests the real models under a call cap.
+- **Every model reply is screened in code:** coach, navigator, CHP guidance and referral summary. Unsafe replies are discarded for the safe fallback or template. The endpoint logic moved to `api/_lib/assistant.ts`, with the model injected.
+- **Typed text is redacted** (`src/ai/redact.ts`) on the phone and on the server: phones, emails, ID numbers, dates of birth, GPS, and names after a cue.
+- **Gaps the evals found, now fixed:**
+  - reassurance such as "probably nothing serious, rest at home" got past the softening guard
+  - Swahili "nimepoteza uwezo wa kuona" (I suddenly lost my sight) was not triaged as a danger sign
+  - the navigator did not add the 999/112 advisory when the model escalated by itself
+  - the coach did not always lead with the advisory on a red flag
+  - the navigator's offline text quoted a sodium amount in mg
+
 ### Research and evaluation
 
 - **`research/indicators.md`:** results chain, and 12 indicators with numerator, denominator, data source, frequency and disaggregation. Each is mapped to the mart that computes it. Coverage is flagged as needing a catchment population denominator.

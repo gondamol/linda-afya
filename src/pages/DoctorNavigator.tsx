@@ -24,6 +24,7 @@ import { useI18n } from '../i18n/I18nContext'
 import { db } from '../db/db'
 import type { UserBiometricProfile, DoctorMessage } from '../types/navigator'
 import { emergencyAdvisory, navigatorTriage } from '../ai/triage'
+import { redactIdentifiers, redactTurns } from '../ai/redact'
 import { BRAND } from '../brand'
 import { STORAGE_KEYS } from '../lib/storageKeys'
 
@@ -140,8 +141,9 @@ export function DoctorNavigator() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           profile,
-          message: query,
-          history: messages.slice(-6).map((m) => ({ role: m.role, content: m.content })),
+          // Identifiers typed into the chat never leave the device.
+          message: redactIdentifiers(query).text,
+          history: redactTurns(messages.slice(-6).map((m) => ({ role: m.role, content: m.content }))),
           lang,
         }),
       })

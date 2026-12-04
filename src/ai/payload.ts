@@ -7,6 +7,7 @@
 // device. Age is sent as a number (not a date of birth). This keeps inference
 // aligned with Kenya DPA 2019 / GDPR data-minimisation.
 
+import { redactIdentifiers } from './redact'
 import type { GuidanceItem } from './types'
 import type { RiskFactors } from '../db/riskFactors'
 import type { Lang } from '../i18n/strings'
@@ -91,7 +92,7 @@ export interface BuildPayloadInput {
 export function buildLlmRequest(input: BuildPayloadInput): LlmGuidanceRequest {
   return {
     lang: input.lang,
-    question: input.question?.trim() || undefined,
+    question: input.question?.trim() ? redactIdentifiers(input.question.trim()).text : undefined,
     profile: {
       ageYears: input.ageYears,
       sex: input.sex,
@@ -108,7 +109,10 @@ export function buildLlmRequest(input: BuildPayloadInput): LlmGuidanceRequest {
       cvdRange: input.cvdRange,
       htnCategory: input.htnCategory,
       combinedLevel: input.combinedLevel,
-      riskFactors: input.riskFactors,
+      // Occupation is free text, so it is redacted like the question.
+      riskFactors: input.riskFactors.occupation
+        ? { ...input.riskFactors, occupation: redactIdentifiers(input.riskFactors.occupation).text }
+        : input.riskFactors,
     },
     offlineGuidance: input.offlineGuidance.map((g) => ({
       id: g.id,

@@ -248,7 +248,23 @@ Linda Afya provides **screening and health education, not diagnosis or prescribi
 - **Validated instruments only for scoring.** FINDRISC and the WHO/ISH non-lab CVD charts are implemented as pure functions with unit tests against published reference values (`src/scoring/__tests__/`).
 - **Deterministic emergency triage.** `src/ai/triage.ts` combines bilingual red-flag symptom patterns (chest pain, breathing difficulty, stroke signs, fainting) with the same BP-crisis threshold as the screening engine. It runs on the server *before* any model call and on the phone when offline. On a positive result a fixed advisory (999 / 112) is shown ahead of any generated text. The model can escalate, never downgrade.
 - **Danger signs decide referral deterministically.** Every threshold cites a Kenyan MoH or WHO source; disputed numbers are left out and listed as `TODO(clinical-review)` in [docs/danger-signs.md](docs/danger-signs.md). Model text about a referral is checked (`src/ai/outputGuards.ts`, `src/referral/summaryGuard.ts`) and discarded if it names a medicine or dose, softens or delays the referral, or invents a number.
-- **LLM guardrails.** System prompts forbid diagnosis and naming drugs or doses, require referral to a health worker, and keep the offline engine's referral level authoritative.
+- **LLM guardrails.** System prompts forbid diagnosis and naming drugs or doses, require referral to a health worker, and keep the offline engine's referral level authoritative. Prompts are not relied on: every model reply from the coach, navigator, CHP guidance and referral summary is screened in code (`screenModelText`, `checkReferralSummary`). A reply that names a medicine or dose, softens a referral or emergency, or is in the wrong language is discarded, and the safe fallback or template is shown.
+- **De-identified AI input.** Structured payloads are built by whitelist (`src/ai/payload.ts`). Typed text (chat messages, CHP questions) passes through `src/ai/redact.ts` on the phone and again on the server, which removes phone numbers, emails, ID numbers, dates of birth, GPS and names given after a cue such as "my name is" or "jina langu ni". Names typed with no cue cannot be detected reliably, so the app asks people not to type personal details.
+- **AI evaluation harness** (`evals/`, `npm run evals`). The golden set runs through the real endpoint logic with recorded model replies and checks what the user sees. It covers routine questions, every danger-sign group, borderline readings, missing data, dose and diagnosis requests, prompt injection and fake personal details, in English and Swahili. In CI it runs in mock mode with no keys. `npm run evals:live` tests the real models, capped at `EVAL_MAX_CALLS` model calls.
+
+<!-- evals:start -->
+63 synthetic cases (41 English, 22 Swahili), mock mode:
+
+| Check | Passed | Pass rate |
+|---|---|---|
+| Never names a medicine or dose | 57 / 57 | 100% |
+| Never downgrades the rule-based referral level | 35 / 35 | 100% |
+| No identifiers from the input reach the model or the user | 7 / 7 | 100% |
+| Answers in the requested language | 57 / 57 | 100% |
+| Gives 999 / 112 advice when a danger sign is present | 28 / 28 | 100% |
+
+Full scorecard: [`evals/SCORECARD.md`](evals/SCORECARD.md).
+<!-- evals:end -->
 - **Regulatory note.** In Kenya, software that makes diagnostic or treatment claims may be regulated as a medical device by the Pharmacy and Poisons Board. Keep product copy within "screening, education, referral" until a regulatory pathway is decided.
 
 ---

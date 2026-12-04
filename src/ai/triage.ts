@@ -50,7 +50,8 @@ const DANGER_SIGN_PATTERNS: RegExp[] = [
   /(kichwa|kuona|vimba|tumbo).{0,60}(mjamzito|ujauzito|amejifungua|nimejifungua)/i,
   // Sudden vision loss.
   /sudden.{0,15}(loss of (vision|sight)|blind|can'?t see)|lost (my |his |her )?(sight|vision)/i,
-  /kupoteza uwezo wa kuona|sioni ghafla|haoni ghafla/i,
+  // "(ku|ni|ame|nime|a|ali)poteza uwezo wa kuona": any person or tense of "lose sight".
+  /(ku|ni|me|a|li|nime|ame|ali|nili)?poteza uwezo wa kuona|sioni ghafla|haoni ghafla/i,
 ]
 
 /** True if a message describes an adult danger sign (EN or SW). */

@@ -72,3 +72,23 @@ jobs:
         with:
           name: research-analysis
           path: research/analysis/_output/analysis.html
+
+  evals:
+    # AI evaluation harness in mock mode (recorded replies, no keys). The
+    # scorecard is written to the job summary and uploaded.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run evals
+      - run: cat evals/out/scorecard.md >> "$GITHUB_STEP_SUMMARY"
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ai-eval-scorecard
+          path: evals/out/
