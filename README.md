@@ -270,8 +270,9 @@ Designed for the **Kenya Data Protection Act 2019** and the **Digital Health Act
 - **Accessibility.** `src/design/__tests__/tokens.test.ts` checks every text/background colour pair against WCAG 2.1 AA in both themes and that `src/index.css` matches the tokens; `src/test/__tests__/a11y.site.test.tsx`, `a11y.app.test.tsx` and `a11y.chp.test.tsx` run axe-core on the public site, public app and CHP/supervisor screens in light and dark.
 - **Synthetic data** (`data/synthetic/`): `npm run synth` writes a seeded, fully fake population (wards, CHPs, members, repeat visits over 12–24 months, referrals, linkage, BP and glucose trajectories, danger-sign checks, drop-out), calibrated by sex and age band to Kenya STEPS 2015, with planted data problems for quality checks to catch. Every parameter and its source is in [`data/synthetic/PARAMETERS.md`](data/synthetic/PARAMETERS.md). No real person's data is used anywhere in the repo.
 - **Analytics pipeline** (`analytics/`, `npm run pipeline`): loads a Supabase-shaped export incrementally into month-partitioned Parquet and DuckDB, then runs SQL models to build the care cascade, follow-up and linkage, BP and diabetes control, and CHP workload marts. Every model has quality tests; bad rows are quarantined with a reason, and exports apply small-cell suppression. Indicator definitions are shared with the app through `src/indicators/definitions.json`, and a test checks that the SQL care cascade equals the app's. Data dictionary: [`docs/analytics/data-dictionary.md`](docs/analytics/data-dictionary.md). The `pipeline` CI job runs it on synthetic data and uploads the data-quality report.
+- **Research** (`research/`): an indicator framework, a validation analysis plan (no validation has been done yet), an impact evaluation design, and a reproducible Quarto notebook on the pipeline marts (`npm run research:render`), all on synthetic data.
 - **RLS tests** (`npm run test:rls`) apply all migrations to a real Postgres and check every access rule: CHP isolation, supervisor scope, role escalation, public-user isolation, and server-only tables.
-- **GitHub Actions** (`.github/workflows/ci.yml`) runs typecheck, lint, tests and build (including the service-worker check), plus the RLS suite and the analytics pipeline as separate jobs, on every push to `main` and on every pull request.
+- **GitHub Actions** (`.github/workflows/ci.yml`) runs typecheck, lint, tests and build (including the service-worker check), plus the RLS suite, the analytics pipeline and the research notebook render as separate jobs, on every push to `main` and on every pull request.
 
 ---
 
@@ -297,6 +298,7 @@ api/                 Vercel serverless functions (see API reference)
   _lib/              Shared request hardening (not deployed as routes)
 assets/brand/        Icon SVG sources (rendered by npm run icons)
 analytics/           Data pipeline: DuckDB + Parquet, SQL models, quality tests (npm run pipeline)
+research/            Indicator framework, validation plan, evaluation design, Quarto analysis
 data/synthetic/      Seeded synthetic population generator (npm run synth) + PARAMETERS.md
 public/              Static files copied as-is (icons, push-sw.js, _redirects)
 scripts/check-sw.mjs Post-build precache guard
