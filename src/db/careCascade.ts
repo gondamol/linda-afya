@@ -11,10 +11,12 @@
 
 import type { Assessment, DangerSignCheck } from './types'
 import { latestAssessment } from './longitudinal'
+import { BP_CONTROL } from '../indicators/definitions'
 
-/** WHO HEARTS / Simple.org BP-control threshold: controlled = BP < 140/90. */
-export const BP_CONTROL_SBP = 140
-export const BP_CONTROL_DBP = 90
+/** WHO HEARTS / Simple.org BP-control threshold: controlled = BP < 140/90.
+ *  Defined once in src/indicators/definitions.json (shared with analytics/). */
+export const BP_CONTROL_SBP = BP_CONTROL.sbpLt
+export const BP_CONTROL_DBP = BP_CONTROL.dbpLt
 
 /**
  * Whether a single visit's MEASURED blood pressure is controlled (< 140/90).
