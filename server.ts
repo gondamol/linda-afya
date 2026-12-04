@@ -2,6 +2,7 @@ import express from 'express'
 import path from 'path'
 import { createServer as createViteServer } from 'vite'
 import { GoogleGenAI } from '@google/genai'
+import { BRAND } from './src/brand'
 
 const app = express()
 const PORT = 3000
@@ -25,7 +26,7 @@ app.post('/api/gemini/doctor-navigator', async (req, res) => {
     const ai = getGenAI()
     
     // Clinical System Prompt based on WHO HEARTS, Kenya MOH NCD Guidelines, and ADA Standards
-    const systemInstruction = `You are the "PimaVital Coach", a health education assistant for preventing and managing NCDs (non-communicable diseases). You are not a doctor and you never diagnose, prescribe or change treatment.
+    const systemInstruction = `You are the "${BRAND.coachName.en}", a health education assistant for preventing and managing NCDs (non-communicable diseases). You are not a doctor and you never diagnose, prescribe or change treatment.
 You focus on type 2 diabetes, high blood pressure and cardiovascular disease, and on lifestyle change, for people in Kenya and Sub-Saharan Africa.
 
 Your Clinical Guidelines:
@@ -53,7 +54,7 @@ ${message || 'Please analyze my health profile and provide personalized doctor-l
       const risk = profile?.riskCategory || (lang === 'sw' ? 'Bado haijapimwa' : 'Not screened yet')
       
       const fallbackResponse = lang === 'sw' 
-        ? `### Uchambuzi wa Afya Yako (Kocha wa PimaVital)
+        ? `### Uchambuzi wa Afya Yako (${BRAND.coachName.sw})
 **Hali ya Sasa:** Shinikizo la damu: ${bp} | Kiwango cha Hatari: ${risk}
 
 1. **Ushauri wa Shinikizo la Damu & Kisukari:**
@@ -66,7 +67,7 @@ ${message || 'Please analyze my health profile and provide personalized doctor-l
 
 3. **Ufuatiliaji:**
    - Pima shinikizo la damu na sukari mara kwa mara na mhudumu wako wa afya (CHP) au zahanati ya karibu.`
-        : `### Your health summary (PimaVital Coach)
+        : `### Your health summary (${BRAND.coachName.en})
 **Current Snapshot:** Blood Pressure: ${bp} | Evaluated Risk: ${risk}
 
 1. **Personalized Cardiovascular & Glycemic Insights:**

@@ -15,6 +15,7 @@
 import { createClient } from '@supabase/supabase-js'
 import webpush from 'web-push'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { BRAND } from '../../src/brand'
 
 const BATCH = 500
 
@@ -62,7 +63,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .eq('user_id', row.user_id)
 
     const payload = JSON.stringify({
-      title: 'Afya Risk',
+      title: BRAND.name,
       body: 'Time for your health re-check. Open to screen again.',
       url: '/screen',
     })
