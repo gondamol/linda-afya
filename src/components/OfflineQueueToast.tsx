@@ -11,6 +11,7 @@ import {
   Clock,
 } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
+import { BRAND } from '../brand'
 
 const QUEUE_STORAGE_KEY = 'afya_expert_offline_queue'
 
@@ -158,11 +159,11 @@ export function OfflineQueueToast() {
                   {toastState === 'offline' ? (
                     lang === 'sw' ? (
                       <>
-                        Huna mtandao wa intaneti kwa sasa. Maswali yako kwa <strong>Kocha wa PimaVital</strong> na vipimo vimehifadhiwa salama kwenye simu na <strong>vitajibiwa kiotomatiki</strong> mara tu mtandao utakapopatikana.
+                        Huna mtandao wa intaneti kwa sasa. Maswali yako kwa <strong>{BRAND.coachName.sw}</strong> na vipimo vimehifadhiwa salama kwenye simu na <strong>vitajibiwa kiotomatiki</strong> mara tu mtandao utakapopatikana.
                       </>
                     ) : (
                       <>
-                        You are currently offline. Any clinical questions for <strong>the PimaVital Coach</strong> are safely queued on this device and will <strong>automatically sync</strong> as soon as your connection is restored.
+                        You are currently offline. Any clinical questions for <strong>the {BRAND.coachName.en}</strong> are safely queued on this device and will <strong>automatically sync</strong> as soon as your connection is restored.
                       </>
                     )
                   ) : (
@@ -172,7 +173,7 @@ export function OfflineQueueToast() {
                       </>
                     ) : (
                       <>
-                        Internet connection restored. Your queued questions and screenings are now synchronizing with the PimaVital Coach.
+                        Internet connection restored. Your queued questions and screenings are now synchronizing with the {BRAND.coachName.en}.
                       </>
                     )
                   )}

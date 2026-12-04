@@ -24,6 +24,7 @@ import { useI18n } from '../i18n/I18nContext'
 import { db } from '../db/db'
 import type { UserBiometricProfile, DoctorMessage } from '../types/navigator'
 import { emergencyAdvisory, navigatorTriage } from '../ai/triage'
+import { BRAND } from '../brand'
 
 const STORAGE_PROFILE_KEY = 'afya_member_bio_profile'
 
@@ -257,7 +258,7 @@ export function DoctorNavigator() {
   return (
     <AndroidShell
       activeTab="doctor"
-      title={lang === 'sw' ? 'Kocha wa PimaVital' : 'PimaVital Coach'}
+      title={lang === 'sw' ? BRAND.coachName.sw : BRAND.coachName.en}
       subtitle={lang === 'sw' ? 'Taarifa za afya, si utambuzi' : 'Health information, not a diagnosis'}
       onBack={() => navigate('/')}
     >
@@ -266,7 +267,7 @@ export function DoctorNavigator() {
         <div className="rounded-3xl bg-gradient-to-r from-teal-950 via-slate-900 to-emerald-950 p-5 text-white shadow-xl border border-teal-800/40 relative overflow-hidden">
           <div className="space-y-1 relative z-10">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-500/30 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-teal-300 uppercase">
-              <Sparkles className="h-3 w-3" /> PimaVital Coach
+              <Sparkles className="h-3 w-3" /> {BRAND.coachName.en}
             </div>
             <h1 className="text-xl font-black tracking-tight">
               {lang === 'sw' ? 'Kocha Wako wa Afya ya Moyo na Kisukari' : 'Your heart and diabetes health coach'}
@@ -714,7 +715,7 @@ export function DoctorNavigator() {
                       placeholder={
                         lang === 'sw'
                           ? 'Uliza daktari wako wa AI kuhusu vipimo, chakula, au dalili...'
-                          : 'Ask the PimaVital Coach about your blood pressure, meals, symptoms, or medications...'
+                          : `Ask the ${BRAND.coachName.en} about your blood pressure, meals, symptoms, or medications...`
                       }
                       className="flex-1 rounded-xl border border-gray-300 bg-gray-50/50 px-4 py-3 text-sm focus:border-brand focus:bg-white focus:outline-none"
                     />
@@ -729,7 +730,7 @@ export function DoctorNavigator() {
                   </div>
                   <div className="mt-2 flex items-center justify-between text-[11px] text-gray-500 px-1 gap-2 flex-wrap">
                     <span>
-                      The PimaVital Coach gives health information, not a diagnosis. Check any change to treatment with your health worker.
+                      The {BRAND.coachName.en} gives health information, not a diagnosis. Check any change to treatment with your health worker.
                     </span>
                     <div className="flex items-center gap-3 font-semibold">
                       <button
@@ -772,14 +773,14 @@ function welcomeMessage(p: UserBiometricProfile, lang: string, timestamp: string
   const sw = lang === 'sw'
   const content = sw
     ? [
-        'Habari. Mimi ni Kocha wa PimaVital. Ninatoa taarifa za afya, si utambuzi wa ugonjwa. Kwa uamuzi wowote wa matibabu, ongea na mhudumu wako wa afya.',
+        `Habari. Mimi ni ${BRAND.coachName.sw}. Ninatoa taarifa za afya, si utambuzi wa ugonjwa. Kwa uamuzi wowote wa matibabu, ongea na mhudumu wako wa afya.`,
         bp
           ? `Shinikizo la damu lako la mwisho lililorekodiwa ni ${bp}.`
           : 'Bado sina vipimo vyako. Fanya uchunguzi wa dakika 3 ili ushauri wangu ulingane nawe.',
         'Watu wengi hupunguza shinikizo la damu na sukari kwa kubadilisha chakula na kuongeza mazoezi. Niulize kuhusu chakula, dalili au mpango wa kila siku.',
       ]
     : [
-        'Hello. I am the PimaVital Coach. I give health information, not a diagnosis. For any decision about treatment, talk to your health worker.',
+        `Hello. I am the ${BRAND.coachName.en}. I give health information, not a diagnosis. For any decision about treatment, talk to your health worker.`,
         bp
           ? `Your last recorded blood pressure is ${bp}.`
           : 'I do not have your readings yet. Take the three-minute screen so my suggestions fit you.',

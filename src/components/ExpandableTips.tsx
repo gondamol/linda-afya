@@ -17,6 +17,7 @@ import {
   DAILY_HEALTH_BYTES,
   type HealthByte,
 } from '../data/dailyHealthBytes'
+import { BRAND } from '../brand'
 
 export interface ExpandableTipsProps {
   tips?: HealthByte[]
@@ -129,7 +130,7 @@ export function ExpandableTips({
 
   const handleCopyOrShare = async (tip: HealthByte, e: React.MouseEvent) => {
     e.stopPropagation()
-    const textToShare = `💡 ${lang === 'sw' ? 'Dondoo ya Afya ya PimaVital' : 'PimaVital Health Byte'}:
+    const textToShare = `💡 ${lang === 'sw' ? `Dondoo ya Afya ya ${BRAND.name}` : `${BRAND.name} Health Byte`}:
 ${lang === 'sw' ? tip.titleSw : tip.titleEn}
 "${lang === 'sw' ? tip.tipSw : tip.tipEn}"
 
@@ -461,14 +462,14 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                         </span>
                       </button>
 
-                      {/* Ask the PimaVital Coach */}
+                      {/* Ask the coach */}
                       <button
                         type="button"
                         onClick={(e) => handleAskDoctor(tip, e)}
                         className="px-2.5 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 font-bold text-[10.5px] sm:text-[11px] flex items-center gap-1 active:scale-95 transition"
                       >
                         <Bot className="h-3.5 w-3.5 text-teal-400" />
-                        <span>{lang === 'sw' ? 'Muulize Kocha wa PimaVital' : 'Ask the PimaVital Coach'}</span>
+                        <span>{lang === 'sw' ? `Muulize ${BRAND.coachName.sw}` : `Ask the ${BRAND.coachName.en}`}</span>
                       </button>
                     </div>
                   </div>

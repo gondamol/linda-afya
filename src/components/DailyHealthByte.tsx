@@ -21,6 +21,7 @@ import {
   getRandomHealthByte,
   type HealthByte,
 } from '../data/dailyHealthBytes'
+import { BRAND } from '../brand'
 
 interface DailyHealthByteProps {
   initialByte?: HealthByte
@@ -58,7 +59,7 @@ export function DailyHealthByte({ initialByte, className = '' }: DailyHealthByte
   }
 
   const handleCopyOrShare = async () => {
-    const textToShare = `💡 ${lang === 'sw' ? 'Baiti ya Afya ya PimaVital' : 'PimaVital Daily Health Byte'}:
+    const textToShare = `💡 ${lang === 'sw' ? `Baiti ya Afya ya ${BRAND.name}` : `${BRAND.name} Daily Health Byte`}:
 ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
 "${lang === 'sw' ? currentByte.tipSw : currentByte.tipEn}"
 
@@ -264,7 +265,7 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
           className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 font-bold text-[10.5px] sm:text-[11px] active:scale-95 transition"
         >
           <Bot className="h-3.5 w-3.5 text-teal-400" />
-          <span>{lang === 'sw' ? 'Muulize Kocha wa PimaVital' : 'Ask the PimaVital Coach'}</span>
+          <span>{lang === 'sw' ? `Muulize ${BRAND.coachName.sw}` : `Ask the ${BRAND.coachName.en}`}</span>
         </button>
       </div>
     </div>

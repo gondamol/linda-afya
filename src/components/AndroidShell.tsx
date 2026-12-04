@@ -16,6 +16,7 @@ import {
 } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext'
 import { useI18n } from '../i18n/I18nContext'
+import { BRAND } from '../brand'
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>
@@ -331,7 +332,7 @@ export function AndroidShell({
                   </div>
                   <div>
                     <h3 className="font-bold text-sm text-white">
-                      {lang === 'sw' ? 'Weka PimaVital Kwenye Simu' : 'Install PimaVital Android App'}
+                      {lang === 'sw' ? `Weka ${BRAND.name} Kwenye Simu` : `Install ${BRAND.name} Android App`}
                     </h3>
                     <p className="text-[11px] text-slate-400">
                       {lang === 'sw' ? 'Inafanya kazi bila bando (Offline)' : 'Runs 100% Offline with zero data'}
@@ -356,7 +357,7 @@ export function AndroidShell({
                     <ol className="list-decimal list-inside text-slate-300 space-y-1 mt-1">
                       <li>{lang === 'sw' ? 'Bofya vitone vitatu (⋮) juu kulia mwa Chrome' : 'Tap the 3 dots (⋮) top right in Chrome'}</li>
                       <li>{lang === 'sw' ? 'Chagua "Install App" au "Add to Home screen"' : 'Select "Install app" or "Add to Home screen"'}</li>
-                      <li>{lang === 'sw' ? 'Ikoni ya PimaVital itaonekana kwenye skrini ya simu yako' : 'PimaVital icon will appear on your phone home screen'}</li>
+                      <li>{lang === 'sw' ? `Ikoni ya ${BRAND.name} itaonekana kwenye skrini ya simu yako` : `${BRAND.name} icon will appear on your phone home screen`}</li>
                     </ol>
                   </div>
                 </div>
@@ -368,8 +369,8 @@ export function AndroidShell({
                     onClick={() => {
                       if (navigator.share) {
                         navigator.share({
-                          title: 'PimaVital Android App',
-                          text: 'PimaVital: Free Offline Cardiometabolic Screening & Health Coach in Kenya',
+                          title: `${BRAND.name} Android App`,
+                          text: `${BRAND.name}: Free Offline Cardiometabolic Screening & Health Coach in Kenya`,
                           url: window.location.origin,
                         }).catch(() => {})
                       } else {

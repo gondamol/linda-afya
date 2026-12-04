@@ -38,7 +38,7 @@ describe('DailyHealthByte Component', () => {
     expect(screen.getByText(/Daily Health Byte/i)).toBeInTheDocument()
     expect(screen.getByText(/Today's Action:/i)).toBeInTheDocument()
     expect(screen.getByText(/How it works in your body/i)).toBeInTheDocument()
-    expect(screen.getByText(/Ask the PimaVital Coach/i)).toBeInTheDocument()
+    expect(screen.getByText(/Ask the Linda Afya Coach/i)).toBeInTheDocument()
   })
 
   it('renders a specific provided health byte', () => {
@@ -102,7 +102,7 @@ describe('DailyHealthByte Component', () => {
     expect(currentHeading).toBeInTheDocument()
   })
 
-  it('navigates to the PimaVital Coach when clicking "Ask the PimaVital Coach"', async () => {
+  it('navigates to the Linda Afya Coach when clicking "Ask the Linda Afya Coach"', async () => {
     const user = userEvent.setup()
     const customByte = DAILY_HEALTH_BYTES[0]
     render(
@@ -113,7 +113,7 @@ describe('DailyHealthByte Component', () => {
       </MemoryRouter>
     )
 
-    const consultBtn = screen.getByRole('button', { name: /Ask the PimaVital Coach/i })
+    const consultBtn = screen.getByRole('button', { name: /Ask the Linda Afya Coach/i })
     await user.click(consultBtn)
 
     expect(mockNavigate).toHaveBeenCalledWith(
@@ -135,7 +135,7 @@ describe('DailyHealthByte Component', () => {
     expect(screen.getByText(/Baiti ya Afya ya Leo/i)).toBeInTheDocument()
     expect(screen.getByText(/Matembezi ya Dakika 10 Baada ya Mlo/i)).toBeInTheDocument()
     expect(screen.getByText(/Kitendo cha Leo:/i)).toBeInTheDocument()
-    expect(screen.getByText(/Muulize Kocha wa PimaVital/i)).toBeInTheDocument()
+    expect(screen.getByText(/Muulize Kocha wa Linda Afya/i)).toBeInTheDocument()
   })
 
   it('copies tip to clipboard or shares via navigator.share', async () => {
@@ -162,7 +162,7 @@ describe('DailyHealthByte Component', () => {
     await user.click(shareBtn)
 
     expect(writeTextMock).toHaveBeenCalledWith(
-      expect.stringContaining('PimaVital Daily Health Byte')
+      expect.stringContaining('Linda Afya Daily Health Byte')
     )
   })
 

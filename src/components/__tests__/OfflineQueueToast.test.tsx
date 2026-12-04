@@ -25,7 +25,7 @@ describe('OfflineQueueToast', () => {
     })
 
     expect(screen.getByText(/Offline Mode Active|Hali ya Nje ya Mtandao/i)).toBeInTheDocument()
-    expect(screen.getByText(/Kocha wa PimaVital|the PimaVital Coach/i)).toBeInTheDocument()
+    expect(screen.getByText(/Kocha wa Linda Afya|the Linda Afya Coach/i)).toBeInTheDocument()
   })
 
   it('shows queued questions count when items exist in localStorage', async () => {

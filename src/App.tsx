@@ -10,6 +10,7 @@ import { usePublicSession } from './auth/usePublicSession'
 import { listSelfScreens } from './db/selfScreen'
 import { SelfScreen } from './pages/SelfScreen'
 import { SelfResult } from './pages/SelfResult'
+import { BRAND } from './brand'
 
 // Route-level code splitting: only the home + self-screening path ships in the
 // entry chunk; everything else loads on demand. All chunks are still precached
@@ -54,7 +55,7 @@ function HomeGateway() {
       <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
         <div className="flex flex-col items-center gap-3">
           <div className="h-8 w-8 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin" />
-          <span className="text-xs text-slate-500">PimaVital...</span>
+          <span className="text-xs text-slate-500">{BRAND.name}...</span>
         </div>
       </div>
     )
@@ -82,7 +83,7 @@ export default function App() {
     <Suspense fallback={<RouteFallback />}>
       <OfflineQueueToast />
       <Routes>
-        {/* PimaVital Android Mobile Root */}
+        {/* Linda Afya Android Mobile Root */}
         <Route path="/" element={<HomeGateway />} />
         <Route path="/welcome" element={<Welcome />} />
         <Route path="/dashboard" element={<AndroidHome />} />
