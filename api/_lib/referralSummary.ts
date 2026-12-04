@@ -1,12 +1,20 @@
 // Core of POST /api/referral-summary, shared by the Vercel function and the
 // dev server. The model call is injected so the logic is testable with no key.
 //
+// Deployment: Vercel Hobby allows 12 functions, so this route has no function
+// of its own. vercel.json rewrites /api/referral-summary to
+// /api/guidance?task=referral-summary, and api/guidance.ts hands the request
+// to referralSummaryHandler() below.
+//
 // Input: a de-identified SummaryRequest (src/referral/note.ts). It is rebuilt
 // from a whitelist before use, so stray identifiers are dropped. Output: a
 // reworded summary paragraph, or an error the client treats as "keep the
 // template". The referral level is never taken from the model.
 
+import Anthropic from '@anthropic-ai/sdk'
+import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { checkReferralSummary, sanitizeSummaryRequest } from '../../src/referral/summaryGuard'
+import { clampObject } from './limits'
 import type { SummaryRequest } from '../../src/referral/note'
 
 export const REFERRAL_SUMMARY_SYSTEM = `You reword a short referral summary written by a rules engine for a
@@ -55,4 +63,35 @@ export async function runReferralSummary(raw: unknown, complete: CompleteFn | nu
   } catch {
     return { status: 502, body: { error: 'llm_error' } }
   }
+}
+
+const MODEL = process.env.LLM_MODEL || 'claude-opus-4-8'
+
+/** Anthropic-backed CompleteFn, or null with no key (no-key mode → 503). */
+export function anthropicComplete(apiKey: string | undefined): CompleteFn | null {
+  if (!apiKey) return null
+  const client = new Anthropic({ apiKey })
+  return async (system, user) => {
+    const message = await client.messages.create({
+      model: MODEL,
+      max_tokens: 400,
+      system,
+      messages: [{ role: 'user', content: user }],
+    })
+    if (message.stop_reason === 'refusal') return { text: '', refused: true }
+    const text = message.content
+      .filter((b): b is Anthropic.TextBlock => b.type === 'text')
+      .map((b) => b.text)
+      .join('\n')
+    return { text }
+  }
+}
+
+export async function referralSummaryHandler(req: VercelRequest, res: VercelResponse) {
+  if (req.method !== 'POST') {
+    res.status(405).json({ error: 'method_not_allowed' })
+    return
+  }
+  const out = await runReferralSummary(clampObject(req.body, 4000), anthropicComplete(process.env.ANTHROPIC_API_KEY))
+  res.status(out.status).json(out.body)
 }

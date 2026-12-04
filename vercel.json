@@ -4,6 +4,10 @@
   "framework": "vite",
   "rewrites": [
     {
+      "source": "/api/referral-summary",
+      "destination": "/api/guidance?task=referral-summary"
+    },
+    {
       "source": "/api/(.*)",
       "destination": "/api/$1"
     },

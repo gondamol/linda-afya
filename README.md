@@ -167,7 +167,7 @@ All routes are Vercel functions under `api/`. Shared helpers live in `api/_lib/`
 | Route | Auth | Notes |
 |---|---|---|
 | `POST /api/coach` | none | Public self-care coach (Claude). De-identified context only. Last 12 turns. |
-| `POST /api/referral-summary` | none | Optional rewording of a referral-note summary (Claude). De-identified codes and readings only; output is checked and the template is kept on any failure. 503 with no key. |
+| `POST /api/referral-summary` | none | Optional rewording of a referral-note summary (Claude). De-identified codes and readings only; output is checked and the template is kept on any failure. 503 with no key. Served by the `api/guidance` function via a `vercel.json` rewrite (Hobby plan: 12 functions max). |
 | `POST /api/guidance` | none | Enriches offline CHP guidance (Claude). Never contradicts the referral level. |
 | `POST /api/gemini/doctor-navigator` | none | Health navigator. **Deterministic triage runs first** and cannot be downgraded by the model. Inputs are bounded. |
 | `POST /api/gemini/meal-analysis` | none | Meal glycaemic/sodium analysis. Description capped at 500 chars. |

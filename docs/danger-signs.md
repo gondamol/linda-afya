@@ -16,7 +16,7 @@ one of three referral levels and a printable referral note.
 | `src/scoring/dangerSignSources.ts` | The guideline sources cited by each rule |
 | `src/db/dangerChecks.ts` | Offline storage, sync, referral outcomes |
 | `src/referral/note.ts` | The bilingual referral and handover note |
-| `src/referral/summaryGuard.ts`, `api/referral-summary.ts` | Optional, guarded LLM rewording of the summary |
+| `src/referral/summaryGuard.ts`, `api/_lib/referralSummary.ts` | Optional, guarded LLM rewording of the summary |
 | `src/pages/DangerCheck.tsx`, `src/pages/ReferralNoteView.tsx` | CHP screens (`/danger-check/:memberId`, `/referral/:checkId`) |
 | `src/pages/DangerSelfCheck.tsx` | Public self-check (`/screen/danger`), Swahili first |
 | `supabase/migrations/0013_danger_sign_checks.sql` | Cloud table and RLS |
@@ -155,8 +155,9 @@ Privacy is layered:
 
 ## Optional LLM rewording
 
-`POST /api/referral-summary` (Vercel function; the dev server mounts the same
-core) rewords the summary paragraph only. With no `ANTHROPIC_API_KEY` it
+`POST /api/referral-summary` rewords the summary paragraph only. On Vercel it
+is rewritten to `/api/guidance?task=referral-summary` (the Hobby plan allows 12
+functions per deployment); the dev server mounts the same core. With no `ANTHROPIC_API_KEY` it
 returns 503 and the template stays: no-key mode is the default.
 
 The server rebuilds the request from a whitelist (`sanitizeSummaryRequest`), so

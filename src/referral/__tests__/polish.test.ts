@@ -162,3 +162,34 @@ describe('polishSummary (client)', () => {
     await expect(polishSummary(printed, check, respond(200, {}))).rejects.toThrow(/before withIdentity/)
   })
 })
+
+describe('production routing', () => {
+  it('api/guidance hands ?task=referral-summary to the referral handler (503 with no key)', async () => {
+    const { default: guidance } = await import('../../../api/guidance')
+    const prev = process.env.ANTHROPIC_API_KEY
+    delete process.env.ANTHROPIC_API_KEY
+    const res = { statusCode: 0, body: undefined as unknown, status(c: number) { this.statusCode = c; return this }, json(b: unknown) { this.body = b; return this } }
+    await guidance({ method: 'POST', query: { task: 'referral-summary' }, body: req } as never, res as never)
+    expect(res.statusCode).toBe(503)
+    expect(res.body).toEqual({ error: 'llm_not_configured' })
+    if (prev !== undefined) process.env.ANTHROPIC_API_KEY = prev
+  })
+
+  it('vercel.json rewrites the public route before the generic /api rule', async () => {
+    const { readFileSync } = await import('node:fs')
+    const cfg = JSON.parse(readFileSync('vercel.json', 'utf8')) as { rewrites: { source: string; destination: string }[] }
+    expect(cfg.rewrites[0]).toEqual({ source: '/api/referral-summary', destination: '/api/guidance?task=referral-summary' })
+  })
+
+  it('stays within the Vercel Hobby limit of 12 functions', async () => {
+    const { readdirSync, statSync } = await import('node:fs')
+    const { join } = await import('node:path')
+    const walk = (dir: string): string[] =>
+      readdirSync(dir).flatMap((f) => {
+        const p = join(dir, f)
+        if (statSync(p).isDirectory()) return f.startsWith('_') ? [] : walk(p)
+        return /\.(ts|js)$/.test(f) && !f.startsWith('_') ? [p] : []
+      })
+    expect(walk('api').length).toBeLessThanOrEqual(12)
+  })
+})

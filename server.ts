@@ -3,8 +3,7 @@ import path from 'path'
 import { createServer as createViteServer } from 'vite'
 import { GoogleGenAI } from '@google/genai'
 import { BRAND } from './src/brand'
-import { runReferralSummary } from './api/_lib/referralSummary'
-import { anthropicComplete } from './api/referral-summary'
+import { anthropicComplete, runReferralSummary } from './api/_lib/referralSummary'
 import { clampObject } from './api/_lib/limits'
 
 const app = express()
@@ -381,7 +380,7 @@ app.post('/api/guidance', async (req, res) => {
   }
 })
 
-// Same logic and guards as the Vercel function (api/referral-summary.ts).
+// Same logic and guards as production (api/_lib/referralSummary.ts).
 app.post('/api/referral-summary', async (req, res) => {
   const out = await runReferralSummary(clampObject(req.body, 4000), anthropicComplete(process.env.ANTHROPIC_API_KEY))
   return res.status(out.status).json(out.body)
