@@ -7,6 +7,8 @@ node_modules/
 dist/
 dist-ssr/
 dist-server/
+dist-synth/
+data/synthetic/out/
 *.local
 build/
 coverage/
@@ -49,6 +51,7 @@ research/data/
 # Public project docs are whitelisted explicitly, one path at a time.
 !CHANGELOG.md
 !docs/**/*.md
+!data/synthetic/PARAMETERS.md
 research_*.txt
 *_notes.*
 *.docx
