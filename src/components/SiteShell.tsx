@@ -1,88 +1,134 @@
-import { Link, NavLink } from 'react-router-dom'
+import { useState } from 'react'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nContext'
+import type { StringKey } from '../i18n/strings'
 import { LangToggle } from './LangToggle'
 import { Logo } from './Logo'
+import { ThemeToggle } from './ThemeToggle'
 import { BRAND, DISCLAIMER, GITHUB_URL, MISSION } from '../site/content'
 
-/** Public marketing/science site chrome for Linda Afya. Sticky header nav (incl.
- *  a GitHub link), a wide content container, and a footer with the standing
- *  safe-claim disclaimer. */
+const NAV: { to: string; key: StringKey; end?: boolean }[] = [
+  { to: '/about', key: 'site_nav_home', end: true },
+  { to: '/approach', key: 'site_nav_approach' },
+  { to: '/science', key: 'site_nav_science' },
+  { to: '/team', key: 'site_nav_team' },
+  { to: '/insights', key: 'site_nav_insights' },
+  { to: '/docs', key: 'site_nav_docs' },
+]
+
+/** Public programme site chrome: a calm, light sticky top nav (collapses to
+ *  a menu on phones), language and theme toggles, and a footer with the
+ *  standing safe-claim disclaimer. Uses design tokens, so it works in dark
+ *  mode. */
 export function SiteShell({ children }: { children: React.ReactNode }) {
   const { t, lang } = useI18n()
+  const { pathname } = useLocation()
+  // The phone menu is open for one page only: navigating closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const open = openOn === pathname
 
   const navLink = ({ isActive }: { isActive: boolean }) =>
-    `min-h-tap rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors ${
-      isActive ? 'bg-white/15 text-white' : 'text-white/75 hover:text-white'
+    `inline-flex min-h-tap items-center rounded-full px-3 text-sm font-semibold transition-colors ${
+      isActive ? 'bg-primary-soft text-primary-ink' : 'text-muted hover:text-ink'
     }`
 
   return (
-    <div className="flex min-h-screen flex-col bg-gray-50">
-      <header className="sticky top-0 z-20 bg-gradient-to-r from-brand to-brand-dark text-white shadow-sm">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-          <Link to="/about" className="mr-auto flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-white">
+    <div className="flex min-h-screen flex-col bg-canvas text-ink">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2"
+      >
+        {t('site_skip')}
+      </a>
+      <header className="sticky top-0 z-20 border-b border-line bg-surface/90 backdrop-blur">
+        <div className="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2">
+          <Link to="/about" className="mr-auto flex min-h-tap items-center gap-2">
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white">
               <Logo className="h-6 w-6" />
             </span>
             <span className="text-lg font-extrabold tracking-tight">{BRAND.name}</span>
           </Link>
-          <nav className="flex flex-wrap items-center gap-1">
-            <NavLink to="/about" className={navLink} end>
-              {t('site_nav_home')}
-            </NavLink>
-            <NavLink to="/approach" className={navLink}>
-              {t('site_nav_approach')}
-            </NavLink>
-            <NavLink to="/science" className={navLink}>
-              {t('site_nav_science')}
-            </NavLink>
-            <NavLink to="/team" className={navLink}>
-              {t('site_nav_team')}
-            </NavLink>
-            <NavLink to="/insights" className={navLink}>
-              {t('site_nav_insights')}
-            </NavLink>
-            <NavLink to="/docs" className={navLink}>
-              {t('site_nav_docs')}
-            </NavLink>
-            <NavLink to="/" className={navLink} end>
-              {t('site_nav_open_app')}
-            </NavLink>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-tap rounded-lg px-3 py-1.5 text-sm font-semibold text-white/75 transition-colors hover:text-white"
-              aria-label={t('site_nav_github')}
-            >
-              GitHub ↗
-            </a>
-            <span className="ml-1">
-              <LangToggle />
-            </span>
+
+          <nav aria-label={t('site_nav_main')} className="hidden items-center gap-1 lg:flex">
+            {NAV.map((n) => (
+              <NavLink key={n.to} to={n.to} end={n.end} className={navLink}>
+                {t(n.key)}
+              </NavLink>
+            ))}
           </nav>
+
+          <div className="flex items-center gap-2">
+            <span className="hidden sm:block">
+              <LangToggle variant="plain" />
+            </span>
+            <ThemeToggle />
+            <Link
+              to="/"
+              className="hidden min-h-tap items-center rounded-full bg-primary px-4 text-sm font-bold text-white transition hover:bg-primary-hover sm:inline-flex"
+            >
+              {t('site_nav_open_app')}
+            </Link>
+            <button
+              type="button"
+              className="inline-flex min-h-tap min-w-tap items-center justify-center rounded-full border border-line lg:hidden"
+              aria-expanded={open}
+              aria-controls="site-menu"
+              onClick={() => setOpenOn(open ? null : pathname)}
+            >
+              <span className="sr-only">{t('site_nav_menu')}</span>
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                {open ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
+              </svg>
+            </button>
+          </div>
         </div>
+
+        {open ? (
+          <nav id="site-menu" aria-label={t('site_nav_menu')} className="border-t border-line bg-surface px-4 pb-4 pt-2 lg:hidden">
+            <ul className="grid gap-1">
+              {NAV.map((n) => (
+                <li key={n.to}>
+                  <NavLink to={n.to} end={n.end} className={({ isActive }) => `${navLink({ isActive })} w-full`}>
+                    {t(n.key)}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-3 flex flex-wrap items-center gap-3">
+              <LangToggle variant="plain" />
+              <Link to="/" className="inline-flex min-h-tap items-center rounded-full bg-primary px-4 text-sm font-bold text-white">
+                {t('site_nav_open_app')}
+              </Link>
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-tap items-center text-sm font-semibold text-primary-ink underline">
+                {t('site_nav_github')} ↗
+              </a>
+            </div>
+          </nav>
+        ) : null}
       </header>
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8">{children}</main>
+      <main id="main" className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:py-12">
+        {children}
+      </main>
 
-      <footer className="mt-8 border-t bg-white">
-        <div className="mx-auto max-w-5xl space-y-3 px-4 py-6 text-sm text-gray-600">
-          <p className="rounded-xl bg-amber-50 p-3 text-amber-900">⚠ {DISCLAIMER[lang]}</p>
+      <footer className="mt-12 border-t border-line bg-surface">
+        <div className="mx-auto max-w-5xl space-y-4 px-4 py-8 text-sm text-muted">
+          <p className="rounded-2xl bg-accent-soft p-4 text-warn-ink">
+            <span aria-hidden="true">⚠ </span>
+            {DISCLAIMER[lang]}
+          </p>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="flex items-center gap-2 font-bold text-brand">
-              <Logo className="h-6 w-6" />
+            <span className="flex items-center gap-2 font-bold text-ink">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-white">
+                <Logo className="h-5 w-5" />
+              </span>
               {BRAND.name}
             </span>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-brand underline"
-            >
+            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-tap items-center font-semibold text-primary-ink underline">
               {t('site_footer_opensource')} ↗
             </a>
           </div>
-          <p className="text-xs text-gray-500">{MISSION[lang]}</p>
+          <p className="text-xs">{MISSION[lang]}</p>
         </div>
       </footer>
     </div>

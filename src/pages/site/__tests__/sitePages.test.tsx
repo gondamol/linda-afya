@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { I18nProvider } from '../../../i18n/I18nContext'
+import { ThemeProvider } from '../../../theme/ThemeContext'
 import { Science } from '../Science'
 import { Approach } from '../Approach'
 import { Team } from '../Team'
@@ -13,11 +14,13 @@ function renderAt(path: string, element: React.ReactNode, pattern = path) {
   localStorage.setItem('linda-afya:lang', 'en')
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <I18nProvider>
+      <ThemeProvider>
+        <I18nProvider>
         <Routes>
           <Route path={pattern} element={element} />
         </Routes>
       </I18nProvider>
+        </ThemeProvider>
     </MemoryRouter>,
   )
 }

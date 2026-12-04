@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import { I18nProvider } from '../../../i18n/I18nContext'
+import { ThemeProvider } from '../../../theme/ThemeContext'
 import { Landing } from '../Landing'
 import { STATS } from '../../../site/content'
 
@@ -9,9 +10,11 @@ function renderLanding() {
   localStorage.setItem('linda-afya:lang', 'en')
   return render(
     <MemoryRouter>
-      <I18nProvider>
+      <ThemeProvider>
+        <I18nProvider>
         <Landing />
       </I18nProvider>
+        </ThemeProvider>
     </MemoryRouter>,
   )
 }

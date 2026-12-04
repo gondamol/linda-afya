@@ -21,6 +21,8 @@ export const STORAGE_KEYS = {
   bioProfile: 'linda-afya:bio-profile',
   /** Progress through the 30-day lifestyle plan. */
   planProgress: 'linda-afya:plan-progress',
+  /** Colour theme choice: 'light' | 'dark'. Absent = follow the phone. */
+  theme: 'linda-afya:theme',
 } as const
 
 /** FHIR identifier / code systems for exported resources. */
