@@ -147,7 +147,7 @@ export function AndroidHome() {
             <div className={`rounded-2xl sm:rounded-3xl bg-gradient-to-br ${latestBand.bg} p-4 sm:p-4.5 border ${latestBand.border} shadow-xl relative overflow-hidden flex flex-col justify-between`}>
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-black bg-surface/70 border border-line uppercase tracking-wider text-white">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-black bg-surface/70 border border-line uppercase tracking-wider text-ink">
                     <span>{latestBand.icon}</span>
                     <span>{lang === 'sw' ? latestBand.labelSw : latestBand.labelEn}</span>
                   </span>

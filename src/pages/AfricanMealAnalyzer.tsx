@@ -125,7 +125,7 @@ export function AfricanMealAnalyzer() {
                 type="button"
                 onClick={() => handleAnalyze()}
                 disabled={!mealText.trim() || isAnalyzing}
-                className="w-full flex items-center justify-center gap-2 rounded-xl bg-accent-hover py-3 text-sm font-bold text-white shadow-sm hover:bg-accent-hover disabled:opacity-40 transition"
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-accent py-3 text-sm font-bold text-accent-on shadow-sm hover:bg-accent-hover disabled:opacity-40 transition"
               >
                 {isAnalyzing ? (
                   <>
