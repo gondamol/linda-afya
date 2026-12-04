@@ -1,11 +1,10 @@
 import { useI18n } from '../i18n/I18nContext'
 import { useTheme } from '../theme/ThemeContext'
 
-/** Light/dark switch. Hidden on screens that are light-only for now. */
+/** Light/dark switch. */
 export function ThemeToggle({ className = '' }: { className?: string }) {
-  const { resolved, darkAvailable, toggle } = useTheme()
+  const { resolved, toggle } = useTheme()
   const { lang } = useI18n()
-  if (!darkAvailable) return null
   const dark = resolved === 'dark'
   const label =
     lang === 'sw'
