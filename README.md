@@ -261,9 +261,8 @@ Tracked honestly so reviewers and funders see the real state:
 4. **`/api/sms/inbound` is unauthenticated.** Add a shared-secret query parameter or source verification for Africa's Talking callbacks.
 5. **No Content-Security-Policy yet.** Add one once all third-party origins (Supabase project URL, push endpoints) are enumerated.
 6. **Observability.** No error tracking or uptime monitoring. Add Sentry (or similar) with PII scrubbing.
-7. **Brand/asset polish.** PWA icons are placeholders.
-8. **Wards are not synced.** Sync nulls `ward_id` because ward ids are generated per device, so per-ward cloud aggregates are empty until a canonical server-side ward list exists.
-9. **Clinical validation.** Screening performance (sensitivity, specificity, referral completion) has not yet been measured in a Kenyan field cohort.
+7. **Wards are not synced.** Sync nulls `ward_id` because ward ids are generated per device, so per-ward cloud aggregates are empty until a canonical server-side ward list exists.
+8. **Clinical validation.** Screening performance (sensitivity, specificity, referral completion) has not yet been measured in a Kenyan field cohort.
 
 ---
 
