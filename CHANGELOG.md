@@ -4,6 +4,16 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Research and evaluation
+
+- **`research/indicators.md`:** results chain, and 12 indicators with numerator, denominator, data source, frequency and disaggregation. Each is mapped to the mart that computes it. Coverage is flagged as needing a catchment population denominator.
+- **`research/validation_plan.md`:** a STARD-reported field study of FINDRISC, the WHO/ISH chart and BP triage against HbA1c, fasting glucose and clinic BP.
+  - Covers verification-bias correction, missing data, calibration, decision curves, equity and Buderer sample sizes.
+  - States plainly that **no validation has been done**.
+- **`research/evaluation_design.md`:** a stepped-wedge rollout across community health units, with linkage to care as the primary outcome and difference-in-differences on KHIS as the fallback. Covers threats to validity and the ERC, NACOSTI, county, ODPC and DPIA approval path.
+- **`research/analysis/analysis.qmd`:** a reproducible Quarto notebook with a fixed seed and lockfile. It produces the care-cascade figure, equity breakdowns, BP control at 3 and 6 months, power and sample-size tables, and an illustrative calibration plot. Every figure is labelled synthetic. CI renders it.
+- **Pipeline:** new marts `fct_bp_control_cohort` (control 3 and 6 months after starting BP medicine) and `fct_risk_profile` (risk at first screening by sex and age band). New shared indicators: coverage, yield, referral rate, and control at 3 and 6 months.
+
 ### Analytics pipeline
 
 - **`analytics/`** (`npm run pipeline`): extract from a Supabase-shaped NDJSON export or the synthetic generator through one interface. Loads are incremental on `updated_at` and idempotent, into Parquet partitioned by month, with DuckDB on top.

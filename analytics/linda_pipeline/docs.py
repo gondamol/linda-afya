@@ -38,7 +38,8 @@ def render_dictionary() -> str:
     )
     out.append(
         f"Duplicate visit: same person and readings within {d['duplicate_visit_minutes']} minutes. "
-        f"Lost to follow-up grace period: {d['lost_to_followup_grace_days']} days.\n"
+        f"Lost to follow-up grace period: {d['lost_to_followup_grace_days']} days. "
+        f"BP control at 3 and 6 months: visit closest to the horizon within ± {d['bp_control_window_months']} month (analysis choice).\n"
     )
     out.append("Quarantine reasons: " + ", ".join(f"`{r}`" for r in QUARANTINE_REASONS) + ".\n")
 

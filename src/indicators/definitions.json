@@ -8,16 +8,39 @@
     "source": "WHO HEARTS technical package: controlled = BP below 140/90"
   },
   "plausible": {
-    "sbp": [70, 260],
-    "dbp": [30, 150],
-    "glucose_mmol": [1.0, 50],
-    "waist_cm": [50, 200],
-    "bmi": [10, 70],
+    "sbp": [
+      70,
+      260
+    ],
+    "dbp": [
+      30,
+      150
+    ],
+    "glucose_mmol": [
+      1.0,
+      50
+    ],
+    "waist_cm": [
+      50,
+      200
+    ],
+    "bmi": [
+      10,
+      70
+    ],
     "source": "sbp, dbp, glucose: src/scoring/dangerSigns.ts PLAUSIBLE; waist and bmi: assumption (data-entry plausibility only)"
   },
   "duplicate_visit_minutes": 30,
   "lost_to_followup_grace_days": 90,
+  "bp_control_window_months": 1,
   "indicators": [
+    {
+      "id": "screening_coverage",
+      "name": "Screening coverage",
+      "numerator": "People screened (indicator: screened)",
+      "denominator": "Adults 18+ living in the community health unit catchment, from the household register or KHIS population estimates. Not held in the app, so not computed by the pipeline.",
+      "unit": "proportion"
+    },
     {
       "id": "screened",
       "name": "People screened",
@@ -33,11 +56,25 @@
       "unit": "people"
     },
     {
+      "id": "screening_yield",
+      "name": "Screening yield",
+      "numerator": "People at combined risk 'elevated' or 'high' at their first screening visit",
+      "denominator": "People screened (first visits)",
+      "unit": "proportion"
+    },
+    {
       "id": "referred",
       "name": "Referred",
       "numerator": "Screened people with any visit that made a referral, or a danger-sign check at REFER_24H or URGENT_REFERRAL",
       "denominator": "screened",
       "unit": "people"
+    },
+    {
+      "id": "referral_rate",
+      "name": "Referral rate",
+      "numerator": "Screened people ever referred (indicator: referred)",
+      "denominator": "screened",
+      "unit": "proportion"
     },
     {
       "id": "linked",
@@ -65,6 +102,20 @@
       "name": "BP control among people on BP medicine",
       "numerator": "People on BP medicine at their latest visit with measured BP below bp_control",
       "denominator": "People on BP medicine at their latest visit with BP measured",
+      "unit": "proportion"
+    },
+    {
+      "id": "bp_control_3m",
+      "name": "BP control 3 months after starting BP medicine",
+      "numerator": "People whose measured BP at the visit closest to 3 months after their first visit recorded on BP medicine (within ± bp_control_window_months) is below bp_control",
+      "denominator": "People first recorded on BP medicine whose 3-month window closed before the cut-off (people with no measured visit in the window count as not controlled, as in WHO HEARTS reporting; the measured-only rate is reported beside it)",
+      "unit": "proportion"
+    },
+    {
+      "id": "bp_control_6m",
+      "name": "BP control 6 months after starting BP medicine",
+      "numerator": "As bp_control_3m, at 6 months",
+      "denominator": "As bp_control_3m, with the 6-month window",
       "unit": "proportion"
     },
     {

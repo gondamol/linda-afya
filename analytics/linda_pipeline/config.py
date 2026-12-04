@@ -42,5 +42,6 @@ def template_vars(cutoff: str) -> dict[str, object]:
         "bmi_max": p["bmi"][1],
         "duplicate_minutes": d["duplicate_visit_minutes"],
         "ltfu_grace_days": d["lost_to_followup_grace_days"],
+        "bp_window_months": d["bp_control_window_months"],
         "mgdl_per_mmol": 18.0,
     }

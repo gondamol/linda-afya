@@ -15,6 +15,8 @@ select
     when v.age_at_assessment < 60 then '45-59'
     else '60+'
   end as age_band,
+  v.findrisc_score,
+  v.cvd_risk_colour,
   v.combined_risk_level,
   v.referral_made,
   v.sbp,

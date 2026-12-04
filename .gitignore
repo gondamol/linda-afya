@@ -10,6 +10,9 @@ dist-server/
 dist-synth/
 data/synthetic/out/
 analytics/warehouse/
+research/analysis/_output/
+research/analysis/.quarto/
+research/analysis/*_files/
 *.local
 build/
 coverage/
@@ -53,6 +56,7 @@ research/data/
 !CHANGELOG.md
 !docs/**/*.md
 !data/synthetic/PARAMETERS.md
+!research/*.md
 research_*.txt
 *_notes.*
 *.docx
