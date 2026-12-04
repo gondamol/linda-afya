@@ -39,6 +39,7 @@ const Saved = page(() => import('./pages/Saved'), 'Saved')
 const More = page(() => import('./pages/More'), 'More')
 const DangerCheck = page(() => import('./pages/DangerCheck'), 'DangerCheck')
 const ReferralNoteView = page(() => import('./pages/ReferralNoteView'), 'ReferralNoteView')
+const DangerSelfCheck = page(() => import('./pages/DangerSelfCheck'), 'DangerSelfCheck')
 const SupervisorDashboard = page(() => import('./pages/SupervisorDashboard'), 'SupervisorDashboard')
 // Public programme site (funders, partners, counties), ported from afya-risk.
 const Landing = page(() => import('./pages/site/Landing'), 'Landing')
@@ -101,6 +102,7 @@ export default function App() {
         <Route path="/screen/new" element={<SelfScreen />} />
         <Route path="/screen/result/:id" element={<SelfResult />} />
         <Route path="/screen/account" element={<SelfAccount />} />
+        <Route path="/screen/danger" element={<DangerSelfCheck />} />
       
         {/* AI Doctor Clinical Navigator */}
         <Route path="/doctor" element={<DoctorNavigator />} />
