@@ -121,7 +121,7 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
 
   return (
     <div
-      className={`rounded-2xl sm:rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900/95 to-slate-950 p-3.5 sm:p-4.5 border border-emerald-500/30 shadow-xl relative overflow-hidden transition-all duration-300 ${className}`}
+      className={`rounded-2xl sm:rounded-3xl bg-gradient-to-br from-surface via-surface to-canvas p-3.5 sm:p-4.5 border border-primary-ink/30 shadow-xl relative overflow-hidden transition-all duration-300 ${className}`}
       id="daily-health-byte-card"
     >
       {/* Background ambient accent glow */}
@@ -132,16 +132,16 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
       {/* Header bar */}
       <div className="flex items-center justify-between gap-2 relative z-10">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-          <div className="flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-lg sm:rounded-xl bg-gradient-to-br from-amber-400 to-emerald-500 text-slate-950 font-black shadow-xs shrink-0">
+          <div className="flex h-6 w-6 sm:h-7 sm:w-7 items-center justify-center rounded-lg sm:rounded-xl bg-gradient-to-br from-accent-soft to-primary-hover text-ink font-black shadow-xs shrink-0">
             <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10.5px] sm:text-[11px] font-extrabold uppercase tracking-wider text-emerald-400 truncate">
+              <span className="text-[10.5px] sm:text-[11px] font-extrabold uppercase tracking-wider text-primary-ink truncate">
                 {lang === 'sw' ? 'Baiti ya Afya ya Leo' : 'Daily Health Byte'}
               </span>
-              <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/20 px-1.5 py-0.2 text-[9px] font-bold text-emerald-300">
-                <Flame className="h-2.5 w-2.5 text-amber-400 fill-amber-400" />
+              <span className="inline-flex items-center gap-0.5 rounded-full bg-primary-soft px-1.5 py-0.2 text-[9px] font-bold text-primary-ink">
+                <Flame className="h-2.5 w-2.5 text-warn-ink fill-accent" />
                 <span>{DAILY_HEALTH_BYTES.length} {lang === 'sw' ? 'dondoo' : 'tips'}</span>
               </span>
             </div>
@@ -158,8 +158,8 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
             title={lang === 'sw' ? 'Soma kwa sauti' : 'Read aloud'}
             className={`p-1.5 rounded-lg sm:rounded-xl text-xs transition border active:scale-95 ${
               isSpeaking
-                ? 'bg-emerald-500 text-slate-950 border-emerald-400 animate-pulse font-bold'
-                : 'bg-slate-800/80 hover:bg-slate-700 text-slate-300 border-slate-700/60'
+                ? 'bg-primary text-white border-primary-ink animate-pulse font-bold'
+                : 'bg-raised hover:bg-line text-ink border-line'
             }`}
           >
             {isSpeaking ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
@@ -171,10 +171,10 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
             onClick={handleCopyOrShare}
             aria-label="Share or copy tip"
             title={lang === 'sw' ? 'Shiriki dondoo' : 'Share tip'}
-            className="p-1.5 rounded-lg sm:rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 text-xs transition active:scale-95"
+            className="p-1.5 rounded-lg sm:rounded-xl bg-raised hover:bg-line text-ink border border-line text-xs transition active:scale-95"
           >
             {copied ? (
-              <Check className="h-3.5 w-3.5 text-emerald-400" />
+              <Check className="h-3.5 w-3.5 text-primary-ink" />
             ) : (
               <Share2 className="h-3.5 w-3.5" />
             )}
@@ -186,7 +186,7 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
             onClick={handleNextTip}
             aria-label="Next health tip"
             title={lang === 'sw' ? 'Dondoo lingine' : 'Shuffle tip'}
-            className="p-1.5 rounded-lg sm:rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60 text-xs transition active:scale-95 hover:text-white"
+            className="p-1.5 rounded-lg sm:rounded-xl bg-raised hover:bg-line text-ink border border-line text-xs transition active:scale-95 hover:text-ink"
           >
             <Shuffle className="h-3.5 w-3.5" />
           </button>
@@ -202,32 +202,32 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
           <span>{lang === 'sw' ? currentByte.categoryLabelSw : currentByte.categoryLabelEn}</span>
         </span>
 
-        <span className="text-[10px] text-slate-400 flex items-center gap-1 font-medium">
-          <Award className="h-3 w-3 text-amber-400" />
+        <span className="text-[10px] text-muted flex items-center gap-1 font-medium">
+          <Award className="h-3 w-3 text-warn-ink" />
           <span>{lang === 'sw' ? currentByte.evidenceBadgeSw : currentByte.evidenceBadgeEn}</span>
         </span>
       </div>
 
       {/* Main High-Impact Tip Title & Text */}
       <div className="mt-2 space-y-1 relative z-10">
-        <h4 className="text-xs sm:text-sm font-black text-white tracking-tight flex items-center gap-1.5">
+        <h3 className="text-xs sm:text-sm font-black text-ink tracking-tight flex items-center gap-1.5">
           <span>{lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}</span>
-        </h4>
-        <p className="text-[11.5px] sm:text-xs text-slate-200 leading-relaxed font-medium">
+        </h3>
+        <p className="text-[11.5px] sm:text-xs text-ink leading-relaxed font-medium">
           {lang === 'sw' ? currentByte.tipSw : currentByte.tipEn}
         </p>
       </div>
 
       {/* Action Takeaway Highlight Box */}
-      <div className="mt-2.5 rounded-xl sm:rounded-2xl bg-emerald-950/40 border border-emerald-500/20 p-2 sm:p-2.5 flex items-start gap-2 relative z-10">
-        <div className="h-4.5 w-4.5 sm:h-5 sm:w-5 rounded-md sm:rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 mt-0.5">
+      <div className="mt-2.5 rounded-xl sm:rounded-2xl bg-primary-soft border border-primary-ink/30 p-2 sm:p-2.5 flex items-start gap-2 relative z-10">
+        <div className="h-4.5 w-4.5 sm:h-5 sm:w-5 rounded-md sm:rounded-lg bg-primary-soft text-primary-ink flex items-center justify-center shrink-0 mt-0.5">
           <Zap className="h-3 w-3" />
         </div>
         <div className="text-[10.5px] sm:text-[11px] leading-snug">
-          <span className="font-bold text-emerald-300">
+          <span className="font-bold text-primary-ink">
             {lang === 'sw' ? 'Kitendo cha Leo:' : "Today's Action:"}{' '}
           </span>
-          <span className="text-slate-300">
+          <span className="text-ink">
             {lang === 'sw' ? currentByte.actionItemSw : currentByte.actionItemEn}
           </span>
         </div>
@@ -238,7 +238,7 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
         <button
           type="button"
           onClick={() => setShowMechanism(!showMechanism)}
-          className="flex items-center justify-between w-full py-0.5 text-[10.5px] sm:text-[11px] font-bold text-slate-400 hover:text-slate-200 transition"
+          className="flex items-center justify-between w-full py-0.5 text-[10.5px] sm:text-[11px] font-bold text-muted hover:text-ink transition"
         >
           <span>
             {lang === 'sw' ? '🔬 Kwa nini inafanya kazi mwilini?' : '🔬 How it works in your body'}
@@ -247,24 +247,24 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
         </button>
 
         {showMechanism && (
-          <div className="mt-1 p-2 sm:p-2.5 rounded-xl bg-slate-950/70 border border-slate-800 text-[10.5px] sm:text-[11px] text-slate-300 leading-relaxed animate-in fade-in duration-200">
+          <div className="mt-1 p-2 sm:p-2.5 rounded-xl bg-canvas border border-line text-[10.5px] sm:text-[11px] text-ink leading-relaxed animate-in fade-in duration-200">
             {lang === 'sw' ? currentByte.mechanismSw : currentByte.mechanismEn}
           </div>
         )}
       </div>
 
       {/* Interactive Footer: Ask AI Doctor */}
-      <div className="mt-2.5 pt-2 border-t border-slate-800/80 flex items-center justify-between gap-2 relative z-10">
-        <span className="text-[9.5px] sm:text-[10px] text-slate-400">
+      <div className="mt-2.5 pt-2 border-t border-line flex items-center justify-between gap-2 relative z-10">
+        <span className="text-[9.5px] sm:text-[10px] text-muted">
           {lang === 'sw' ? 'Ungependa kujua zaidi?' : 'Want to dive deeper?'}
         </span>
 
         <button
           type="button"
           onClick={handleConsultDoctor}
-          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 font-bold text-[10.5px] sm:text-[11px] active:scale-95 transition"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-primary-soft hover:bg-primary-soft border border-primary-ink/30 text-primary-ink font-bold text-[10.5px] sm:text-[11px] active:scale-95 transition"
         >
-          <Bot className="h-3.5 w-3.5 text-teal-400" />
+          <Bot className="h-3.5 w-3.5 text-primary-ink" />
           <span>{lang === 'sw' ? `Muulize ${BRAND.coachName.sw}` : `Ask the ${BRAND.coachName.en}`}</span>
         </button>
       </div>

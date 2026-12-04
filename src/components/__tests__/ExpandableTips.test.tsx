@@ -101,7 +101,7 @@ describe('ExpandableTips Component', () => {
     )
 
     // Tap 'Blood Pressure' filter chip
-    const bpFilterBtn = screen.getByRole('button', { name: /Filter by Blood Pressure/i })
+    const bpFilterBtn = screen.getByRole('button', { name: /Blood Pressure/i, pressed: false })
     await user.click(bpFilterBtn)
 
     // Should show blood pressure tip
