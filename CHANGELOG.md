@@ -4,6 +4,18 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Danger signs and referral notes
+
+- **Adult danger-sign rules** (`src/scoring/dangerSigns.ts`): low and very high blood sugar (signs and optional finger-prick reading in mmol/L or mg/dL), diabetic foot, pregnancy and after-delivery warning signs and BP, heart/brain/eye signs and fits give *refer urgently*, *refer within 24 hours* or *follow up*. Every threshold cites a named Kenyan MoH or WHO guideline page; disputed numbers are left out and listed for clinical review in `docs/danger-signs.md`. Missing data never lowers the level.
+- **CHP danger-sign check** (`/danger-check/:memberId`) with a large urgent banner and tap-to-call 999 / 112, saved offline and synced (`danger_sign_checks` table with RLS, migration 0013).
+- **Referral and handover note** (`/referral/:checkId`): bilingual, printable, copyable, with a section for the receiving facility. Name and phone are added on the device only.
+- **Referral outcome** ("reached care" / "did not reach care") feeds the care cascade; the Dashboard lists pending danger-sign referrals first.
+- **Public self-check** at `/screen/danger`, Swahili by default, nothing saved or sent; linked from the home screen.
+- **Optional AI rewording** of the note summary (`POST /api/referral-summary`) on de-identified codes only, with deterministic checks that reject medicine names, doses, softened or delayed referrals, invented numbers and wrong-language text. No key: the template is used.
+- **Navigator triage** now escalates on danger signs described in chat (English and Swahili); the model can raise, never lower, the triage result.
+- **DHIS2** ward counts gain `danger_urgent`, `danger_24h` and `danger_reached_care`. **FHIR** export adds danger-check Observations and a referral ServiceRequest.
+- Fixed the leftover "PimaVital" wordmark in the app shell and welcome page.
+
 ### Rename to Linda Afya and merge of afya-risk
 
 - **Renamed PimaVital to Linda Afya** in every user-facing place: UI strings (sw/en), page title and meta tags, PWA manifest and shortcuts, coach name and system prompt, share text, push-notification title and recall SMS. All of these read from `src/brand.ts`.

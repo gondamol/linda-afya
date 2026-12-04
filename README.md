@@ -45,6 +45,11 @@ Linda Afya was previously called PimaVital; it also absorbs the older `afya-risk
 - Blood-pressure triage using ACC/AHA 2017 categories; hypertensive crisis (SBP > 180 or DBP > 120) forces same-day referral regardless of other scores.
 - Combined risk level, per-condition lenses, and a rules-based guidance engine (`src/ai/guidance.ts`) that works without any network.
 
+**Danger signs and referral (fully offline)**
+- Adult danger-sign check for low/high blood sugar, diabetic foot, pregnancy warning signs and heart/brain/eye signs, giving *refer urgently*, *refer within 24 hours* or *follow up* from deterministic, source-cited rules (`src/scoring/dangerSigns.ts`). See [docs/danger-signs.md](docs/danger-signs.md).
+- Printable bilingual referral and handover note, with referral-outcome tracking that feeds the care cascade, DHIS2 and FHIR.
+- Public self-check at `/screen/danger` (Swahili first; nothing saved or sent).
+
 **CHP field workflow**
 - Household/member registry, repeat assessments, longitudinal trajectories and remission tracking (`src/db/longitudinal.ts`).
 - Care cascade: screened → at risk → referred → linked to care → controlled (`src/db/careCascade.ts`).
@@ -162,6 +167,7 @@ All routes are Vercel functions under `api/`. Shared helpers live in `api/_lib/`
 | Route | Auth | Notes |
 |---|---|---|
 | `POST /api/coach` | none | Public self-care coach (Claude). De-identified context only. Last 12 turns. |
+| `POST /api/referral-summary` | none | Optional rewording of a referral-note summary (Claude). De-identified codes and readings only; output is checked and the template is kept on any failure. 503 with no key. |
 | `POST /api/guidance` | none | Enriches offline CHP guidance (Claude). Never contradicts the referral level. |
 | `POST /api/gemini/doctor-navigator` | none | Health navigator. **Deterministic triage runs first** and cannot be downgraded by the model. Inputs are bounded. |
 | `POST /api/gemini/meal-analysis` | none | Meal glycaemic/sodium analysis. Description capped at 500 chars. |
@@ -233,6 +239,7 @@ Linda Afya provides **screening and health education, not diagnosis or prescribi
 
 - **Validated instruments only for scoring.** FINDRISC and the WHO/ISH non-lab CVD charts are implemented as pure functions with unit tests against published reference values (`src/scoring/__tests__/`).
 - **Deterministic emergency triage.** `src/ai/triage.ts` combines bilingual red-flag symptom patterns (chest pain, breathing difficulty, stroke signs, fainting) with the same BP-crisis threshold as the screening engine. It runs on the server *before* any model call and on the phone when offline. On a positive result a fixed advisory (999 / 112) is shown ahead of any generated text. The model can escalate, never downgrade.
+- **Danger signs decide referral deterministically.** Every threshold cites a Kenyan MoH or WHO source; disputed numbers are left out and listed as `TODO(clinical-review)` in [docs/danger-signs.md](docs/danger-signs.md). Model text about a referral is checked (`src/ai/outputGuards.ts`, `src/referral/summaryGuard.ts`) and discarded if it names a medicine or dose, softens or delays the referral, or invents a number.
 - **LLM guardrails.** System prompts forbid diagnosis and naming drugs or doses, require referral to a health worker, and keep the offline engine's referral level authoritative.
 - **Regulatory note.** In Kenya, software that makes diagnostic or treatment claims may be regulated as a medical device by the Pharmacy and Poisons Board. Keep product copy within "screening, education, referral" until a regulatory pathway is decided.
 
@@ -251,7 +258,7 @@ Designed for the **Kenya Data Protection Act 2019** and the **Digital Health Act
 
 ## Testing & CI
 
-- **Vitest + Testing Library + fake-indexeddb.** 290+ tests cover scoring, triage, guidance, longitudinal logic, FHIR/DHIS2 mapping, SMS commands, export and auth helpers.
+- **Vitest + Testing Library + fake-indexeddb.** 540+ tests cover scoring, danger-sign rules, referral notes, triage, guidance, longitudinal logic, FHIR/DHIS2 mapping, SMS commands, export and auth helpers.
 - **RLS tests** (`npm run test:rls`) apply all migrations to a real Postgres and check every access rule: CHP isolation, supervisor scope, role escalation, public-user isolation, and server-only tables.
 - **GitHub Actions** (`.github/workflows/ci.yml`) runs typecheck, lint, tests and build (including the service-worker check), plus the RLS suite as a separate job, on every push to `main` and on every pull request.
 
