@@ -17,6 +17,7 @@ import {
 import { useAuth } from '../auth/AuthContext'
 import { useI18n } from '../i18n/I18nContext'
 import { BRAND } from '../brand'
+import { ThemeToggle } from './ThemeToggle'
 
 interface BeforeInstallPromptEvent extends Event {
   prompt: () => Promise<void>
@@ -104,12 +105,12 @@ export function AndroidShell({
     location.pathname.startsWith('/saved')
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-100 flex justify-center">
+    <div className="min-h-screen bg-surface text-ink flex justify-center">
       {/* Mobile container - optimized for Android phone viewports up to tablet */}
-      <div className="w-full max-w-md min-h-screen bg-slate-950 flex flex-col shadow-2xl relative border-x border-slate-800">
+      <div className="w-full max-w-md min-h-screen bg-canvas flex flex-col shadow-2xl relative border-x border-line">
         
         {/* Android Status & Top App Bar */}
-        <header className="sticky top-0 z-30 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 px-3.5 py-2.5">
+        <header className="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-line px-3.5 py-2.5">
           <div className="flex items-center justify-between gap-2">
             
             {/* Left: Back button or App Brand */}
@@ -118,7 +119,7 @@ export function AndroidShell({
                 <button
                   type="button"
                   onClick={onBack}
-                  className="h-9 w-9 rounded-full bg-slate-800 flex items-center justify-center text-slate-200 active:scale-90 hover:bg-slate-700 transition"
+                  className="min-h-tap min-w-tap rounded-full bg-raised flex items-center justify-center text-ink active:scale-90 hover:bg-line transition"
                   aria-label="Back"
                 >
                   <span className="text-lg font-bold">←</span>
@@ -129,15 +130,15 @@ export function AndroidShell({
                   onClick={() => navigate('/')}
                   className="flex items-center gap-2 text-left focus:outline-none group"
                 >
-                  <div className="h-8 w-8 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-emerald-900/40 group-active:scale-95 transition">
+                  <div className="h-8 w-8 rounded-xl bg-gradient-to-tr from-primary to-primary-hover flex items-center justify-center text-white shadow-md shadow-black/10 group-active:scale-95 transition">
                     <Heart className="h-4 w-4 fill-white" />
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-extrabold text-base tracking-tight text-white">
-                        {BRAND.name.split(' ')[0]} <span className="text-emerald-400">{BRAND.name.split(' ').slice(1).join(' ')}</span>
+                      <span className="font-extrabold text-base tracking-tight text-ink">
+                        {BRAND.name.split(' ')[0]} <span className="text-primary-ink">{BRAND.name.split(' ').slice(1).join(' ')}</span>
                       </span>
-                      <span className="inline-flex items-center rounded-md bg-emerald-950 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-400 border border-emerald-800/60">
+                      <span className="inline-flex items-center rounded-md bg-primary-soft px-1.5 py-0.5 text-[9px] font-semibold text-primary-ink border border-primary-ink/30">
                         Beta
                       </span>
                     </div>
@@ -147,8 +148,8 @@ export function AndroidShell({
               
               {title && (
                 <div className="min-w-0 flex-1 ml-1">
-                  <h1 className="text-sm font-bold text-slate-100 truncate">{title}</h1>
-                  {subtitle && <p className="text-[11px] text-slate-400 truncate">{subtitle}</p>}
+                  <h1 className="text-sm font-bold text-ink truncate">{title}</h1>
+                  {subtitle && <p className="text-[11px] text-muted truncate">{subtitle}</p>}
                 </div>
               )}
             </div>
@@ -159,19 +160,19 @@ export function AndroidShell({
               <div
                 className={`flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-medium border ${
                   isOnline
-                    ? 'bg-emerald-950/70 border-emerald-800/60 text-emerald-400'
-                    : 'bg-amber-950/70 border-amber-800/60 text-amber-300'
+                    ? 'bg-primary-soft border-primary-ink/30 text-primary-ink'
+                    : 'bg-accent-soft border-accent/50 text-warn-ink'
                 }`}
                 title={isOnline ? 'Online — Cloud Sync Active' : 'Offline Mode — Local Dexie Database Active'}
               >
                 {isOnline ? (
                   <>
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
                     <span className="hidden sm:inline">Online</span>
                   </>
                 ) : (
                   <>
-                    <WifiOff className="h-2.5 w-2.5 text-amber-400" />
+                    <WifiOff className="h-2.5 w-2.5 text-warn-ink" />
                     <span>Offline</span>
                   </>
                 )}
@@ -181,18 +182,22 @@ export function AndroidShell({
               <button
                 type="button"
                 onClick={handleInstallPWA}
-                className="h-8 px-2.5 rounded-lg bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 flex items-center gap-1 text-[11px] font-semibold active:scale-95 transition"
+                className="min-h-tap min-w-tap justify-center px-2.5 rounded-lg bg-primary-soft hover:bg-primary-soft text-primary-ink border border-primary-ink/30 flex items-center gap-1 text-[11px] font-semibold active:scale-95 transition"
                 title="Install or Share Android App"
+                aria-label={isInstalled ? 'Share' : 'Install'}
               >
                 <Download className="h-3 w-3" />
                 <span className="hidden xs:inline">{isInstalled ? 'Share' : 'Install'}</span>
               </button>
 
+              <ThemeToggle className="!rounded-lg" />
+
               {/* Language toggle */}
               <button
                 type="button"
                 onClick={() => setLang(lang === 'sw' ? 'en' : 'sw')}
-                className="h-8 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-bold active:scale-95 transition"
+                aria-label={lang === 'sw' ? 'SW: badilisha lugha kwenda Kiingereza' : 'EN: switch language to Swahili'}
+                className="min-h-tap min-w-tap px-2 rounded-lg bg-raised hover:bg-line text-ink border border-line text-[11px] font-bold active:scale-95 transition"
                 title="Badili Lugha / Switch Language"
               >
                 {lang === 'sw' ? 'SW' : 'EN'}
@@ -202,20 +207,20 @@ export function AndroidShell({
         </header>
 
         {/* Sub-Header Quick Modes Banner (Citizen vs CHP Field Worker) */}
-        <div className="bg-slate-900/60 border-b border-slate-800/80 px-3 py-1.5 flex items-center justify-between text-xs">
+        <div className="bg-surface/60 border-b border-line px-3 py-1.5 flex items-center justify-between text-xs">
           <div className="flex items-center gap-1.5">
-            <span className="text-slate-400 text-[11px]">
+            <span className="text-muted text-[11px]">
               {lang === 'sw' ? 'Hali ya Programu:' : 'App Mode:'}
             </span>
-            <span className="font-semibold text-emerald-300 flex items-center gap-1">
+            <span className="font-semibold text-primary-ink flex items-center gap-1">
               {isChpActive ? (
                 <>
-                  <Users className="h-3 w-3 text-sky-400" />
-                  <span className="text-sky-300">{lang === 'sw' ? 'Mhudumu wa Afya (CHP)' : 'CHP Health Worker'}</span>
+                  <Users className="h-3 w-3 text-secondary-ink" />
+                  <span className="text-secondary-ink">{lang === 'sw' ? 'Mhudumu wa Afya (CHP)' : 'CHP Health Worker'}</span>
                 </>
               ) : (
                 <>
-                  <User className="h-3 w-3 text-emerald-400" />
+                  <User className="h-3 w-3 text-primary-ink" />
                   <span>{lang === 'sw' ? 'Mwananchi (Self-Test)' : 'Citizen Self-Care'}</span>
                 </>
               )}
@@ -226,7 +231,7 @@ export function AndroidShell({
             {!isChpActive ? (
               <button
                 onClick={() => navigate(user ? '/app' : '/login')}
-                className="text-[11px] font-medium text-sky-400 hover:text-sky-300 flex items-center gap-0.5 active:scale-95 transition"
+                className="text-[11px] font-medium text-secondary-ink hover:text-secondary-ink flex items-center gap-0.5 active:scale-95 transition"
               >
                 <span>{lang === 'sw' ? 'Ingia kama CHP' : 'CHP Mode'}</span>
                 <ChevronRight className="h-3 w-3" />
@@ -234,7 +239,7 @@ export function AndroidShell({
             ) : (
               <button
                 onClick={() => navigate('/')}
-                className="text-[11px] font-medium text-emerald-400 hover:text-emerald-300 flex items-center gap-0.5 active:scale-95 transition"
+                className="text-[11px] font-medium text-primary-ink hover:text-primary-ink flex items-center gap-0.5 active:scale-95 transition"
               >
                 <span>{lang === 'sw' ? 'Pima Binafsi' : 'Self-Test Mode'}</span>
                 <ChevronRight className="h-3 w-3" />
@@ -250,7 +255,7 @@ export function AndroidShell({
 
         {/* Native Android Material 3 Bottom Navigation Bar (4 Tabs) */}
         {showBottomNav && (
-          <nav className="fixed bottom-0 left-0 right-0 z-40 bg-slate-900/95 backdrop-blur-lg border-t border-slate-800 py-1.5 px-3">
+          <nav className="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-lg border-t border-line py-1.5 px-3">
             <div className="max-w-md mx-auto grid grid-cols-4 items-center justify-items-center">
               
               {/* 1. Home */}
@@ -258,10 +263,10 @@ export function AndroidShell({
                 type="button"
                 onClick={() => navigate('/')}
                 className={`flex flex-col items-center justify-center w-full py-1 rounded-xl transition ${
-                  isHomeActive ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+                  isHomeActive ? 'text-primary-ink font-bold' : 'text-muted hover:text-ink'
                 }`}
               >
-                <div className={`px-4 py-0.5 rounded-full transition ${isHomeActive ? 'bg-emerald-950/80 border border-emerald-800/50' : ''}`}>
+                <div className={`px-4 py-0.5 rounded-full transition ${isHomeActive ? 'bg-primary-soft border border-primary-ink/30' : ''}`}>
                   <Home className="h-5 w-5" />
                 </div>
                 <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
@@ -274,10 +279,10 @@ export function AndroidShell({
                 type="button"
                 onClick={() => navigate('/screen/new')}
                 className={`flex flex-col items-center justify-center w-full py-1 rounded-xl transition ${
-                  isScreenActive ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+                  isScreenActive ? 'text-primary-ink font-bold' : 'text-muted hover:text-ink'
                 }`}
               >
-                <div className={`px-4 py-0.5 rounded-full transition ${isScreenActive ? 'bg-emerald-950/80 border border-emerald-800/50' : ''}`}>
+                <div className={`px-4 py-0.5 rounded-full transition ${isScreenActive ? 'bg-primary-soft border border-primary-ink/30' : ''}`}>
                   <Activity className="h-5 w-5" />
                 </div>
                 <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
@@ -290,10 +295,10 @@ export function AndroidShell({
                 type="button"
                 onClick={() => navigate('/doctor')}
                 className={`flex flex-col items-center justify-center w-full py-1 rounded-xl transition ${
-                  isDoctorActive ? 'text-teal-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+                  isDoctorActive ? 'text-primary-ink font-bold' : 'text-muted hover:text-ink'
                 }`}
               >
-                <div className={`px-4 py-0.5 rounded-full transition ${isDoctorActive ? 'bg-teal-950/80 border border-teal-800/50' : ''}`}>
+                <div className={`px-4 py-0.5 rounded-full transition ${isDoctorActive ? 'bg-primary-soft border border-primary-ink/30' : ''}`}>
                   <Bot className="h-5 w-5" />
                 </div>
                 <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
@@ -306,10 +311,10 @@ export function AndroidShell({
                 type="button"
                 onClick={() => navigate(user ? '/app' : '/screen/account')}
                 className={`flex flex-col items-center justify-center w-full py-1 rounded-xl transition ${
-                  isProfileActive ? 'text-emerald-400 font-bold' : 'text-slate-400 hover:text-slate-200'
+                  isProfileActive ? 'text-primary-ink font-bold' : 'text-muted hover:text-ink'
                 }`}
               >
-                <div className={`px-4 py-0.5 rounded-full transition ${isProfileActive ? 'bg-emerald-950/80 border border-emerald-800/50' : ''}`}>
+                <div className={`px-4 py-0.5 rounded-full transition ${isProfileActive ? 'bg-primary-soft border border-primary-ink/30' : ''}`}>
                   <User className="h-5 w-5" />
                 </div>
                 <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
@@ -324,37 +329,37 @@ export function AndroidShell({
         {/* Android Share & Offline Distribution Modal */}
         {showShareModal && (
           <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-4">
-            <div className="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-2xl text-slate-100 animate-in fade-in slide-in-from-bottom-6">
-              <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+            <div className="w-full max-w-sm bg-surface border border-line rounded-3xl p-5 shadow-2xl text-ink animate-in fade-in slide-in-from-bottom-6">
+              <div className="flex items-center justify-between pb-3 border-b border-line">
                 <div className="flex items-center gap-2">
-                  <div className="h-8 w-8 rounded-lg bg-emerald-600 flex items-center justify-center text-white">
+                  <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center text-white">
                     <Download className="h-4 w-4" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-sm text-white">
+                    <h3 className="font-bold text-sm text-ink">
                       {lang === 'sw' ? `Weka ${BRAND.name} Kwenye Simu` : `Install ${BRAND.name} Android App`}
                     </h3>
-                    <p className="text-[11px] text-slate-400">
+                    <p className="text-[11px] text-muted">
                       {lang === 'sw' ? 'Inafanya kazi bila bando (Offline)' : 'Runs 100% Offline with zero data'}
                     </p>
                   </div>
                 </div>
                 <button
                   onClick={() => setShowShareModal(false)}
-                  className="h-7 w-7 rounded-full bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white"
+                  className="h-7 w-7 rounded-full bg-raised flex items-center justify-center text-muted hover:text-ink"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="py-4 space-y-3.5 text-xs text-slate-300">
-                <div className="rounded-2xl bg-emerald-950/50 border border-emerald-800/40 p-3 flex items-start gap-2.5">
-                  <Sparkles className="h-4 w-4 text-emerald-400 shrink-0 mt-0.5" />
+              <div className="py-4 space-y-3.5 text-xs text-ink">
+                <div className="rounded-2xl bg-primary-soft border border-primary-ink/30 p-3 flex items-start gap-2.5">
+                  <Sparkles className="h-4 w-4 text-primary-ink shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-semibold text-emerald-300">
+                    <p className="font-semibold text-primary-ink">
                       {lang === 'sw' ? 'Hatua za Kuweka Simuni (Chrome/Android):' : 'How to Install on Android:'}
                     </p>
-                    <ol className="list-decimal list-inside text-slate-300 space-y-1 mt-1">
+                    <ol className="list-decimal list-inside text-ink space-y-1 mt-1">
                       <li>{lang === 'sw' ? 'Bofya vitone vitatu (⋮) juu kulia mwa Chrome' : 'Tap the 3 dots (⋮) top right in Chrome'}</li>
                       <li>{lang === 'sw' ? 'Chagua "Install App" au "Add to Home screen"' : 'Select "Install app" or "Add to Home screen"'}</li>
                       <li>{lang === 'sw' ? `Ikoni ya ${BRAND.name} itaonekana kwenye skrini ya simu yako` : `${BRAND.name} icon will appear on your phone home screen`}</li>
@@ -378,16 +383,16 @@ export function AndroidShell({
                         alert(lang === 'sw' ? 'Kiungo kimenakiliwa!' : 'Link copied to clipboard!')
                       }
                     }}
-                    className="flex-1 rounded-xl bg-slate-800 hover:bg-slate-700 py-2.5 px-3 flex items-center justify-center gap-1.5 font-semibold text-slate-200 border border-slate-700 active:scale-95 transition"
+                    className="flex-1 rounded-xl bg-raised hover:bg-line py-2.5 px-3 flex items-center justify-center gap-1.5 font-semibold text-ink border border-line active:scale-95 transition"
                   >
-                    <Share2 className="h-3.5 w-3.5 text-emerald-400" />
+                    <Share2 className="h-3.5 w-3.5 text-primary-ink" />
                     <span>{lang === 'sw' ? 'Shiriki Kiungo' : 'Share App Link'}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={() => setShowShareModal(false)}
-                    className="flex-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 px-3 flex items-center justify-center font-bold text-white shadow-md active:scale-95 transition"
+                    className="flex-1 rounded-xl bg-primary hover:bg-primary py-2.5 px-3 flex items-center justify-center font-bold text-white shadow-md active:scale-95 transition"
                   >
                     {lang === 'sw' ? 'Sawa, Nimeelewa' : 'Got it'}
                   </button>

@@ -51,7 +51,7 @@ export function SelfHome() {
       {latest && (due === 'overdue' || due === 'due_soon') ? (
         <div
           className={`mt-4 rounded-xl px-4 py-3 text-sm font-semibold ${
-            due === 'overdue' ? 'bg-risk-red text-white' : 'bg-risk-orange text-white'
+            due === 'overdue' ? 'bg-risk-urgent text-risk-on-urgent' : 'bg-risk-high text-risk-on-high'
           }`}
         >
           🔔{' '}

@@ -151,7 +151,7 @@ export function SelfScreen() {
         />
 
         {/* Wizard Step Content with Smooth Animation */}
-        <div className="bg-slate-900/40 rounded-3xl p-4 border border-slate-800/80 shadow-xl backdrop-blur-sm min-h-[420px] flex flex-col justify-between">
+        <div className="bg-surface/40 rounded-3xl p-4 border border-line shadow-xl backdrop-blur-sm min-h-[420px] flex flex-col justify-between">
           <AnimatePresence mode="wait">
             <motion.div
               key={step}

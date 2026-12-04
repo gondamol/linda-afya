@@ -65,7 +65,7 @@ export function DangerSignForm({
               <label
                 key={p}
                 className={`card flex min-h-tap cursor-pointer items-center gap-2 border-2 ${
-                  value.pregnancyStatus === p ? 'border-brand' : 'border-transparent'
+                  value.pregnancyStatus === p ? 'border-primary-ink' : 'border-transparent'
                 }`}
               >
                 <input
@@ -85,7 +85,7 @@ export function DangerSignForm({
         <h2 className="mb-2 font-bold">{du('signs', lang)}</h2>
         {groups.map((g) => (
           <fieldset key={g} className="mb-4">
-            <legend className="mb-1 text-sm font-semibold text-gray-600">{GROUP_LABELS[g][lang]}</legend>
+            <legend className="mb-1 text-sm font-semibold text-muted">{GROUP_LABELS[g][lang]}</legend>
             <div className="space-y-2">
               {DANGER_SIGNS[g].map((id) => {
                 // "convulsions" sits in the pregnancy group but applies to anyone.
@@ -94,7 +94,7 @@ export function DangerSignForm({
                   <label
                     key={id}
                     className={`card flex min-h-tap cursor-pointer items-center gap-3 border-2 ${
-                      checked ? 'border-risk-red bg-red-50' : 'border-transparent'
+                      checked ? 'border-risk-red bg-risk-urgent/10' : 'border-transparent'
                     }`}
                   >
                     <input
@@ -113,7 +113,7 @@ export function DangerSignForm({
         {!groups.includes('pregnancy') ? (
           <label
             className={`card flex min-h-tap cursor-pointer items-center gap-3 border-2 ${
-              value.signs.convulsions ? 'border-risk-red bg-red-50' : 'border-transparent'
+              value.signs.convulsions ? 'border-risk-red bg-risk-urgent/10' : 'border-transparent'
             }`}
           >
             <input

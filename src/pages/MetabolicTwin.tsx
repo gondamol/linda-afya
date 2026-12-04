@@ -84,15 +84,15 @@ export function MetabolicTwin() {
     >
       <div className="p-4 space-y-4">
         {/* Hero Section */}
-        <div className="rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-teal-950 p-5 text-white shadow-xl border border-indigo-800/40 relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-br from-secondary/10 via-surface to-primary-soft p-5 text-ink shadow-xl border border-secondary-ink/30 relative overflow-hidden">
           <div className="space-y-1 relative z-10">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-cyan-500/20 border border-cyan-500/30 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-cyan-300">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-secondary/10 border border-secondary-ink/30 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-secondary-ink">
               <Activity className="h-3 w-3" /> Digital Metabolic Twin Simulation
             </div>
             <h1 className="text-xl font-black tracking-tight">
               {lang === 'sw' ? 'Mwigizaji wa Trajectory ya Afya Yako' : 'Interactive Metabolic Twin Simulator'}
             </h1>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-ink leading-relaxed">
               {lang === 'sw'
                 ? 'Badilisha vipimo vyako vya shinikizo la damu, sukari, na mwendo ili uone jinsi mtindo wako wa maisha unavyobadilisha afya ya moyo wako kwa miaka 10 ijayo.'
                 : 'Adjust your current biomarkers to simulate how targeted dietary changes and physical activity alter your 10-year cardiometabolic trajectory.'}
@@ -103,11 +103,11 @@ export function MetabolicTwin() {
         {/* 2-Column Grid: Sliders on Left, Dynamic Charts on Right */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           {/* Controls / Sliders */}
-          <div className="space-y-5 lg:col-span-5 bg-white p-6 rounded-2xl border border-gray-200 shadow-sm">
+          <div className="space-y-5 lg:col-span-5 bg-surface p-6 rounded-2xl border border-line shadow-sm">
             <div className="flex items-center justify-between border-b pb-3">
-              <h3 className="font-bold text-gray-900 text-sm uppercase tracking-wider">
+              <h2 className="font-bold text-ink text-sm uppercase tracking-wider">
                 Simulate Your Biometrics
-              </h3>
+              </h2>
               <button
                 type="button"
                 onClick={() => {
@@ -118,7 +118,7 @@ export function MetabolicTwin() {
                   setActivityMins(45)
                   setDietScore(85)
                 }}
-                className="text-xs font-bold text-brand hover:underline"
+                className="text-xs font-bold text-primary-ink hover:underline"
               >
                 Set to Optimal
               </button>
@@ -127,21 +127,21 @@ export function MetabolicTwin() {
             {/* Systolic Blood Pressure */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs font-semibold">
-                <span className="text-gray-600">Systolic Blood Pressure:</span>
-                <span className={`font-bold ${systolic >= 140 ? 'text-red-600' : 'text-emerald-600'}`}>
+                <span className="text-muted">Systolic Blood Pressure:</span>
+                <span className={`font-bold ${systolic >= 140 ? 'text-risk-urgent-ink' : 'text-primary-ink'}`}>
                   {systolic} mmHg
                 </span>
               </div>
-              <input
+              <input aria-label="Systolic Blood Pressure"
                 type="range"
                 min="105"
                 max="190"
                 step="1"
                 value={systolic}
                 onChange={(e) => setSystolic(Number(e.target.value))}
-                className="w-full accent-brand h-2 bg-gray-200 rounded-lg cursor-pointer"
+                className="w-full accent-primary h-2 bg-raised rounded-lg cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-gray-400">
+              <div className="flex justify-between text-[10px] text-muted">
                 <span>110 (Ideal)</span>
                 <span>140 (Hypertension)</span>
                 <span>180+ (Urgent)</span>
@@ -151,21 +151,21 @@ export function MetabolicTwin() {
             {/* Fasting Blood Sugar */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs font-semibold">
-                <span className="text-gray-600">Fasting Blood Glucose:</span>
-                <span className={`font-bold ${glucose >= 7.0 ? 'text-red-600' : glucose >= 5.6 ? 'text-amber-600' : 'text-emerald-600'}`}>
+                <span className="text-muted">Fasting Blood Glucose:</span>
+                <span className={`font-bold ${glucose >= 7.0 ? 'text-risk-urgent-ink' : glucose >= 5.6 ? 'text-warn-ink' : 'text-primary-ink'}`}>
                   {glucose.toFixed(1)} mmol/L
                 </span>
               </div>
-              <input
+              <input aria-label="Fasting Blood Glucose"
                 type="range"
                 min="4.0"
                 max="14.0"
                 step="0.1"
                 value={glucose}
                 onChange={(e) => setGlucose(Number(e.target.value))}
-                className="w-full accent-cyan-600 h-2 bg-gray-200 rounded-lg cursor-pointer"
+                className="w-full accent-primary h-2 bg-raised rounded-lg cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-gray-400">
+              <div className="flex justify-between text-[10px] text-muted">
                 <span>4.5 (Normal)</span>
                 <span>6.1 (Prediabetes)</span>
                 <span>7.0+ (Diabetes)</span>
@@ -175,51 +175,51 @@ export function MetabolicTwin() {
             {/* Waist Circumference */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs font-semibold">
-                <span className="text-gray-600">Waist Circumference:</span>
-                <span className="font-bold text-gray-900">{waist} cm</span>
+                <span className="text-muted">Waist Circumference:</span>
+                <span className="font-bold text-ink">{waist} cm</span>
               </div>
-              <input
+              <input aria-label="Waist Circumference"
                 type="range"
                 min="65"
                 max="125"
                 step="1"
                 value={waist}
                 onChange={(e) => setWaist(Number(e.target.value))}
-                className="w-full accent-emerald-600 h-2 bg-gray-200 rounded-lg cursor-pointer"
+                className="w-full accent-primary h-2 bg-raised rounded-lg cursor-pointer"
               />
             </div>
 
             {/* Daily Physical Activity */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs font-semibold">
-                <span className="text-gray-600">Daily Brisk Walking / Exercise:</span>
-                <span className="font-bold text-emerald-700">{activityMins} mins/day</span>
+                <span className="text-muted">Daily Brisk Walking / Exercise:</span>
+                <span className="font-bold text-primary-ink">{activityMins} mins/day</span>
               </div>
-              <input
+              <input aria-label="Daily Brisk Walking / Exercise"
                 type="range"
                 min="0"
                 max="60"
                 step="5"
                 value={activityMins}
                 onChange={(e) => setActivityMins(Number(e.target.value))}
-                className="w-full accent-emerald-600 h-2 bg-gray-200 rounded-lg cursor-pointer"
+                className="w-full accent-primary h-2 bg-raised rounded-lg cursor-pointer"
               />
             </div>
 
             {/* Traditional Healthy Diet Adherence */}
             <div className="space-y-1.5">
               <div className="flex justify-between text-xs font-semibold">
-                <span className="text-gray-600">Whole-Food & Low-Sodium Index:</span>
-                <span className="font-bold text-brand">{dietScore}% healthy</span>
+                <span className="text-muted">Whole-Food & Low-Sodium Index:</span>
+                <span className="font-bold text-primary-ink">{dietScore}% healthy</span>
               </div>
-              <input
+              <input aria-label="Whole-Food & Low-Sodium Index"
                 type="range"
                 min="10"
                 max="100"
                 step="5"
                 value={dietScore}
                 onChange={(e) => setDietScore(Number(e.target.value))}
-                className="w-full accent-brand h-2 bg-gray-200 rounded-lg cursor-pointer"
+                className="w-full accent-primary h-2 bg-raised rounded-lg cursor-pointer"
               />
             </div>
           </div>
@@ -228,28 +228,28 @@ export function MetabolicTwin() {
           <div className="space-y-6 lg:col-span-7">
             {/* Top Score Comparison Cards */}
             <div className="grid grid-cols-2 gap-4">
-              <div className="rounded-2xl border border-red-200 bg-red-50/60 p-4">
-                <div className="text-xs font-bold text-red-900 uppercase">Status Quo (10-Yr Risk)</div>
-                <div className="mt-1 text-3xl font-black text-red-700">{futureUnchangedRisk}%</div>
-                <p className="text-[11px] text-red-800 mt-1">High probability of major stroke or cardiac event without intervention.</p>
+              <div className="rounded-2xl border border-risk-urgent/50 bg-risk-urgent/10 p-4">
+                <div className="text-xs font-bold text-risk-urgent-ink uppercase">Status Quo (10-Yr Risk)</div>
+                <div className="mt-1 text-3xl font-black text-risk-urgent-ink">{futureUnchangedRisk}%</div>
+                <p className="text-[11px] text-risk-urgent-ink mt-1">High probability of major stroke or cardiac event without intervention.</p>
               </div>
 
-              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
-                <div className="text-xs font-bold text-emerald-900 uppercase">Remission Path (10-Yr Risk)</div>
-                <div className="mt-1 text-3xl font-black text-emerald-700">{futureOptimizedRisk}%</div>
-                <p className="text-[11px] text-emerald-800 mt-1">
+              <div className="rounded-2xl border border-primary-ink/30 bg-primary-soft p-4">
+                <div className="text-xs font-bold text-primary-ink uppercase">Remission Path (10-Yr Risk)</div>
+                <div className="mt-1 text-3xl font-black text-primary-ink">{futureOptimizedRisk}%</div>
+                <p className="text-[11px] text-primary-ink mt-1">
                   <strong>-{absoluteRiskDrop}%</strong> absolute reduction in catastrophic cardiovascular events.
                 </p>
               </div>
             </div>
 
             {/* Recharts Trajectory Line Chart */}
-            <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm space-y-3">
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="font-extrabold text-sm text-gray-900">
+                <h3 className="font-extrabold text-sm text-ink">
                   10-Year Cardiovascular & Metabolic Trajectory
-                </h4>
-                <span className="text-[11px] text-gray-400">WHO/ISH Non-Lab Model</span>
+                </h3>
+                <span className="text-[11px] text-muted">WHO/ISH Non-Lab Model</span>
               </div>
 
               <div className="h-64 w-full pt-2">
@@ -286,16 +286,16 @@ export function MetabolicTwin() {
             </div>
 
             {/* Action Card */}
-            <div className="rounded-2xl bg-gradient-to-r from-teal-900 to-brand p-5 text-white flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
+            <div className="rounded-2xl bg-gradient-to-r from-primary-soft to-surface border border-primary-ink/30 p-5 text-ink flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
               <div className="space-y-1 text-center sm:text-left">
-                <h4 className="font-extrabold text-base">Ready to lock in this remission trajectory?</h4>
-                <p className="text-xs text-emerald-100">
+                <h3 className="font-extrabold text-base">Ready to lock in this remission trajectory?</h3>
+                <p className="text-xs text-primary-ink">
                   Get your day-by-day 30-day roadmap tailored to these exact numbers.
                 </p>
               </div>
               <Link
                 to="/plan"
-                className="whitespace-nowrap rounded-xl bg-accent px-5 py-3 text-xs font-extrabold text-white shadow hover:bg-accent-dark transition"
+                className="whitespace-nowrap rounded-xl bg-accent px-5 py-3 text-xs font-extrabold text-accent-on shadow hover:bg-accent-hover transition"
               >
                 Start 30-Day Plan →
               </Link>

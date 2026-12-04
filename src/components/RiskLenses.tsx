@@ -24,11 +24,11 @@ const BAND_LABEL: Record<RiskBand, StringKey> = {
 }
 // Shared 5-band colour scale: green → yellow → orange → red → deep-red.
 const BAND_PILL: Record<RiskBand, string> = {
-  low: 'bg-risk-green text-white',
-  borderline: 'bg-risk-yellow text-gray-900',
-  raised: 'bg-risk-orange text-white',
-  high: 'bg-risk-red text-white',
-  very_high: 'bg-risk-deepred text-white',
+  low: 'bg-risk-low text-risk-on-low',
+  borderline: 'bg-risk-moderate text-risk-on-moderate',
+  raised: 'bg-risk-high text-risk-on-high',
+  high: 'bg-risk-urgent text-risk-on-urgent',
+  very_high: 'bg-risk-urgent text-risk-on-urgent',
 }
 const BAND_BAR: Record<RiskBand, string> = {
   low: 'bg-risk-green',
@@ -72,7 +72,7 @@ export function RiskLenses({
   return (
     <section className="mt-5">
       <h3 className="font-bold">🎯 {t('risk_lenses_title')}</h3>
-      <p className="mb-3 text-sm text-gray-500">{t('risk_lenses_subtitle')}</p>
+      <p className="mb-3 text-sm text-muted">{t('risk_lenses_subtitle')}</p>
       <ul className="space-y-3">
         {risks.map(({ condition, band }) => {
           const mode = actionMode(band)
@@ -93,20 +93,20 @@ export function RiskLenses({
                   <span
                     key={b}
                     className={`h-1.5 flex-1 rounded-full ${
-                      BAND_FILL[b] <= BAND_FILL[band] ? BAND_BAR[band] : 'bg-gray-200'
+                      BAND_FILL[b] <= BAND_FILL[band] ? BAND_BAR[band] : 'bg-raised'
                     }`}
                   />
                 ))}
               </div>
 
-              <p className="mt-2 text-sm text-gray-700">{t(explainKey)}</p>
+              <p className="mt-2 text-sm text-ink">{t(explainKey)}</p>
               <div className="mt-2 flex items-start gap-2">
                 <span
                   className={`mt-0.5 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${BAND_PILL[band]}`}
                 >
                   {t(MODE_LABEL[mode])}
                 </span>
-                <p className="flex-1 text-sm font-medium text-gray-800">{t(doKey)}</p>
+                <p className="flex-1 text-sm font-medium text-ink">{t(doKey)}</p>
               </div>
             </li>
           )

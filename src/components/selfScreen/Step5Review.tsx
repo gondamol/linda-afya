@@ -48,10 +48,10 @@ export function Step5Review({
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-lg font-black text-white">
+        <h2 className="text-lg font-black text-ink">
           {lang === 'sw' ? 'Kagua Taarifa Zako' : 'Review Your Health Inputs'}
         </h2>
-        <p className="text-xs text-slate-400 mt-0.5">
+        <p className="text-xs text-muted mt-0.5">
           {lang === 'sw'
             ? 'Hakikisha vipimo vyote ni sahihi kabla ya kuhesabu hatari ya FINDRISC na WHO CVD.'
             : 'Verify all measurements before generating your clinical risk assessment.'}
@@ -62,22 +62,22 @@ export function Step5Review({
       <div className="space-y-2.5">
         
         {/* Card 1: Demographics & BMI */}
-        <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+        <div className="p-3.5 rounded-2xl bg-surface/90 border border-line flex items-center justify-between">
           <div className="space-y-0.5">
-            <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <div className="text-[11px] font-bold text-muted uppercase tracking-wider">
               {lang === 'sw' ? 'Msingi & BMI' : 'Demographics & BMI'}
             </div>
-            <div className="text-sm font-bold text-white">
+            <div className="text-sm font-bold text-ink">
               {sex === 'male' ? (lang === 'sw' ? 'Mwanaume' : 'Male') : (lang === 'sw' ? 'Mwanamke' : 'Female')} • DOB: {dob}
             </div>
-            <div className="text-xs text-emerald-400 font-medium">
+            <div className="text-xs text-primary-ink font-medium">
               {weight} kg • {height} cm • BMI: <span className="font-bold">{Number.isFinite(bmi) ? bmi.toFixed(1) : '—'}</span>
             </div>
           </div>
           <button
             type="button"
             onClick={() => onJumpToStep(1)}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1 active:scale-95 transition"
+            className="p-2 rounded-xl bg-raised hover:bg-line text-ink text-xs font-semibold flex items-center gap-1 active:scale-95 transition"
             title="Edit Demographics"
           >
             <Edit3 className="h-3.5 w-3.5" />
@@ -86,26 +86,26 @@ export function Step5Review({
         </div>
 
         {/* Card 2: Waist & Smoking */}
-        <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+        <div className="p-3.5 rounded-2xl bg-surface/90 border border-line flex items-center justify-between">
           <div className="space-y-0.5">
-            <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <div className="text-[11px] font-bold text-muted uppercase tracking-wider">
               {lang === 'sw' ? 'Kiuno & Sigara' : 'Waist & Smoking'}
             </div>
-            <div className="text-sm font-bold text-white">
+            <div className="text-sm font-bold text-ink">
               {lang === 'sw' ? 'Kiuno:' : 'Waist:'} {waist ? `${waist} cm` : (lang === 'sw' ? 'Hakijawekwa' : 'Not recorded')}
             </div>
-            <div className="text-xs text-slate-300">
+            <div className="text-xs text-ink">
               {smoker ? (
-                <span className="text-rose-400 font-bold">🚬 {lang === 'sw' ? 'Mvutaji Sigara' : 'Current Smoker'}</span>
+                <span className="text-risk-urgent-ink font-bold">🚬 {lang === 'sw' ? 'Mvutaji Sigara' : 'Current Smoker'}</span>
               ) : (
-                <span className="text-emerald-400 font-bold">🌿 {lang === 'sw' ? 'Havuti Sigara' : 'Non-Smoker'}</span>
+                <span className="text-primary-ink font-bold">🌿 {lang === 'sw' ? 'Havuti Sigara' : 'Non-Smoker'}</span>
               )}
             </div>
           </div>
           <button
             type="button"
             onClick={() => onJumpToStep(2)}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1 active:scale-95 transition"
+            className="p-2 rounded-xl bg-raised hover:bg-line text-ink text-xs font-semibold flex items-center gap-1 active:scale-95 transition"
             title="Edit Waist & Smoking"
           >
             <Edit3 className="h-3.5 w-3.5" />
@@ -114,25 +114,25 @@ export function Step5Review({
         </div>
 
         {/* Card 3: Medical History */}
-        <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+        <div className="p-3.5 rounded-2xl bg-surface/90 border border-line flex items-center justify-between">
           <div className="space-y-0.5">
-            <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <div className="text-[11px] font-bold text-muted uppercase tracking-wider">
               {lang === 'sw' ? 'Kisukari & Dawa' : 'Diabetes & Prescriptions'}
             </div>
-            <div className="text-sm font-bold text-white">
+            <div className="text-sm font-bold text-ink">
               {hasDiabetes ? (
-                <span className="text-amber-300">
+                <span className="text-warn-ink">
                   {lang === 'sw' ? 'Historia ya Kisukari: Ndiyo' : 'Diabetes History: Yes'}
                   {onDiabetesMeds ? (lang === 'sw' ? ' (Anatumia dawa)' : ' (On meds)') : ''}
                   {historyHighGlucose ? (lang === 'sw' ? ' • Sukari ya juu hapo awali' : ' • Elevated glucose history') : ''}
                 </span>
               ) : (
-                <span className="text-emerald-300">{lang === 'sw' ? 'Kisukari: Hakuna' : 'Diabetes: None'}</span>
+                <span className="text-primary-ink">{lang === 'sw' ? 'Kisukari: Hakuna' : 'Diabetes: None'}</span>
               )}
             </div>
-            <div className="text-xs text-slate-300">
+            <div className="text-xs text-ink">
               {onBpMeds ? (
-                <span className="text-teal-300">💊 {lang === 'sw' ? 'Dawa za BP: Ndiyo' : 'BP Meds: Yes'}</span>
+                <span className="text-primary-ink">💊 {lang === 'sw' ? 'Dawa za BP: Ndiyo' : 'BP Meds: Yes'}</span>
               ) : (
                 <span>{lang === 'sw' ? 'Dawa za BP: Hapana' : 'BP Meds: No'}</span>
               )}
@@ -141,7 +141,7 @@ export function Step5Review({
           <button
             type="button"
             onClick={() => onJumpToStep(3)}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1 active:scale-95 transition"
+            className="p-2 rounded-xl bg-raised hover:bg-line text-ink text-xs font-semibold flex items-center gap-1 active:scale-95 transition"
             title="Edit Medical History"
           >
             <Edit3 className="h-3.5 w-3.5" />
@@ -150,23 +150,23 @@ export function Step5Review({
         </div>
 
         {/* Card 4: Blood Pressure */}
-        <div className="p-3.5 rounded-2xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
+        <div className="p-3.5 rounded-2xl bg-surface/90 border border-line flex items-center justify-between">
           <div className="space-y-0.5">
-            <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider">
+            <div className="text-[11px] font-bold text-muted uppercase tracking-wider">
               {lang === 'sw' ? 'Kipimo cha BP' : 'Blood Pressure'}
             </div>
-            <div className="text-sm font-bold text-white">
+            <div className="text-sm font-bold text-ink">
               {knowsBp && sbp && dbp ? (
-                <span className="text-emerald-400 font-extrabold">{sbp} / {dbp} mmHg</span>
+                <span className="text-primary-ink font-extrabold">{sbp} / {dbp} mmHg</span>
               ) : (
-                <span className="text-slate-400 font-medium">{lang === 'sw' ? 'Kipimo hakijawekwa (WHO Model)' : 'Non-lab surrogate (WHO)'}</span>
+                <span className="text-muted font-medium">{lang === 'sw' ? 'Kipimo hakijawekwa (WHO Model)' : 'Non-lab surrogate (WHO)'}</span>
               )}
             </div>
           </div>
           <button
             type="button"
             onClick={() => onJumpToStep(4)}
-            className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold flex items-center gap-1 active:scale-95 transition"
+            className="p-2 rounded-xl bg-raised hover:bg-line text-ink text-xs font-semibold flex items-center gap-1 active:scale-95 transition"
             title="Edit Blood Pressure"
           >
             <Edit3 className="h-3.5 w-3.5" />
@@ -177,8 +177,8 @@ export function Step5Review({
       </div>
 
       {/* Security & Offline note */}
-      <div className="p-3 rounded-xl bg-emerald-950/40 border border-emerald-800/40 text-[11px] text-emerald-300 flex items-center gap-2">
-        <Sparkles className="h-4 w-4 shrink-0 text-emerald-400" />
+      <div className="p-3 rounded-xl bg-primary-soft border border-primary-ink/30 text-[11px] text-primary-ink flex items-center gap-2">
+        <Sparkles className="h-4 w-4 shrink-0 text-primary-ink" />
         <span>
           {lang === 'sw'
             ? 'Uchambuzi hufanyika papo hapo kwenye simu yako bila kutuma data za siri mtandaoni.'
@@ -192,7 +192,7 @@ export function Step5Review({
           type="button"
           onClick={onBack}
           disabled={busy}
-          className="min-h-[52px] px-4 rounded-2xl bg-slate-900 hover:bg-slate-800 text-slate-300 font-bold text-sm border border-slate-700 flex items-center justify-center gap-1.5 active:scale-95 transition flex-1 disabled:opacity-50"
+          className="min-h-[52px] px-4 rounded-2xl bg-surface hover:bg-raised text-ink font-bold text-sm border border-line flex items-center justify-center gap-1.5 active:scale-95 transition flex-1 disabled:opacity-50"
         >
           <ArrowLeft className="h-4 w-4" />
           <span>{lang === 'sw' ? 'Rudi' : 'Back'}</span>
@@ -202,11 +202,11 @@ export function Step5Review({
           type="button"
           disabled={busy}
           onClick={onSubmit}
-          className="min-h-[52px] px-5 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black text-sm flex items-center justify-center gap-2 shadow-xl shadow-emerald-950/80 active:scale-[0.98] transition flex-[2] disabled:opacity-50"
+          className="min-h-[52px] px-5 rounded-2xl bg-gradient-to-r from-primary via-primary to-primary-hover hover:from-primary hover:to-primary-hover text-white font-black text-sm flex items-center justify-center gap-2 shadow-xl shadow-black/10 active:scale-[0.98] transition flex-[2] disabled:opacity-50"
         >
           {busy ? (
             <>
-              <div className="h-4 w-4 rounded-full border-2 border-slate-950 border-t-transparent animate-spin" />
+              <div className="h-4 w-4 rounded-full border-2 border-line border-t-transparent animate-spin" />
               <span>{lang === 'sw' ? 'Inakokotoa...' : 'Calculating Risk...'}</span>
             </>
           ) : (

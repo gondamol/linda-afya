@@ -98,7 +98,7 @@ describe('DailyHealthByte Component', () => {
     await user.click(shuffleBtn)
 
     // The tip heading should be present
-    const currentHeading = screen.getByRole('heading', { level: 4 })
+    const currentHeading = screen.getByRole('heading', { level: 3 })
     expect(currentHeading).toBeInTheDocument()
   })
 

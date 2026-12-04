@@ -14,6 +14,7 @@ export default {
       colors: {
         canvas: v('canvas'),
         surface: v('surface'),
+        raised: v('raised'),
         ink: v('ink'),
         muted: v('muted'),
         line: v('line'),

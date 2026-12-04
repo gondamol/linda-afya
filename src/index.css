@@ -8,6 +8,7 @@
   :root {
     --c-canvas: 248 250 252;
     --c-surface: 255 255 255;
+    --c-raised: 241 245 249;
     --c-ink: 15 23 42;
     --c-muted: 71 85 105;
     --c-line: 226 232 240;
@@ -28,7 +29,7 @@
     --c-risk-high: 234 88 12;
     --c-risk-urgent: 185 28 28;
     --c-risk-low-ink: 21 128 61;
-    --c-risk-moderate-ink: 161 98 7;
+    --c-risk-moderate-ink: 133 77 14;
     --c-risk-high-ink: 194 65 12;
     --c-risk-urgent-ink: 185 28 28;
     --c-on-risk-low: 255 255 255;
@@ -40,6 +41,7 @@
   .dark {
     --c-canvas: 11 18 32;
     --c-surface: 17 24 39;
+    --c-raised: 31 41 55;
     --c-ink: 229 231 235;
     --c-muted: 156 163 175;
     --c-line: 31 41 55;
@@ -47,7 +49,7 @@
     --c-primary: 15 118 110;
     --c-primary-hover: 17 94 89;
     --c-primary-ink: 45 212 191;
-    --c-primary-soft: 19 78 74;
+    --c-primary-soft: 15 47 46;
     --c-secondary: 29 78 216;
     --c-secondary-ink: 96 165 250;
     --c-accent: 245 158 11;

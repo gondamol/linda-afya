@@ -7,9 +7,9 @@ import { du } from '../../i18n/dangerUi'
 import type { DangerReason, ReferralLevel } from '../../scoring/dangerSignTypes'
 
 const TONE: Record<ReferralLevel, string> = {
-  URGENT_REFERRAL: 'bg-red-700 text-white',
-  REFER_24H: 'bg-orange-100 text-orange-900 border-2 border-orange-500',
-  HOME_FOLLOW_UP: 'bg-green-50 text-green-900 border-2 border-green-600',
+  URGENT_REFERRAL: 'bg-risk-urgent text-risk-on-urgent',
+  REFER_24H: 'bg-risk-high/10 text-ink border-2 border-risk-high',
+  HOME_FOLLOW_UP: 'bg-risk-low/10 text-ink border-2 border-risk-low',
 }
 
 export function ReferralBanner({
@@ -51,7 +51,7 @@ export function ReferralBanner({
             <a
               key={n}
               href={`tel:${n}`}
-              className={`btn ${urgent ? 'bg-white text-red-700' : 'bg-orange-600 text-white'} text-lg`}
+              className={`btn ${urgent ? 'bg-surface text-risk-urgent' : 'bg-risk-high text-risk-on-high'} text-lg`}
             >
               📞 {du('call', lang)} {n}
             </a>

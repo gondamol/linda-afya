@@ -10,22 +10,22 @@ export function PublicLibrary() {
   const navigate = useNavigate()
   return (
     <Layout title={t('library_title')} onBack={() => navigate('/screen')}>
-      <p className="mb-4 text-sm text-gray-500">{t('library_subtitle')}</p>
+      <p className="mb-4 text-sm text-muted">{t('library_subtitle')}</p>
       <ul className="space-y-3">
         {LEARN_TOPICS.map((topic, i) => (
           <li key={topic.id} className="animate-in" style={{ animationDelay: `${i * 40}ms` }}>
             <Link
               to={`/library/${topic.id}`}
-              className="flex items-stretch overflow-hidden rounded-2xl bg-white shadow-sm active:scale-[0.99]"
+              className="flex items-stretch overflow-hidden rounded-2xl bg-surface shadow-sm active:scale-[0.99]"
             >
-              <div className={`flex w-16 items-center justify-center text-2xl text-white ${topic.accent}`}>
+              <div className={`flex w-16 items-center justify-center text-2xl text-ink ${topic.accent}`}>
                 {topic.icon}
               </div>
               <div className="flex-1 p-3">
                 <p className="font-bold">{topic.title[lang]}</p>
-                <p className="text-sm text-gray-500">{topic.summary[lang]}</p>
+                <p className="text-sm text-muted">{topic.summary[lang]}</p>
               </div>
-              <div className="flex items-center pr-3 text-gray-300">→</div>
+              <div className="flex items-center pr-3 text-muted">→</div>
             </Link>
           </li>
         ))}

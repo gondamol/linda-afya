@@ -171,25 +171,25 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
       id={id}
       className={`rounded-2xl sm:rounded-3xl ${
         isDark
-          ? 'bg-slate-900/90 border border-slate-800 text-slate-100 shadow-xl'
-          : 'bg-white border border-slate-200 text-slate-900 shadow-sm'
+          ? 'bg-surface/90 border border-line text-ink shadow-xl'
+          : 'bg-surface border border-line text-ink shadow-sm'
       } p-3.5 sm:p-5 space-y-3.5 transition-all ${className}`}
     >
       {/* Header Bar */}
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2 min-w-0">
-          <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-600 text-slate-950 flex items-center justify-center font-bold shrink-0 shadow-sm">
+          <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-gradient-to-br from-primary to-primary-hover text-white flex items-center justify-center font-bold shrink-0 shadow-sm">
             <Sparkles className="h-4 w-4" />
           </div>
           <div className="min-w-0">
             <h3 className="text-xs sm:text-sm font-black tracking-tight truncate flex items-center gap-1.5">
               <span>{title || (lang === 'sw' ? 'Dondoo za Afya Zinazopanuka' : 'Expandable Health Tips')}</span>
-              <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-500/15 px-1.5 py-0.2 text-[9px] font-bold text-emerald-400">
-                <Flame className="h-2.5 w-2.5 text-amber-400 fill-amber-400" />
+              <span className="inline-flex items-center gap-0.5 rounded-full bg-primary-soft px-1.5 py-0.2 text-[9px] font-bold text-primary-ink">
+                <Flame className="h-2.5 w-2.5 text-warn-ink fill-accent" />
                 <span>{filteredTips.length}</span>
               </span>
             </h3>
-            <p className="text-[10.5px] sm:text-[11px] text-slate-400 truncate">
+            <p className="text-[10.5px] sm:text-[11px] text-muted truncate">
               {subtitle || (lang === 'sw' ? 'Gusa dondoo yoyote kuona maelezo ya kina na vitendo' : 'Tap any tip to reveal in-depth mechanism & daily actions')}
             </p>
           </div>
@@ -207,8 +207,8 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
           }}
           className={`text-[10.5px] sm:text-[11px] font-bold px-2.5 py-1 rounded-lg transition active:scale-95 shrink-0 ${
             isDark
-              ? 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
-              : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
+              ? 'bg-raised hover:bg-line text-ink border border-line'
+              : 'bg-canvas hover:bg-raised text-ink border border-line'
           }`}
         >
           {expandedIds.size === filteredTips.length
@@ -229,21 +229,21 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
               <button
                 key={cat.id}
                 id={`filter-chip-${cat.id}`}
-                aria-label={`Filter by ${cat.labelEn}`}
+                aria-pressed={isSelected}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
                 className={`px-2.5 py-1 rounded-full text-[10.5px] sm:text-[11px] font-bold whitespace-nowrap transition active:scale-95 flex items-center gap-1 shrink-0 ${
                   isSelected
-                    ? 'bg-emerald-500 text-slate-950 shadow-sm font-black'
+                    ? 'bg-primary text-white shadow-sm font-black'
                     : isDark
-                    ? 'bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700/60'
-                    : 'bg-slate-100 hover:bg-slate-200 text-slate-600 border border-slate-200'
+                    ? 'bg-raised hover:bg-line text-ink border border-line'
+                    : 'bg-canvas hover:bg-raised text-muted border border-line'
                 }`}
               >
                 <span>{lang === 'sw' ? cat.labelSw : cat.labelEn}</span>
                 <span
                   className={`text-[9.5px] px-1 rounded-full ${
-                    isSelected ? 'bg-slate-950/20 text-slate-950' : 'bg-slate-700/40 text-slate-400'
+                    isSelected ? 'bg-canvas text-ink' : 'bg-line text-muted'
                   }`}
                 >
                   {count}
@@ -266,14 +266,15 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
             <div
               key={tip.id}
               id={`tip-card-${tip.id}`}
+              role="listitem"
               className={`rounded-xl sm:rounded-2xl transition-all duration-200 border overflow-hidden ${
                 isExpanded
                   ? isDark
-                    ? 'bg-slate-950/90 border-emerald-500/40 shadow-lg ring-1 ring-emerald-500/20'
-                    : 'bg-white border-emerald-500/50 shadow-md ring-1 ring-emerald-500/20'
+                    ? 'bg-canvas border-primary-ink/30 shadow-lg ring-1 ring-primary-ink/50'
+                    : 'bg-surface border-primary-ink/30 shadow-md ring-1 ring-primary-ink/50'
                   : isDark
-                  ? 'bg-slate-900/60 hover:bg-slate-800/60 border-slate-800/80'
-                  : 'bg-slate-50 hover:bg-slate-100/80 border-slate-200'
+                  ? 'bg-surface/60 hover:bg-raised border-line'
+                  : 'bg-canvas hover:bg-canvas border-line'
               }`}
             >
               {/* Card Summary Header (Tappable to expand without page navigation) */}
@@ -296,7 +297,7 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                       </span>
                       <span
                         className={`text-[9.5px] font-medium ${
-                          isDark ? 'text-slate-400' : 'text-slate-500'
+                          isDark ? 'text-muted' : 'text-muted'
                         }`}
                       >
                         {lang === 'sw' ? tip.evidenceBadgeSw : tip.evidenceBadgeEn}
@@ -307,10 +308,10 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                     <h4
                       className={`text-xs sm:text-sm font-black tracking-tight leading-snug ${
                         isExpanded
-                          ? 'text-emerald-400'
+                          ? 'text-primary-ink'
                           : isDark
-                          ? 'text-white'
-                          : 'text-slate-900'
+                          ? 'text-ink'
+                          : 'text-ink'
                       }`}
                     >
                       {lang === 'sw' ? tip.titleSw : tip.titleEn}
@@ -320,7 +321,7 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                     {!isExpanded && (
                       <p
                         className={`text-[11px] sm:text-xs line-clamp-1 ${
-                          isDark ? 'text-slate-300 font-normal' : 'text-slate-600'
+                          isDark ? 'text-ink font-normal' : 'text-muted'
                         }`}
                       >
                         {lang === 'sw' ? tip.tipSw : tip.tipEn}
@@ -334,10 +335,10 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                   <div
                     className={`h-6 w-6 rounded-lg flex items-center justify-center transition-transform duration-200 ${
                       isExpanded
-                        ? 'bg-emerald-500 text-slate-950 rotate-180'
+                        ? 'bg-primary text-white rotate-180'
                         : isDark
-                        ? 'bg-slate-800 text-slate-400'
-                        : 'bg-slate-200 text-slate-600'
+                        ? 'bg-raised text-muted'
+                        : 'bg-raised text-muted'
                     }`}
                   >
                     <ChevronDown className="h-3.5 w-3.5" />
@@ -352,15 +353,15 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                   role="region"
                   aria-labelledby={`tip-card-${tip.id}`}
                   className={`px-3.5 pb-3.5 pt-1 space-y-3 text-xs border-t animate-in fade-in-50 duration-200 ${
-                    isDark ? 'border-slate-800/80' : 'border-slate-100'
+                    isDark ? 'border-line' : 'border-line'
                   }`}
                 >
                   {/* Full High-Impact Clinical Tip */}
                   <div
                     className={`p-3 rounded-xl leading-relaxed font-medium ${
                       isDark
-                        ? 'bg-slate-900/90 text-slate-100 border border-slate-800'
-                        : 'bg-slate-50 text-slate-800 border border-slate-200/80'
+                        ? 'bg-surface/90 text-ink border border-line'
+                        : 'bg-canvas text-ink border border-line'
                     }`}
                   >
                     <p className="text-[12px] sm:text-xs">
@@ -372,15 +373,15 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                   <div
                     className={`p-3 rounded-xl border flex items-start gap-2.5 ${
                       isDark
-                        ? 'bg-emerald-950/40 border-emerald-500/30 text-emerald-100'
-                        : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                        ? 'bg-primary-soft border-primary-ink/30 text-primary-ink'
+                        : 'bg-primary-soft border-primary-ink/30 text-primary-ink'
                     }`}
                   >
-                    <div className="h-5 w-5 rounded-md bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="h-5 w-5 rounded-md bg-primary-soft text-primary-ink flex items-center justify-center shrink-0 mt-0.5">
                       <Zap className="h-3.5 w-3.5" />
                     </div>
                     <div className="text-[11px] sm:text-xs leading-relaxed">
-                      <span className="font-extrabold text-emerald-400 uppercase tracking-wider block text-[10px] mb-0.5">
+                      <span className="font-extrabold text-primary-ink uppercase tracking-wider block text-[10px] mb-0.5">
                         {lang === 'sw' ? '⚡ Kitendo cha Leo (Action Item):' : "⚡ Today's Practical Action:"}
                       </span>
                       <span>{lang === 'sw' ? tip.actionItemSw : tip.actionItemEn}</span>
@@ -391,11 +392,11 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                   <div
                     className={`p-3 rounded-xl border space-y-1 ${
                       isDark
-                        ? 'bg-slate-900/60 border-slate-800 text-slate-300'
-                        : 'bg-slate-100/70 border-slate-200 text-slate-700'
+                        ? 'bg-surface/60 border-line text-ink'
+                        : 'bg-canvas border-line text-ink'
                     }`}
                   >
-                    <div className="flex items-center gap-1.5 font-bold text-[10.5px] sm:text-[11px] text-teal-400">
+                    <div className="flex items-center gap-1.5 font-bold text-[10.5px] sm:text-[11px] text-primary-ink">
                       <span>🔬</span>
                       <span>
                         {lang === 'sw'
@@ -403,7 +404,7 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                           : 'Biological Mechanism & Physiology:'}
                       </span>
                     </div>
-                    <p className="text-[11px] sm:text-xs leading-relaxed text-slate-300">
+                    <p className="text-[11px] sm:text-xs leading-relaxed text-ink">
                       {lang === 'sw' ? tip.mechanismSw : tip.mechanismEn}
                     </p>
                   </div>
@@ -411,8 +412,8 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                   {/* Evidence & Action Bar */}
                   <div className="pt-1 flex items-center justify-between gap-2 flex-wrap">
                     {/* Evidence badge */}
-                    <div className="flex items-center gap-1 text-[10px] text-slate-400 font-medium">
-                      <Award className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                    <div className="flex items-center gap-1 text-[10px] text-muted font-medium">
+                      <Award className="h-3.5 w-3.5 text-warn-ink shrink-0" />
                       <span>{lang === 'sw' ? tip.evidenceBadgeSw : tip.evidenceBadgeEn}</span>
                     </div>
 
@@ -422,14 +423,18 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                       <button
                         type="button"
                         onClick={(e) => handleSpeak(tip, e)}
-                        aria-label={isCurrentlySpeaking ? 'Stop speaking' : 'Read aloud'}
+                        aria-label={
+                          isCurrentlySpeaking
+                            ? lang === 'sw' ? 'Inasoma... acha' : 'Speaking... stop'
+                            : lang === 'sw' ? 'Sikiliza' : 'Listen'
+                        }
                         title={lang === 'sw' ? 'Soma kwa sauti' : 'Read aloud'}
                         className={`p-1.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 active:scale-95 ${
                           isCurrentlySpeaking
-                            ? 'bg-emerald-500 text-slate-950 animate-pulse font-black'
+                            ? 'bg-primary text-white animate-pulse font-black'
                             : isDark
-                            ? 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
-                            : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
+                            ? 'bg-raised hover:bg-line text-ink border border-line'
+                            : 'bg-canvas hover:bg-raised text-ink border border-line'
                         }`}
                       >
                         {isCurrentlySpeaking ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
@@ -448,13 +453,13 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                         title={lang === 'sw' ? 'Shiriki dondoo' : 'Share tip'}
                         className={`p-1.5 sm:px-2.5 sm:py-1 rounded-lg text-[11px] font-bold transition flex items-center gap-1 active:scale-95 ${
                           isCurrentlyCopied
-                            ? 'bg-emerald-500 text-slate-950 font-black'
+                            ? 'bg-primary text-white font-black'
                             : isDark
-                            ? 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
-                            : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
+                            ? 'bg-raised hover:bg-line text-ink border border-line'
+                            : 'bg-canvas hover:bg-raised text-ink border border-line'
                         }`}
                       >
-                        {isCurrentlyCopied ? <Check className="h-3.5 w-3.5 text-slate-950" /> : <Share2 className="h-3.5 w-3.5" />}
+                        {isCurrentlyCopied ? <Check className="h-3.5 w-3.5 text-ink" /> : <Share2 className="h-3.5 w-3.5" />}
                         <span className="hidden sm:inline">
                           {isCurrentlyCopied
                             ? (lang === 'sw' ? 'Imenakiliwa!' : 'Copied!')
@@ -466,9 +471,9 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
                       <button
                         type="button"
                         onClick={(e) => handleAskDoctor(tip, e)}
-                        className="px-2.5 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 border border-teal-500/40 text-teal-300 font-bold text-[10.5px] sm:text-[11px] flex items-center gap-1 active:scale-95 transition"
+                        className="px-2.5 py-1 rounded-lg bg-primary-soft hover:bg-primary-soft border border-primary-ink/30 text-primary-ink font-bold text-[10.5px] sm:text-[11px] flex items-center gap-1 active:scale-95 transition"
                       >
-                        <Bot className="h-3.5 w-3.5 text-teal-400" />
+                        <Bot className="h-3.5 w-3.5 text-primary-ink" />
                         <span>{lang === 'sw' ? `Muulize ${BRAND.coachName.sw}` : `Ask the ${BRAND.coachName.en}`}</span>
                       </button>
                     </div>
@@ -480,7 +485,7 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
         })}
 
         {filteredTips.length === 0 && (
-          <div className="p-4 rounded-xl text-center text-xs text-slate-400 bg-slate-950/40 border border-slate-800">
+          <div className="p-4 rounded-xl text-center text-xs text-muted bg-canvas border border-line">
             {lang === 'sw' ? 'Hakuna dondoo katika kitengo hiki kwa sasa.' : 'No tips found in this category.'}
           </div>
         )}
@@ -494,8 +499,8 @@ ${lang === 'sw' ? tip.titleSw : tip.titleEn}
             onClick={() => setShowAll(!showAll)}
             className={`text-xs font-bold px-4 py-2 rounded-xl transition active:scale-95 ${
               isDark
-                ? 'bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700'
-                : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'
+                ? 'bg-raised hover:bg-line text-ink border border-line'
+                : 'bg-canvas hover:bg-raised text-ink border border-line'
             }`}
           >
             {showAll

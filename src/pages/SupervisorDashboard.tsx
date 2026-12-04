@@ -117,7 +117,7 @@ export function SupervisorDashboard() {
       <div className="grid grid-cols-2 gap-3">
         <Stat label={t('sup_total_screened')} value={stats?.screened ?? 0} />
         <Stat label={t('active_chps')} value={stats?.chps ?? 0} />
-        <Stat label={t('sup_high_risk')} value={stats?.high ?? 0} tone="text-risk-red" />
+        <Stat label={t('sup_high_risk')} value={stats?.high ?? 0} tone="text-risk-urgent-ink" />
         <Stat label={t('sup_elevated_risk')} value={stats?.elevated ?? 0} tone="text-risk-orange" />
         <Stat label={t('sup_referrals')} value={stats?.referrals ?? 0} />
       </div>
@@ -126,10 +126,10 @@ export function SupervisorDashboard() {
       <div className="grid grid-cols-2 gap-3">
         <Stat label={t('sup_followed')} value={stats?.followed ?? 0} />
         <Stat label={t('sup_due')} value={stats?.dueCount ?? 0} tone="text-risk-orange" />
-        <Stat label={t('sup_improved')} value={stats?.improved ?? 0} tone="text-risk-green" />
-        <Stat label={t('sup_worsened')} value={stats?.worsened ?? 0} tone="text-risk-red" />
-        <Stat label={t('sup_remission')} value={stats?.remission ?? 0} tone="text-risk-green" />
-        <Stat label={t('sup_complications')} value={stats?.complications ?? 0} tone="text-risk-red" />
+        <Stat label={t('sup_improved')} value={stats?.improved ?? 0} tone="text-risk-low-ink" />
+        <Stat label={t('sup_worsened')} value={stats?.worsened ?? 0} tone="text-risk-urgent-ink" />
+        <Stat label={t('sup_remission')} value={stats?.remission ?? 0} tone="text-risk-low-ink" />
+        <Stat label={t('sup_complications')} value={stats?.complications ?? 0} tone="text-risk-urgent-ink" />
       </div>
 
       <h3 className="mb-2 mt-6 font-bold">{t('cascade_title')}</h3>
@@ -153,7 +153,7 @@ export function SupervisorDashboard() {
           <li key={ward} className="card flex items-center justify-between">
             <span className="font-semibold">{ward}</span>
             <span className="text-sm">
-              {row.total} · <span className="font-bold text-risk-red">{row.high}</span> /{' '}
+              {row.total} · <span className="font-bold text-risk-urgent-ink">{row.high}</span> /{' '}
               <span className="font-bold text-risk-orange">{row.elevated}</span>
             </span>
           </li>
@@ -175,7 +175,7 @@ export function SupervisorDashboard() {
       {pushMsg ? (
         <p
           className={`mt-1 text-center text-sm font-semibold ${
-            pushMsg.ok ? 'text-risk-green' : 'text-risk-orange'
+            pushMsg.ok ? 'text-risk-low-ink' : 'text-risk-orange'
           }`}
         >
           {pushMsg.ok ? t('dhis2_pushed') : t(DHIS2_RESULT_KEY[pushMsg.reason])}
