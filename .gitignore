@@ -9,6 +9,7 @@ dist-ssr/
 dist-server/
 dist-synth/
 data/synthetic/out/
+analytics/warehouse/
 *.local
 build/
 coverage/

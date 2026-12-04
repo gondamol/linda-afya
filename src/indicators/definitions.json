@@ -78,7 +78,7 @@
       "id": "time_to_linkage",
       "name": "Time to linkage",
       "numerator": "Days from first referral to the first record of reaching care (the visit that records it, or the danger-sign outcome date)",
-      "denominator": "Linked people",
+      "denominator": "People linked after their first referral (people already in care when first referred are excluded)",
       "unit": "days (median)"
     },
     {

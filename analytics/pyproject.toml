@@ -1,0 +1,16 @@
+[project]
+name = "linda-pipeline"
+version = "0.1.0"
+description = "Linda Afya analytics pipeline: incremental load, DuckDB + Parquet, SQL models, data-quality tests"
+requires-python = ">=3.11"
+dependencies = ["duckdb==1.4.2"]
+
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

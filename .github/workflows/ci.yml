@@ -28,3 +28,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: bash scripts/test-rls.sh
+
+  pipeline:
+    # Synthetic data -> analytics pipeline -> data-quality tests, with no
+    # credentials. The quality report and suppressed marts are uploaded.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: astral-sh/setup-uv@v6
+      - run: npm ci
+      - run: npm run pipeline:test
+      - run: npm run pipeline -- --warehouse warehouse
+      - run: uv run --directory analytics python -m linda_pipeline docs --check
+      - run: cat analytics/warehouse/dq_report.md >> "$GITHUB_STEP_SUMMARY"
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pipeline-data-quality
+          path: |
+            analytics/warehouse/dq_report.md
+            analytics/warehouse/dq_report.json
+            analytics/warehouse/export/
