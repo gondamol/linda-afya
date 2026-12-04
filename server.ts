@@ -36,7 +36,13 @@ const app = express()
 const PORT = Number(process.env.PORT) || 3000
 
 // Response headers, in vercel.json order (later rules override earlier ones).
-const headerRules = (config.headers ?? []).map((r) => ({ re: sourceToRegExp(r.source), headers: r.headers }))
+// In dev, Vite's hot reload needs inline scripts, so the CSP applies only to
+// the production build (npm start), as on Vercel.
+const isProd = process.env.NODE_ENV === 'production'
+const headerRules = (config.headers ?? []).map((r) => ({
+  re: sourceToRegExp(r.source),
+  headers: r.headers.filter((h) => isProd || h.key !== 'Content-Security-Policy'),
+}))
 app.use((req, res, next) => {
   for (const rule of headerRules) if (rule.re.test(req.path)) for (const h of rule.headers) res.setHeader(h.key, h.value)
   next()

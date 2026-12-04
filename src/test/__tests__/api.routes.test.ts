@@ -41,3 +41,23 @@ describe('local server parity with Vercel', () => {
     expect(src).toMatch(/API_ROUTES/)
   })
 })
+
+describe('Content-Security-Policy', () => {
+  const cfg = JSON.parse(readFileSync('vercel.json', 'utf8')) as {
+    headers: { source: string; headers: { key: string; value: string }[] }[]
+  }
+  const csp = cfg.headers.find((h) => h.source === '/(.*)')?.headers.find((h) => h.key === 'Content-Security-Policy')?.value ?? ''
+  const directive = (name: string) => csp.split(';').map((d) => d.trim()).find((d) => d.startsWith(name + ' ')) ?? ''
+
+  it('applies to every path and locks scripts to the app itself', () => {
+    expect(directive('default-src')).toBe("default-src 'self'")
+    expect(directive('script-src')).toBe("script-src 'self'")
+    expect(directive('object-src')).toBe("object-src 'none'")
+    expect(directive('frame-ancestors')).toBe("frame-ancestors 'none'")
+    expect(csp).not.toMatch(/unsafe-inline|unsafe-eval/)
+  })
+
+  it('allows only same-origin APIs and Supabase for network requests', () => {
+    expect(directive('connect-src')).toBe("connect-src 'self' https://*.supabase.co wss://*.supabase.co")
+  })
+})
