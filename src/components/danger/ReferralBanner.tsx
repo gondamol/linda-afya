@@ -51,7 +51,7 @@ export function ReferralBanner({
             <a
               key={n}
               href={`tel:${n}`}
-              className={`btn ${urgent ? 'bg-surface text-risk-urgent' : 'bg-risk-high text-risk-on-high'} text-lg`}
+              className={`btn ${urgent ? 'bg-white text-risk-urgent' : 'bg-risk-high text-risk-on-high'} text-lg`}
             >
               📞 {du('call', lang)} {n}
             </a>

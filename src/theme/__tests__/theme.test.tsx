@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '../../i18n/I18nContext'
 import { ThemeToggle } from '../../components/ThemeToggle'
 import { ThemeProvider } from '../ThemeContext'
-import { parsePref, resolveTheme, routeSupportsDark, shouldApplyDark } from '../theme'
+import { parsePref, resolveTheme } from '../theme'
 
 function mockSystemDark(dark: boolean) {
   vi.stubGlobal('matchMedia', (q: string) => ({
@@ -31,20 +31,6 @@ describe('theme logic', () => {
     expect(parsePref('purple')).toBe('system')
   })
 
-  it('applies dark only on refreshed routes', () => {
-    expect(routeSupportsDark('/about')).toBe(true)
-    expect(routeSupportsDark('/docs/privacy')).toBe(true)
-    expect(routeSupportsDark('/aboutx')).toBe(false)
-    expect(routeSupportsDark('/app')).toBe(false)
-    // Public app (3b): '/' is exact, /screen/account is still light-only.
-    expect(routeSupportsDark('/')).toBe(true)
-    expect(routeSupportsDark('/screen/result/abc')).toBe(true)
-    expect(routeSupportsDark('/screen/account')).toBe(false)
-    expect(routeSupportsDark('/library')).toBe(false)
-    expect(routeSupportsDark('/member/1')).toBe(false)
-    expect(shouldApplyDark('dark', false, '/science')).toBe(true)
-    expect(shouldApplyDark('dark', true, '/app')).toBe(false)
-  })
 })
 
 describe('ThemeProvider + ThemeToggle', () => {
@@ -75,10 +61,21 @@ describe('ThemeProvider + ThemeToggle', () => {
     expect(screen.getByRole('button', { name: 'Switch to dark mode' })).toBeInTheDocument()
   })
 
-  it('stays light and hides the toggle on screens not yet refreshed', () => {
+  it('prints in the light theme and restores dark afterwards', () => {
+    mockSystemDark(true)
+    renderAt('/about')
+    const root = document.documentElement
+    expect(root.classList.contains('dark')).toBe(true)
+    window.dispatchEvent(new Event('beforeprint'))
+    expect(root.classList.contains('dark')).toBe(false)
+    window.dispatchEvent(new Event('afterprint'))
+    expect(root.classList.contains('dark')).toBe(true)
+  })
+
+  it('applies the theme on every screen, including the CHP app', () => {
     mockSystemDark(true)
     renderAt('/app')
-    expect(document.documentElement.classList.contains('dark')).toBe(false)
-    expect(screen.queryByRole('button')).toBeNull()
+    expect(document.documentElement.classList.contains('dark')).toBe(true)
+    expect(screen.getByRole('button', { name: 'Switch to light mode' })).toBeInTheDocument()
   })
 })

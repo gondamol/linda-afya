@@ -1,14 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react'
-import { useLocation } from 'react-router-dom'
 import { STORAGE_KEYS } from '../lib/storageKeys'
-import { parsePref, resolveTheme, routeSupportsDark, shouldApplyDark, type ResolvedTheme, type ThemePref } from './theme'
+import { parsePref, resolveTheme, type ResolvedTheme, type ThemePref } from './theme'
 
 interface ThemeValue {
   pref: ThemePref
   /** The theme in effect for the current screen. */
   resolved: ResolvedTheme
-  /** False on screens that are light-only for now. */
-  darkAvailable: boolean
   setPref: (p: ThemePref) => void
   toggle: () => void
 }
@@ -26,7 +23,6 @@ function readPref(): ThemePref {
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation()
   const [pref, setPrefState] = useState<ThemePref>(readPref)
   const [systemDark, setSystemDark] = useState(() => query()?.matches ?? false)
 
@@ -40,8 +36,19 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
 
   // Layout effect: set the class before the browser paints the new screen.
   useLayoutEffect(() => {
-    document.documentElement.classList.toggle('dark', shouldApplyDark(pref, systemDark, pathname))
-  }, [pref, systemDark, pathname])
+    const dark = resolveTheme(pref, systemDark) === 'dark'
+    const root = document.documentElement
+    root.classList.toggle('dark', dark)
+    // Paper is white: print (referral notes, reports) always uses the light theme.
+    const light = () => root.classList.remove('dark')
+    const restore = () => root.classList.toggle('dark', dark)
+    window.addEventListener('beforeprint', light)
+    window.addEventListener('afterprint', restore)
+    return () => {
+      window.removeEventListener('beforeprint', light)
+      window.removeEventListener('afterprint', restore)
+    }
+  }, [pref, systemDark])
 
   const setPref = useCallback((p: ThemePref) => {
     setPrefState(p)
@@ -54,16 +61,14 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   }, [])
 
   const value = useMemo<ThemeValue>(() => {
-    const darkAvailable = routeSupportsDark(pathname)
-    const resolved: ResolvedTheme = darkAvailable ? resolveTheme(pref, systemDark) : 'light'
+    const resolved: ResolvedTheme = resolveTheme(pref, systemDark)
     return {
       pref,
       resolved,
-      darkAvailable,
       setPref,
       toggle: () => setPref(resolveTheme(pref, systemDark) === 'dark' ? 'light' : 'dark'),
     }
-  }, [pref, systemDark, pathname, setPref])
+  }, [pref, systemDark, setPref])
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
 }

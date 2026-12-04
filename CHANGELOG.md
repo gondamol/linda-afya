@@ -4,6 +4,14 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Design refresh, part 3: CHP app and supervisor dashboard
+
+- **CHP app and supervisor dashboard on design tokens:** app chrome, tab bar, sign-in and registration, dashboard, find, member list and detail, assessment steps, danger check, referral note, learn topics, settings and the supervisor dashboard.
+- **Light/dark everywhere:** the per-route allow-list is gone; the toggle is on every screen. Printing switches to the light theme, so referral notes always print on white.
+- **Accessibility:** assessment questions label their inputs, Yes/No answers are grouped under their question, the referral note's sign list is a real list, the outcome buttons and call links meet AA in dark mode, section headings follow the page h1; axe tests on seven CHP and supervisor screens in both themes.
+- Legacy risk class names (`risk-green`/`yellow`/`orange`/`red`) are renamed to `risk-low`/`moderate`/`high`/`urgent`.
+- Removed two unrouted pages (`SelfHome`, `Coach`).
+
 ### Design refresh, part 2: public app and self-screen flow
 
 - **Public app on design tokens:** the app shell, home dashboard, welcome screen, five-step self-screen, result screen, health coach, meal analyser, metabolic twin and 30-day plan now use semantic colours instead of a dark-only slate palette, so they work in light and dark.

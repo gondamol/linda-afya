@@ -22,7 +22,7 @@ export function TabBar() {
   const navigate = useNavigate()
 
   return (
-    <nav className="sticky bottom-0 z-20 border-t border-gray-200 bg-white/95 backdrop-blur">
+    <nav className="sticky bottom-0 z-20 border-t border-line bg-surface/95 backdrop-blur">
       <div className="relative grid grid-cols-5 items-end">
         <TabLink tab={TABS[0]} />
         <TabLink tab={TABS[1]} />
@@ -33,7 +33,7 @@ export function TabBar() {
             type="button"
             onClick={() => navigate('/find')}
             aria-label={t('nav_screen')}
-            className="mb-1 flex h-14 w-14 -translate-y-3 flex-col items-center justify-center rounded-full bg-brand text-white shadow-lg active:scale-95"
+            className="mb-1 flex h-14 w-14 -translate-y-3 flex-col items-center justify-center rounded-full bg-primary text-white shadow-lg active:scale-95"
           >
             <span className="text-2xl leading-none">＋</span>
             <span className="text-[10px] font-semibold">{t('nav_screen')}</span>
@@ -55,7 +55,7 @@ function TabLink({ tab }: { tab: Tab }) {
       end={tab.end}
       className={({ isActive }) =>
         `flex min-h-tap flex-col items-center justify-center gap-0.5 py-2 text-xs font-medium ${
-          isActive ? 'text-brand' : 'text-gray-400'
+          isActive ? 'text-primary-ink' : 'text-muted'
         }`
       }
     >

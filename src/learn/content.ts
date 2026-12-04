@@ -17,7 +17,7 @@ export interface Section {
 export interface LearnTopic {
   id: string
   icon: string
-  accent: string // tailwind bg class for the card header
+  accent: string // tailwind bg class for the card header; must take white text
   title: Bilingual
   summary: Bilingual
   sections: Section[]
@@ -28,7 +28,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
   {
     id: 'ncd-basics',
     icon: '🫀',
-    accent: 'bg-rose-500',
+    accent: 'bg-risk-urgent',
     title: { en: 'What are NCDs?', sw: 'Magonjwa sugu ni nini?' },
     summary: {
       en: 'Diabetes and high blood pressure — why they matter.',
@@ -61,7 +61,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
   {
     id: 'findrisc',
     icon: '🩸',
-    accent: 'bg-brand',
+    accent: 'bg-primary',
     title: { en: 'Diabetes risk score', sw: 'Alama ya hatari ya kisukari' },
     summary: {
       en: 'How the FINDRISC score works, and what it means.',
@@ -95,7 +95,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
   {
     id: 'cvd-chart',
     icon: '❤️',
-    accent: 'bg-red-600',
+    accent: 'bg-risk-urgent',
     title: { en: 'Heart & stroke risk', sw: 'Hatari ya moyo na kiharusi' },
     summary: {
       en: 'The WHO chart that estimates 10-year heart risk.',
@@ -130,7 +130,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
   {
     id: 'numbers',
     icon: '📏',
-    accent: 'bg-amber-500',
+    accent: 'bg-primary-hover',
     title: { en: 'Know your numbers', sw: 'Jua namba zako' },
     summary: {
       en: 'BMI, waist size and blood pressure explained.',
@@ -164,7 +164,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
   {
     id: 'prevent',
     icon: '🥗',
-    accent: 'bg-emerald-600',
+    accent: 'bg-risk-low',
     title: { en: 'Prevent & reverse', sw: 'Zuia na rudisha nyuma' },
     summary: {
       en: 'The everyday habits that lower risk most.',
@@ -193,7 +193,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
   {
     id: 'communicate',
     icon: '🗣️',
-    accent: 'bg-indigo-600',
+    accent: 'bg-secondary',
     title: { en: 'Talking with families', sw: 'Kuzungumza na familia' },
     summary: {
       en: 'How to share a result with care and clarity.',

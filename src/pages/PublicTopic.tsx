@@ -21,7 +21,7 @@ export function PublicTopic() {
 
   return (
     <Layout title={topic.title[lang]} onBack={() => navigate('/library')}>
-      <div className={`-mx-4 -mt-4 mb-4 flex items-center gap-3 px-4 py-6 text-ink ${topic.accent}`}>
+      <div className={`-mx-4 -mt-4 mb-4 flex items-center gap-3 px-4 py-6 text-white ${topic.accent}`}>
         <span className="text-4xl">{topic.icon}</span>
         <div>
           <h2 className="text-xl font-extrabold">{topic.title[lang]}</h2>

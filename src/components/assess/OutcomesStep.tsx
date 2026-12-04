@@ -36,10 +36,10 @@ export function OutcomesStep({ state, set, onNext, onBack }: Props) {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-gray-500">{t('outcomes_subtitle')}</p>
+      <p className="text-sm text-muted">{t('outcomes_subtitle')}</p>
 
       {/* 1. Diagnoses Section */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm space-y-3">
+      <div className="rounded-2xl border border-line bg-surface p-4 shadow-sm space-y-3">
         <Heading>{t('oc_diag_heading')}</Heading>
         <Question label={t('oc_confirmed_dm')}>
           <YesNo value={oc.confirmedDiabetes ?? null} onChange={(v) => setOc({ confirmedDiabetes: v })} />
@@ -53,7 +53,7 @@ export function OutcomesStep({ state, set, onNext, onBack }: Props) {
       </div>
 
       {/* 2. Medications & Adherence (Skip logic: highlighted if diagnosed or taking meds) */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm space-y-3">
+      <div className="rounded-2xl border border-line bg-surface p-4 shadow-sm space-y-3">
         <Heading>{t('oc_meds_heading')}</Heading>
         <Question label={t('oc_on_dm_meds')}>
           <YesNo value={oc.onDiabetesMeds ?? null} onChange={(v) => setOc({ onDiabetesMeds: v })} />
@@ -78,9 +78,9 @@ export function OutcomesStep({ state, set, onNext, onBack }: Props) {
       </div>
 
       {/* 3. Linkage & Care Referral */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm space-y-3">
+      <div className="rounded-2xl border border-line bg-surface p-4 shadow-sm space-y-3">
         <Heading>{t('oc_linkage_heading')}</Heading>
-        <p className="-mt-1 text-xs text-gray-500">{t('oc_linkage_hint')}</p>
+        <p className="-mt-1 text-xs text-muted">{t('oc_linkage_hint')}</p>
         <Question label={t('oc_referral_completed')}>
           <YesNo value={oc.referralCompleted ?? null} onChange={(v) => setOc({ referralCompleted: v })} />
         </Question>
@@ -92,9 +92,9 @@ export function OutcomesStep({ state, set, onNext, onBack }: Props) {
       </div>
 
       {/* 4. Target Organ Complications */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm space-y-3">
+      <div className="rounded-2xl border border-line bg-surface p-4 shadow-sm space-y-3">
         <Heading>{t('oc_comp_heading')}</Heading>
-        <p className="-mt-1 text-xs text-gray-500">{t('oc_comp_hint')}</p>
+        <p className="-mt-1 text-xs text-muted">{t('oc_comp_hint')}</p>
         <div className="grid grid-cols-2 gap-2">
           {COMPLICATION_KEYS.map((key) => {
             const on = oc.complications?.[key] ?? false
@@ -105,7 +105,7 @@ export function OutcomesStep({ state, set, onNext, onBack }: Props) {
                 aria-pressed={on}
                 onClick={() => toggleComp(key, !on)}
                 className={`min-h-tap rounded-xl border-2 px-3 py-2 text-sm font-semibold transition ${
-                  on ? 'border-rose-600 bg-rose-600 text-white shadow-sm' : 'border-gray-200 bg-gray-50 text-gray-700 hover:bg-gray-100'
+                  on ? 'border-risk-urgent/50 bg-risk-urgent text-risk-on-urgent shadow-sm' : 'border-line bg-canvas text-ink hover:bg-canvas'
                 }`}
               >
                 {t(COMP_LABEL[key])}
@@ -117,9 +117,9 @@ export function OutcomesStep({ state, set, onNext, onBack }: Props) {
 
       {/* 5. Remission (Only shown if member had a prior confirmed diagnosis) */}
       {hasAnyDiagnosis && (
-        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm space-y-3 animate-in fade-in">
+        <div className="rounded-2xl border border-line bg-surface p-4 shadow-sm space-y-3 animate-in fade-in">
           <Heading>{t('oc_remission_heading')}</Heading>
-          <p className="-mt-1 text-xs text-gray-500">{t('oc_remission_hint')}</p>
+          <p className="-mt-1 text-xs text-muted">{t('oc_remission_hint')}</p>
           {oc.confirmedDiabetes && (
             <Question label={t('oc_dm_remission')}>
               <YesNo value={oc.diabetesRemission ?? null} onChange={(v) => setOc({ diabetesRemission: v })} />
@@ -146,5 +146,5 @@ export function OutcomesStep({ state, set, onNext, onBack }: Props) {
 }
 
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h3 className="mb-2 mt-5 border-b pb-1 font-bold text-brand">{children}</h3>
+  return <h3 className="mb-2 mt-5 border-b pb-1 font-bold text-primary-ink">{children}</h3>
 }

@@ -37,21 +37,21 @@ export function LifestyleStep({ state, set, onNext, onBack }: Props) {
 
   return (
     <div className="space-y-4">
-      <p className="text-sm text-gray-500">{t('lifestyle_subtitle')}</p>
+      <p className="text-sm text-muted">{t('lifestyle_subtitle')}</p>
 
       {/* 1. Diet Section */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">
+      <div className="rounded-2xl border border-line bg-surface p-3 shadow-sm">
         <button
           type="button"
           onClick={() => toggle('diet')}
-          className="flex w-full items-center justify-between font-bold text-gray-900"
+          className="flex w-full items-center justify-between font-bold text-ink"
         >
           <span>🥗 {t('rf_diet_heading')}</span>
-          {openSections.diet ? <ChevronUp className="h-5 w-5 text-gray-500" /> : <ChevronDown className="h-5 w-5 text-gray-500" />}
+          {openSections.diet ? <ChevronUp className="h-5 w-5 text-muted" /> : <ChevronDown className="h-5 w-5 text-muted" />}
         </button>
 
         {openSections.diet && (
-          <div className="mt-3 space-y-3 pt-2 border-t border-gray-100">
+          <div className="mt-3 space-y-3 pt-2 border-t border-line">
             <Question label={t('rf_fruitveg')}>
               <YesNo value={rf.fruitVegDaily ?? null} onChange={(v) => setRf({ fruitVegDaily: v })} />
             </Question>
@@ -83,18 +83,18 @@ export function LifestyleStep({ state, set, onNext, onBack }: Props) {
       </div>
 
       {/* 2. Physical Activity */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">
+      <div className="rounded-2xl border border-line bg-surface p-3 shadow-sm">
         <button
           type="button"
           onClick={() => toggle('activity')}
-          className="flex w-full items-center justify-between font-bold text-gray-900"
+          className="flex w-full items-center justify-between font-bold text-ink"
         >
           <span>🏃‍♂️ {t('rf_activity_heading')}</span>
-          {openSections.activity ? <ChevronUp className="h-5 w-5 text-gray-500" /> : <ChevronDown className="h-5 w-5 text-gray-500" />}
+          {openSections.activity ? <ChevronUp className="h-5 w-5 text-muted" /> : <ChevronDown className="h-5 w-5 text-muted" />}
         </button>
 
         {openSections.activity && (
-          <div className="mt-3 space-y-3 pt-2 border-t border-gray-100">
+          <div className="mt-3 space-y-3 pt-2 border-t border-line">
             <Question label={t('rf_activity_q')}>
               <YesNo value={rf.meetsActivity ?? null} onChange={(v) => setRf({ meetsActivity: v })} />
             </Question>
@@ -103,18 +103,18 @@ export function LifestyleStep({ state, set, onNext, onBack }: Props) {
       </div>
 
       {/* 3. Tobacco & Alcohol */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">
+      <div className="rounded-2xl border border-line bg-surface p-3 shadow-sm">
         <button
           type="button"
           onClick={() => toggle('substances')}
-          className="flex w-full items-center justify-between font-bold text-gray-900"
+          className="flex w-full items-center justify-between font-bold text-ink"
         >
           <span>🚭 {t('rf_substances_heading')}</span>
-          {openSections.substances ? <ChevronUp className="h-5 w-5 text-gray-500" /> : <ChevronDown className="h-5 w-5 text-gray-500" />}
+          {openSections.substances ? <ChevronUp className="h-5 w-5 text-muted" /> : <ChevronDown className="h-5 w-5 text-muted" />}
         </button>
 
         {openSections.substances && (
-          <div className="mt-3 space-y-3 pt-2 border-t border-gray-100">
+          <div className="mt-3 space-y-3 pt-2 border-t border-line">
             <Select
               label={t('rf_tobacco')}
               value={rf.tobaccoType ?? ''}
@@ -142,18 +142,18 @@ export function LifestyleStep({ state, set, onNext, onBack }: Props) {
       </div>
 
       {/* 4. Social & Economic */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">
+      <div className="rounded-2xl border border-line bg-surface p-3 shadow-sm">
         <button
           type="button"
           onClick={() => toggle('social')}
-          className="flex w-full items-center justify-between font-bold text-gray-900"
+          className="flex w-full items-center justify-between font-bold text-ink"
         >
           <span>💼 {t('rf_social_heading')}</span>
-          {openSections.social ? <ChevronUp className="h-5 w-5 text-gray-500" /> : <ChevronDown className="h-5 w-5 text-gray-500" />}
+          {openSections.social ? <ChevronUp className="h-5 w-5 text-muted" /> : <ChevronDown className="h-5 w-5 text-muted" />}
         </button>
 
         {openSections.social && (
-          <div className="mt-3 space-y-3 pt-2 border-t border-gray-100">
+          <div className="mt-3 space-y-3 pt-2 border-t border-line">
             <Select
               label={t('rf_education')}
               value={rf.education ?? ''}
@@ -201,18 +201,18 @@ export function LifestyleStep({ state, set, onNext, onBack }: Props) {
       </div>
 
       {/* 5. Residence */}
-      <div className="rounded-2xl border border-gray-200 bg-white p-3 shadow-sm">
+      <div className="rounded-2xl border border-line bg-surface p-3 shadow-sm">
         <button
           type="button"
           onClick={() => toggle('residence')}
-          className="flex w-full items-center justify-between font-bold text-gray-900"
+          className="flex w-full items-center justify-between font-bold text-ink"
         >
           <span>🏡 {t('rf_residence_heading')}</span>
-          {openSections.residence ? <ChevronUp className="h-5 w-5 text-gray-500" /> : <ChevronDown className="h-5 w-5 text-gray-500" />}
+          {openSections.residence ? <ChevronUp className="h-5 w-5 text-muted" /> : <ChevronDown className="h-5 w-5 text-muted" />}
         </button>
 
         {openSections.residence && (
-          <div className="mt-3 space-y-3 pt-2 border-t border-gray-100">
+          <div className="mt-3 space-y-3 pt-2 border-t border-line">
             <Select
               label={t('rf_residence_now')}
               value={rf.residenceType ?? ''}

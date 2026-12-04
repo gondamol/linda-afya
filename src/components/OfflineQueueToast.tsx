@@ -110,8 +110,8 @@ export function OfflineQueueToast() {
           <div
             className={`pointer-events-auto w-full max-w-md rounded-2xl p-3.5 shadow-2xl backdrop-blur-lg border transition-all ${
               toastState === 'offline'
-                ? 'bg-slate-950/95 text-slate-100 border-amber-500/50 shadow-amber-950/40 ring-1 ring-amber-500/20'
-                : 'bg-slate-950/95 text-slate-100 border-emerald-500/50 shadow-emerald-950/40 ring-1 ring-emerald-500/20'
+                ? 'bg-canvas text-ink border-accent/50 shadow-black/10 ring-1 ring-accent/50'
+                : 'bg-canvas text-ink border-primary-ink/30 shadow-black/10 ring-1 ring-primary-ink/50'
             }`}
           >
             <div className="flex items-start justify-between gap-2.5">
@@ -119,8 +119,8 @@ export function OfflineQueueToast() {
               <div
                 className={`flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl ${
                   toastState === 'offline'
-                    ? 'bg-amber-500/20 text-amber-400 border border-amber-500/30'
-                    : 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30'
+                    ? 'bg-accent-soft text-warn-ink border border-accent/50'
+                    : 'bg-primary-soft text-primary-ink border border-primary-ink/30'
                 }`}
               >
                 {toastState === 'offline' ? (
@@ -133,22 +133,22 @@ export function OfflineQueueToast() {
               {/* Message Content */}
               <div className="flex-1 min-w-0 pr-1">
                 <div className="flex items-center gap-2">
-                  <h4 className="text-xs font-bold text-white tracking-tight flex items-center gap-1.5">
+                  <h4 className="text-xs font-bold text-ink tracking-tight flex items-center gap-1.5">
                     {toastState === 'offline' ? (
                       <>
                         <span>{lang === 'sw' ? 'Hali ya Nje ya Mtandao' : 'Offline Mode Active'}</span>
-                        <span className="inline-flex items-center gap-1 rounded-md bg-amber-950/80 px-1.5 py-0.5 text-[9px] font-extrabold text-amber-300 border border-amber-800/60">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-accent-soft px-1.5 py-0.5 text-[9px] font-extrabold text-warn-ink border border-accent/50">
                           <Clock className="h-2.5 w-2.5" />
                           {lang === 'sw' ? 'Foleni ya AI' : 'AI Queued'}
                         </span>
                       </>
                     ) : (
                       <>
-                        <span className="text-emerald-300">
+                        <span className="text-primary-ink">
                           {lang === 'sw' ? 'Umeunganishwa Mtandaoni' : 'Back Online'}
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-md bg-emerald-950/80 px-1.5 py-0.5 text-[9px] font-extrabold text-emerald-400 border border-emerald-800/60">
-                          <Sparkles className="h-2.5 w-2.5 text-emerald-400" />
+                        <span className="inline-flex items-center gap-1 rounded-md bg-primary-soft px-1.5 py-0.5 text-[9px] font-extrabold text-primary-ink border border-primary-ink/30">
+                          <Sparkles className="h-2.5 w-2.5 text-primary-ink" />
                           {lang === 'sw' ? 'Inapakia' : 'Syncing'}
                         </span>
                       </>
@@ -156,7 +156,7 @@ export function OfflineQueueToast() {
                   </h4>
                 </div>
 
-                <p className="mt-1 text-[11px] text-slate-300 leading-relaxed">
+                <p className="mt-1 text-[11px] text-ink leading-relaxed">
                   {toastState === 'offline' ? (
                     lang === 'sw' ? (
                       <>
@@ -181,18 +181,18 @@ export function OfflineQueueToast() {
                 </p>
 
                 {/* Footer Action Links */}
-                <div className="mt-2.5 flex items-center justify-between gap-2 pt-2 border-t border-slate-800/80">
+                <div className="mt-2.5 flex items-center justify-between gap-2 pt-2 border-t border-line">
                   <Link
                     to="/doctor"
                     onClick={() => setIsDismissed(true)}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-teal-400 hover:text-teal-300 transition"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary-ink hover:text-primary-ink transition"
                   >
                     <Bot className="h-3 w-3" />
                     <span>
                       {lang === 'sw' ? 'Fungua Foleni ya Maswali' : 'Open question queue'}
                     </span>
                     {queuedCount > 0 && (
-                      <span className="rounded-full bg-amber-500 text-slate-950 px-1.5 py-0.2 text-[9px] font-black">
+                      <span className="rounded-full bg-accent text-accent-on px-1.5 py-0.2 text-[9px] font-black">
                         {queuedCount}
                       </span>
                     )}
@@ -202,7 +202,7 @@ export function OfflineQueueToast() {
                   <button
                     type="button"
                     onClick={() => setIsDismissed(true)}
-                    className="text-[11px] font-semibold text-slate-400 hover:text-slate-200 px-2 py-0.5 rounded-lg hover:bg-slate-800/60 transition"
+                    className="text-[11px] font-semibold text-muted hover:text-ink px-2 py-0.5 rounded-lg hover:bg-raised transition"
                   >
                     {lang === 'sw' ? 'Nimeelewa' : 'Dismiss'}
                   </button>
@@ -213,7 +213,7 @@ export function OfflineQueueToast() {
               <button
                 type="button"
                 onClick={() => setIsDismissed(true)}
-                className="h-7 w-7 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center flex-shrink-0 transition active:scale-90"
+                className="h-7 w-7 rounded-lg bg-raised hover:bg-line text-muted hover:text-ink flex items-center justify-center flex-shrink-0 transition active:scale-90"
                 aria-label="Close notification"
               >
                 <X className="h-3.5 w-3.5" />

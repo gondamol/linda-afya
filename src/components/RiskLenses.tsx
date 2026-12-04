@@ -31,11 +31,11 @@ const BAND_PILL: Record<RiskBand, string> = {
   very_high: 'bg-risk-urgent text-risk-on-urgent',
 }
 const BAND_BAR: Record<RiskBand, string> = {
-  low: 'bg-risk-green',
-  borderline: 'bg-risk-yellow',
-  raised: 'bg-risk-orange',
-  high: 'bg-risk-red',
-  very_high: 'bg-risk-deepred',
+  low: 'bg-risk-low',
+  borderline: 'bg-risk-moderate',
+  raised: 'bg-risk-high',
+  high: 'bg-risk-urgent',
+  very_high: 'bg-risk-urgent',
 }
 const MODE_LABEL: Record<ActionMode, StringKey> = {
   maintain: 'mode_maintain',

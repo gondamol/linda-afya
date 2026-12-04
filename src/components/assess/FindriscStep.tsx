@@ -42,7 +42,7 @@ export function FindriscStep({ state, set, onNext, onBack }: Props) {
 
   return (
     <div>
-      <div className="card mb-4 flex items-center justify-between bg-brand/5">
+      <div className="card mb-4 flex items-center justify-between bg-primary-soft">
         <span className="font-semibold">{t('q_age')}</span>
         <span className="text-xl font-bold">{Number.isFinite(age) ? age : '—'}</span>
       </div>
@@ -69,7 +69,7 @@ export function FindriscStep({ state, set, onNext, onBack }: Props) {
         />
       </Question>
 
-      <div className="card mb-5 flex items-center justify-between bg-brand/5">
+      <div className="card mb-5 flex items-center justify-between bg-primary-soft">
         <span className="font-semibold">{t('q_bmi')}</span>
         <span className="text-xl font-bold">{Number.isFinite(bmi) ? bmi.toFixed(1) : '—'}</span>
       </div>
@@ -93,8 +93,8 @@ export function FindriscStep({ state, set, onNext, onBack }: Props) {
         <YesNo value={state.historyHighGlucose} onChange={(v) => set({ historyHighGlucose: v })} />
       </Question>
 
-      <div className="sticky bottom-0 -mx-4 border-t bg-white px-4 py-3">
-        <p className="mb-2 text-center font-semibold text-brand">
+      <div className="sticky bottom-0 -mx-4 border-t bg-surface px-4 py-3">
+        <p className="mb-2 text-center font-semibold text-primary-ink">
           {t('running_score', { score: runningScore })}
         </p>
         <div className="flex gap-3">

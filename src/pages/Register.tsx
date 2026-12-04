@@ -38,11 +38,11 @@ export function Register() {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-brand px-6 py-10 text-white">
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-primary px-6 py-10 text-white">
       <div className="flex justify-end">
         <LangToggle />
       </div>
-      <form onSubmit={onSubmit} className="card mt-6 text-gray-900">
+      <form onSubmit={onSubmit} className="card mt-6 text-ink">
         <h2 className="mb-4 text-xl font-bold">{t('register_title')}</h2>
 
         <label className="label" htmlFor="name">{t('full_name')}</label>
@@ -63,7 +63,7 @@ export function Register() {
           onChange={(e) => setPin(e.target.value)}
           required
         />
-        <p className="mb-4 mt-1 text-xs text-gray-500">{t('pin_hint')}</p>
+        <p className="mb-4 mt-1 text-xs text-muted">{t('pin_hint')}</p>
 
         <label className="label" htmlFor="role">{t('role')}</label>
         <select id="role" className="field mb-4" value={role} onChange={(e) => setRole(e.target.value as Role)}>
@@ -87,7 +87,7 @@ export function Register() {
           {busy ? t('loading') : t('create_account_btn')}
         </button>
 
-        <Link to="/login" className="mt-4 block text-center font-semibold text-brand">
+        <Link to="/login" className="mt-4 block text-center font-semibold text-primary-ink">
           {t('have_account')}
         </Link>
       </form>

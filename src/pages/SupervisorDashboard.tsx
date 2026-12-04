@@ -118,43 +118,43 @@ export function SupervisorDashboard() {
         <Stat label={t('sup_total_screened')} value={stats?.screened ?? 0} />
         <Stat label={t('active_chps')} value={stats?.chps ?? 0} />
         <Stat label={t('sup_high_risk')} value={stats?.high ?? 0} tone="text-risk-urgent-ink" />
-        <Stat label={t('sup_elevated_risk')} value={stats?.elevated ?? 0} tone="text-risk-orange" />
+        <Stat label={t('sup_elevated_risk')} value={stats?.elevated ?? 0} tone="text-risk-high-ink" />
         <Stat label={t('sup_referrals')} value={stats?.referrals ?? 0} />
       </div>
 
-      <h3 className="mb-2 mt-6 font-bold">{t('sup_cohort')}</h3>
+      <h2 className="mb-2 mt-6 font-bold">{t('sup_cohort')}</h2>
       <div className="grid grid-cols-2 gap-3">
         <Stat label={t('sup_followed')} value={stats?.followed ?? 0} />
-        <Stat label={t('sup_due')} value={stats?.dueCount ?? 0} tone="text-risk-orange" />
+        <Stat label={t('sup_due')} value={stats?.dueCount ?? 0} tone="text-risk-high-ink" />
         <Stat label={t('sup_improved')} value={stats?.improved ?? 0} tone="text-risk-low-ink" />
         <Stat label={t('sup_worsened')} value={stats?.worsened ?? 0} tone="text-risk-urgent-ink" />
         <Stat label={t('sup_remission')} value={stats?.remission ?? 0} tone="text-risk-low-ink" />
         <Stat label={t('sup_complications')} value={stats?.complications ?? 0} tone="text-risk-urgent-ink" />
       </div>
 
-      <h3 className="mb-2 mt-6 font-bold">{t('cascade_title')}</h3>
+      <h2 className="mb-2 mt-6 font-bold">{t('cascade_title')}</h2>
       <div className="card space-y-2">
         <CascadeBar label={t('cascade_screened')} value={stats?.cascade.screened ?? 0} total={stats?.cascade.screened ?? 0} />
         <CascadeBar label={t('cascade_referred')} value={stats?.cascade.referred ?? 0} total={stats?.cascade.screened ?? 0} />
         <CascadeBar label={t('cascade_linked')} value={stats?.cascade.linked ?? 0} total={stats?.cascade.screened ?? 0} />
         <CascadeBar label={t('cascade_treated')} value={stats?.cascade.treated ?? 0} total={stats?.cascade.screened ?? 0} />
-        <CascadeBar label={t('cascade_controlled')} value={stats?.cascade.controlled ?? 0} total={stats?.cascade.screened ?? 0} tone="bg-risk-green" />
+        <CascadeBar label={t('cascade_controlled')} value={stats?.cascade.controlled ?? 0} total={stats?.cascade.screened ?? 0} tone="bg-risk-low" />
         {stats && stats.cascade.bpControlRate != null ? (
-          <p className="pt-1 text-sm text-gray-600">
+          <p className="pt-1 text-sm text-muted">
             {t('bp_control_rate')}:{' '}
-            <span className="font-bold text-brand">{Math.round(stats.cascade.bpControlRate * 100)}%</span>
+            <span className="font-bold text-primary-ink">{Math.round(stats.cascade.bpControlRate * 100)}%</span>
           </p>
         ) : null}
       </div>
 
-      <h3 className="mb-2 mt-6 font-bold">{t('sup_by_ward')}</h3>
+      <h2 className="mb-2 mt-6 font-bold">{t('sup_by_ward')}</h2>
       <ul className="space-y-2">
         {stats?.byWard.map(([ward, row]) => (
           <li key={ward} className="card flex items-center justify-between">
             <span className="font-semibold">{ward}</span>
             <span className="text-sm">
               {row.total} · <span className="font-bold text-risk-urgent-ink">{row.high}</span> /{' '}
-              <span className="font-bold text-risk-orange">{row.elevated}</span>
+              <span className="font-bold text-risk-high-ink">{row.elevated}</span>
             </span>
           </li>
         ))}
@@ -166,16 +166,16 @@ export function SupervisorDashboard() {
       <button className="btn-secondary mt-3 w-full" onClick={onExportFhir} disabled={exportingFhir}>
         ⬇ {exportingFhir ? t('loading') : t('export_fhir')}
       </button>
-      <p className="mt-2 text-center text-xs text-gray-500">{t('export_fhir_hint')}</p>
+      <p className="mt-2 text-center text-xs text-muted">{t('export_fhir_hint')}</p>
 
       <button className="btn-secondary mt-3 w-full" onClick={onPushDhis2} disabled={pushing}>
         ☁ {pushing ? t('loading') : t('dhis2_push')}
       </button>
-      <p className="mt-2 text-center text-xs text-gray-500">{t('dhis2_push_hint')}</p>
+      <p className="mt-2 text-center text-xs text-muted">{t('dhis2_push_hint')}</p>
       {pushMsg ? (
         <p
           className={`mt-1 text-center text-sm font-semibold ${
-            pushMsg.ok ? 'text-risk-low-ink' : 'text-risk-orange'
+            pushMsg.ok ? 'text-risk-low-ink' : 'text-risk-high-ink'
           }`}
         >
           {pushMsg.ok ? t('dhis2_pushed') : t(DHIS2_RESULT_KEY[pushMsg.reason])}
@@ -198,7 +198,7 @@ function CascadeBar({
   label,
   value,
   total,
-  tone = 'bg-brand',
+  tone = 'bg-primary',
 }: {
   label: string
   value: number
@@ -209,10 +209,10 @@ function CascadeBar({
   return (
     <div>
       <div className="flex items-center justify-between text-sm">
-        <span className="font-semibold text-gray-700">{label}</span>
-        <span className="text-gray-600">{value}</span>
+        <span className="font-semibold text-ink">{label}</span>
+        <span className="text-muted">{value}</span>
       </div>
-      <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-gray-200">
+      <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-raised">
         <div className={`h-full rounded-full ${tone}`} style={{ width: `${pct}%` }} />
       </div>
     </div>
@@ -222,8 +222,8 @@ function CascadeBar({
 function Stat({ label, value, tone }: { label: string; value: number; tone?: string }) {
   return (
     <div className="card">
-      <p className={`text-3xl font-extrabold ${tone ?? 'text-brand'}`}>{value}</p>
-      <p className="text-sm text-gray-600">{label}</p>
+      <p className={`text-3xl font-extrabold ${tone ?? 'text-primary-ink'}`}>{value}</p>
+      <p className="text-sm text-muted">{label}</p>
     </div>
   )
 }

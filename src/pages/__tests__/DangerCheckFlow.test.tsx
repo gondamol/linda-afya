@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { I18nProvider } from '../../i18n/I18nContext'
+import { ThemeProvider } from '../../theme/ThemeContext'
 import { db } from '../../db/db'
 import { createMember } from '../../db/repo'
 
@@ -39,12 +40,14 @@ describe('CHP danger-sign check → referral note', () => {
     })
     render(
       <MemoryRouter initialEntries={[`/danger-check/${m.id}`]}>
+        <ThemeProvider>
         <I18nProvider>
           <Routes>
             <Route path="/danger-check/:memberId" element={<DangerCheck />} />
             <Route path="/referral/:checkId" element={<ReferralNoteView />} />
           </Routes>
         </I18nProvider>
+        </ThemeProvider>
       </MemoryRouter>,
     )
 

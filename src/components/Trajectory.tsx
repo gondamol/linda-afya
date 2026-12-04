@@ -5,9 +5,9 @@ import type { StringKey } from '../i18n/strings'
 import type { CombinedRiskLevel } from '../scoring/types'
 
 const LEVEL_DOT: Record<CombinedRiskLevel, string> = {
-  low: 'bg-risk-green',
-  elevated: 'bg-risk-orange',
-  high: 'bg-risk-red',
+  low: 'bg-risk-low',
+  elevated: 'bg-risk-high',
+  high: 'bg-risk-urgent',
 }
 const TREND_LABEL = {
   improved: 'trend_improved',
@@ -18,8 +18,8 @@ const TREND_LABEL = {
 const TREND_STYLE = {
   improved: 'bg-risk-low text-risk-on-low',
   worsened: 'bg-risk-urgent text-risk-on-urgent',
-  stable: 'bg-gray-200 text-gray-700',
-  single: 'bg-gray-200 text-gray-700',
+  stable: 'bg-raised text-ink',
+  single: 'bg-raised text-ink',
 } as const
 
 /** A tiny dependency-free sparkline over a numeric series. */
@@ -36,7 +36,7 @@ function Sparkline({ values }: { values: (number | null)[] }) {
     .map((v, i) => `${(i * step).toFixed(1)},${(h - ((v - min) / range) * h).toFixed(1)}`)
     .join(' ')
   return (
-    <svg width={w} height={h} className="text-brand" aria-hidden>
+    <svg width={w} height={h} className="text-primary-ink" aria-hidden>
       <polyline points={d} fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
     </svg>
   )
@@ -59,7 +59,7 @@ function MetricRow({
   const arrow = delta == null || delta === 0 ? '' : delta > 0 ? '▲' : '▼'
   return (
     <div className="flex items-center justify-between gap-2 py-1">
-      <span className="text-sm text-gray-600">{label}</span>
+      <span className="text-sm text-muted">{label}</span>
       <span className="flex items-center gap-2">
         <Sparkline values={values} />
         <span className="w-16 text-right text-sm font-semibold">
@@ -90,7 +90,7 @@ export function Trajectory({ assessments }: { assessments: Assessment[] }) {
         </span>
       </div>
 
-      <p className="mb-1 text-sm text-gray-600">{t('risk_timeline')}</p>
+      <p className="mb-1 text-sm text-muted">{t('risk_timeline')}</p>
       <div className="mb-3 flex flex-wrap items-center gap-1.5">
         {traj.map((p, i) => (
           <span

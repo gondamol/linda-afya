@@ -65,7 +65,7 @@ export function DangerCheck() {
 
   return (
     <Layout title={du('check_title', lang)} subtitle={member.study_id} onBack={() => navigate(`/member/${member.id}`)}>
-      <p className="mb-4 text-sm text-gray-600">{du('check_intro', lang)}</p>
+      <p className="mb-4 text-sm text-muted">{du('check_intro', lang)}</p>
 
       {/* Result first when there is a referral, so it is seen without scrolling. */}
       {result.level !== 'HOME_FOLLOW_UP' ? (

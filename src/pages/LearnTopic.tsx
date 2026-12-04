@@ -30,13 +30,13 @@ export function LearnTopic() {
       <div className="space-y-4">
         {topic.sections.map((s, i) => (
           <div key={i} className="card animate-in" style={{ animationDelay: `${i * 50}ms` }}>
-            {s.h ? <h3 className="mb-1 font-bold text-brand">{s.h[lang]}</h3> : null}
-            {s.p ? <p className="text-gray-700">{s.p[lang]}</p> : null}
+            {s.h ? <h3 className="mb-1 font-bold text-primary-ink">{s.h[lang]}</h3> : null}
+            {s.p ? <p className="text-ink">{s.p[lang]}</p> : null}
             {s.bullets ? (
               <ul className="mt-1 space-y-1">
                 {s.bullets.map((b, j) => (
-                  <li key={j} className="flex gap-2 text-gray-700">
-                    <span className="text-brand">•</span>
+                  <li key={j} className="flex gap-2 text-ink">
+                    <span className="text-primary-ink">•</span>
                     <span>{b[lang]}</span>
                   </li>
                 ))}
@@ -47,7 +47,7 @@ export function LearnTopic() {
       </div>
 
       {topic.source ? (
-        <p className="mt-4 text-xs text-gray-500">📚 {topic.source}</p>
+        <p className="mt-4 text-xs text-muted">📚 {topic.source}</p>
       ) : null}
     </Layout>
   )

@@ -21,12 +21,12 @@ export function More() {
     <Layout title={t('nav_more')} tabs>
       {/* Profile card */}
       <div className="card flex items-center gap-3 animate-in">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-brand/10 text-2xl">
+        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-primary-soft text-2xl">
           👤
         </div>
         <div className="min-w-0">
           <p className="truncate text-lg font-bold">{user?.name}</p>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-muted">
             {user ? t(ROLE_KEY[user.role]) : ''} · {user?.phone}
           </p>
         </div>
@@ -37,13 +37,13 @@ export function More() {
         <p className="label">🌐 {t('lang_swahili')} / {t('lang_english')}</p>
         <div className="mt-2 flex gap-3">
           <button
-            className={`btn flex-1 border-2 ${lang === 'sw' ? 'border-brand bg-brand text-white' : 'border-gray-300 bg-white'}`}
+            className={`btn flex-1 border-2 ${lang === 'sw' ? 'border-primary-ink bg-primary text-white' : 'border-line bg-surface'}`}
             onClick={() => setLang('sw')}
           >
             {t('lang_swahili')}
           </button>
           <button
-            className={`btn flex-1 border-2 ${lang === 'en' ? 'border-brand bg-brand text-white' : 'border-gray-300 bg-white'}`}
+            className={`btn flex-1 border-2 ${lang === 'en' ? 'border-primary-ink bg-primary text-white' : 'border-line bg-surface'}`}
             onClick={() => setLang('en')}
           >
             {t('lang_english')}
@@ -54,25 +54,25 @@ export function More() {
       <CloudSyncCard />
 
       {user && user.role !== 'chp' ? (
-        <Link to="/supervisor" className="card mt-4 flex items-center gap-3 active:bg-gray-50">
+        <Link to="/supervisor" className="card mt-4 flex items-center gap-3 active:bg-canvas">
           <span className="text-2xl">📊</span>
           <span className="flex-1 font-semibold">{t('supervisor_view')}</span>
-          <span className="text-gray-400">→</span>
+          <span className="text-muted">→</span>
         </Link>
       ) : null}
 
       {/* About + privacy */}
       <div className="card mt-4">
-        <h3 className="font-bold">ℹ️ {t('about')}</h3>
-        <p className="mt-1 text-sm text-gray-600">{t('about_text')}</p>
+        <h2 className="font-bold">ℹ️ {t('about')}</h2>
+        <p className="mt-1 text-sm text-muted">{t('about_text')}</p>
       </div>
       <div className="card mt-3">
-        <h3 className="font-bold">🔒 {t('data_privacy')}</h3>
-        <p className="mt-1 text-sm text-gray-600">{t('privacy_text')}</p>
+        <h2 className="font-bold">🔒 {t('data_privacy')}</h2>
+        <p className="mt-1 text-sm text-muted">{t('privacy_text')}</p>
       </div>
 
       <button
-        className="btn-secondary mt-6 w-full border-risk-red text-risk-urgent-ink"
+        className="btn-secondary mt-6 w-full border-risk-urgent text-risk-urgent-ink"
         onClick={() => {
           logout()
           navigate('/login')
@@ -81,7 +81,7 @@ export function More() {
         {t('logout')}
       </button>
 
-      <p className="mt-4 text-center text-xs text-gray-400">{BRAND.name} · v1.0</p>
+      <p className="mt-4 text-center text-xs text-muted">{BRAND.name} · v1.0</p>
     </Layout>
   )
 }
