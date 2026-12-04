@@ -25,7 +25,7 @@ const TOKEN: Record<IdentifierKind, string> = {
 // capitalised in practice; lower-case names after the cue are caught too.
 const NAME_WORDS = String.raw`([A-Z][\p{L}'’-]+|[\p{Ll}'’-]{2,})(\s+[A-Z][\p{L}'’-]+){0,2}`
 
-const NAME_CUES = ['my name is', "my name's", 'i am called', "i'm called", 'call me', 'name:', 'jina langu ni', 'naitwa', 'anaitwa', 'jina lake ni']
+const NAME_CUES = ['my name is', "my name's", 'her name is', 'his name is', 'their name is', 'i am called', "i'm called", 'call me', 'name:', 'jina langu ni', 'naitwa', 'anaitwa', 'jina lake ni']
 
 /** A cue matched in any letter case, while the name words that follow stay
  *  case-sensitive (so "and" after a capitalised name is not swallowed). */

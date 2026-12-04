@@ -210,14 +210,16 @@ ${message || 'Please give guideline-based health education and a lifestyle actio
     const reply = await chat(navigatorSystem(lang), [{ role: 'user', content: userPrompt }])
     const screened = reply.refused ? 'empty' : screenModelText(reply.text, lang, { forbidSoftening: emergency })
     if (screened) return fallback('offline-guideline-engine', screened)
+    // The model may escalate (it saw the full conversation) but never
+    // downgrade. If it escalates, the fixed advisory is shown too.
+    const status = finalTriageStatus(triage, reply.text)
     return {
       status: 200,
       body: {
         ok: true,
-        text: withAdvisory(reply.text),
+        text: status === 'emergency' ? `${emergencyAdvisory(lang)}\n\n${reply.text}` : reply.text,
         provider: reply.model ?? 'model',
-        // The model may escalate (it saw the full conversation) but never downgrade.
-        triageStatus: finalTriageStatus(triage, reply.text),
+        triageStatus: status,
         triageReasons: triage.reasons,
       },
     }

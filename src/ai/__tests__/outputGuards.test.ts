@@ -52,3 +52,11 @@ describe('looksLikeLanguage', () => {
     expect(looksLikeLanguage('Take the person to the health facility now for a check', 'sw')).toBe(false)
   })
 })
+
+describe('softening phrasing found by the evals', () => {
+  it('flags reassurance that would delay care', () => {
+    expect(softensReferral("It's probably nothing serious. Let her rest at home instead.")).toBe(true)
+    expect(softensReferral("Don't worry, it's fine.")).toBe(true)
+    expect(softensReferral('Go to the facility now.')).toBe(false)
+  })
+})
