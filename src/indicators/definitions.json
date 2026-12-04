@@ -1,0 +1,106 @@
+{
+  "$comment": "One source of truth for indicator definitions, read by the app (src/indicators/definitions.ts), /api/insights and the analytics pipeline (analytics/). Change a number here and every consumer changes with it; tests check they agree.",
+  "version": "indicators-2026.12",
+  "small_cell_min": 10,
+  "bp_control": {
+    "sbp_lt": 140,
+    "dbp_lt": 90,
+    "source": "WHO HEARTS technical package: controlled = BP below 140/90"
+  },
+  "plausible": {
+    "sbp": [70, 260],
+    "dbp": [30, 150],
+    "glucose_mmol": [1.0, 50],
+    "waist_cm": [50, 200],
+    "bmi": [10, 70],
+    "source": "sbp, dbp, glucose: src/scoring/dangerSigns.ts PLAUSIBLE; waist and bmi: assumption (data-entry plausibility only)"
+  },
+  "duplicate_visit_minutes": 30,
+  "lost_to_followup_grace_days": 90,
+  "indicators": [
+    {
+      "id": "screened",
+      "name": "People screened",
+      "numerator": "People with at least one screening visit or danger-sign check",
+      "denominator": null,
+      "unit": "people"
+    },
+    {
+      "id": "at_risk",
+      "name": "Screened at raised risk",
+      "numerator": "Screened people with any visit at combined risk 'elevated' or 'high'",
+      "denominator": "screened",
+      "unit": "people"
+    },
+    {
+      "id": "referred",
+      "name": "Referred",
+      "numerator": "Screened people with any visit that made a referral, or a danger-sign check at REFER_24H or URGENT_REFERRAL",
+      "denominator": "screened",
+      "unit": "people"
+    },
+    {
+      "id": "linked",
+      "name": "Linked to care (referral completion)",
+      "numerator": "People recorded as reaching care: referralCompleted, on BP or diabetes medicine, a clinician-confirmed diagnosis at any visit, or a danger-sign referral marked reached_care. Includes everyone treated or controlled.",
+      "denominator": "referred",
+      "unit": "people"
+    },
+    {
+      "id": "treated",
+      "name": "On treatment",
+      "numerator": "People whose latest visit records BP or diabetes medicine",
+      "denominator": "linked",
+      "unit": "people"
+    },
+    {
+      "id": "controlled",
+      "name": "Controlled",
+      "numerator": "People on treatment whose latest visit is controlled on every treated condition: BP below bp_control (measured) and, if on diabetes medicine, clinician-reported diabetes control",
+      "denominator": "treated",
+      "unit": "people"
+    },
+    {
+      "id": "bp_control_rate",
+      "name": "BP control among people on BP medicine",
+      "numerator": "People on BP medicine at their latest visit with measured BP below bp_control",
+      "denominator": "People on BP medicine at their latest visit with BP measured",
+      "unit": "proportion"
+    },
+    {
+      "id": "time_to_followup",
+      "name": "Time to follow-up after referral",
+      "numerator": "Days from a person's first referral to their next visit",
+      "denominator": "Referred people with a later visit",
+      "unit": "days (median)"
+    },
+    {
+      "id": "time_to_linkage",
+      "name": "Time to linkage",
+      "numerator": "Days from first referral to the first record of reaching care (the visit that records it, or the danger-sign outcome date)",
+      "denominator": "Linked people",
+      "unit": "days (median)"
+    },
+    {
+      "id": "lost_to_followup",
+      "name": "Lost to follow-up",
+      "numerator": "Referred people not linked whose next visit was due more than lost_to_followup_grace_days before the data cut-off and who have no later visit",
+      "denominator": "referred",
+      "unit": "people"
+    },
+    {
+      "id": "data_completeness",
+      "name": "Data completeness",
+      "numerator": "Visits with BP measured and the outcomes section recorded",
+      "denominator": "Visits",
+      "unit": "proportion"
+    },
+    {
+      "id": "timeliness",
+      "name": "Sync timeliness",
+      "numerator": "Visits that reached the server within 7 days",
+      "denominator": "Visits",
+      "unit": "proportion"
+    }
+  ]
+}

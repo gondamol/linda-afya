@@ -16,8 +16,10 @@ import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { cascadeCounts } from '../src/db/careCascade'
 import { isInRemission, latestAssessment } from '../src/db/longitudinal'
 import type { Assessment, DangerSignCheck } from '../src/db/types'
+import { SMALL_CELL_MIN } from '../src/indicators/definitions'
 
-const MIN_CELL = 10
+// Same threshold as the analytics pipeline (src/indicators/definitions.json).
+const MIN_CELL = SMALL_CELL_MIN
 
 export default async function handler(_req: VercelRequest, res: VercelResponse) {
   const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL

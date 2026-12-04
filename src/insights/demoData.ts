@@ -5,13 +5,14 @@
 // figures obey SMALL-CELL SUPPRESSION: any per-ward count below MIN_CELL is
 // hidden to prevent re-identification.
 
-/** Minimum cell size for any published per-ward count (Kenya DPA 2019 posture). */
-export const MIN_CELL = 10
+import { SMALL_CELL_MIN, suppress } from '../indicators/definitions'
+
+/** Minimum cell size for any published per-ward count (Kenya DPA 2019 posture).
+ *  Defined once in src/indicators/definitions.json (shared with analytics/). */
+export const MIN_CELL = SMALL_CELL_MIN
 
 /** Suppress a small cell: returns null when n < MIN_CELL, else n. */
-export function suppress(n: number): number | null {
-  return n < MIN_CELL ? null : n
-}
+export { suppress }
 
 export interface DemoWard {
   ward: string
