@@ -239,11 +239,11 @@ export function DoctorNavigator() {
     : null
 
   const bpStage = (sys: number, dia: number) => {
-    if (sys >= 180 || dia >= 120) return { label: 'Hypertensive Crisis', color: 'bg-red-600 text-white' }
-    if (sys >= 140 || dia >= 90) return { label: 'Stage 2 Hypertension', color: 'bg-red-500 text-white' }
-    if (sys >= 130 || dia >= 80) return { label: 'Stage 1 Hypertension', color: 'bg-amber-500 text-white' }
-    if (sys >= 120 && dia < 80) return { label: 'Elevated BP', color: 'bg-yellow-500 text-gray-900' }
-    return { label: 'Normal BP', color: 'bg-emerald-600 text-white' }
+    if (sys >= 180 || dia >= 120) return { label: 'Hypertensive Crisis', color: 'bg-risk-urgent text-risk-on-urgent' }
+    if (sys >= 140 || dia >= 90) return { label: 'Stage 2 Hypertension', color: 'bg-risk-urgent text-risk-on-urgent' }
+    if (sys >= 130 || dia >= 80) return { label: 'Stage 1 Hypertension', color: 'bg-accent text-accent-on' }
+    if (sys >= 120 && dia < 80) return { label: 'Elevated BP', color: 'bg-accent text-accent-on' }
+    return { label: 'Normal BP', color: 'bg-primary text-white' }
   }
 
   const hasBp = Boolean(profile.bpSystolic && profile.bpDiastolic)
@@ -265,15 +265,15 @@ export function DoctorNavigator() {
     >
       <div className="p-4 space-y-4">
         {/* Top Header Banner */}
-        <div className="rounded-3xl bg-gradient-to-r from-teal-950 via-slate-900 to-emerald-950 p-5 text-white shadow-xl border border-teal-800/40 relative overflow-hidden">
+        <div className="rounded-3xl bg-gradient-to-r from-primary-soft via-surface to-primary-soft p-5 text-ink shadow-xl border border-primary-ink/30 relative overflow-hidden">
           <div className="space-y-1 relative z-10">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-teal-500/20 border border-teal-500/30 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-teal-300 uppercase">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft border border-primary-ink/30 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-primary-ink uppercase">
               <Sparkles className="h-3 w-3" /> {BRAND.coachName.en}
             </div>
             <h1 className="text-xl font-black tracking-tight">
               {lang === 'sw' ? 'Kocha Wako wa Afya ya Moyo na Kisukari' : 'Your heart and diabetes health coach'}
             </h1>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-ink leading-relaxed">
               {lang === 'sw'
                 ? 'Uchambuzi wa kibinafsi wa kisukari na shinikizo la damu, unaozingatia miongozo ya WHO na vyakula vya Kenya.'
                 : 'Continuous NCD management, reversal pathways, and personalized guidance grounded in WHO & Kenya MOH clinical standards.'}
@@ -287,8 +287,8 @@ export function DoctorNavigator() {
               onClick={() => setActiveMode('chat')}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
                 activeMode === 'chat'
-                  ? 'bg-teal-500 text-slate-950 shadow-md ring-2 ring-teal-400/50'
-                  : 'bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200'
+                  ? 'bg-primary text-white shadow-md ring-2 ring-primary-ink/50'
+                  : 'bg-raised hover:bg-line border border-line text-ink'
               }`}
             >
               <Bot className="h-3.5 w-3.5" />
@@ -300,8 +300,8 @@ export function DoctorNavigator() {
               onClick={() => setActiveMode('faq')}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
                 activeMode === 'faq'
-                  ? 'bg-amber-400 text-slate-950 shadow-md ring-2 ring-amber-300/50'
-                  : 'bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200'
+                  ? 'bg-accent text-accent-on shadow-md ring-2 ring-accent/50'
+                  : 'bg-raised hover:bg-line border border-line text-ink'
               }`}
             >
               <BookOpen className="h-3.5 w-3.5" />
@@ -313,14 +313,14 @@ export function DoctorNavigator() {
               onClick={() => setActiveMode('expert')}
               className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
                 activeMode === 'expert'
-                  ? 'bg-emerald-400 text-slate-950 shadow-md ring-2 ring-emerald-300/50'
-                  : 'bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-slate-200'
+                  ? 'bg-primary text-white shadow-md ring-2 ring-primary-ink/50'
+                  : 'bg-raised hover:bg-line border border-line text-ink'
               }`}
             >
-              <Sparkles className="h-3.5 w-3.5 text-amber-400" />
+              <Sparkles className="h-3.5 w-3.5 text-warn-ink" />
               <span>{lang === 'sw' ? 'Uliza Mtaalamu (Queue)' : 'Ask an Expert (Queue)'}</span>
               {queuedCount > 0 && (
-                <span className="rounded-full bg-amber-500 text-slate-950 px-1.5 py-0.2 text-[10px] font-black animate-pulse">
+                <span className="rounded-full bg-accent text-accent-on px-1.5 py-0.2 text-[10px] font-black animate-pulse">
                   {queuedCount}
                 </span>
               )}
@@ -328,23 +328,23 @@ export function DoctorNavigator() {
 
             <Link
               to="/food"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-200 transition active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-raised hover:bg-line border border-line px-3 py-1.5 text-xs font-bold text-ink transition active:scale-95"
             >
-              <Utensils className="h-3.5 w-3.5 text-amber-400" />
+              <Utensils className="h-3.5 w-3.5 text-warn-ink" />
               {lang === 'sw' ? 'Changanua Chakula' : 'Meal Analyzer'}
             </Link>
             <Link
               to="/twin"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-200 transition active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-raised hover:bg-line border border-line px-3 py-1.5 text-xs font-bold text-ink transition active:scale-95"
             >
-              <Activity className="h-3.5 w-3.5 text-cyan-400" />
+              <Activity className="h-3.5 w-3.5 text-secondary-ink" />
               {lang === 'sw' ? 'Metabolic Twin' : 'Metabolic Twin'}
             </Link>
             <Link
               to="/plan"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 px-3 py-1.5 text-xs font-bold text-slate-200 transition active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-raised hover:bg-line border border-line px-3 py-1.5 text-xs font-bold text-ink transition active:scale-95"
             >
-              <Heart className="h-3.5 w-3.5 text-rose-400" />
+              <Heart className="h-3.5 w-3.5 text-risk-urgent-ink" />
               {lang === 'sw' ? 'Mpango wa Siku 30' : '30-Day Plan'}
             </Link>
           </div>
@@ -352,12 +352,12 @@ export function DoctorNavigator() {
 
         {/* Emergency Alert Banner if triggered */}
         {emergencyAlert && (
-          <div className="flex items-start gap-3 rounded-2xl border-2 border-red-500 bg-red-50 p-4 text-red-900 shadow-sm animate-pop">
-            <ShieldAlert className="h-6 w-6 flex-shrink-0 text-red-600" />
+          <div className="flex items-start gap-3 rounded-2xl border-2 border-risk-urgent/50 bg-risk-urgent/10 p-4 text-risk-urgent-ink shadow-sm animate-pop">
+            <ShieldAlert className="h-6 w-6 flex-shrink-0 text-risk-urgent-ink" />
             <div className="space-y-1">
-              <h4 className="font-bold text-red-900">{lang === 'sw' ? 'Tahadhari ya Matibabu' : 'Urgent Clinical Warning'}</h4>
+              <h2 className="font-bold text-risk-urgent-ink">{lang === 'sw' ? 'Tahadhari ya Matibabu' : 'Urgent Clinical Warning'}</h2>
               <p className="text-sm font-medium">{emergencyAlert}</p>
-              <p className="text-xs text-red-700">
+              <p className="text-xs text-risk-urgent-ink">
                 Call Kenya National Emergency 999/112 or visit the nearest sub-county level 4/5 hospital immediately.
               </p>
             </div>
@@ -368,18 +368,18 @@ export function DoctorNavigator() {
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left Column: Biometric Twin Profile */}
           <div className="space-y-5 lg:col-span-4">
-            <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-              <div className="flex items-center justify-between border-b border-gray-100 pb-3">
+            <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
+              <div className="flex items-center justify-between border-b border-line pb-3">
                 <div className="flex items-center gap-2">
-                  <User className="h-5 w-5 text-brand" />
-                  <h3 className="font-bold text-gray-900">
+                  <User className="h-5 w-5 text-primary-ink" />
+                  <h2 className="font-bold text-ink">
                     {lang === 'sw' ? 'Wasifu Wako wa Afya' : 'Your Metabolic Profile'}
-                  </h3>
+                  </h2>
                 </div>
                 <button
                   type="button"
                   onClick={() => setIsEditingProfile(!isEditingProfile)}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-brand hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-bold text-primary-ink hover:underline"
                 >
                   <Pencil className="h-3 w-3" />
                   {isEditingProfile ? 'Done' : 'Edit Vitals'}
@@ -388,20 +388,20 @@ export function DoctorNavigator() {
 
               {/* Vitals Summary Badges */}
               <div className="mt-4 space-y-3">
-                <div className="flex items-center justify-between rounded-xl bg-gray-50 p-3">
+                <div className="flex items-center justify-between rounded-xl bg-canvas p-3">
                   <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-100 text-red-700 font-bold text-xs">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-risk-urgent/10 text-risk-urgent-ink font-bold text-xs">
                       BP
                     </div>
                     <div>
-                      <div className="text-xs text-gray-500 font-medium">Blood Pressure</div>
-                      <div className="font-extrabold text-gray-900">
+                      <div className="text-xs text-muted font-medium">Blood Pressure</div>
+                      <div className="font-extrabold text-ink">
                         {hasBp ? (
                           <>
-                            {profile.bpSystolic}/{profile.bpDiastolic} <span className="text-xs text-gray-500 font-normal">mmHg</span>
+                            {profile.bpSystolic}/{profile.bpDiastolic} <span className="text-xs text-muted font-normal">mmHg</span>
                           </>
                         ) : (
-                          <span className="text-sm font-medium text-gray-500">Not recorded yet</span>
+                          <span className="text-sm font-medium text-muted">Not recorded yet</span>
                         )}
                       </div>
                     </div>
@@ -414,35 +414,35 @@ export function DoctorNavigator() {
                 </div>
 
                 <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-xl bg-gray-50 p-3">
-                    <div className="text-xs text-gray-500 font-medium">BMI (Body Mass)</div>
-                    <div className="text-base font-bold text-gray-900">
-                      {bmi ?? '—'} {bmi && <span className="text-xs font-normal text-amber-700">{bmiLabel(Number(bmi))}</span>}
+                  <div className="rounded-xl bg-canvas p-3">
+                    <div className="text-xs text-muted font-medium">BMI (Body Mass)</div>
+                    <div className="text-base font-bold text-ink">
+                      {bmi ?? '—'} {bmi && <span className="text-xs font-normal text-warn-ink">{bmiLabel(Number(bmi))}</span>}
                     </div>
                   </div>
-                  <div className="rounded-xl bg-gray-50 p-3">
-                    <div className="text-xs text-gray-500 font-medium">Waistline</div>
-                    <div className="text-base font-bold text-gray-900">{profile.waistCm ?? '—'} <span className="text-xs text-gray-500 font-normal">cm</span></div>
+                  <div className="rounded-xl bg-canvas p-3">
+                    <div className="text-xs text-muted font-medium">Waistline</div>
+                    <div className="text-base font-bold text-ink">{profile.waistCm ?? '—'} <span className="text-xs text-muted font-normal">cm</span></div>
                   </div>
                 </div>
 
-                <div className="flex items-center justify-between rounded-xl bg-gray-50 p-3">
+                <div className="flex items-center justify-between rounded-xl bg-canvas p-3">
                   <div className="flex items-center gap-2">
                     <Heart className="h-4 w-4 text-risk-urgent-ink" />
                     <div>
-                      <div className="text-xs text-gray-500 font-medium">FINDRISC T2D Risk</div>
-                      <div className="text-sm font-bold text-gray-900">{profile.findriscScore != null ? `Score ${profile.findriscScore}` : 'Not screened yet'}</div>
+                      <div className="text-xs text-muted font-medium">FINDRISC T2D Risk</div>
+                      <div className="text-sm font-bold text-ink">{profile.findriscScore != null ? `Score ${profile.findriscScore}` : 'Not screened yet'}</div>
                     </div>
                   </div>
                   {profile.riskCategory && (
-                    <span className="rounded-full bg-orange-100 px-2 py-0.5 text-xs font-bold text-orange-800">{profile.riskCategory}</span>
+                    <span className="rounded-full bg-risk-high px-2 py-0.5 text-xs font-bold text-risk-on-high">{profile.riskCategory}</span>
                   )}
                 </div>
 
                 {profile.medications && profile.medications.length > 0 && (
-                  <div className="rounded-xl border border-teal-100 bg-teal-50/50 p-3">
-                    <div className="text-xs font-bold text-teal-900 mb-1">Current Prescriptions:</div>
-                    <ul className="text-xs text-teal-800 space-y-0.5 list-disc list-inside">
+                  <div className="rounded-xl border border-primary-ink/30 bg-primary-soft p-3">
+                    <div className="text-xs font-bold text-primary-ink mb-1">Current Prescriptions:</div>
+                    <ul className="text-xs text-primary-ink space-y-0.5 list-disc list-inside">
                       {profile.medications.map((m, i) => (
                         <li key={i}>{m}</li>
                       ))}
@@ -467,50 +467,50 @@ export function DoctorNavigator() {
                       age: Number(formData.get('age')) || profile.age,
                     })
                   }}
-                  className="mt-4 space-y-3 border-t border-gray-100 pt-3"
+                  className="mt-4 space-y-3 border-t border-line pt-3"
                 >
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-gray-600">Update Latest Vitals</h4>
+                  <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Update Latest Vitals</h3>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label className="text-[11px] font-semibold text-gray-600">Systolic (mmHg)</label>
-                      <input
+                      <label htmlFor="doctornavi-f1" className="text-[11px] font-semibold text-muted">Systolic (mmHg)</label>
+                      <input id="doctornavi-f1"
                         type="number"
                         name="bpSystolic"
                         defaultValue={profile.bpSystolic}
-                        className="w-full rounded-lg border border-gray-300 p-2 text-sm"
+                        className="w-full rounded-lg border border-control p-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-semibold text-gray-600">Diastolic (mmHg)</label>
-                      <input
+                      <label htmlFor="doctornavi-f2" className="text-[11px] font-semibold text-muted">Diastolic (mmHg)</label>
+                      <input id="doctornavi-f2"
                         type="number"
                         name="bpDiastolic"
                         defaultValue={profile.bpDiastolic}
-                        className="w-full rounded-lg border border-gray-300 p-2 text-sm"
+                        className="w-full rounded-lg border border-control p-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-semibold text-gray-600">Weight (kg)</label>
-                      <input
+                      <label htmlFor="doctornavi-f3" className="text-[11px] font-semibold text-muted">Weight (kg)</label>
+                      <input id="doctornavi-f3"
                         type="number"
                         name="weightKg"
                         defaultValue={profile.weightKg}
-                        className="w-full rounded-lg border border-gray-300 p-2 text-sm"
+                        className="w-full rounded-lg border border-control p-2 text-sm"
                       />
                     </div>
                     <div>
-                      <label className="text-[11px] font-semibold text-gray-600">Waist (cm)</label>
-                      <input
+                      <label htmlFor="doctornavi-f4" className="text-[11px] font-semibold text-muted">Waist (cm)</label>
+                      <input id="doctornavi-f4"
                         type="number"
                         name="waistCm"
                         defaultValue={profile.waistCm}
-                        className="w-full rounded-lg border border-gray-300 p-2 text-sm"
+                        className="w-full rounded-lg border border-control p-2 text-sm"
                       />
                     </div>
                   </div>
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-brand py-2 text-xs font-bold text-white shadow-sm hover:bg-brand-dark"
+                    className="w-full rounded-xl bg-primary py-2 text-xs font-bold text-white shadow-sm hover:bg-primary-hover"
                   >
                     Save & Update AI Context
                   </button>
@@ -518,17 +518,17 @@ export function DoctorNavigator() {
               )}
 
               {/* Remission Tracker teaser */}
-              <div className="mt-5 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 p-4 border border-emerald-200/70">
-                <div className="flex items-center gap-2 text-xs font-bold text-emerald-900">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+              <div className="mt-5 rounded-2xl bg-gradient-to-br from-primary-soft to-primary-soft p-4 border border-primary-ink/30">
+                <div className="flex items-center gap-2 text-xs font-bold text-primary-ink">
+                  <CheckCircle2 className="h-4 w-4 text-primary-ink" />
                   {lang === 'sw' ? 'Kinga kupitia mtindo wa maisha' : 'Prevention through lifestyle'}
                 </div>
-                <p className="mt-1 text-xs text-emerald-800 leading-relaxed">
+                <p className="mt-1 text-xs text-primary-ink leading-relaxed">
                   {lang === 'sw' ? 'Katika utafiti wa Diabetes Prevention Program, watu wenye dalili za awali za kisukari waliopunguza karibu asilimia 7 ya uzito wao walipunguza hatari ya kupata kisukari kwa asilimia 58.' : 'In the Diabetes Prevention Program, people with prediabetes who lost about 7% of their body weight cut their risk of developing diabetes by 58%.'}
                 </p>
                 <Link
                   to="/twin"
-                  className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-emerald-900 underline"
+                  className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-primary-ink underline"
                 >
                   Explore in Metabolic Twin Simulator <ChevronRight className="h-3 w-3" />
                 </Link>
@@ -536,9 +536,9 @@ export function DoctorNavigator() {
             </div>
 
             {/* Clinical Evidence Card */}
-            <div className="rounded-2xl border border-gray-200 bg-white p-4 text-xs text-gray-600 shadow-sm space-y-2">
-              <div className="flex items-center gap-1.5 font-bold text-gray-800">
-                <HelpCircle className="h-4 w-4 text-brand" />
+            <div className="rounded-2xl border border-line bg-surface p-4 text-xs text-muted shadow-sm space-y-2">
+              <div className="flex items-center gap-1.5 font-bold text-ink">
+                <HelpCircle className="h-4 w-4 text-primary-ink" />
                 Clinical Reference Standards
               </div>
               <p>
@@ -548,21 +548,21 @@ export function DoctorNavigator() {
           </div>
 
           {/* Right Column: AI Doctor Consultation / Ask an Expert / Common Questions */}
-          <div className="flex flex-col rounded-2xl border border-gray-200 bg-white shadow-sm lg:col-span-8 min-h-[580px]">
+          <div className="flex flex-col rounded-2xl border border-line bg-surface shadow-sm lg:col-span-8 min-h-[580px]">
             {/* Header Tabs: Live Chat vs Common Questions (Offline) vs Ask an Expert (Offline Queue) */}
-            <div className="flex flex-wrap items-center justify-between border-b border-gray-100 px-4 py-3 bg-gray-50/80 rounded-t-2xl gap-3">
+            <div className="flex flex-wrap items-center justify-between border-b border-line px-4 py-3 bg-canvas rounded-t-2xl gap-3">
               {/* Tab Selector */}
-              <div className="flex items-center gap-1.5 p-1 bg-gray-200/70 rounded-xl overflow-x-auto">
+              <div className="flex items-center gap-1.5 p-1 bg-raised rounded-xl overflow-x-auto">
                 <button
                   type="button"
                   onClick={() => setActiveMode('chat')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
                     activeMode === 'chat'
-                      ? 'bg-white text-gray-900 shadow-xs'
-                      : 'text-gray-600 hover:text-gray-900'
+                      ? 'bg-surface text-ink shadow-xs'
+                      : 'text-muted hover:text-ink'
                   }`}
                 >
-                  <Bot className="h-3.5 w-3.5 text-brand" />
+                  <Bot className="h-3.5 w-3.5 text-primary-ink" />
                   <span>{lang === 'sw' ? 'Ongea na Kocha' : 'Coach chat'}</span>
                 </button>
 
@@ -571,11 +571,11 @@ export function DoctorNavigator() {
                   onClick={() => setActiveMode('faq')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
                     activeMode === 'faq'
-                      ? 'bg-white text-amber-900 shadow-xs'
-                      : 'text-gray-600 hover:text-amber-900'
+                      ? 'bg-surface text-warn-ink shadow-xs'
+                      : 'text-muted hover:text-warn-ink'
                   }`}
                 >
-                  <BookOpen className="h-3.5 w-3.5 text-amber-600" />
+                  <BookOpen className="h-3.5 w-3.5 text-warn-ink" />
                   <span>{lang === 'sw' ? 'Maswali ya Kawaida' : 'Common Questions'}</span>
                 </button>
 
@@ -584,14 +584,14 @@ export function DoctorNavigator() {
                   onClick={() => setActiveMode('expert')}
                   className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
                     activeMode === 'expert'
-                      ? 'bg-white text-teal-800 shadow-xs'
-                      : 'text-gray-600 hover:text-teal-800'
+                      ? 'bg-surface text-primary-ink shadow-xs'
+                      : 'text-muted hover:text-primary-ink'
                   }`}
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                  <Sparkles className="h-3.5 w-3.5 text-warn-ink" />
                   <span>{lang === 'sw' ? 'Uliza Mtaalamu (Queue)' : 'Ask an Expert'}</span>
                   {queuedCount > 0 && (
-                    <span className="rounded-full bg-amber-500 text-slate-950 px-1.5 py-0.2 text-[10px] font-black animate-pulse">
+                    <span className="rounded-full bg-accent text-accent-on px-1.5 py-0.2 text-[10px] font-black animate-pulse">
                       {queuedCount}
                     </span>
                   )}
@@ -603,9 +603,9 @@ export function DoctorNavigator() {
                   <button
                     type="button"
                     onClick={() => handleSendMessage('Please summarize my key clinical risks and give me top 3 action items')}
-                    className="inline-flex items-center gap-1 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 hover:bg-gray-50 shadow-xs"
+                    className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-canvas shadow-xs"
                   >
-                    <RefreshCw className="h-3 w-3 text-brand" /> Auto-Review
+                    <RefreshCw className="h-3 w-3 text-primary-ink" /> Auto-Review
                   </button>
                 </div>
               )}
@@ -623,14 +623,14 @@ export function DoctorNavigator() {
             ) : (
               <>
                 {/* Chat Messages Log */}
-                <div className="flex-1 overflow-y-auto p-5 space-y-4 max-h-[500px]">
+                <div className="flex-1 overflow-y-auto p-5 space-y-4 max-h-[500px]" tabIndex={0} role="log" aria-live="polite" aria-label="Chat">
                   {messages.map((msg) => (
                     <div
                       key={msg.id}
                       className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                     >
                       {msg.role === 'assistant' && (
-                        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+                        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-ink">
                           <Bot className="h-4 w-4" />
                         </div>
                       )}
@@ -638,10 +638,10 @@ export function DoctorNavigator() {
                       <div
                         className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                           msg.role === 'user'
-                            ? 'bg-brand text-white'
+                            ? 'bg-primary text-white'
                             : msg.triageStatus === 'emergency'
-                            ? 'bg-red-50 border border-red-200 text-red-950'
-                            : 'bg-gray-50 border border-gray-100 text-gray-900'
+                            ? 'bg-risk-urgent/10 border border-risk-urgent/50 text-risk-urgent-ink'
+                            : 'bg-canvas border border-line text-ink'
                         }`}
                       >
                         {/* Render message with line breaks and markdown format */}
@@ -650,7 +650,7 @@ export function DoctorNavigator() {
                         </div>
                         <div
                           className={`mt-1.5 text-[10px] text-right font-medium ${
-                            msg.role === 'user' ? 'text-white/70' : 'text-gray-400'
+                            msg.role === 'user' ? 'text-white/70' : 'text-muted'
                           }`}
                         >
                           {msg.timestamp}
@@ -658,7 +658,7 @@ export function DoctorNavigator() {
                       </div>
 
                       {msg.role === 'user' && (
-                        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-gray-200 text-gray-700">
+                        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-raised text-ink">
                           <User className="h-4 w-4" />
                         </div>
                       )}
@@ -666,15 +666,15 @@ export function DoctorNavigator() {
                   ))}
 
                   {isLoading && (
-                    <div className="flex items-center gap-3 text-sm text-gray-500 animate-in">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand/10 text-brand">
+                    <div className="flex items-center gap-3 text-sm text-muted animate-in">
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-soft text-primary-ink">
                         <Bot className="h-4 w-4 animate-spin" />
                       </div>
-                      <div className="flex items-center gap-1.5 rounded-2xl bg-gray-50 px-4 py-3 border border-gray-100">
-                        <div className="h-2 w-2 rounded-full bg-brand animate-bounce" />
-                        <div className="h-2 w-2 rounded-full bg-brand animate-bounce [animation-delay:0.2s]" />
-                        <div className="h-2 w-2 rounded-full bg-brand animate-bounce [animation-delay:0.4s]" />
-                        <span className="text-xs text-gray-500 font-medium ml-1">Analyzing clinical parameters...</span>
+                      <div className="flex items-center gap-1.5 rounded-2xl bg-canvas px-4 py-3 border border-line">
+                        <div className="h-2 w-2 rounded-full bg-primary animate-bounce" />
+                        <div className="h-2 w-2 rounded-full bg-primary animate-bounce [animation-delay:0.2s]" />
+                        <div className="h-2 w-2 rounded-full bg-primary animate-bounce [animation-delay:0.4s]" />
+                        <span className="text-xs text-muted font-medium ml-1">Analyzing clinical parameters...</span>
                       </div>
                     </div>
                   )}
@@ -682,17 +682,17 @@ export function DoctorNavigator() {
                 </div>
 
                 {/* Quick Prompt Suggestions */}
-                <div className="border-t border-gray-100 px-4 py-2.5 bg-gray-50/50">
+                <div className="border-t border-line px-4 py-2.5 bg-canvas">
                   <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                    <span className="text-[11px] font-bold text-gray-400 whitespace-nowrap uppercase tracking-wider flex items-center gap-1">
-                      <Sparkles className="h-3 w-3 text-amber-500" /> Topics:
+                    <span className="text-[11px] font-bold text-muted whitespace-nowrap uppercase tracking-wider flex items-center gap-1">
+                      <Sparkles className="h-3 w-3 text-warn-ink" /> Topics:
                     </span>
                     {quickPrompts.map((qp, i) => (
                       <button
                         key={i}
                         type="button"
                         onClick={() => handleSendMessage(qp.prompt)}
-                        className="whitespace-nowrap rounded-full border border-gray-200 bg-white px-3 py-1 text-xs font-semibold text-gray-700 hover:border-brand hover:text-brand transition shadow-2xs"
+                        className="whitespace-nowrap rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-ink hover:border-primary-ink hover:text-primary-ink transition shadow-2xs"
                       >
                         {qp.title}
                       </button>
@@ -706,7 +706,7 @@ export function DoctorNavigator() {
                     e.preventDefault()
                     handleSendMessage()
                   }}
-                  className="border-t border-gray-200 p-3 sm:p-4 bg-white rounded-b-2xl"
+                  className="border-t border-line p-3 sm:p-4 bg-surface rounded-b-2xl"
                 >
                   <div className="flex items-center gap-2">
                     <input
@@ -718,18 +718,18 @@ export function DoctorNavigator() {
                           ? 'Uliza daktari wako wa AI kuhusu vipimo, chakula, au dalili...'
                           : `Ask the ${BRAND.coachName.en} about your blood pressure, meals, symptoms, or medications...`
                       }
-                      className="flex-1 rounded-xl border border-gray-300 bg-gray-50/50 px-4 py-3 text-sm focus:border-brand focus:bg-white focus:outline-none"
+                      className="flex-1 rounded-xl border border-control bg-canvas px-4 py-3 text-sm focus:border-primary-ink focus:bg-surface focus:outline-none"
                     />
                     <button
                       type="submit"
                       disabled={!inputMessage.trim() || isLoading}
-                      className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand text-white shadow transition hover:bg-brand-dark disabled:opacity-40"
+                      className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white shadow transition hover:bg-primary-hover disabled:opacity-40"
                       aria-label="Send message"
                     >
                       <Send className="h-5 w-5" />
                     </button>
                   </div>
-                  <div className="mt-2 flex items-center justify-between text-[11px] text-gray-500 px-1 gap-2 flex-wrap">
+                  <div className="mt-2 flex items-center justify-between text-[11px] text-muted px-1 gap-2 flex-wrap">
                     <span>
                       The {BRAND.coachName.en} gives health information, not a diagnosis. Check any change to treatment with your health worker.
                     </span>
@@ -737,14 +737,14 @@ export function DoctorNavigator() {
                       <button
                         type="button"
                         onClick={() => setActiveMode('faq')}
-                        className="text-amber-700 hover:underline inline-flex items-center gap-1"
+                        className="text-warn-ink hover:underline inline-flex items-center gap-1"
                       >
                         <BookOpen className="h-3 w-3" /> {lang === 'sw' ? 'Miongozo ya Offline' : 'Offline Q&A'}
                       </button>
                       <button
                         type="button"
                         onClick={() => setActiveMode('expert')}
-                        className="text-teal-700 hover:underline inline-flex items-center gap-1"
+                        className="text-primary-ink hover:underline inline-flex items-center gap-1"
                       >
                         <WifiOff className="h-3 w-3" /> {lang === 'sw' ? 'Foleni ya Maswali' : 'Expert Queue'}
                       </button>
