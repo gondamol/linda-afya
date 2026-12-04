@@ -81,6 +81,14 @@ export async function backfillSyncQueue(chpId: string): Promise<number> {
       added++
     }
   }
+
+  const checks = await db.dangerChecks.where('chp_id').equals(chpId).toArray()
+  for (const c of checks) {
+    if (!existing.has(c.id)) {
+      await enqueue('danger_sign_checks', c.id, c)
+      added++
+    }
+  }
   return added
 }
 
@@ -106,7 +114,7 @@ export function mapForCloud(
   // server-side ward sync is a separate follow-up.) The column is nullable.
   if (table === 'users') return { ...row, id: cloudUserId, ward_id: null }
   if (table === 'community_members') return { ...row, chp_id: cloudUserId, ward_id: null }
-  if (table === 'assessments') return { ...row, chp_id: cloudUserId }
+  if (table === 'assessments' || table === 'danger_sign_checks') return { ...row, chp_id: cloudUserId }
   return row
 }
 
@@ -130,6 +138,7 @@ export async function flushSyncQueue(): Promise<FlushResult> {
     users: 1,
     community_members: 2,
     assessments: 3,
+    danger_sign_checks: 4,
   }
   const pending = (await db.syncQueue.filter((r) => r.synced_at === null).toArray()).sort(
     (a, b) => ORDER[a.table_name] - ORDER[b.table_name] || a.created_at.localeCompare(b.created_at),

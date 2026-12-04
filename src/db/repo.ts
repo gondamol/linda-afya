@@ -5,6 +5,7 @@
 import { db } from './db'
 import { ageFromDob, newId, nowIso } from './ids'
 import { dropPending, enqueue } from './sync'
+import { deleteDangerChecksForMember } from './dangerChecks'
 import {
   INSTRUMENT_VERSION,
   type Assessment,
@@ -187,10 +188,11 @@ export async function deleteAssessment(id: string): Promise<void> {
   })
 }
 
-/** Delete a member and all their assessments locally, and queue cloud deletes.
+/** Delete a member and all their assessments and danger-sign checks locally, and queue cloud deletes.
  *  PII is removed locally (it was never synced). */
 export async function deleteMember(id: string): Promise<void> {
-  await db.transaction('rw', db.members, db.memberPii, db.assessments, db.syncQueue, async () => {
+  await db.transaction('rw', [db.members, db.memberPii, db.assessments, db.dangerChecks, db.syncQueue], async () => {
+    await deleteDangerChecksForMember(id)
     const assessments = await db.assessments.where('member_id').equals(id).toArray()
     for (const a of assessments) {
       await db.assessments.delete(a.id)

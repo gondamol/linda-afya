@@ -6,6 +6,13 @@
 import type { CombinedRiskLevel, CvdColour, Sex } from '../scoring/types'
 import type { RiskFactors } from './riskFactors'
 import type { Outcomes } from './outcomes'
+import type {
+  DangerReason,
+  DangerSignId,
+  GlucoseUnit,
+  PregnancyStatus,
+  ReferralLevel,
+} from '../scoring/dangerSignTypes'
 
 export type Role = 'chp' | 'supervisor' | 'admin'
 
@@ -97,10 +104,42 @@ export interface Assessment {
   created_at: string
 }
 
+/** What happened to a danger-sign referral. */
+export type ReferralOutcome = 'pending' | 'reached_care' | 'not_reached' | 'not_referred'
+
+/** One run of the deterministic danger-sign rules for a community member.
+ *  Mirrors the Supabase `danger_sign_checks` table. De-identified: member id
+ *  only, no names, phones or free text. */
+export interface DangerSignCheck {
+  id: string
+  member_id: string
+  chp_id: string
+  assessment_id: string | null
+  check_date: string
+  /** Version of the rule set that produced `level` (see RULES_VERSION). */
+  rules_version: string
+  pregnancy_status: PregnancyStatus
+  sbp: number | null
+  dbp: number | null
+  /** Glucose exactly as entered, and normalised to mmol/L. */
+  glucose_value: number | null
+  glucose_unit: GlucoseUnit | null
+  glucose_mmol: number | null
+  /** Signs reported present. */
+  signs: DangerSignId[]
+  level: ReferralLevel
+  reasons: DangerReason[]
+  source_ids: string[]
+  referral_facility: string | null
+  referral_outcome: ReferralOutcome
+  outcome_at: string | null
+  created_at: string
+}
+
 /** Outbox row: any local write is queued here until pushed to the cloud. */
 export interface SyncQueueRow {
   id: string
-  table_name: 'users' | 'community_members' | 'assessments' | 'wards'
+  table_name: 'users' | 'community_members' | 'assessments' | 'wards' | 'danger_sign_checks'
   row_id: string
   payload: string // JSON of the row (for upsert; ignored for delete)
   /** Operation to apply in the cloud. Older rows without this are upserts. */

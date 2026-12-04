@@ -6,6 +6,7 @@ import Dexie, { type Table } from 'dexie'
 import type {
   Assessment,
   CommunityMember,
+  DangerSignCheck,
   MemberPii,
   SmsLogRow,
   SyncQueueRow,
@@ -26,6 +27,8 @@ export class AfyaDB extends Dexie {
   selfScreens!: Table<SelfScreen, string>
   /** Local-only log of SMS reminders sent (cooldown/dedupe; no phone numbers). */
   smsLog!: Table<SmsLogRow, string>
+  /** Danger-sign checks (synced, de-identified). */
+  dangerChecks!: Table<DangerSignCheck, string>
 
   constructor() {
     super(DB_NAME)
@@ -45,6 +48,10 @@ export class AfyaDB extends Dexie {
     // v3 adds the local-only SMS reminder log (cooldown/dedupe; no PII).
     this.version(3).stores({
       smsLog: 'id, member_id, kind, sent_at',
+    })
+    // v4 adds danger-sign checks (synced to Supabase danger_sign_checks).
+    this.version(4).stores({
+      dangerChecks: 'id, member_id, chp_id, check_date, level, referral_outcome',
     })
   }
 }
