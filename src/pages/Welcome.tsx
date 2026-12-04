@@ -62,7 +62,7 @@ const SLIDES: Slide[] = [
     iconBg: 'bg-secondary/10 border-secondary-ink/30',
     titleEn: 'Metabolic Digital Twin & 30-Day Plan',
     titleSw: 'Pacha wa Kimetaboliki na Mpango wa Siku 30',
-    descEn: 'Simulate your 10-year risk trajectory, discover diabetes remission protocols, and securely track your longitudinal progress over time.',
+    descEn: 'See an illustrative picture of how habits shape risk, follow a 30-day lifestyle plan, and track your readings over time.',
     descSw: 'Tazama jinsi afya yako itakavyokuwa katika miaka 10, fuata mpango wa kubadili mlo, na fuatilia maendeleo yako salama.',
     badgeEn: 'Lifelong Tracking',
     badgeSw: 'Ufuatiliaji wa Muda Mrefu',

@@ -80,8 +80,8 @@ export const CATEGORY: Bilingual = {
 
 /** Footer mission line. */
 export const MISSION: Bilingual = {
-  en: 'Catching diabetes and high blood pressure early — and reversing them where we can — in the communities that surveillance misses.',
-  sw: 'Kugundua kisukari na shinikizo la damu mapema — na kuvigeuza pale tunapoweza — katika jamii ambazo ufuatiliaji haujafikia.',
+  en: 'Catching diabetes and high blood pressure early — and linking people to care and follow-up — in the communities that surveillance misses.',
+  sw: 'Kugundua kisukari na shinikizo la damu mapema — na kuwaunganisha watu na huduma na ufuatiliaji — katika jamii ambazo ufuatiliaji haujafikia.',
 }
 
 export const FUNDER_CTA: Bilingual = {
@@ -131,7 +131,7 @@ export const WORK_PACKAGES: {
         sw: 'Kupona kupitia jamii (la kwanza kanda hii)',
       },
       p: {
-        en: 'Feasibility, then a powered study, of whether CHP-supported lifestyle change can reverse early type 2 diabetes — adapted to Kenyan body phenotypes and food environments, not copied from UK trials. Remission is a goal under study, never a promise.',
+        en: 'Feasibility, then a powered study, of whether CHP-supported lifestyle change can bring early type 2 diabetes into remission — adapted to Kenyan body phenotypes and food environments, not copied from UK trials. Remission is a goal under study, never a promise.',
         sw: 'Uwezekano, kisha utafiti wenye nguvu, wa kama mabadiliko ya mtindo wa maisha yanayoungwa mkono na CHP yanaweza kugeuza kisukari cha awali — yaliyorekebishwa kwa miili na mazingira ya chakula ya Kenya, si kunakili majaribio ya Uingereza. Kupona ni lengo linalosomwa, si ahadi.',
       },
     },
@@ -374,12 +374,12 @@ export const SECTIONS: SiteSection[] = [
     icon: '💡',
     h: { en: 'What makes it different', sw: 'Kinachoitofautisha' },
     body: {
-      en: 'Most NCD data in low-income settings is a snapshot taken once every few years. Linda Afya is built to learn over time — and to reverse disease, not just count it.',
-      sw: 'Takwimu nyingi za magonjwa sugu katika maeneo ya kipato cha chini ni picha inayopigwa mara moja kila baada ya miaka kadhaa. Linda Afya imejengwa kujifunza kwa muda — na kugeuza ugonjwa, si kuuhesabu tu.',
+      en: 'Most NCD data in low-income settings is a snapshot taken once every few years. Linda Afya is built to learn over time — and to follow people into care, not just count them.',
+      sw: 'Takwimu nyingi za magonjwa sugu katika maeneo ya kipato cha chini ni picha inayopigwa mara moja kila baada ya miaka kadhaa. Linda Afya imejengwa kujifunza kwa muda — na kuwafuatilia watu hadi kwenye huduma, si kuwahesabu tu.',
     },
     bullets: [
       { en: 'A consented, community life-course cohort: we follow the same people for years.', sw: 'Kundi la jamii la maisha lenye ridhaa: tunamfuatilia mtu yule yule kwa miaka.' },
-      { en: 'We measure and support reversal of early disease, not just detect it.', sw: 'Tunapima na kuunga mkono kugeuza ugonjwa wa awali, si kuugundua tu.' },
+      { en: 'We follow people after referral — linkage, control and, as a research question, remission of early diabetes.', sw: 'Tunawafuatilia watu baada ya rufaa — kuunganishwa, udhibiti na, kama swali la utafiti, kupona kwa kisukari cha awali.' },
       { en: 'A local risk score that keeps recalibrating as Kenyan data accrues.', sw: 'Alama ya hatari ya kienyeji inayoendelea kujirekebisha kadri data ya Kenya inavyoongezeka.' },
       { en: 'Social, economic and mobility factors built in — the real drivers of the NCD transition.', sw: 'Vipengele vya kijamii, kiuchumi na uhamaji vimejengwa ndani — visababishi halisi vya mabadiliko ya magonjwa sugu.' },
       { en: 'Offline-first and equity-aware, with privacy and data sovereignty by design.', sw: 'Bila intaneti kwanza na inayozingatia usawa, yenye faragha na umiliki wa data kwa muundo.' },

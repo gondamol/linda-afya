@@ -14,7 +14,7 @@ import { SelfResult } from '../../pages/SelfResult'
 import { DoctorNavigator } from '../../pages/DoctorNavigator'
 import { AfricanMealAnalyzer } from '../../pages/AfricanMealAnalyzer'
 import { MetabolicTwin } from '../../pages/MetabolicTwin'
-import { ReversalPlan } from '../../pages/ReversalPlan'
+import { LifestylePlan } from '../../pages/LifestylePlan'
 import { axeViolations } from '../axe'
 
 // Public app and self-screen flow (design refresh 3b), in both themes.
@@ -50,7 +50,7 @@ const SCREENS: [string, string, string, ComponentType][] = [
   ['/doctor', '/doctor', 'Health coach', DoctorNavigator],
   ['/food', '/food', 'Meal analyser', AfricanMealAnalyzer],
   ['/twin', '/twin', 'Metabolic twin', MetabolicTwin],
-  ['/plan', '/plan', '30-day plan', ReversalPlan],
+  ['/plan', '/plan', '30-day plan', LifestylePlan],
 ]
 
 function renderAt(path: string, pattern: string, Page: ComponentType) {

@@ -341,7 +341,7 @@ export function AndroidHome() {
                   <span className="truncate">{lang === 'sw' ? 'Mpango wa Siku 30' : '30-Day Plan'}</span>
                 </h4>
                 <p className="text-[10px] sm:text-[10.5px] text-muted mt-0.5 line-clamp-2">
-                  {lang === 'sw' ? 'Kurudisha nyuma BP' : 'BP & glucose remission'}
+                  {lang === 'sw' ? 'Tabia za kila siku' : 'Everyday healthy habits'}
                 </p>
               </div>
             </button>

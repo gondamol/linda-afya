@@ -43,7 +43,7 @@ describe('CommonHealthQuestions Component', () => {
       screen.getByText(/What do my Blood Pressure numbers/i)
     ).toBeInTheDocument()
     expect(
-      screen.getByText(/Can Type 2 Diabetes actually be put into remission/i)
+      screen.getByText(/Can losing weight change type 2 diabetes/i)
     ).toBeInTheDocument()
     expect(
       screen.getByText(/What are the best Kenyan whole-grain swaps for sifted white maize ugali/i)
@@ -86,7 +86,7 @@ describe('CommonHealthQuestions Component', () => {
       screen.getByText(/Can I stop taking my blood pressure or diabetes medication/i)
     ).toBeInTheDocument()
     expect(
-      screen.queryByText(/Can Type 2 Diabetes actually be put into remission/i)
+      screen.queryByText(/Can losing weight change type 2 diabetes/i)
     ).not.toBeInTheDocument()
   })
 

@@ -9,15 +9,16 @@
 
 import Anthropic from '@anthropic-ai/sdk'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { enforceRateLimit } from './_lib/rateLimit'
 
 const MODEL = process.env.LLM_MODEL || 'claude-opus-4-8'
 
 const SYSTEM = `You are "Afya Coach", a warm, encouraging digital health coach for members
-of the public in Kenya who want to prevent, control, or reverse type 2 diabetes
-and high blood pressure (hypertension).
+of the public in Kenya who want to lower their risk of, or live well with, type 2
+diabetes and high blood pressure (hypertension).
 
 Ground everything in WHO HEARTS/PEN and Kenya Ministry of Health NCD guidance,
-and in the evidence base for lifestyle-led prevention and remission (weight loss,
+and in the evidence base for lifestyle-led prevention and control (weight loss,
 diet quality, physical activity, salt reduction, tobacco and alcohol).
 
 Hard rules:
@@ -47,6 +48,7 @@ interface ReqBody {
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (!enforceRateLimit(req, res, 'coach')) return
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method_not_allowed' })
     return

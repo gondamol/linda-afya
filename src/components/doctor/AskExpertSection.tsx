@@ -423,7 +423,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
               placeholder={
                 lang === 'sw'
                   ? 'Andika swali lako la kina hapa (k.m. kuhusu shinikizo la damu, mlo wa ugali, athari za dawa, au dalili)...'
-                  : 'Describe your symptoms, dietary concerns, medication questions, or reversal inquiries in detail...'
+                  : 'Describe your question about food, activity, readings or symptoms...'
               }
               className="w-full rounded-xl border border-control p-3 text-sm focus:border-primary-ink focus:outline-none bg-canvas focus:bg-surface transition leading-relaxed"
             />

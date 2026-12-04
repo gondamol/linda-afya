@@ -1,19 +1,28 @@
 // Africa's Talking inbound / delivery webhook — honours STOP/START replies.
 // AT POSTs inbound SMS as form fields (from, text). We log it and toggle the
-// sender's consent: STOP/ACHA → opt out, START/ANZA → opt back in. Uses the
-// Supabase SERVICE ROLE (this endpoint is unauthenticated, as AT callbacks are);
-// it only logs and flips an opt-out flag by phone, so abuse risk is low — in
-// production, restrict to Africa's Talking's webhook IPs at the edge/firewall.
+// sender's consent: STOP/ACHA → opt out, START/ANZA → opt back in.
 //
-// Required server env: SUPABASE_URL (or VITE_), SUPABASE_SERVICE_ROLE_KEY.
+// AT does not sign callbacks, so the callback URL registered with AT carries a
+// shared secret: https://<host>/api/sms/inbound?token=<SMS_INBOUND_SECRET>.
+// Requests without the right token are rejected before anything is read or
+// written; with no secret configured the endpoint refuses all requests.
+//
+// Required server env: SUPABASE_URL (or VITE_), SUPABASE_SERVICE_ROLE_KEY,
+// SMS_INBOUND_SECRET (at least 16 characters).
 
 import { createClient } from '@supabase/supabase-js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { parseSmsCommand } from '../../src/lib/smsCommands'
+import { checkWebhookToken } from '../_lib/webhookAuth'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'method_not_allowed' })
+    return
+  }
+  const auth = checkWebhookToken(req, process.env.SMS_INBOUND_SECRET)
+  if (auth !== 'ok') {
+    res.status(auth === 'not_configured' ? 503 : 401).json({ error: auth })
     return
   }
   const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL

@@ -1,6 +1,13 @@
+// ILLUSTRATIVE ROI scenario for conversations with employers or insurers.
+// Every rate below is a rough, unvalidated assumption chosen to show the shape
+// of the calculation; the response carries illustrative: true and a disclaimer.
+// TODO(evidence): source each rate before any real use.
+
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { enforceRateLimit } from '../_lib/rateLimit'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (!enforceRateLimit(req, res, 'gemini')) return
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' })
   }
@@ -8,7 +15,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   try {
     const { coveredLives = 10000, planType = 'insurer', avgAge = 42, screeningRate = 65 } = req.body || {}
 
-    // Actuarial model grounded in Sub-Saharan African claims data:
+    // Assumed rates (illustrative, unvalidated):
     // ~24% adult hypertension prevalence, ~8% prediabetes/T2D prevalence
     const estimatedHypertensive = Math.round(coveredLives * 0.24 * (avgAge / 40))
     const estimatedDiabetic = Math.round(coveredLives * 0.08 * (avgAge / 40))
@@ -16,7 +23,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     // Projected savings:
     // Avg annual outpatient/inpatient NCD complication cost in Kenya: ~KES 120,000 / USD $920 per uncontrolled member
-    // Early identification & remission yields 28% reduction in acute claims
+    // Assumed 26% reduction in acute claims (illustrative assumption)
     const annualClaimsRiskUSD = (estimatedHypertensive * 480) + (estimatedDiabetic * 850)
     const projectedAnnualSavingsUSD = Math.round(annualClaimsRiskUSD * 0.26 * (screeningRate / 100))
     const projectedAnnualSavingsKES = Math.round(projectedAnnualSavingsUSD * 130)
@@ -30,6 +37,9 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
     return res.json({
       ok: true,
+      illustrative: true,
+      disclaimer:
+        'Illustrative scenario built from rough assumptions, not an actuarial forecast or evidence of effect. Do not use for pricing or funding decisions.',
       inputs: { coveredLives, planType, avgAge, screeningRate },
       metrics: {
         screenedPopulation,
