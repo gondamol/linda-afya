@@ -4,6 +4,20 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Analytics pipeline
+
+- **`analytics/`** (`npm run pipeline`): extract from a Supabase-shaped NDJSON export or the synthetic generator through one interface. Loads are incremental on `updated_at` and idempotent, into Parquet partitioned by month, with DuckDB on top.
+- **SQL models in layers:**
+  - staging: latest version per row, types, unit fixes, and a quarantine table with a reason for every row kept out
+  - intermediate: one row per person per visit, and per person with care status
+  - marts: `fct_care_cascade`, `fct_followup`, `fct_bp_control`, `fct_glucose_control`, `dim_ward`, `dim_chp`
+- **Data quality:** 54 declared tests (not-null, unique, accepted values, plausible ranges, referential integrity, freshness, cascade logic). On the default synthetic run every planted problem is quarantined or fixed and flagged, with at least 95% recall per kind.
+- **Privacy:** marts hold no direct identifiers, identifier columns are never loaded, and exports blank counts below 10, the same threshold as `/api/insights`.
+- **One source of truth:** `src/indicators/definitions.json` defines the indicators, the BP-control threshold, the small-cell minimum and plausibility ranges for the app, `/api/insights` and the pipeline. A test requires the SQL care cascade to equal the app's `careCascade` on the same data.
+- **Data dictionary** generated to `docs/analytics/data-dictionary.md`; a test fails if it is out of date.
+- **Migration 0014** adds a database-set `updated_at` (trigger on update) to the synced tables.
+- New CI job `pipeline` runs the pipeline tests on synthetic data and uploads the data-quality report and suppressed marts.
+
 ### Synthetic data generator
 
 - **`data/synthetic/`**: a seeded, reproducible generator of a fully fake population. It covers wards, CHPs, members, repeat screening visits over 12–24 months, referrals, linkage to care, blood pressure and glucose over time, danger-sign checks and drop-out. Rows have the same columns as the Supabase tables, plus `updated_at` for incremental loads.
