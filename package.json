@@ -17,6 +17,7 @@
     "pipeline": "uv run --directory analytics python -m linda_pipeline run",
     "pipeline:test": "uv run --directory analytics pytest -q",
     "pipeline:docs": "uv run --directory analytics python -m linda_pipeline docs",
+    "research:render": "cd research/analysis && uv sync -q && QUARTO_PYTHON=.venv/bin/python quarto render analysis.qmd --output-dir _output",
     "check:sw": "node scripts/check-sw.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "ci": "npm run typecheck && npm run lint && npm test && npm run build",
