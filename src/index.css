@@ -3,11 +3,82 @@
 @tailwind utilities;
 
 @layer base {
+  /* Design tokens (src/design/tokens.ts is the source of truth; a test keeps
+     these in step). RGB channels so Tailwind can add opacity. */
+  :root {
+    --c-canvas: 248 250 252;
+    --c-surface: 255 255 255;
+    --c-ink: 15 23 42;
+    --c-muted: 71 85 105;
+    --c-line: 226 232 240;
+    --c-control: 100 116 139;
+    --c-primary: 15 118 110;
+    --c-primary-hover: 17 94 89;
+    --c-primary-ink: 15 118 110;
+    --c-primary-soft: 240 253 250;
+    --c-secondary: 29 78 216;
+    --c-secondary-ink: 29 78 216;
+    --c-accent: 245 158 11;
+    --c-accent-hover: 217 119 6;
+    --c-on-accent: 15 23 42;
+    --c-accent-soft: 255 251 235;
+    --c-warn-ink: 146 64 14;
+    --c-risk-low: 21 128 61;
+    --c-risk-moderate: 161 98 7;
+    --c-risk-high: 234 88 12;
+    --c-risk-urgent: 185 28 28;
+    --c-risk-low-ink: 21 128 61;
+    --c-risk-moderate-ink: 161 98 7;
+    --c-risk-high-ink: 194 65 12;
+    --c-risk-urgent-ink: 185 28 28;
+    --c-on-risk-low: 255 255 255;
+    --c-on-risk-moderate: 255 255 255;
+    --c-on-risk-high: 15 23 42;
+    --c-on-risk-urgent: 255 255 255;
+    color-scheme: light;
+  }
+  .dark {
+    --c-canvas: 11 18 32;
+    --c-surface: 17 24 39;
+    --c-ink: 229 231 235;
+    --c-muted: 156 163 175;
+    --c-line: 31 41 55;
+    --c-control: 107 114 128;
+    --c-primary: 15 118 110;
+    --c-primary-hover: 17 94 89;
+    --c-primary-ink: 45 212 191;
+    --c-primary-soft: 19 78 74;
+    --c-secondary: 29 78 216;
+    --c-secondary-ink: 96 165 250;
+    --c-accent: 245 158 11;
+    --c-accent-hover: 251 191 36;
+    --c-on-accent: 15 23 42;
+    --c-accent-soft: 42 26 5;
+    --c-warn-ink: 252 211 77;
+    --c-risk-low: 21 128 61;
+    --c-risk-moderate: 161 98 7;
+    --c-risk-high: 234 88 12;
+    --c-risk-urgent: 220 38 38;
+    --c-risk-low-ink: 74 222 128;
+    --c-risk-moderate-ink: 250 204 21;
+    --c-risk-high-ink: 251 146 60;
+    --c-risk-urgent-ink: 248 113 113;
+    --c-on-risk-low: 255 255 255;
+    --c-on-risk-moderate: 255 255 255;
+    --c-on-risk-high: 15 23 42;
+    --c-on-risk-urgent: 255 255 255;
+    color-scheme: dark;
+  }
   html {
     -webkit-text-size-adjust: 100%;
   }
+  *,
+  ::before,
+  ::after {
+    border-color: rgb(var(--c-line));
+  }
   body {
-    @apply bg-gray-50 text-gray-900 antialiased;
+    @apply bg-canvas text-ink antialiased;
     font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   }
   /* Prevent iOS zoom-on-focus by keeping inputs >= 16px. */
@@ -26,23 +97,32 @@
            active:scale-[0.98] disabled:opacity-50;
   }
   .btn-primary {
-    @apply btn bg-brand text-white shadow-sm active:bg-brand-dark;
+    @apply btn bg-primary text-white shadow-sm hover:bg-primary-hover active:bg-primary-hover;
   }
   .btn-secondary {
-    @apply btn border-2 border-brand bg-white text-brand;
+    @apply btn border-2 border-primary-ink bg-surface text-primary-ink;
+  }
+  /* Main call-to-action only (brief: amber accent). Dark text on amber. */
+  .btn-accent {
+    @apply btn bg-accent text-accent-on shadow-sm hover:bg-accent-hover;
   }
   .field {
-    @apply min-h-tap w-full rounded-xl border-2 border-gray-300 bg-white
-           px-4 py-3 text-base focus:border-brand focus:outline-none;
+    @apply min-h-tap w-full rounded-xl border-2 border-control bg-surface text-ink
+           px-4 py-3 text-base focus:border-primary-ink focus:outline-none;
   }
   .label {
-    @apply mb-1 block text-sm font-semibold text-gray-700;
+    @apply mb-1 block text-sm font-semibold text-ink;
   }
   .card {
-    @apply rounded-2xl bg-white p-4 shadow-sm;
+    @apply rounded-2xl bg-surface p-4 shadow-sm;
   }
   .stat-card {
-    @apply rounded-2xl bg-white p-4 shadow-sm;
+    @apply rounded-2xl bg-surface p-4 shadow-sm;
+  }
+  /* Visible keyboard focus everywhere (WCAG 2.4.7). */
+  :focus-visible {
+    outline: 3px solid rgb(var(--c-primary-ink));
+    outline-offset: 2px;
   }
 }
 
