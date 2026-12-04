@@ -4,6 +4,13 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Design refresh, part 1: tokens, theme and public site
+
+- **Design tokens** (`src/design/tokens.ts`) with CSS variables and semantic Tailwind colours: teal primary, blue secondary, amber for the main call to action only, slate neutrals and a four-step risk scale. Colours from the brief that fail WCAG AA as text keep a fill role and get a darker or lighter text variant; a test checks every pair in both themes.
+- **Light/dark theme** that follows the phone setting, with a toggle that overrides it and is remembered. Dark mode is limited to screens that have been converted (the public site for now).
+- **Public site restyle:** sticky header with skip link, accessible desktop and phone navigation, new landing hero (pill badge, two-tone gradient headline, amber main CTA) and token colours on every site page.
+- **Accessibility:** axe-core tests on the site pages in both themes; pinch-zoom re-enabled; 44px tap targets; visible focus ring.
+
 ### Danger signs and referral notes
 
 - **Adult danger-sign rules** (`src/scoring/dangerSigns.ts`): low and very high blood sugar (signs and optional finger-prick reading in mmol/L or mg/dL), diabetic foot, pregnancy and after-delivery warning signs and BP, heart/brain/eye signs and fits give *refer urgently*, *refer within 24 hours* or *follow up*. Every threshold cites a named Kenyan MoH or WHO guideline page; disputed numbers are left out and listed for clinical review in `docs/danger-signs.md`. Missing data never lowers the level.
