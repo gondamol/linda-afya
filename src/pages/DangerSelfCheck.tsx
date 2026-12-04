@@ -21,13 +21,13 @@ export function DangerSelfCheck() {
   return (
     <main className="mx-auto min-h-screen max-w-lg px-4 pb-10 pt-6" lang={lang}>
       <div className="mb-3 flex items-center justify-between">
-        <Link to="/" className="min-h-tap font-semibold text-brand">← {BRAND.name}</Link>
+        <Link to="/" className="min-h-tap font-semibold text-primary-ink">← {BRAND.name}</Link>
         <div role="group" aria-label="Language" className="flex gap-1">
           {(['sw', 'en'] as const).map((l) => (
             <button
               key={l}
               aria-pressed={lang === l}
-              className={`min-h-tap min-w-tap rounded-lg px-3 font-semibold ${lang === l ? 'bg-brand text-white' : 'bg-white text-brand'}`}
+              className={`min-h-tap min-w-tap rounded-lg px-3 font-semibold ${lang === l ? 'bg-primary text-white' : 'bg-surface text-primary-ink'}`}
               onClick={() => setLang(l)}
             >
               {l === 'sw' ? 'Kiswahili' : 'English'}
@@ -37,8 +37,8 @@ export function DangerSelfCheck() {
       </div>
 
       <h1 className="text-2xl font-extrabold">{du('self_title', lang)}</h1>
-      <p className="mt-2 text-sm text-gray-700">{du('self_intro', lang)}</p>
-      <p className="mt-1 text-xs text-gray-500">{du('self_private', lang)}</p>
+      <p className="mt-2 text-sm text-ink">{du('self_intro', lang)}</p>
+      <p className="mt-1 text-xs text-muted">{du('self_private', lang)}</p>
 
       {result.level !== 'HOME_FOLLOW_UP' ? (
         <div className="mt-4">

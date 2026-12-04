@@ -60,15 +60,15 @@ export function SelfAccount() {
   return (
     <Layout title={t('self_acct_title')} onBack={() => navigate('/screen')}>
       {!available ? (
-        <p className="text-sm text-gray-600">{t('self_acct_unavailable')}</p>
+        <p className="text-sm text-muted">{t('self_acct_unavailable')}</p>
       ) : !ready ? (
-        <p className="text-sm text-gray-500">{t('loading')}</p>
+        <p className="text-sm text-muted">{t('loading')}</p>
       ) : user ? (
         <div>
           <div className="card">
-            <p className="text-sm text-gray-500">{t('self_acct_signed_in')}</p>
+            <p className="text-sm text-muted">{t('self_acct_signed_in')}</p>
             <p className="font-semibold">{user.email}</p>
-            <p className="mt-2 text-sm text-gray-600">{t('self_acct_synced')}</p>
+            <p className="mt-2 text-sm text-muted">{t('self_acct_synced')}</p>
           </div>
 
           <SmsOptIn />
@@ -83,7 +83,7 @@ export function SelfAccount() {
         </div>
       ) : (
         <form onSubmit={onSubmit}>
-          <p className="mb-4 text-sm text-gray-600">{t('self_acct_intro')}</p>
+          <p className="mb-4 text-sm text-muted">{t('self_acct_intro')}</p>
 
           <label className="label" htmlFor="email">{t('self_acct_email')}</label>
           <input
@@ -109,7 +109,7 @@ export function SelfAccount() {
           />
 
           {err ? <p className="mt-3 text-sm font-semibold text-risk-urgent-ink">{err}</p> : null}
-          {msg ? <p className="mt-3 text-sm font-semibold text-brand">{msg}</p> : null}
+          {msg ? <p className="mt-3 text-sm font-semibold text-primary-ink">{msg}</p> : null}
 
           <button type="submit" className="btn-primary mt-6 w-full" disabled={busy}>
             {busy ? t('loading') : mode === 'signup' ? t('self_acct_create') : t('self_acct_signin')}
@@ -117,7 +117,7 @@ export function SelfAccount() {
 
           <button
             type="button"
-            className="mt-4 block w-full text-center font-semibold text-brand"
+            className="mt-4 block w-full text-center font-semibold text-primary-ink"
             onClick={() => {
               setMode(mode === 'signup' ? 'signin' : 'signup')
               setErr(null)
@@ -177,7 +177,7 @@ function SmsOptIn() {
   return (
     <div className="card mt-4">
       <h3 className="font-bold">📲 {t('sms_consumer_title')}</h3>
-      <p className="mt-1 text-sm text-gray-600">{t('sms_consumer_hint')}</p>
+      <p className="mt-1 text-sm text-muted">{t('sms_consumer_hint')}</p>
       <label className="label mt-3" htmlFor="sms-phone">
         {t('sms_consumer_phone')}
       </label>
@@ -215,7 +215,7 @@ function SmsOptIn() {
         </button>
       )}
       {saved && !optedIn ? (
-        <p className="mt-2 text-sm font-semibold text-brand">{t('sms_consumer_saved')}</p>
+        <p className="mt-2 text-sm font-semibold text-primary-ink">{t('sms_consumer_saved')}</p>
       ) : null}
     </div>
   )

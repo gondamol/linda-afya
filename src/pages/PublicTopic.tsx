@@ -21,7 +21,7 @@ export function PublicTopic() {
 
   return (
     <Layout title={topic.title[lang]} onBack={() => navigate('/library')}>
-      <div className={`-mx-4 -mt-4 mb-4 flex items-center gap-3 px-4 py-6 text-white ${topic.accent}`}>
+      <div className={`-mx-4 -mt-4 mb-4 flex items-center gap-3 px-4 py-6 text-ink ${topic.accent}`}>
         <span className="text-4xl">{topic.icon}</span>
         <div>
           <h2 className="text-xl font-extrabold">{topic.title[lang]}</h2>
@@ -32,13 +32,13 @@ export function PublicTopic() {
       <div className="space-y-4">
         {topic.sections.map((s, i) => (
           <div key={i} className="card animate-in" style={{ animationDelay: `${i * 50}ms` }}>
-            {s.h ? <h3 className="mb-1 font-bold text-brand">{s.h[lang]}</h3> : null}
-            {s.p ? <p className="text-gray-700">{s.p[lang]}</p> : null}
+            {s.h ? <h3 className="mb-1 font-bold text-primary-ink">{s.h[lang]}</h3> : null}
+            {s.p ? <p className="text-ink">{s.p[lang]}</p> : null}
             {s.bullets ? (
               <ul className="mt-1 space-y-1">
                 {s.bullets.map((b, j) => (
-                  <li key={j} className="flex gap-2 text-gray-700">
-                    <span className="text-brand">•</span>
+                  <li key={j} className="flex gap-2 text-ink">
+                    <span className="text-primary-ink">•</span>
                     <span>{b[lang]}</span>
                   </li>
                 ))}
@@ -48,7 +48,7 @@ export function PublicTopic() {
         ))}
       </div>
 
-      {topic.source ? <p className="mt-4 text-xs text-gray-500">📚 {topic.source}</p> : null}
+      {topic.source ? <p className="mt-4 text-xs text-muted">📚 {topic.source}</p> : null}
     </Layout>
   )
 }
