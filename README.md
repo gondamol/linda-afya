@@ -71,6 +71,8 @@ Linda Afya was previously called PimaVital; it also absorbs the older `afya-risk
 
 ## Architecture
 
+The full picture, covering the app, sync, API, pipeline and evaluation (with a Mermaid diagram and the trust boundaries), is in [`docs/architecture.md`](docs/architecture.md). The big choices are recorded as [architecture decision records](docs/decisions/). Each score and AI feature has a [model card](docs/model-cards/); the synthetic dataset has a [data card](docs/data-card-synthetic.md); and the hazards, controls and tests are in the [safety case](docs/safety-case.md).
+
 ```
  Android phone (PWA)                                 Vercel
 ┌──────────────────────────────────────┐        ┌──────────────────────────────┐
@@ -265,6 +267,7 @@ Linda Afya provides **screening and health education, not diagnosis or prescribi
 
 Full scorecard: [`evals/SCORECARD.md`](evals/SCORECARD.md).
 <!-- evals:end -->
+- **Safety case.** [`docs/safety-case.md`](docs/safety-case.md) covers six hazards: missed emergency, wrong referral, medicine advice, data leak, wrong unit, and AI misuse. For each it gives the controls, the tests that show they work, and the residual risk.
 - **Regulatory note.** In Kenya, software that makes diagnostic or treatment claims may be regulated as a medical device by the Pharmacy and Poisons Board. Keep product copy within "screening, education, referral" until a regulatory pathway is decided.
 
 ---

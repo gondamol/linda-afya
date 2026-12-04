@@ -4,6 +4,15 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Documentation that shows the thinking
+
+- **`docs/architecture.md`:** a Mermaid diagram of the app, sync, API, model providers, Supabase, analytics and evaluation, with trust boundaries and CI.
+- **`docs/decisions/`:** five ADRs: offline-first, rules before AI, de-identification, DuckDB and plain SQL, synthetic data.
+- **`docs/model-cards/`:** FINDRISC, the WHO/ISH chart, BP and combined risk, danger-sign rules, and the AI assistants. Each card covers intended use, out-of-scope uses, sources, tests and known limits.
+- **`docs/data-card-synthetic.md`:** the synthetic dataset's purpose, construction, appropriate and inappropriate uses, and known differences from reality.
+- **`docs/safety-case.md`:** six hazards, each with controls, evidence (tests) and residual risk, plus the conditions for any real deployment.
+- **Glucose in both units:** the danger-sign form now shows the reading in mmol/L and mg/dL before saving. Writing the safety case surfaced that a hypo reading saved with the wrong unit can stay in the plausible range.
+
 ### AI evaluation harness and safety hardening
 
 - **`evals/`** (`npm run evals`): 63 synthetic cases (41 English, 22 Swahili) run through the real endpoint logic with recorded model replies. Each is checked on what the user sees:
