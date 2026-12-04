@@ -15,7 +15,7 @@ import { createClient } from '@supabase/supabase-js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 import { cascadeCounts } from '../src/db/careCascade'
 import { isInRemission, latestAssessment } from '../src/db/longitudinal'
-import type { Assessment } from '../src/db/types'
+import type { Assessment, DangerSignCheck } from '../src/db/types'
 
 const MIN_CELL = 10
 
@@ -28,13 +28,16 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
   }
 
   const db = createClient(url, serviceKey, { auth: { persistSession: false } })
-  const [membersRes, wardsRes, assessRes, chpRes] = await Promise.all([
+  const [membersRes, wardsRes, assessRes, chpRes, dangerRes] = await Promise.all([
     db.from('community_members').select('id, ward_id'),
     db.from('wards').select('id, name, sub_county'),
     db
       .from('assessments')
       .select('member_id, combined_risk_level, sbp, dbp, outcomes, referral_made, assessment_date'),
     db.from('users').select('id', { count: 'exact', head: true }).eq('role', 'chp'),
+    // Danger-sign referrals feed the referred/linked stages. Optional: an
+    // older database without the table just contributes nothing.
+    db.from('danger_sign_checks').select('member_id, level, referral_outcome'),
   ])
   if (membersRes.error || assessRes.error) {
     res.status(502).json({ error: 'query_failed' })
@@ -53,18 +56,29 @@ export default async function handler(_req: VercelRequest, res: VercelResponse) 
     arr.push(a)
     byMember.set(a.member_id, arr)
   }
+  const dangerByMember = new Map<string, DangerSignCheck[]>()
+  for (const d of (dangerRes.error ? [] : (dangerRes.data ?? [])) as unknown as DangerSignCheck[]) {
+    const arr = dangerByMember.get(d.member_id) ?? []
+    arr.push(d)
+    dangerByMember.set(d.member_id, arr)
+    if (!byMember.has(d.member_id)) byMember.set(d.member_id, [])
+  }
   const histByWard = new Map<string, Assessment[][]>()
+  const dangerByWard = new Map<string, DangerSignCheck[][]>()
   for (const [memberId, history] of byMember) {
     const ward = wardOf.get(memberId) ?? ''
     const arr = histByWard.get(ward) ?? []
     arr.push(history)
     histByWard.set(ward, arr)
+    const darr = dangerByWard.get(ward) ?? []
+    darr.push(dangerByMember.get(memberId) ?? [])
+    dangerByWard.set(ward, darr)
   }
 
   const rows: Record<string, string | number>[] = []
   const totals = { screened: 0, elevated: 0, high: 0, referred: 0, linked: 0, treated: 0, controlled: 0, remission: 0 }
   for (const [ward, histories] of histByWard) {
-    const c = cascadeCounts(histories)
+    const c = cascadeCounts(histories, dangerByWard.get(ward) ?? [])
     const high = histories.filter((h) => latestAssessment(h)?.combined_risk_level === 'high').length
     const elevated = histories.filter((h) => latestAssessment(h)?.combined_risk_level === 'elevated').length
     const remission = histories.filter((h) => isInRemission(h)).length
