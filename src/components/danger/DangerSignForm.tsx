@@ -5,6 +5,7 @@ import { useState } from 'react'
 import type { Lang } from '../../i18n/strings'
 import { GROUP_LABELS, PREGNANCY_LABELS, SIGN_LABELS } from '../../i18n/dangerStrings'
 import { du } from '../../i18n/dangerUi'
+import { toMgPerDl, toMmolPerL } from '../../scoring/dangerSigns'
 import {
   DANGER_SIGNS,
   type DangerSignGroup,
@@ -177,6 +178,18 @@ export function DangerSignForm({
             <option value="mg/dL">mg/dL</option>
           </select>
         </div>
+        {value.glucose && Number.isFinite(value.glucose.value) && value.glucose.value > 0 ? (
+          // Both units side by side, so a reading saved with the wrong unit
+          // (e.g. 45 mg/dL entered as mmol/L) is easy to spot before saving.
+          <p className="mt-1 text-sm text-muted" aria-live="polite" data-testid="glucose-both-units">
+            {(() => {
+              const mmol = toMmolPerL(value.glucose)
+              const mgdl = toMgPerDl(value.glucose)
+              const both = `${mmol.toFixed(1)} mmol/L = ${Math.round(mgdl)} mg/dL`
+              return lang === 'sw' ? `Kipimo hiki ni ${both}. Hakikisha kipimo (unit) ni sahihi.` : `This reading is ${both}. Check the unit is right.`
+            })()}
+          </p>
+        ) : null}
       </div>
     </div>
   )
