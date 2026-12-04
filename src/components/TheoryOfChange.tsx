@@ -308,7 +308,7 @@ export function TheoryOfChange() {
           </span>
           <div className="min-w-0">
             <h2 className="text-base font-extrabold tracking-tight text-ink">{LOOP.title[lang]}</h2>
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">{LOOP.body[lang]}</p>
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-ink/90">{LOOP.body[lang]}</p>
           </div>
         </div>
       </section>
