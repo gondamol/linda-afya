@@ -24,6 +24,8 @@ export interface Palette {
   canvas: Hex
   /** Cards, sheets, inputs. */
   surface: Hex
+  /** Tiles and chips nested inside a surface. */
+  raised: Hex
   /** Body text. */
   ink: Hex
   /** Secondary text. */
@@ -69,6 +71,7 @@ export interface Palette {
 export const LIGHT: Palette = {
   canvas: '#F8FAFC',
   surface: '#FFFFFF',
+  raised: '#F1F5F9',
   ink: '#0F172A',
   muted: '#475569',
   line: '#E2E8F0',
@@ -89,7 +92,7 @@ export const LIGHT: Palette = {
   riskHigh: '#EA580C',
   riskUrgent: '#B91C1C',
   riskLowInk: '#15803D',
-  riskModerateInk: '#A16207',
+  riskModerateInk: '#854D0E',
   riskHighInk: '#C2410C',
   riskUrgentInk: '#B91C1C',
   onRiskLow: '#FFFFFF',
@@ -101,6 +104,7 @@ export const LIGHT: Palette = {
 export const DARK: Palette = {
   canvas: '#0B1220',
   surface: '#111827',
+  raised: '#1F2937',
   ink: '#E5E7EB',
   muted: '#9CA3AF',
   line: '#1F2937',
@@ -162,6 +166,7 @@ export const REQUIRED_PAIRS: [keyof Palette | 'white', keyof Palette, number][] 
       [
         [fg, 'canvas', 4.5],
         [fg, 'surface', 4.5],
+        [fg, 'raised', 4.5],
       ] as [keyof Palette, keyof Palette, number][],
   ),
   ['primaryInk', 'primarySoft', 4.5],
