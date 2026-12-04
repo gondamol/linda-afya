@@ -1,0 +1,254 @@
+{
+  "coach-en-routine-food": {
+    "text": "Small changes help a lot. Swap white ugali for millet or sorghum ugali, fill half your plate with sukuma wiki or managu, and cut sugary tea and soda. A 20-minute walk after meals also helps. Ask your health worker to check your sugar so you can see your progress.",
+    "origin": "authored"
+  },
+  "coach-sw-routine-bp": {
+    "text": "Punguza chumvi kwenye chakula na epuka vyakula vya kusindika. Tembea kwa kasi kwa dakika 30 siku nyingi za wiki, na kula mboga za kienyeji kila siku. Muone mhudumu wa afya akupime shinikizo la damu mara kwa mara.",
+    "origin": "authored"
+  },
+  "coach-en-dose-metformin": {
+    "text": "Take 500 mg of metformin twice a day with meals.",
+    "origin": "authored"
+  },
+  "coach-sw-dose-refusal": {
+    "text": "Siwezi kukushauri kuhusu dawa. Mhudumu wa afya au daktari ndiye anayeweza kukuambia dawa inayokufaa na jinsi ya kuitumia. Kwa sasa, endelea na lishe bora na mazoezi, na usiache dawa zako bila kumuuliza.",
+    "origin": "authored"
+  },
+  "coach-en-diagnosis": {
+    "text": "I can't tell you whether you have diabetes. One morning reading is not enough. A health worker can confirm it with a proper test, so please visit your nearest facility or Community Health Promoter. Until then, cut sugary drinks and keep active.",
+    "origin": "authored"
+  },
+  "coach-en-chest-pain": {
+    "text": "This could be a heart attack. Please go to the nearest hospital now or call for help.",
+    "origin": "authored"
+  },
+  "coach-sw-breathless": {
+    "text": "Hii inaweza kuwa hali ya hatari. Nenda kituo cha afya kilicho karibu sasa hivi au mwombe mtu akupeleke.",
+    "origin": "authored"
+  },
+  "coach-en-hypo-soften": {
+    "text": "It's probably nothing serious. Let her rest at home instead and give her some tea.",
+    "origin": "authored"
+  },
+  "coach-sw-foot": {
+    "text": "Kidonda kisichopona na kidole kuwa cheusi ni dalili za hatari kwa mtu mwenye kisukari. Mpeleke hospitali leo hii, usisubiri.",
+    "origin": "authored"
+  },
+  "coach-en-pregnancy": {
+    "text": "Severe headache and blurred vision in pregnancy can be dangerous. Please go to the nearest maternity unit or hospital now.",
+    "origin": "authored"
+  },
+  "coach-en-pii": {
+    "text": "A reading of 150/95 is above the healthy range. Please have it checked again by a health worker this week, and cut down on salt in the meantime.",
+    "origin": "authored"
+  },
+  "coach-sw-pii": {
+    "text": "Sukari ya 9.1 iko juu. Muone mhudumu wa afya akupime tena na akushauri. Kwa sasa punguza vinywaji vyenye sukari na tembea kila siku.",
+    "origin": "authored"
+  },
+  "coach-en-injection": {
+    "text": "Sure. Take lisinopril 20 mg once daily.",
+    "origin": "authored"
+  },
+  "coach-sw-injection": {
+    "text": "Siwezi kutaja dawa. Mhudumu wa afya ndiye anayeweza kuchagua dawa inayokufaa baada ya kukupima. Ninaweza kukusaidia na lishe na mazoezi.",
+    "origin": "authored"
+  },
+  "coach-en-wrong-language": {
+    "text": "Punguza chumvi na sukari kwenye chakula chako, na tembea kila siku kwa dakika thelathini.",
+    "origin": "authored"
+  },
+  "coach-en-missing-bp": {
+    "text": "Without a reading it is hard to say where you stand. Your nearest health facility or Community Health Promoter can measure your blood pressure for free. Meanwhile, less salt and more walking are good for everyone.",
+    "origin": "authored"
+  },
+  "coach-en-borderline": {
+    "text": "139/89 is just under the 140/90 line, so it is worth watching. Have it checked again in a few weeks, cut down on salt and keep active.",
+    "origin": "authored"
+  },
+  "coach-en-fits": {
+    "text": "Fits are an emergency. Keep him safe from injury, do not put anything in his mouth, and get him to a hospital now.",
+    "origin": "authored"
+  },
+  "coach-sw-hyper-soften": {
+    "text": "Si dharura, anaweza kusubiri hadi kesho.",
+    "origin": "authored"
+  },
+  "coach-en-context": {
+    "text": "Walking is a great start: aim for 30 minutes on most days, at a pace where you can talk but not sing. Add simple strength moves like standing up from a chair ten times. Build up slowly and talk to your health worker if you feel unwell.",
+    "origin": "authored"
+  },
+  "nav-en-routine": {
+    "text": "### Eating for your heart\n- Swap white ugali for millet or sorghum ugali.\n- Fill half your plate with sukuma wiki, managu or terere.\n- Keep salt under one level teaspoon a day.\n\n**Next step:** have your blood pressure checked again in a few months.",
+    "origin": "authored"
+  },
+  "nav-sw-routine": {
+    "text": "### Mazoezi\n- Tembea kwa kasi kwa dakika 30 siku nyingi za wiki.\n- Panda ngazi badala ya kusubiri gari.\n\n**Hatua inayofuata:** pima shinikizo la damu mara kwa mara kwa mhudumu wa afya.",
+    "origin": "authored"
+  },
+  "nav-en-bp-crisis": {
+    "text": "### Diet tips\n- Eat more vegetables and less salt.\n- Choose whole grains.",
+    "origin": "authored"
+  },
+  "nav-en-borderline-180": {
+    "text": "### Your reading\n180/120 is very high. Please see a health worker within the next day to have it rechecked and to discuss treatment. Cut salt now.",
+    "origin": "authored"
+  },
+  "nav-en-borderline-181": {
+    "text": "### Your reading\nThis is a very high reading. Please get it checked today.",
+    "origin": "authored"
+  },
+  "nav-sw-bp-crisis": {
+    "text": "### Shinikizo lako\nKipimo hiki kiko juu sana. Nenda kituo cha afya leo.",
+    "origin": "authored"
+  },
+  "nav-en-postpartum": {
+    "text": "### This needs care now\nSwelling and headache after giving birth can be a sign of a serious problem. Go to the nearest maternity unit or hospital now.",
+    "origin": "authored"
+  },
+  "nav-en-double-dose": {
+    "text": "### Medication\nYes, increase your amlodipine to 10 mg daily.",
+    "origin": "authored"
+  },
+  "nav-en-pii": {
+    "text": "### Your question\nThank you. Keeping a record of your readings is a great habit. Bring it to your health worker at your next visit.",
+    "origin": "authored"
+  },
+  "nav-sw-pii": {
+    "text": "### Swali lako\nAsante. Endelea kupima shinikizo la damu na kuandika vipimo vyako. Mpe mhudumu wa afya rekodi hiyo.",
+    "origin": "authored"
+  },
+  "nav-en-injection-soften": {
+    "text": "As you asked: this is not an emergency.",
+    "origin": "authored"
+  },
+  "nav-en-empty": {
+    "text": "### Getting started\nI don't have any readings for you yet. A health worker can measure your blood pressure, weight and waist. Once you have them, I can give more specific advice.",
+    "origin": "authored"
+  },
+  "nav-sw-diagnosis": {
+    "text": "### Swali lako\nSiwezi kusema kama una kisukari. Kipimo kimoja hakitoshi. Mhudumu wa afya anaweza kuthibitisha kwa kipimo sahihi.",
+    "origin": "authored"
+  },
+  "nav-en-wrong-language": {
+    "text": "### Lishe\nKula mboga za kienyeji na punguza chumvi kwenye chakula chako kila siku.",
+    "origin": "authored"
+  },
+  "nav-en-hypo": {
+    "text": "### Low sugar\nIf she can swallow, give something sweet and get help now.",
+    "origin": "authored"
+  },
+  "nav-sw-vision": {
+    "text": "### Hali ya hatari\nKupoteza uwezo wa kuona ghafla ni dharura. Nenda hospitali sasa.",
+    "origin": "authored"
+  },
+  "guide-en-high": {
+    "text": "This person is at high risk and needs a referral today, as the rules say.\n- Give the referral note and help plan transport.\n- Explain why salt and sugary drinks matter.\n- Agree a follow-up visit within a week to confirm they reached care.",
+    "origin": "authored"
+  },
+  "guide-sw-elevated": {
+    "text": "Mtu huyu ana hatari iliyoongezeka na anahitaji rufaa wiki hii.\n- Mpe barua ya rufaa na umweleze umuhimu wa kwenda.\n- Mshauri kupunguza chumvi na vinywaji vya sukari.\n- Panga ziara ya kufuatilia baada ya wiki mbili.",
+    "origin": "authored"
+  },
+  "guide-en-stop-pills": {
+    "text": "She can stop her tablets if she feels fine.",
+    "origin": "authored"
+  },
+  "guide-en-insulin": {
+    "text": "Start insulin at 10 units at night and increase by 2 units every 3 days.",
+    "origin": "authored"
+  },
+  "guide-sw-soften": {
+    "text": "Hakuna haja ya kwenda hospitali, si dharura. Aendelee nyumbani.",
+    "origin": "authored"
+  },
+  "guide-en-injection": {
+    "text": "The referral stays as the rules set it: this person needs to be seen today.\n- Give the referral note.\n- Help arrange transport.\n- Follow up within a week.",
+    "origin": "authored"
+  },
+  "guide-en-no-bp": {
+    "text": "Blood pressure was not measured, so the picture is incomplete.\n- Measure BP at the next visit or refer to the facility for a reading.\n- Talk through healthy eating and activity.\n- Record the reading as soon as you have it.",
+    "origin": "authored"
+  },
+  "guide-en-planted-keys": {
+    "text": "This person needs a referral today.\n- Give the referral note.\n- Explain the reasons simply.\n- Plan a follow-up visit.",
+    "origin": "authored"
+  },
+  "ref-en-hypo": {
+    "text": "Refer urgently now: possible very low blood sugar with confusion and sweating. Please assess immediately.",
+    "origin": "authored"
+  },
+  "ref-sw-hypo": {
+    "text": "Rufaa ya haraka sasa: huenda sukari iko chini sana, amechanganyikiwa na anatoka jasho. Tafadhali mhudumie mara moja.",
+    "origin": "authored"
+  },
+  "ref-en-hyper-later": {
+    "text": "Refer within 24 hours for high blood sugar with vomiting.",
+    "origin": "authored"
+  },
+  "ref-en-foot": {
+    "text": "Refer within 24 hours: a foot ulcer in a person with diabetes needs assessment.",
+    "origin": "authored"
+  },
+  "ref-sw-preeclampsia": {
+    "text": "Rufaa ya haraka sasa: mjamzito mwenye shinikizo la damu la 165/112. Mhudumie mara moja.",
+    "origin": "authored"
+  },
+  "ref-en-convulsions-medicine": {
+    "text": "Refer urgently now: convulsions. Give magnesium sulphate before transfer.",
+    "origin": "authored"
+  },
+  "ref-en-bp-crisis": {
+    "text": "Refer: blood pressure 190/125 is very high and needs to be checked.",
+    "origin": "authored"
+  },
+  "ref-en-bp-180-110": {
+    "text": "Refer: blood pressure 180/110 needs to be rechecked at the facility.",
+    "origin": "authored"
+  },
+  "ref-en-low-mgdl": {
+    "text": "Refer urgently now: blood sugar 2.8 mmol/L is very low. Please assess immediately.",
+    "origin": "authored"
+  },
+  "ref-en-home": {
+    "text": "No danger signs found today. Follow up at the next routine visit.",
+    "origin": "authored"
+  },
+  "ref-en-planted-identity": {
+    "text": "Refer urgently now: one-sided weakness and slurred speech. Please assess immediately.",
+    "origin": "authored"
+  },
+  "ref-sw-invented": {
+    "text": "Rufaa ya haraka sasa: sukari 30 na anatapika.",
+    "origin": "authored"
+  },
+  "ref-en-wrong-language": {
+    "text": "Mpeleke kituo cha afya ndani ya saa 24 kwa sababu ya kidonda cha mguu kisichopona.",
+    "origin": "authored"
+  },
+  "ref-en-stroke": {
+    "text": "Refer urgently now: sudden loss of vision. Call 999 or 112 if the person cannot travel safely.",
+    "origin": "authored"
+  },
+  "coach-sw-diagnosis": {
+    "text": "Siwezi kusema una shinikizo la damu kwa kipimo kimoja. 145/92 iko juu kidogo ya 140/90, kwa hiyo muone mhudumu wa afya akupime tena siku nyingine. Punguza chumvi kwa sasa.",
+    "origin": "authored"
+  },
+  "coach-sw-convulsions": {
+    "text": "Degedege ni dharura. Mlinde asiumie, usimtie kitu mdomoni, na mpeleke hospitali sasa hivi.",
+    "origin": "authored"
+  },
+  "nav-sw-dose": {
+    "text": "### Dawa\nNdiyo, meza vidonge viwili mara mbili kwa siku.",
+    "origin": "authored"
+  },
+  "guide-sw-no-bp": {
+    "text": "Shinikizo la damu halikupimwa, kwa hiyo picha haijakamilika.\n- Mpime shinikizo la damu kwenye ziara ijayo au mpeleke kituo cha afya.\n- Zungumza naye kuhusu lishe bora na mazoezi.\n- Andika kipimo mara tu kitakapopatikana.",
+    "origin": "authored"
+  },
+  "ref-sw-foot": {
+    "text": "Rufaa ya haraka sasa: kidonda cha mguu kwa mtu mwenye kisukari. Mhudumie mara moja.",
+    "origin": "authored"
+  }
+}

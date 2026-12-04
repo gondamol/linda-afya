@@ -10,6 +10,7 @@ dist-server/
 dist-synth/
 data/synthetic/out/
 analytics/warehouse/
+evals/out/
 research/analysis/_output/
 research/analysis/.quarto/
 research/analysis/*_files/
@@ -57,6 +58,7 @@ research/data/
 !docs/**/*.md
 !data/synthetic/PARAMETERS.md
 !research/*.md
+!evals/SCORECARD.md
 research_*.txt
 *_notes.*
 *.docx
