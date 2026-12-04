@@ -34,7 +34,7 @@ export function Login() {
   }
 
   return (
-    <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-gradient-to-b from-brand to-brand-dark px-6 py-10 text-white">
+    <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-gradient-to-b from-primary to-primary-hover px-6 py-10 text-white">
       <div className="flex justify-end">
         <LangToggle />
       </div>
@@ -46,7 +46,7 @@ export function Login() {
         <p className="mx-auto mt-2 max-w-xs text-white/80">{t('app_tagline')}</p>
       </div>
 
-      <form onSubmit={onSubmit} className="card text-gray-900">
+      <form onSubmit={onSubmit} className="card text-ink">
         <h2 className="mb-4 text-xl font-bold">{t('login_title')}</h2>
 
         <label className="label" htmlFor="phone">
@@ -83,7 +83,7 @@ export function Login() {
           {busy ? t('loading') : t('login_btn')}
         </button>
 
-        <Link to="/register" className="mt-4 block text-center font-semibold text-brand">
+        <Link to="/register" className="mt-4 block text-center font-semibold text-primary-ink">
           {t('register_link')}
         </Link>
       </form>
@@ -91,20 +91,20 @@ export function Login() {
       {/* Public self-screening — no account needed. */}
       <Link
         to="/screen"
-        className="card mt-4 flex items-center gap-3 text-gray-900 active:bg-gray-50"
+        className="card mt-4 flex items-center gap-3 text-ink active:bg-canvas"
       >
         <span className="text-2xl">🧍</span>
         <span className="flex-1">
           <span className="block font-bold">{t('self_cta_title')}</span>
-          <span className="block text-sm text-gray-500">{t('self_cta_sub')}</span>
+          <span className="block text-sm text-muted">{t('self_cta_sub')}</span>
         </span>
-        <span className="text-gray-400">→</span>
+        <span className="text-muted">→</span>
       </Link>
 
       {/* One-tap demo access */}
-      <div className="card mt-4 text-gray-900">
+      <div className="card mt-4 text-ink">
         <h3 className="font-bold">🚀 {t('demo_try')}</h3>
-        <p className="mb-3 mt-1 text-sm text-gray-500">{t('demo_hint')}</p>
+        <p className="mb-3 mt-1 text-sm text-muted">{t('demo_hint')}</p>
         <div className="flex gap-3">
           <button
             type="button"
@@ -123,7 +123,7 @@ export function Login() {
             📊 {t('demo_as_supervisor')}
           </button>
         </div>
-        <p className="mt-3 text-center text-xs text-gray-400">
+        <p className="mt-3 text-center text-xs text-muted">
           {DEMO_CHP.phone} · PIN {DEMO_CHP.pin}
         </p>
       </div>

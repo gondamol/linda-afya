@@ -63,10 +63,10 @@ function HomeGateway() {
   // Loading state while checking local DB
   if (screens === null) {
     return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-slate-400 text-sm">
+      <div className="min-h-screen bg-canvas flex items-center justify-center text-muted text-sm">
         <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 rounded-full border-2 border-emerald-500 border-t-transparent animate-spin" />
-          <span className="text-xs text-slate-500">{BRAND.name}...</span>
+          <div className="h-8 w-8 rounded-full border-2 border-primary-ink border-t-transparent animate-spin" />
+          <span className="text-xs text-muted">{BRAND.name}...</span>
         </div>
       </div>
     )
@@ -83,7 +83,7 @@ function HomeGateway() {
 
 function RouteFallback() {
   return (
-    <div role="status" aria-live="polite" className="flex min-h-screen items-center justify-center text-sm text-gray-500">
+    <div role="status" aria-live="polite" className="flex min-h-screen items-center justify-center text-sm text-muted">
       Loading…
     </div>
   )

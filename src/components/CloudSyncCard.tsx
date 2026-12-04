@@ -37,7 +37,7 @@ export function CloudSyncCard() {
     }
   }
 
-  const dot = !cloudEnabled || !online ? 'bg-gray-400' : signedIn ? 'bg-risk-green' : 'bg-risk-orange'
+  const dot = !cloudEnabled || !online ? 'bg-control' : signedIn ? 'bg-risk-low' : 'bg-risk-high'
   const status = !cloudEnabled
     ? t('cloud_not_configured')
     : !online
@@ -52,10 +52,10 @@ export function CloudSyncCard() {
     <div className="card mt-4">
       <div className="flex items-center gap-2">
         <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
-        <h3 className="flex-1 font-bold">☁️ {t('cloud_sync')}</h3>
-        {pending > 0 ? <span className="text-xs text-gray-500">{t('pending_sync', { n: pending })}</span> : null}
+        <h2 className="flex-1 font-bold">☁️ {t('cloud_sync')}</h2>
+        {pending > 0 ? <span className="text-xs text-muted">{t('pending_sync', { n: pending })}</span> : null}
       </div>
-      <p className="mt-1 text-sm text-gray-600">{message ?? status}</p>
+      <p className="mt-1 text-sm text-muted">{message ?? status}</p>
       <button
         className="btn-secondary mt-3 w-full"
         onClick={() => void onSync()}
