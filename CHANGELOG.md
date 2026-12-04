@@ -4,6 +4,14 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Synthetic data generator
+
+- **`data/synthetic/`**: a seeded, reproducible generator of a fully fake population. It covers wards, CHPs, members, repeat screening visits over 12–24 months, referrals, linkage to care, blood pressure and glucose over time, danger-sign checks and drop-out. Rows have the same columns as the Supabase tables, plus `updated_at` for incremental loads.
+- **Calibrated to Kenya STEPS 2015** by sex and age band: raised BP, mean BP, diabetes, impaired fasting glycaemia, fasting glucose, BMI categories, waist, smoking and physical activity. Every parameter and its table number is in `data/synthetic/PARAMETERS.md`; everything without a source is labelled an assumption.
+- **Uses the app's own rules:** risk levels and danger-sign referral levels are computed by `src/scoring`, and a test re-scores every row.
+- **Planted data problems** for the pipeline to catch: duplicate visits, impossible or swapped BP, missing BP, waist in inches, glucose unit mix-ups, late syncs, orphan visits and wrong phone clocks. Each is logged against its row.
+- **Fake identities only:** "CHP 001", "Member 00123", `+254700000123`, "Ward 03" in "Synthetic County"; no GPS. `npm run synth` writes NDJSON per table and a manifest; the same seed gives the same bytes.
+
 ### Known gaps closed
 
 - **SMS inbound callback authenticated:** `/api/sms/inbound` requires `SMS_INBOUND_SECRET` (query `?token=` or `x-webhook-token` header, compared in constant time) and answers 503 when it is not set.
