@@ -1,17 +1,22 @@
-# PimaVital
+# Linda Afya
 
 **Offline-first cardiometabolic (type 2 diabetes, hypertension, CVD) screening and self-care for Kenya.**
 A Progressive Web App that installs on low-cost Android phones and works with zero connectivity after first load.
 
-PimaVital serves three audiences from one codebase:
+Linda Afya serves four audiences from one codebase:
 
 | Audience | Entry point | What they get |
 |---|---|---|
 | **Members of the public** | `/`, `/screen/new` | 3-minute self-screen (FINDRISC + WHO/ISH non-lab CVD risk), result with next steps, library, bilingual AI coach |
 | **Community Health Promoters (CHPs)** | `/app` (login) | Household registry, offline assessments, follow-up queue, SMS recall, cloud sync |
 | **Supervisors / county teams** | `/supervisor`, `/insights` | Care-cascade dashboard, de-identified aggregates, DHIS2 (KHIS) push |
+| **Funders, partners, counties** | `/about`, `/approach`, `/science`, `/team`, `/docs` | Programme site: the problem in cited numbers, work packages, evidence, team, partner contact |
 
 Languages: Kiswahili (default) and English.
+
+> **Not a medical device.** Linda Afya supports screening, health education and referral. It does not diagnose, prescribe or recommend doses.
+
+Linda Afya was previously called PimaVital; it also absorbs the older `afya-risk` prototype. The brand name, coach name, colours and URLs live in `src/brand.ts`, so a rename is a one-file change. Internal identifiers (the IndexedDB name `afya-risk`, `afya-*` storage keys, Supabase tables) are unchanged so existing installs keep their data.
 
 ---
 
@@ -126,6 +131,7 @@ With no keys configured, the app still runs completely: AI endpoints return guid
 | `npm run typecheck` | App (`tsconfig.app.json`) and API (`tsconfig.api.json`) |
 | `npm run lint` | ESLint |
 | `npm run ci` | Everything CI runs, in order |
+| `npm run icons` | Re-render the PWA icons in `public/` from the SVG sources in `assets/brand/` |
 
 ---
 
@@ -223,7 +229,7 @@ One-time dashboard settings: **Authentication → Email**: enable sign-ups and t
 
 ## Clinical safety
 
-PimaVital provides **screening and health education, not diagnosis or prescribing.**
+Linda Afya provides **screening and health education, not diagnosis or prescribing.**
 
 - **Validated instruments only for scoring.** FINDRISC and the WHO/ISH non-lab CVD charts are implemented as pure functions with unit tests against published reference values (`src/scoring/__tests__/`).
 - **Deterministic emergency triage.** `src/ai/triage.ts` combines bilingual red-flag symptom patterns (chest pain, breathing difficulty, stroke signs, fainting) with the same BP-crisis threshold as the screening engine. It runs on the server *before* any model call and on the phone when offline. On a positive result a fixed advisory (999 / 112) is shown ahead of any generated text. The model can escalate, never downgrade.
@@ -245,7 +251,7 @@ Designed for the **Kenya Data Protection Act 2019** and the **Digital Health Act
 
 ## Testing & CI
 
-- **Vitest + Testing Library + fake-indexeddb.** 250+ tests cover scoring, triage, guidance, longitudinal logic, FHIR/DHIS2 mapping, SMS commands, export and auth helpers.
+- **Vitest + Testing Library + fake-indexeddb.** 290+ tests cover scoring, triage, guidance, longitudinal logic, FHIR/DHIS2 mapping, SMS commands, export and auth helpers.
 - **RLS tests** (`npm run test:rls`) apply all migrations to a real Postgres and check every access rule: CHP isolation, supervisor scope, role escalation, public-user isolation, and server-only tables.
 - **GitHub Actions** (`.github/workflows/ci.yml`) runs typecheck, lint, tests and build (including the service-worker check), plus the RLS suite as a separate job, on every push to `main` and on every pull request.
 
@@ -271,6 +277,7 @@ Tracked honestly so reviewers and funders see the real state:
 ```
 api/                 Vercel serverless functions (see API reference)
   _lib/              Shared request hardening (not deployed as routes)
+assets/brand/        Icon SVG sources (rendered by npm run icons)
 public/              Static files copied as-is (icons, push-sw.js, _redirects)
 scripts/check-sw.mjs Post-build precache guard
 scripts/test-rls.sh  Run Supabase migrations + RLS tests in Docker
@@ -282,7 +289,10 @@ src/
   db/                Dexie schema, sync, FHIR, DHIS2, SMS, cascade, longitudinal
   i18n/              sw/en strings
   pages/             Route screens (all but the screening path are lazy-loaded)
+  pages/site/        Public programme site (/about, /science, …)
   scoring/           FINDRISC, WHO/ISH CVD, BP triage, combined risk
+  site/              Bilingual long-form content for the programme site
+  brand.ts           Brand name, coach name, colours, URLs (single source)
 supabase/
   migrations/        Schema + RLS policies, applied in order
   tests/             RLS test suite and test-only Supabase stub
@@ -295,3 +305,9 @@ vercel.json          Deployment, rewrites, headers
 ## Installing on Android
 
 Open the deployed URL in Chrome, then tap **⋮ → Install app** (or **Add to Home screen**). Long-press the icon for shortcuts: *Self-Test*, *AI Navigator*, *CHP Screen*.
+
+---
+
+## License
+
+MIT. See [LICENSE](LICENSE).
