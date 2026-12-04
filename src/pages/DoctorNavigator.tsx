@@ -251,8 +251,8 @@ export function DoctorNavigator() {
 
   const quickPrompts = [
     { title: 'Meal Analysis', prompt: 'How does my traditional Kenyan dinner affect my blood sugar and blood pressure?' },
-    { title: 'Lower my BP', prompt: 'What specific lifestyle steps can drop my systolic BP by 10-15 mmHg without increasing drugs?' },
-    { title: 'Explain Remission', prompt: 'Can Type 2 Diabetes or Prediabetes truly be reversed into remission? How long does it take?' },
+    { title: 'Lower my BP', prompt: 'What everyday lifestyle steps help lower blood pressure?' },
+    { title: 'Prediabetes', prompt: 'What does prediabetes mean, and which habits lower my chance of getting diabetes?' },
     { title: 'Review Medications', prompt: 'What side-effects or interactions should I watch out for with my blood pressure medications?' },
   ]
 
@@ -276,7 +276,7 @@ export function DoctorNavigator() {
             <p className="text-xs text-ink leading-relaxed">
               {lang === 'sw'
                 ? 'Uchambuzi wa kibinafsi wa kisukari na shinikizo la damu, unaozingatia miongozo ya WHO na vyakula vya Kenya.'
-                : 'Continuous NCD management, reversal pathways, and personalized guidance grounded in WHO & Kenya MOH clinical standards.'}
+                : 'Health education on diabetes and blood pressure, grounded in WHO and Kenya MOH guidance. Not a diagnosis.'}
             </p>
           </div>
 
@@ -517,7 +517,7 @@ export function DoctorNavigator() {
                 </form>
               )}
 
-              {/* Remission Tracker teaser */}
+              {/* Prevention evidence teaser */}
               <div className="mt-5 rounded-2xl bg-gradient-to-br from-primary-soft to-primary-soft p-4 border border-primary-ink/30">
                 <div className="flex items-center gap-2 text-xs font-bold text-primary-ink">
                   <CheckCircle2 className="h-4 w-4 text-primary-ink" />
@@ -530,7 +530,7 @@ export function DoctorNavigator() {
                   to="/twin"
                   className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-primary-ink underline"
                 >
-                  Explore in Metabolic Twin Simulator <ChevronRight className="h-3 w-3" />
+                  Explore the illustrative Metabolic Twin <ChevronRight className="h-3 w-3" />
                 </Link>
               </div>
             </div>
@@ -542,7 +542,7 @@ export function DoctorNavigator() {
                 Clinical Reference Standards
               </div>
               <p>
-                Modeled after the WHO HEARTS Technical Package, Kenya National NCD Guidelines (2021-2026), and Virta/DPP chronic disease remission trials.
+                Informed by the WHO HEARTS technical package, Kenya national NCD guidelines and the Diabetes Prevention Program.
               </p>
             </div>
           </div>

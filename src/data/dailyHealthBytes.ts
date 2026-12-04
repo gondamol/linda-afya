@@ -238,7 +238,7 @@ export const DAILY_HEALTH_BYTES: HealthByte[] = [
     actionItemSw: 'Punguza nusu kijiko cha sukari kwenye chai kila wiki hadi uzoee kunywa chai ya tangawizi au mdalasini bila sukari.',
     evidenceBadgeEn: 'MoH Kenya NCD Dietary Advisory',
     evidenceBadgeSw: 'Ushauri wa Mlo wa NCD Wizara ya Afya',
-    doctorPrompt: 'How does eliminating added sugar from morning and afternoon tea reverse fatty liver and insulin resistance?',
+    doctorPrompt: 'How does cutting added sugar from my tea help my blood sugar and weight?',
   },
   {
     id: 'leg-muscle-glucose-sink',

@@ -62,22 +62,17 @@ export interface MealAnalysisResult {
   swaps: MealSwap[]
 }
 
-export interface ReversalWeek {
+export interface LifestyleWeek {
   week: number
   focus: string
   milestone: string
   dailyChecklist: string[]
 }
 
-export interface ReversalPlanResult {
+export interface LifestylePlanResult {
   planTitle: string
   targetConditions: string[]
-  expectedOutcomes: {
-    systolicReduction: string
-    hba1cReduction: string
-    projectedWeightLossKg: string
-  }
-  weeks: ReversalWeek[]
+  weeks: LifestyleWeek[]
 }
 
 export interface EnterpriseRoiResult {

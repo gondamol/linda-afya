@@ -9,13 +9,13 @@ import {
 } from 'lucide-react'
 import { AndroidShell } from '../components/AndroidShell'
 import { useI18n } from '../i18n/I18nContext'
-import type { ReversalPlanResult } from '../types/navigator'
+import type { LifestylePlanResult } from '../types/navigator'
 import { BRAND } from '../brand'
 import { STORAGE_KEYS } from '../lib/storageKeys'
 
 const STORAGE_PLAN_PROGRESS_KEY = STORAGE_KEYS.planProgress
 
-export function ReversalPlan() {
+export function LifestylePlan() {
   const { lang } = useI18n()
   const navigate = useNavigate()
   const [activeWeek, setActiveWeek] = useState(1)
@@ -27,13 +27,13 @@ export function ReversalPlan() {
       return {}
     }
   })
-  const [plan, setPlan] = useState<ReversalPlanResult | null>(null)
+  const [plan, setPlan] = useState<LifestylePlanResult | null>(null)
 
   // Fetch plan
   useEffect(() => {
     async function loadPlan() {
       try {
-        const res = await fetch('/api/gemini/reversal-plan', {
+        const res = await fetch('/api/gemini/lifestyle-plan', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ lang }),
@@ -63,8 +63,8 @@ export function ReversalPlan() {
   return (
     <AndroidShell
       activeTab="nutrition"
-      title={lang === 'sw' ? 'Mpango wa Siku 30' : '30-Day Reversal Plan'}
-      subtitle={lang === 'sw' ? 'Kurudisha Nyuma Hatari ya Kisukari' : 'Cardiometabolic Remission Protocol'}
+      title={lang === 'sw' ? 'Mpango wa Siku 30' : '30-Day Lifestyle Plan'}
+      subtitle={lang === 'sw' ? 'Tabia za kila siku za kupunguza hatari' : 'Everyday habits that lower risk'}
       onBack={() => navigate('/')}
     >
       <div className="p-4 space-y-4">
@@ -73,15 +73,15 @@ export function ReversalPlan() {
           <div className="flex flex-col gap-4">
             <div className="space-y-1 relative z-10">
               <div className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft border border-primary-ink/30 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-primary-ink">
-                <Sparkles className="h-3 w-3" /> Clinical Remission Protocol
+                <Sparkles className="h-3 w-3" /> {lang === 'sw' ? 'Elimu ya afya' : 'Health education'}
               </div>
               <h1 className="text-xl font-black tracking-tight">
-                {lang === 'sw' ? 'Mpango wa Siku 30 wa Kurudisha Nyuma Hatari' : '30-Day Cardiometabolic Remission Roadmap'}
+                {lang === 'sw' ? 'Mpango wa Siku 30 wa Mtindo wa Maisha' : 'Your 30-day lifestyle plan'}
               </h1>
               <p className="text-xs text-ink leading-relaxed">
                 {lang === 'sw'
-                  ? 'Hatua kwa hatua kuelekea shinikizo la damu la kawaida na udhibiti kamili wa sukari kwa mabadiliko halisi ya vyakula vya kienyeji.'
-                  : 'Structured week-by-week metabolic protocol designed to reduce systolic BP by 8-14 mmHg and restore insulin sensitivity.'}
+                  ? 'Hatua ndogo za kila wiki kwa vyakula vya kienyeji, mazoezi na usingizi zinazosaidia kupunguza hatari ya kisukari na shinikizo la damu.'
+                  : 'Small weekly steps with local food, activity and sleep that help lower your risk of diabetes and high blood pressure.'}
               </p>
             </div>
 
@@ -89,7 +89,7 @@ export function ReversalPlan() {
             <div className="rounded-2xl bg-surface/80 p-3.5 border border-line flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-1.5 text-warn-ink font-extrabold text-[11px] uppercase tracking-wider">
-                  <Trophy className="h-3.5 w-3.5" /> Remission Progress
+                  <Trophy className="h-3.5 w-3.5" /> {lang === 'sw' ? 'Maendeleo' : 'Your progress'}
                 </div>
                 <div className="text-xl font-black text-ink mt-0.5">
                   {completedCount} <span className="text-xs font-normal text-muted">/ 16 Tasks</span>
@@ -108,31 +108,12 @@ export function ReversalPlan() {
           </div>
         </div>
 
-        {/* Expected Outcomes Header */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div className="rounded-2xl border border-line bg-surface p-4 shadow-2xs">
-            <div className="text-xs font-bold text-muted uppercase">Target BP Reduction</div>
-            <div className="text-2xl font-black text-primary-ink mt-1">
-              {plan?.expectedOutcomes.systolicReduction || '8 - 14 mmHg'}
-            </div>
-            <div className="text-[11px] text-muted mt-0.5">Systolic decompression</div>
-          </div>
-
-          <div className="rounded-2xl border border-line bg-surface p-4 shadow-2xs">
-            <div className="text-xs font-bold text-muted uppercase">HbA1c Glycemic Shift</div>
-            <div className="text-2xl font-black text-primary-ink mt-1">
-              {plan?.expectedOutcomes.hba1cReduction || '0.8 - 1.4%'}
-            </div>
-            <div className="text-[11px] text-muted mt-0.5">Fasting glucose normalization</div>
-          </div>
-
-          <div className="rounded-2xl border border-line bg-surface p-4 shadow-2xs">
-            <div className="text-xs font-bold text-muted uppercase">Visceral Fat Target</div>
-            <div className="text-2xl font-black text-secondary-ink mt-1">
-              {plan?.expectedOutcomes.projectedWeightLossKg || '2.5 - 4.0 kg'}
-            </div>
-            <div className="text-[11px] text-muted mt-0.5">Waistline reduction</div>
-          </div>
+        {/* Safety note: education, not treatment */}
+        <div role="note" className="rounded-2xl border border-line bg-surface p-4 text-xs text-ink leading-relaxed">
+          <strong>{lang === 'sw' ? 'Kabla ya kuanza: ' : 'Before you start: '}</strong>
+          {lang === 'sw'
+            ? 'Huu ni mpango wa elimu ya afya, si matibabu. Ukitumia dawa za kisukari au shinikizo la damu, zungumza na mhudumu wa afya kabla ya kubadilisha mlo, na usiache dawa zako.'
+            : 'This is a health-education plan, not treatment. If you take medicine for diabetes or blood pressure, talk to a health worker before changing how you eat, and do not stop your medicine.'}
         </div>
 
         {/* Week Selector Tabs */}
@@ -149,7 +130,7 @@ export function ReversalPlan() {
               }`}
             >
               <Calendar className="h-4 w-4" />
-              Week {wk}: {wk === 1 ? 'Staple Shift' : wk === 2 ? 'Sodium Flush' : wk === 3 ? 'Insulin Reset' : 'Consolidation'}
+              Week {wk}: {wk === 1 ? 'Staple shift' : wk === 2 ? 'Less salt' : wk === 3 ? 'Steady routine' : 'Check in'}
             </button>
           ))}
         </div>
@@ -163,7 +144,7 @@ export function ReversalPlan() {
                 <div className="rounded-2xl border border-line bg-surface p-6 shadow-sm space-y-6">
                   <div className="border-b pb-4">
                     <span className="text-xs font-extrabold text-primary-ink uppercase tracking-wider">
-                      Week {currentWkData.week} Strategic Focus
+                      Week {currentWkData.week} focus
                     </span>
                     <h3 className="text-xl font-black text-ink mt-1">{currentWkData.focus}</h3>
                     <p className="text-sm text-muted mt-1 font-medium bg-primary-soft text-primary-ink p-3 rounded-xl border border-primary-ink/30 mt-3">
@@ -221,7 +202,7 @@ export function ReversalPlan() {
         {/* Footer Navigation CTAs */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 rounded-2xl bg-canvas border border-line p-5">
           <div className="text-xs text-muted">
-            Have questions about your 30-day meals or medications?
+            Questions about your meals? For anything about medicine, ask a health worker.
           </div>
           <div className="flex gap-3">
             <Link

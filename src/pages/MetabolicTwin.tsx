@@ -30,7 +30,7 @@ export function MetabolicTwin() {
 
   // Dynamic Trajectory Model
   const trajectoryData = useMemo(() => {
-    // Current Baseline 10-Year CVD Risk estimation (WHO/ISH non-lab surrogate)
+    // Illustrative score only: NOT the WHO/ISH chart and not a person's real risk.
     const baseCvdRisk = Math.min(
       45,
       Math.max(
@@ -39,47 +39,48 @@ export function MetabolicTwin() {
       ),
     )
 
-    // Projected Remission 10-Year CVD Risk (if optimized)
+    // Illustrative 'healthier habits' curve: a teaching shape, not a validated
+    // projection. TODO(clinical review): replace with a validated risk model.
     const optimalCvdRisk = Math.max(3, baseCvdRisk * 0.38)
 
     return [
       {
         year: 'Baseline (Now)',
-        'Unchanged Trajectory (%)': Math.round(baseCvdRisk),
-        'Remission Protocol (%)': Math.round(baseCvdRisk),
+        'No change (%)': Math.round(baseCvdRisk),
+        'Healthier habits (%)': Math.round(baseCvdRisk),
       },
       {
         year: 'Year 1',
-        'Unchanged Trajectory (%)': Math.round(baseCvdRisk * 1.08),
-        'Remission Protocol (%)': Math.round(baseCvdRisk * 0.72),
+        'No change (%)': Math.round(baseCvdRisk * 1.08),
+        'Healthier habits (%)': Math.round(baseCvdRisk * 0.72),
       },
       {
         year: 'Year 3',
-        'Unchanged Trajectory (%)': Math.round(baseCvdRisk * 1.22),
-        'Remission Protocol (%)': Math.round(baseCvdRisk * 0.55),
+        'No change (%)': Math.round(baseCvdRisk * 1.22),
+        'Healthier habits (%)': Math.round(baseCvdRisk * 0.55),
       },
       {
         year: 'Year 5',
-        'Unchanged Trajectory (%)': Math.round(baseCvdRisk * 1.45),
-        'Remission Protocol (%)': Math.round(optimalCvdRisk * 1.15),
+        'No change (%)': Math.round(baseCvdRisk * 1.45),
+        'Healthier habits (%)': Math.round(optimalCvdRisk * 1.15),
       },
       {
         year: 'Year 10',
-        'Unchanged Trajectory (%)': Math.round(baseCvdRisk * 1.85),
-        'Remission Protocol (%)': Math.round(optimalCvdRisk),
+        'No change (%)': Math.round(baseCvdRisk * 1.85),
+        'Healthier habits (%)': Math.round(optimalCvdRisk),
       },
     ]
   }, [systolic, glucose, waist, activityMins, dietScore])
 
-  const futureOptimizedRisk = trajectoryData[4]['Remission Protocol (%)']
-  const futureUnchangedRisk = trajectoryData[4]['Unchanged Trajectory (%)']
+  const futureOptimizedRisk = trajectoryData[4]['Healthier habits (%)']
+  const futureUnchangedRisk = trajectoryData[4]['No change (%)']
   const absoluteRiskDrop = futureUnchangedRisk - futureOptimizedRisk
 
   return (
     <AndroidShell
       activeTab="nutrition"
       title={lang === 'sw' ? 'Pacha wa Kimetaboliki' : 'Metabolic Twin'}
-      subtitle={lang === 'sw' ? 'Mwigizaji wa Trajectory ya Miaka 10' : '10-Year Trajectory Simulator'}
+      subtitle={lang === 'sw' ? 'Mfano wa kielelezo, si utabiri' : 'Illustrative, not a prediction'}
       onBack={() => navigate('/')}
     >
       <div className="p-4 space-y-4">
@@ -87,7 +88,7 @@ export function MetabolicTwin() {
         <div className="rounded-3xl bg-gradient-to-br from-secondary/10 via-surface to-primary-soft p-5 text-ink shadow-xl border border-secondary-ink/30 relative overflow-hidden">
           <div className="space-y-1 relative z-10">
             <div className="inline-flex items-center gap-1.5 rounded-full bg-secondary/10 border border-secondary-ink/30 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-secondary-ink">
-              <Activity className="h-3 w-3" /> Digital Metabolic Twin Simulation
+              <Activity className="h-3 w-3" /> {lang === 'sw' ? 'Mfano wa kielelezo' : 'Illustrative simulation'}
             </div>
             <h1 className="text-xl font-black tracking-tight">
               {lang === 'sw' ? 'Mwigizaji wa Trajectory ya Afya Yako' : 'Interactive Metabolic Twin Simulator'}
@@ -95,7 +96,12 @@ export function MetabolicTwin() {
             <p className="text-xs text-ink leading-relaxed">
               {lang === 'sw'
                 ? 'Badilisha vipimo vyako vya shinikizo la damu, sukari, na mwendo ili uone jinsi mtindo wako wa maisha unavyobadilisha afya ya moyo wako kwa miaka 10 ijayo.'
-                : 'Adjust your current biomarkers to simulate how targeted dietary changes and physical activity alter your 10-year cardiometabolic trajectory.'}
+                : 'Move the sliders to see, in broad strokes, how blood pressure, sugar, waist, activity and diet push heart risk up or down over time.'}
+            </p>
+            <p role="note" className="mt-2 rounded-xl border border-line bg-surface/80 p-2.5 text-[11px] font-semibold text-ink">
+              {lang === 'sw'
+                ? 'Hiki ni kielelezo cha kufundishia tu. Namba si hatari yako halisi wala si utabiri wa kitabibu. Kwa hatari yako, fanya uchunguzi na mhudumu wa afya.'
+                : 'This is an illustrative teaching tool. The numbers are not your real risk and not a clinical prediction. For your risk, get screened by a health worker.'}
             </p>
           </div>
         </div>
@@ -229,16 +235,16 @@ export function MetabolicTwin() {
             {/* Top Score Comparison Cards */}
             <div className="grid grid-cols-2 gap-4">
               <div className="rounded-2xl border border-risk-urgent/50 bg-risk-urgent/10 p-4">
-                <div className="text-xs font-bold text-risk-urgent-ink uppercase">Status Quo (10-Yr Risk)</div>
+                <div className="text-xs font-bold text-risk-urgent-ink uppercase">No change (illustrative)</div>
                 <div className="mt-1 text-3xl font-black text-risk-urgent-ink">{futureUnchangedRisk}%</div>
-                <p className="text-[11px] text-risk-urgent-ink mt-1">High probability of major stroke or cardiac event without intervention.</p>
+                <p className="text-[11px] text-risk-urgent-ink mt-1">Illustrative: risk tends to rise if nothing changes.</p>
               </div>
 
               <div className="rounded-2xl border border-primary-ink/30 bg-primary-soft p-4">
-                <div className="text-xs font-bold text-primary-ink uppercase">Remission Path (10-Yr Risk)</div>
+                <div className="text-xs font-bold text-primary-ink uppercase">Healthier habits (illustrative)</div>
                 <div className="mt-1 text-3xl font-black text-primary-ink">{futureOptimizedRisk}%</div>
                 <p className="text-[11px] text-primary-ink mt-1">
-                  <strong>-{absoluteRiskDrop}%</strong> absolute reduction in catastrophic cardiovascular events.
+                  <strong>{absoluteRiskDrop}</strong> points lower on this illustrative scale.
                 </p>
               </div>
             </div>
@@ -247,9 +253,9 @@ export function MetabolicTwin() {
             <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm space-y-3">
               <div className="flex items-center justify-between">
                 <h3 className="font-extrabold text-sm text-ink">
-                  10-Year Cardiovascular & Metabolic Trajectory
+                  Illustrative 10-year heart-risk curve
                 </h3>
-                <span className="text-[11px] text-muted">WHO/ISH Non-Lab Model</span>
+                <span className="text-[11px] text-muted">Illustrative, not validated</span>
               </div>
 
               <div className="h-64 w-full pt-2">
@@ -268,14 +274,14 @@ export function MetabolicTwin() {
                     <Legend wrapperStyle={{ fontSize: '11px', paddingTop: '8px' }} />
                     <Line
                       type="monotone"
-                      dataKey="Unchanged Trajectory (%)"
+                      dataKey="No change (%)"
                       stroke="#dc2626"
                       strokeWidth={3}
                       dot={{ r: 4 }}
                     />
                     <Line
                       type="monotone"
-                      dataKey="Remission Protocol (%)"
+                      dataKey="Healthier habits (%)"
                       stroke="#0d7d56"
                       strokeWidth={3}
                       dot={{ r: 4 }}
@@ -288,9 +294,9 @@ export function MetabolicTwin() {
             {/* Action Card */}
             <div className="rounded-2xl bg-gradient-to-r from-primary-soft to-surface border border-primary-ink/30 p-5 text-ink flex flex-col sm:flex-row items-center justify-between gap-4 shadow-md">
               <div className="space-y-1 text-center sm:text-left">
-                <h3 className="font-extrabold text-base">Ready to lock in this remission trajectory?</h3>
+                <h3 className="font-extrabold text-base">Want to start building these habits?</h3>
                 <p className="text-xs text-primary-ink">
-                  Get your day-by-day 30-day roadmap tailored to these exact numbers.
+                  Try the 30-day lifestyle plan: small steps each week.
                 </p>
               </div>
               <Link

@@ -52,7 +52,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
         h: { en: 'The good news', sw: 'Habari njema' },
         bullets: [
           { en: 'Most cases are preventable.', sw: 'Visa vingi vinaweza kuzuilika.' },
-          { en: 'Early type 2 diabetes can sometimes be reversed.', sw: 'Kisukari cha mapema kinaweza kurudishwa nyuma wakati mwingine.' },
+          { en: 'Healthy habits lower the risk of getting type 2 diabetes.', sw: 'Tabia bora hupunguza hatari ya kupata kisukari cha aina ya 2.' },
           { en: 'High blood pressure can be controlled with treatment and lifestyle.', sw: 'Shinikizo la damu linaweza kudhibitiwa kwa matibabu na mtindo wa maisha.' },
         ],
       },
@@ -165,7 +165,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
     id: 'prevent',
     icon: '🥗',
     accent: 'bg-risk-low',
-    title: { en: 'Prevent & reverse', sw: 'Zuia na rudisha nyuma' },
+    title: { en: 'Prevent & control', sw: 'Zuia na dhibiti' },
     summary: {
       en: 'The everyday habits that lower risk most.',
       sw: 'Tabia za kila siku zinazopunguza hatari zaidi.',
@@ -182,10 +182,10 @@ export const LEARN_TOPICS: LearnTopic[] = [
         ],
       },
       {
-        h: { en: 'Reversal is possible', sw: 'Kurudisha nyuma kunawezekana' },
+        h: { en: 'Small changes add up', sw: 'Mabadiliko madogo huongezeka' },
         p: {
-          en: 'For people caught early, sustained weight loss and activity can push early type 2 diabetes into remission and bring blood pressure down. Encourage small, steady changes.',
-          sw: 'Kwa waliogunduliwa mapema, kupunguza uzito kwa kudumu na mazoezi kunaweza kurudisha kisukari cha mapema nyuma na kushusha shinikizo la damu. Himiza mabadiliko madogo ya kudumu.',
+          en: 'For people caught early, lasting weight loss and activity can improve blood sugar and bring blood pressure down. Encourage small, steady changes, and refer anyone on medicine to a health worker before big changes.',
+          sw: 'Kwa waliogunduliwa mapema, kupunguza uzito kwa kudumu na mazoezi kunaweza kuboresha sukari ya damu na kushusha shinikizo la damu. Himiza mabadiliko madogo ya kudumu, na mpeleke anayetumia dawa kwa mhudumu wa afya kabla ya mabadiliko makubwa.',
         },
       },
     ],

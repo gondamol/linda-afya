@@ -21,7 +21,7 @@ function page<K extends string>(load: () => Promise<Record<K, ComponentType>>, n
 const DoctorNavigator = page(() => import('./pages/DoctorNavigator'), 'DoctorNavigator')
 const AfricanMealAnalyzer = page(() => import('./pages/AfricanMealAnalyzer'), 'AfricanMealAnalyzer')
 const MetabolicTwin = page(() => import('./pages/MetabolicTwin'), 'MetabolicTwin')
-const ReversalPlan = page(() => import('./pages/ReversalPlan'), 'ReversalPlan')
+const LifestylePlan = page(() => import('./pages/LifestylePlan'), 'LifestylePlan')
 const SelfAccount = page(() => import('./pages/SelfAccount'), 'SelfAccount')
 const Assess = page(() => import('./pages/Assess'), 'Assess')
 const Dashboard = page(() => import('./pages/Dashboard'), 'Dashboard')
@@ -108,10 +108,10 @@ export default function App() {
         <Route path="/doctor" element={<DoctorNavigator />} />
         <Route path="/coach" element={<DoctorNavigator />} />
 
-        {/* Nutrition & Metabolic Reversal */}
+        {/* Nutrition & lifestyle */}
         <Route path="/food" element={<AfricanMealAnalyzer />} />
         <Route path="/twin" element={<MetabolicTwin />} />
-        <Route path="/plan" element={<ReversalPlan />} />
+        <Route path="/plan" element={<LifestylePlan />} />
 
         {/* Public programme site */}
         <Route path="/about" element={<Landing />} />

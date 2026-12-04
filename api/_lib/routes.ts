@@ -9,7 +9,7 @@ import dhis2Push from '../dhis2/push'
 import doctorNavigator from '../gemini/doctor-navigator'
 import enterpriseRoi from '../gemini/enterprise-roi'
 import mealAnalysis from '../gemini/meal-analysis'
-import reversalPlan from '../gemini/reversal-plan'
+import lifestylePlan from '../gemini/lifestyle-plan'
 import guidance from '../guidance'
 import insights from '../insights'
 import pushDispatch from '../push/dispatch'
@@ -25,7 +25,7 @@ export const API_ROUTES: Record<string, Handler> = {
   '/api/gemini/doctor-navigator': doctorNavigator,
   '/api/gemini/enterprise-roi': enterpriseRoi,
   '/api/gemini/meal-analysis': mealAnalysis,
-  '/api/gemini/reversal-plan': reversalPlan,
+  '/api/gemini/lifestyle-plan': lifestylePlan,
   '/api/guidance': guidance,
   '/api/insights': insights,
   '/api/push/dispatch': pushDispatch,

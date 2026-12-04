@@ -64,29 +64,33 @@ export const COMMON_HEALTH_QUESTIONS: FAQItem[] = [
     suggestedPrompt: 'What personalized 7-day sodium reduction and exercise routine do you recommend for my exact blood pressure and weight?',
   },
   {
-    id: 't2d-remission-reversal',
+    id: 't2d-weight-and-blood-sugar',
     category: 'diabetes',
-    questionEn: 'Can Type 2 Diabetes actually be put into remission or reversed?',
-    questionSw: 'Je, Kisukari cha Aina ya 2 (Type 2 Diabetes) kinaweza kuponywa au kuingia katika hali ya kutotegemea dawa?',
-    summaryEn: 'Yes, early Type 2 diabetes can achieve drug-free remission through 10-15kg weight loss, whole foods, and visceral fat reduction.',
-    summarySw: 'Ndiyo, kisukari cha mapema kinaweza kuthibitiwa kikamilifu bila dawa kwa kupunguza mafuta ya tumbo na kubadilisha mlo.',
-    answerEn: `**Clinical Reality (DiRECT & Look AHEAD Trials):**
-Yes. Remission is defined as maintaining an **HbA1c below 6.5% (48 mmol/mol)** or **Fasting Blood Sugar below 7.0 mmol/L** for at least 3 months without taking glucose-lowering medications.
+    questionEn: 'Can losing weight change type 2 diabetes?',
+    questionSw: 'Je, kupunguza uzito kunaweza kubadilisha kisukari cha aina ya 2?',
+    summaryEn: 'Weight loss and healthier food often improve blood sugar. A few people, under a clinician, need less medicine, but this is not guaranteed.',
+    summarySw: 'Kupunguza uzito na mlo bora mara nyingi huboresha sukari ya damu. Watu wachache, chini ya tabibu, huhitaji dawa kidogo, lakini si hakika.',
+    answerEn: `**What the evidence says:**
+In clinical trials, some people with recently diagnosed type 2 diabetes who lost a lot of weight under close medical supervision had normal blood sugar without diabetes medicine for a time. Doctors call this remission. It does not happen for everyone and it needs habits that last.
 
-**How It Works Biologically:**
-• Excess liver and pancreatic fat blocks normal insulin release and causes insulin resistance.
-• Losing 10–15% of body weight (especially visceral waist fat) frees the pancreas beta-cells to produce natural insulin again.
-• Reversing refined carbohydrates (sifted maize ugali, white bread, mandazi, sugary tea) rapidly restores cellular insulin sensitivity.`,
-    answerSw: `**Ukweli wa Kisayansi na Kitabibu:**
-Ndiyo. Hali ya kutotegemea dawa (*remission*) inamaanisha kiwango cha sukari kinabaki salama (**HbA1c chini ya 6.5%** au **sukari ya asubuhi chini ya 7.0 mmol/L**) kwa zaidi ya miezi 3 bila kumeza dawa za kisukari.
+**What helps most people:**
+• Losing some weight, especially around the waist.
+• Fewer sugary drinks, sweets and refined staples (white bread, mandazi); more vegetables, beans and whole grains.
+• Being active most days.
 
-**Jinsi Inavyofanya Kazi Mwilini:**
-• Mafuta yaliyojilimbikiza kwenye ini na kongosho huzuia insulini kufanya kazi.
-• Kupunguza uzito na mafuta ya tumbo (waist circumference) husaidia kongosho kuanza kutoa insulini asilia tena.
-• Kubadilisha ugali mweupe, mandazi, mikate meupe na chai ya sukari kuwa vyakula vya asili husafisha mishipa haraka.`,
-    clinicalNoteEn: 'Remission is most successful within the first 3–6 years of diabetes diagnosis.',
-    clinicalNoteSw: 'Uwezekano wa kurejesha sukari katika hali ya kawaida ni mkubwa zaidi katika miaka 3 hadi 6 ya mwanzo wa ugonjwa.',
-    suggestedPrompt: 'Am I a candidate for Type 2 diabetes remission based on my current glucose, BMI, and age? What would my step-by-step roadmap look like?',
+**Important:** never stop or change diabetes medicine on your own. Work with a health worker, who can check your sugar and adjust treatment safely.`,
+    answerSw: `**Ushahidi unasema nini:**
+Katika majaribio ya kitabibu, baadhi ya watu waliogunduliwa karibuni na kisukari cha aina ya 2 waliopunguza uzito mwingi chini ya usimamizi wa karibu wa daktari walikuwa na sukari ya kawaida bila dawa kwa muda. Madaktari huita hali hii *remission*. Haitokei kwa kila mtu na inahitaji tabia za kudumu.
+
+**Kinachosaidia watu wengi:**
+• Kupunguza uzito kiasi, hasa wa tumbo.
+• Kupunguza vinywaji vya sukari, peremende na vyakula vilivyosafishwa (mkate mweupe, mandazi); kula mboga, maharagwe na nafaka nzima zaidi.
+• Kufanya mazoezi siku nyingi.
+
+**Muhimu:** usiache wala kubadilisha dawa za kisukari mwenyewe. Fanya kazi na mhudumu wa afya, anayeweza kupima sukari yako na kurekebisha matibabu kwa usalama.`,
+    clinicalNoteEn: 'Any change to diabetes medicine must be guided by a clinician.',
+    clinicalNoteSw: 'Mabadiliko yoyote ya dawa za kisukari lazima yaongozwe na tabibu.',
+    suggestedPrompt: 'Which everyday food and activity changes help with blood sugar, and what should I discuss with my health worker?',
   },
   {
     id: 'hypo-hyper-symptoms',

@@ -278,7 +278,7 @@ export function AfricanMealAnalyzer() {
                     to="/plan"
                     className="w-full flex items-center justify-center gap-2 rounded-xl bg-primary py-3 text-xs font-bold text-white shadow hover:bg-primary-hover transition"
                   >
-                    Add These Swaps to My 30-Day Remission Plan <ArrowRight className="h-4 w-4" />
+                    Use These Swaps in My 30-Day Lifestyle Plan <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>
               </div>

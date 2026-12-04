@@ -269,10 +269,10 @@ export const PATHWAYS: { h: Bilingual; p: Bilingual }[] = [
     },
   },
   {
-    h: { en: 'Control & reverse', sw: 'Dhibiti na geuza' },
+    h: { en: 'Control & follow up', sw: 'Dhibiti na fuatilia' },
     p: {
-      en: 'Follow-up, behaviour-change support and supervised lifestyle change move people toward controlled blood pressure and, for early diabetes, drug-free remission.',
-      sw: 'Ufuatiliaji, msaada wa mabadiliko ya tabia na mabadiliko ya mtindo wa maisha husimamiwa huwasogeza watu kuelekea shinikizo dhibitiwa na, kwa kisukari cha awali, kupona bila dawa.',
+      en: 'Follow-up, behaviour-change support and supervised lifestyle change move people toward controlled blood pressure; for early diabetes, drug-free remission is a research question under clinician supervision.',
+      sw: 'Ufuatiliaji, msaada wa mabadiliko ya tabia na mabadiliko ya mtindo wa maisha husimamiwa huwasogeza watu kuelekea shinikizo dhibitiwa; kwa kisukari cha awali, kupona bila dawa ni swali la utafiti chini ya usimamizi wa tabibu.',
     },
   },
   {
