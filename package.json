@@ -1,8 +1,8 @@
 {
-  "name": "pimavital-android",
+  "name": "linda-afya",
   "private": true,
   "version": "1.0.0",
-  "description": "PimaVital: Offline-first Cardiometabolic Screening, AI Doctor Navigator, and African Nutrition PWA for Android",
+  "description": "Linda Afya: offline-first screening, education and referral for diabetes and high blood pressure in Kenya",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
