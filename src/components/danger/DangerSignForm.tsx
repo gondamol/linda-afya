@@ -94,7 +94,7 @@ export function DangerSignForm({
                   <label
                     key={id}
                     className={`card flex min-h-tap cursor-pointer items-center gap-3 border-2 ${
-                      checked ? 'border-risk-red bg-risk-urgent/10' : 'border-transparent'
+                      checked ? 'border-risk-urgent bg-risk-urgent/10' : 'border-transparent'
                     }`}
                   >
                     <input
@@ -113,7 +113,7 @@ export function DangerSignForm({
         {!groups.includes('pregnancy') ? (
           <label
             className={`card flex min-h-tap cursor-pointer items-center gap-3 border-2 ${
-              value.signs.convulsions ? 'border-risk-red bg-risk-urgent/10' : 'border-transparent'
+              value.signs.convulsions ? 'border-risk-urgent bg-risk-urgent/10' : 'border-transparent'
             }`}
           >
             <input

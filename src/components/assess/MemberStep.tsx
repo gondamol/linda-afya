@@ -132,12 +132,12 @@ export function MemberStep({ state, set, onNext }: Props) {
         />
         <span>
           <span className="font-semibold">{t('consent_title')}</span>
-          <span className="mt-1 block text-sm text-gray-600">{t('consent_text')}</span>
+          <span className="mt-1 block text-sm text-muted">{t('consent_text')}</span>
         </span>
       </label>
 
       {!state.consented ? (
-        <p className="mb-3 text-sm text-risk-orange">{t('consent_required')}</p>
+        <p className="mb-3 text-sm text-risk-high-ink">{t('consent_required')}</p>
       ) : null}
 
       <button type="button" className="btn-primary w-full" disabled={!canProceed} onClick={onNext}>

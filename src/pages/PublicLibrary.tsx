@@ -18,7 +18,7 @@ export function PublicLibrary() {
               to={`/library/${topic.id}`}
               className="flex items-stretch overflow-hidden rounded-2xl bg-surface shadow-sm active:scale-[0.99]"
             >
-              <div className={`flex w-16 items-center justify-center text-2xl text-ink ${topic.accent}`}>
+              <div className={`flex w-16 items-center justify-center text-2xl text-white ${topic.accent}`}>
                 {topic.icon}
               </div>
               <div className="flex-1 p-3">

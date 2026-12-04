@@ -226,7 +226,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
             return (
               <p
                 className={`mt-3 rounded-xl px-4 py-2 text-center text-sm font-semibold ${
-                  controlled ? 'bg-risk-green/15 text-risk-low-ink' : 'bg-risk-red/10 text-risk-urgent-ink'
+                  controlled ? 'bg-risk-low/15 text-risk-low-ink' : 'bg-risk-urgent/10 text-risk-urgent-ink'
                 }`}
               >
                 {controlled ? `✓ ${t('result_bp_controlled')}` : `⚠ ${t('result_bp_uncontrolled')}`}
@@ -237,10 +237,10 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
 
       <div className="card mt-4">
         <h3 className="mb-1 font-bold">{t('diabetes_risk')}</h3>
-        <p className="text-2xl font-extrabold text-brand">{findrisc.score}/18</p>
-        <p className="text-gray-700">{t(FINDRISC_LABEL[findrisc.band])}</p>
+        <p className="text-2xl font-extrabold text-primary-ink">{findrisc.score}/18</p>
+        <p className="text-ink">{t(FINDRISC_LABEL[findrisc.band])}</p>
         {findrisc.referForGlucoseTest ? (
-          <p className="mt-2 font-semibold text-risk-orange">→ {t('refer_glucose')}</p>
+          <p className="mt-2 font-semibold text-risk-high-ink">→ {t('refer_glucose')}</p>
         ) : null}
       </div>
 
@@ -248,7 +248,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
         <h3 className="mb-2 font-bold">{t('cvd_risk')}</h3>
         <CvdBadge colour={cvd.colour} label={cvd.riskRange} />
         {cvd.ageBelowChart ? (
-          <p className="mt-2 text-sm text-gray-500">{t('cvd_age_caveat')}</p>
+          <p className="mt-2 text-sm text-muted">{t('cvd_age_caveat')}</p>
         ) : null}
       </div>
 
@@ -257,38 +257,38 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
           <h3 className="mb-1 font-bold">{t('htn_title')}</h3>
           <p className="text-lg font-semibold">{t(HTN_LABEL[htn.category])}</p>
           {HTN_ADVICE[htn.category] ? (
-            <p className="mt-1 text-sm font-semibold text-risk-orange">
+            <p className="mt-1 text-sm font-semibold text-risk-high-ink">
               {t(HTN_ADVICE[htn.category]!)}
             </p>
           ) : null}
           {htn.category === 'stage1' || htn.category === 'stage2' ? (
-            <p className="mt-1 text-xs text-gray-500">{t('bp_confirm_note')}</p>
+            <p className="mt-1 text-xs text-muted">{t('bp_confirm_note')}</p>
           ) : null}
         </div>
       ) : null}
 
       <section className="mt-5">
         <h3 className="font-bold">🧭 {t('guidance_title')}</h3>
-        <p className="mb-2 text-sm text-gray-500">{t('guidance_subtitle')}</p>
+        <p className="mb-2 text-sm text-muted">{t('guidance_subtitle')}</p>
         <ul className="space-y-2">
           {topGuidance.map((g) => {
             const urgent = URGENT.has(g.category)
             return (
               <li
                 key={g.id}
-                className={`flex gap-2.5 rounded-xl border bg-white p-3 shadow-sm ${
-                  urgent ? 'border-risk-orange/40' : 'border-gray-100'
+                className={`flex gap-2.5 rounded-xl border bg-surface p-3 shadow-sm ${
+                  urgent ? 'border-risk-high/40' : 'border-line'
                 }`}
               >
                 <span
                   className={`mt-1.5 h-2 w-2 flex-shrink-0 rounded-full ${
-                    urgent ? 'bg-risk-orange' : 'bg-brand'
+                    urgent ? 'bg-risk-high' : 'bg-primary'
                   }`}
                   aria-hidden="true"
                 />
                 <div>
                   <p className="font-semibold">{t(g.titleKey)}</p>
-                  <p className="text-sm text-gray-700">{t(g.messageKey)}</p>
+                  <p className="text-sm text-ink">{t(g.messageKey)}</p>
                 </div>
               </li>
             )
@@ -314,13 +314,13 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
         </button>
 
         {aiResult?.ok ? (
-          <div className="mt-3 whitespace-pre-line rounded-2xl border border-brand/20 bg-brand/5 p-4 text-sm">
+          <div className="mt-3 whitespace-pre-line rounded-2xl border border-line bg-primary-soft p-4 text-sm">
             {aiResult.text}
-            <p className="mt-2 text-xs text-gray-500">{t('ai_disclaimer')}</p>
+            <p className="mt-2 text-xs text-muted">{t('ai_disclaimer')}</p>
           </div>
         ) : null}
         {aiResult && !aiResult.ok ? (
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-muted">
             {aiResult.reason === 'offline' ? t('ai_offline') : t('ai_unavailable')}
           </p>
         ) : null}
@@ -338,7 +338,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
           max={nowLocalInput()}
           onChange={(e) => setInterviewAt(e.target.value)}
         />
-        <p className="mt-1 text-xs text-gray-500">{t('interview_time_hint')}</p>
+        <p className="mt-1 text-xs text-muted">{t('interview_time_hint')}</p>
 
         <label className="label mt-4" htmlFor="followup-date">
           🔔 {t('next_followup')}
@@ -350,7 +350,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
           value={followupLocal.slice(0, 10)}
           onChange={(e) => setFollowupOverride(`${e.target.value}T09:00`)}
         />
-        <p className="mt-1 text-xs text-gray-500">{t('followup_hint')}</p>
+        <p className="mt-1 text-xs text-muted">{t('followup_hint')}</p>
       </div>
 
       <div className="card mt-4">

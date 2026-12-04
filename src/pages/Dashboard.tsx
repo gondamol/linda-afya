@@ -14,9 +14,9 @@ import { du } from '../i18n/dangerUi'
 import { LEVEL_LABELS } from '../i18n/dangerStrings'
 
 const LEVEL_DOT: Record<CombinedRiskLevel, string> = {
-  low: 'bg-risk-green',
-  elevated: 'bg-risk-orange',
-  high: 'bg-risk-red',
+  low: 'bg-risk-low',
+  elevated: 'bg-risk-high',
+  high: 'bg-risk-urgent',
 }
 const LEVEL_KEY: Record<CombinedRiskLevel, StringKey> = {
   low: 'combined_low',
@@ -124,7 +124,7 @@ export function Dashboard() {
         <Stat icon="👥" value={data?.members ?? 0} label={t('my_members')} />
         <Stat icon="🩺" value={data?.screened ?? 0} label={t('sup_total_screened')} />
         <Stat icon="🔴" value={data?.high ?? 0} label={t('sup_high_risk')} tone="text-risk-urgent-ink" />
-        <Stat icon="🟠" value={data?.elevated ?? 0} label={t('sup_elevated_risk')} tone="text-risk-orange" />
+        <Stat icon="🟠" value={data?.elevated ?? 0} label={t('sup_elevated_risk')} tone="text-risk-high-ink" />
       </div>
 
       {/* Primary action */}
@@ -142,11 +142,11 @@ export function Dashboard() {
                 <Link to={`/referral/${d.id}`} className="card flex items-center gap-3">
                   <span
                     className={`h-2.5 w-2.5 flex-shrink-0 rounded-full ${
-                      d.level === 'URGENT_REFERRAL' ? 'bg-risk-red' : 'bg-risk-orange'
+                      d.level === 'URGENT_REFERRAL' ? 'bg-risk-urgent' : 'bg-risk-high'
                     }`}
                   />
                   <span className="flex-1 font-semibold">{d.study_id}</span>
-                  <span className="text-xs font-semibold text-gray-600">
+                  <span className="text-xs font-semibold text-muted">
                     {LEVEL_LABELS[d.level].title[lang]} · {d.date.slice(0, 10)}
                   </span>
                 </Link>
@@ -166,13 +166,13 @@ export function Dashboard() {
                 <Link to={`/member/${d.member_id}`} className="card flex items-center gap-3">
                   <span
                     className={`h-2.5 w-2.5 flex-shrink-0 rounded-full ${
-                      d.status === 'overdue' ? 'bg-risk-red' : 'bg-risk-orange'
+                      d.status === 'overdue' ? 'bg-risk-urgent' : 'bg-risk-high'
                     }`}
                   />
                   <span className="flex-1 font-semibold">{d.study_id}</span>
                   <span
                     className={`text-xs font-semibold ${
-                      d.status === 'overdue' ? 'text-risk-urgent-ink' : 'text-risk-orange'
+                      d.status === 'overdue' ? 'text-risk-urgent-ink' : 'text-risk-high-ink'
                     }`}
                   >
                     {d.status === 'overdue' ? t('followup_overdue') : d.next?.slice(0, 10)}
@@ -189,21 +189,21 @@ export function Dashboard() {
         <Worklist
           title={`⚠ ${t('dash_uncontrolled')}`}
           items={data.uncontrolled}
-          dotClass="bg-risk-red"
+          dotClass="bg-risk-urgent"
         />
       ) : null}
       {data && data.linkage.length > 0 ? (
         <Worklist
           title={`↗ ${t('dash_confirm_linkage')}`}
           items={data.linkage}
-          dotClass="bg-risk-orange"
+          dotClass="bg-risk-high"
         />
       ) : null}
 
       {/* Recent screenings */}
       <div className="mt-6 flex items-center justify-between">
         <h2 className="font-bold">{t('recent_screenings')}</h2>
-        <Link to="/members" className="text-sm font-semibold text-brand">
+        <Link to="/members" className="text-sm font-semibold text-primary-ink">
           {t('view_all')} →
         </Link>
       </div>
@@ -215,9 +215,9 @@ export function Dashboard() {
                 <span className={`h-3 w-3 flex-shrink-0 rounded-full ${LEVEL_DOT[a.combined_risk_level]}`} />
                 <span className="flex-1">
                   <span className="font-semibold">{study_id}</span>
-                  <span className="block text-xs text-gray-500">{a.assessment_date.slice(0, 10)}</span>
+                  <span className="block text-xs text-muted">{a.assessment_date.slice(0, 10)}</span>
                 </span>
-                <span className="text-xs font-semibold text-gray-600">
+                <span className="text-xs font-semibold text-muted">
                   {t(LEVEL_KEY[a.combined_risk_level])}
                 </span>
               </Link>
@@ -225,7 +225,7 @@ export function Dashboard() {
           ))}
         </ul>
       ) : (
-        <p className="mt-2 text-sm text-gray-500">{t('no_members')}</p>
+        <p className="mt-2 text-sm text-muted">{t('no_members')}</p>
       )}
 
       {/* Daily Clinical Health Byte */}
@@ -241,16 +241,16 @@ export function Dashboard() {
       />
 
       {/* Learn + supervisor */}
-      <Link to="/learn" className="card mt-6 flex items-center gap-3 active:bg-gray-50">
+      <Link to="/learn" className="card mt-6 flex items-center gap-3 active:bg-canvas">
         <span className="text-2xl">📚</span>
         <span className="flex-1 font-semibold">{t('learn_explore')}</span>
-        <span className="text-gray-400">→</span>
+        <span className="text-muted">→</span>
       </Link>
       {user && user.role !== 'chp' ? (
-        <Link to="/supervisor" className="card mt-3 flex items-center gap-3 active:bg-gray-50">
+        <Link to="/supervisor" className="card mt-3 flex items-center gap-3 active:bg-canvas">
           <span className="text-2xl">📊</span>
           <span className="flex-1 font-semibold">{t('supervisor_view')}</span>
-          <span className="text-gray-400">→</span>
+          <span className="text-muted">→</span>
         </Link>
       ) : null}
     </Layout>
@@ -276,7 +276,7 @@ function Worklist({
             <Link to={`/member/${d.member_id}`} className="card flex items-center gap-3">
               <span className={`h-2.5 w-2.5 flex-shrink-0 rounded-full ${dotClass}`} />
               <span className="flex-1 font-semibold">{d.study_id}</span>
-              <span className="text-gray-400">→</span>
+              <span className="text-muted">→</span>
             </Link>
           </li>
         ))}
@@ -300,9 +300,9 @@ function Stat({
     <div className="stat-card animate-pop">
       <div className="flex items-center justify-between">
         <span className="text-xl">{icon}</span>
-        <span className={`text-3xl font-extrabold ${tone ?? 'text-brand'}`}>{value}</span>
+        <span className={`text-3xl font-extrabold ${tone ?? 'text-primary-ink'}`}>{value}</span>
       </div>
-      <p className="mt-1 text-xs text-gray-600">{label}</p>
+      <p className="mt-1 text-xs text-muted">{label}</p>
     </div>
   )
 }

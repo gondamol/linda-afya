@@ -10,9 +10,9 @@ import type { CombinedRiskLevel } from '../scoring/types'
 import { useI18n } from '../i18n/I18nContext'
 
 const LEVEL_DOT: Record<CombinedRiskLevel, string> = {
-  low: 'bg-risk-green',
-  elevated: 'bg-risk-orange',
-  high: 'bg-risk-red',
+  low: 'bg-risk-low',
+  elevated: 'bg-risk-high',
+  high: 'bg-risk-urgent',
 }
 
 export function MemberList() {
@@ -53,7 +53,7 @@ export function MemberList() {
       />
 
       {filtered.length === 0 ? (
-        <p className="mt-8 text-center text-gray-500">{t('no_members')}</p>
+        <p className="mt-8 text-center text-muted">{t('no_members')}</p>
       ) : (
         <ul className="space-y-2">
           {filtered.map(({ member, level, count, due }) => (
@@ -62,7 +62,7 @@ export function MemberList() {
                 {level ? (
                   <span className={`h-3 w-3 flex-shrink-0 rounded-full ${LEVEL_DOT[level]}`} />
                 ) : (
-                  <span className="h-3 w-3 flex-shrink-0 rounded-full bg-gray-300" />
+                  <span className="h-3 w-3 flex-shrink-0 rounded-full bg-control" />
                 )}
                 <span className="flex-1 font-semibold">{member.study_id}</span>
                 {due === 'overdue' ? (
@@ -70,7 +70,7 @@ export function MemberList() {
                 ) : due === 'due_soon' ? (
                   <span className="text-sm opacity-60" title={t('followup_due')}>🔔</span>
                 ) : null}
-                <span className="text-sm text-gray-500">{count}×</span>
+                <span className="text-sm text-muted">{count}×</span>
               </Link>
             </li>
           ))}

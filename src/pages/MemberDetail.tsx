@@ -80,17 +80,17 @@ export function MemberDetail() {
         <div className="flex items-start">
           <div className="flex-1">
             {pii?.name ? <p className="text-lg font-bold">{pii.name}</p> : null}
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-muted">
               {member.study_id} · {t(member.sex === 'male' ? 'male' : 'female')} ·{' '}
               {ageFromDob(member.dob)} {t('q_age').toLowerCase()}
             </p>
-            {pii?.phone ? <p className="text-sm text-gray-600">{pii.phone}</p> : null}
+            {pii?.phone ? <p className="text-sm text-muted">{pii.phone}</p> : null}
             {pii?.national_id ? (
-              <p className="text-sm text-gray-600">{t('national_id')}: {pii.national_id}</p>
+              <p className="text-sm text-muted">{t('national_id')}: {pii.national_id}</p>
             ) : null}
           </div>
           {canEdit ? (
-            <Link to={`/member/${member.id}/edit`} className="min-h-tap font-semibold text-brand">
+            <Link to={`/member/${member.id}/edit`} className="min-h-tap font-semibold text-primary-ink">
               ✏️ {t('edit')}
             </Link>
           ) : null}
@@ -100,7 +100,7 @@ export function MemberDetail() {
       {isOwner ? (
         <Link
           to={`/danger-check/${member.id}`}
-          className="btn mb-4 w-full border-2 border-risk-red bg-white text-risk-urgent-ink"
+          className="btn mb-4 w-full border-2 border-risk-urgent bg-surface text-risk-urgent-ink"
         >
           🚨 {du('start_check', lang)}
         </Link>
@@ -116,14 +116,14 @@ export function MemberDetail() {
                   <span
                     className={`h-2.5 w-2.5 flex-shrink-0 rounded-full ${
                       c.level === 'URGENT_REFERRAL'
-                        ? 'bg-risk-red'
+                        ? 'bg-risk-urgent'
                         : c.level === 'REFER_24H'
-                          ? 'bg-risk-orange'
-                          : 'bg-risk-green'
+                          ? 'bg-risk-high'
+                          : 'bg-risk-low'
                     }`}
                   />
                   <span className="flex-1 text-sm">{c.check_date.slice(0, 10)}</span>
-                  <span className="text-xs font-semibold text-gray-600">{LEVEL_LABELS[c.level].title[lang]}</span>
+                  <span className="text-xs font-semibold text-muted">{LEVEL_LABELS[c.level].title[lang]}</span>
                 </Link>
               </li>
             ))}
@@ -151,7 +151,7 @@ export function MemberDetail() {
         {assessments.map((a) => (
           <li key={a.id} className="card flex items-center gap-3">
             <div className="flex-1">
-              <p className="text-sm text-gray-500">{a.assessment_date.slice(0, 10)}</p>
+              <p className="text-sm text-muted">{a.assessment_date.slice(0, 10)}</p>
               <p className="font-semibold">
                 {t('diabetes_risk')}: {a.findrisc_score}/18
               </p>
@@ -161,7 +161,7 @@ export function MemberDetail() {
               <span className={`rounded-full px-3 py-1 text-sm font-bold ${LEVEL_PILL[a.combined_risk_level]}`}>
                 {t(LEVEL_KEY[a.combined_risk_level])}
               </span>
-              {a.referral_made ? <span className="text-xs text-risk-orange">↗ {t('record_referral')}</span> : null}
+              {a.referral_made ? <span className="text-xs text-risk-high-ink">↗ {t('record_referral')}</span> : null}
             </div>
             {canDelete ? (
               <button
@@ -183,7 +183,7 @@ export function MemberDetail() {
       {canDelete ? (
         <button
           onClick={() => void onDeleteMember()}
-          className="btn-secondary mt-3 w-full border-risk-red text-risk-urgent-ink"
+          className="btn-secondary mt-3 w-full border-risk-urgent text-risk-urgent-ink"
         >
           🗑 {t('delete_member')}
         </button>
@@ -203,7 +203,7 @@ function FollowupBanner({ assessments }: { assessments: Assessment[] }) {
   const styles: Record<string, string> = {
     overdue: 'bg-risk-urgent text-risk-on-urgent',
     due_soon: 'bg-risk-high text-risk-on-high',
-    scheduled: 'bg-gray-100 text-gray-700',
+    scheduled: 'bg-canvas text-ink',
   }
   const label =
     status === 'overdue'
@@ -235,9 +235,9 @@ function CareStatus({ assessments, dangerChecks }: { assessments: Assessment[]; 
   const uncontrolled = isUncontrolledOnTreatment(assessments)
   return (
     <div className="mb-4">
-      <div className="flex items-center justify-between rounded-xl bg-gray-100 px-4 py-2 text-sm">
-        <span className="text-gray-600">{t('care_stage_label')}</span>
-        <span className="font-bold text-brand">{t(CARE_STAGE_KEY[stage])}</span>
+      <div className="flex items-center justify-between rounded-xl bg-canvas px-4 py-2 text-sm">
+        <span className="text-muted">{t('care_stage_label')}</span>
+        <span className="font-bold text-primary-ink">{t(CARE_STAGE_KEY[stage])}</span>
       </div>
       {uncontrolled ? (
         <p className="mt-2 rounded-xl bg-risk-urgent px-4 py-3 text-sm font-semibold text-risk-on-urgent">
@@ -303,7 +303,7 @@ function SmsReminders({
     <div className="card mb-4">
       <h3 className="mb-1 font-bold">📲 {t('sms_section')}</h3>
       {!phone ? (
-        <p className="text-sm text-gray-500">{t('sms_err_no_phone')}</p>
+        <p className="text-sm text-muted">{t('sms_err_no_phone')}</p>
       ) : (
         <>
           <label className="flex items-center gap-3">
@@ -315,7 +315,7 @@ function SmsReminders({
             />
             <span className="text-sm font-semibold">{t('sms_optin_label')}</span>
           </label>
-          <p className="mt-1 text-xs text-gray-500">{t('sms_optin_hint')}</p>
+          <p className="mt-1 text-xs text-muted">{t('sms_optin_hint')}</p>
           {enabled ? (
             <div className="mt-3 space-y-2">
               {buttons.map((b) => (
@@ -332,7 +332,7 @@ function SmsReminders({
               {result ? (
                 <p
                   className={`text-sm font-semibold ${
-                    result.res.ok ? 'text-risk-low-ink' : 'text-risk-orange'
+                    result.res.ok ? 'text-risk-low-ink' : 'text-risk-high-ink'
                   }`}
                 >
                   {result.res.ok ? t('sms_sent') : t(SMS_RESULT_KEY[result.res.reason])}
@@ -352,21 +352,21 @@ function OutcomeBadges({ assessment }: { assessment: Assessment }) {
   const o = assessment.outcomes
   if (!o) return null
   const chips: { key: string; label: string; cls: string }[] = []
-  if (o.confirmedDiabetes) chips.push({ key: 'dm', label: t('badge_dm'), cls: 'bg-brand/10 text-brand' })
+  if (o.confirmedDiabetes) chips.push({ key: 'dm', label: t('badge_dm'), cls: 'bg-primary-soft text-primary-ink' })
   if (o.confirmedHypertension)
-    chips.push({ key: 'htn', label: t('badge_htn'), cls: 'bg-brand/10 text-brand' })
+    chips.push({ key: 'htn', label: t('badge_htn'), cls: 'bg-primary-soft text-primary-ink' })
   if (o.referralCompleted)
-    chips.push({ key: 'linked', label: t('badge_linked'), cls: 'bg-brand/10 text-brand' })
+    chips.push({ key: 'linked', label: t('badge_linked'), cls: 'bg-primary-soft text-primary-ink' })
   // Derived BP control, shown only for someone on BP treatment with a measured BP.
   if (o.onBpMeds) {
     const bp = isBpControlled(assessment)
-    if (bp === true) chips.push({ key: 'bpok', label: t('badge_controlled'), cls: 'bg-risk-green/15 text-risk-low-ink' })
-    if (bp === false) chips.push({ key: 'bpno', label: t('badge_uncontrolled'), cls: 'bg-risk-red/10 text-risk-urgent-ink' })
+    if (bp === true) chips.push({ key: 'bpok', label: t('badge_controlled'), cls: 'bg-risk-low/15 text-risk-low-ink' })
+    if (bp === false) chips.push({ key: 'bpno', label: t('badge_uncontrolled'), cls: 'bg-risk-urgent/10 text-risk-urgent-ink' })
   }
   if (hasAnyComplication(o.complications))
-    chips.push({ key: 'comp', label: t('badge_complication'), cls: 'bg-risk-red/10 text-risk-urgent-ink' })
+    chips.push({ key: 'comp', label: t('badge_complication'), cls: 'bg-risk-urgent/10 text-risk-urgent-ink' })
   if (o.diabetesRemission || o.htnRemission)
-    chips.push({ key: 'rem', label: t('badge_remission'), cls: 'bg-risk-green/15 text-risk-low-ink' })
+    chips.push({ key: 'rem', label: t('badge_remission'), cls: 'bg-risk-low/15 text-risk-low-ink' })
   if (chips.length === 0) return null
   return (
     <div className="mt-1 flex flex-wrap gap-1">

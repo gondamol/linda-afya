@@ -100,17 +100,17 @@ function StepDots({ step }: { step: number }) {
               <div
                 className={`h-7 w-7 rounded-full flex items-center justify-center text-xs font-bold transition-all ${
                   isDone
-                    ? 'bg-emerald-600 text-white shadow-sm'
+                    ? 'bg-primary text-white shadow-sm'
                     : isCurrent
-                    ? 'bg-brand text-white ring-4 ring-brand/20 shadow-sm'
-                    : 'bg-gray-200 text-gray-500'
+                    ? 'bg-primary text-white ring-4 ring-brand/20 shadow-sm'
+                    : 'bg-raised text-muted'
                 }`}
               >
                 {isDone ? <Check className="h-3.5 w-3.5" /> : i + 1}
               </div>
               <span
                 className={`hidden sm:inline-block text-[10px] mt-1 font-semibold ${
-                  isCurrent ? 'text-brand font-bold' : isDone ? 'text-emerald-700' : 'text-gray-400'
+                  isCurrent ? 'text-primary-ink font-bold' : isDone ? 'text-primary-ink' : 'text-muted'
                 }`}
               >
                 {labels[i]}
@@ -120,9 +120,9 @@ function StepDots({ step }: { step: number }) {
         })}
       </div>
 
-      <div className="h-1.5 w-full bg-gray-200 rounded-full overflow-hidden">
+      <div className="h-1.5 w-full bg-raised rounded-full overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-emerald-500 to-brand transition-all duration-300"
+          className="h-full bg-gradient-to-r from-primary to-brand transition-all duration-300"
           style={{ width: `${(step / 5) * 100}%` }}
         />
       </div>
