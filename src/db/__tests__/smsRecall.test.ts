@@ -10,18 +10,18 @@ beforeEach(async () => {
 
 describe('normaliseKePhone', () => {
   it('keeps an already-E.164 number', () => {
-    expect(normaliseKePhone('+254712345678')).toBe('+254712345678')
+    expect(normaliseKePhone('+254700000123')).toBe('+254700000123')
   })
   it('converts a leading-0 local number', () => {
-    expect(normaliseKePhone('0712345678')).toBe('+254712345678')
+    expect(normaliseKePhone('0700000123')).toBe('+254700000123')
     expect(normaliseKePhone('0112345678')).toBe('+254112345678')
   })
   it('prefixes a bare 254 and a bare 7/1 number', () => {
-    expect(normaliseKePhone('254712345678')).toBe('+254712345678')
-    expect(normaliseKePhone('712345678')).toBe('+254712345678')
+    expect(normaliseKePhone('254700000123')).toBe('+254700000123')
+    expect(normaliseKePhone('700000123')).toBe('+254700000123')
   })
   it('strips spaces, dashes and parentheses', () => {
-    expect(normaliseKePhone('0712 345-678')).toBe('+254712345678')
+    expect(normaliseKePhone('0700 000-123')).toBe('+254700000123')
   })
   it('returns null for empty/garbage', () => {
     expect(normaliseKePhone(null)).toBeNull()

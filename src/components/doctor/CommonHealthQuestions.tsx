@@ -17,6 +17,7 @@ import {
 import { useI18n } from '../../i18n/I18nContext'
 import { COMMON_HEALTH_QUESTIONS, type FAQItem } from '../../data/healthFaqs'
 import type { UserBiometricProfile } from '../../types/navigator'
+import { BRAND } from '../../brand'
 
 interface Props {
   profile: UserBiometricProfile
@@ -145,7 +146,7 @@ export function CommonHealthQuestions({ profile, onConsultAI }: Props) {
             <p className="text-xs text-gray-400">
               {lang === 'sw'
                 ? 'Unaweza kumuuliza daktari wa AI swali hili maalum moja kwa moja.'
-                : 'You can ask the PimaVital Coach this specific inquiry directly.'}
+                : `You can ask the ${BRAND.coachName.en} this specific inquiry directly.`}
             </p>
             <button
               type="button"

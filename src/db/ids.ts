@@ -1,3 +1,5 @@
+import { DEFAULT_STUDY_ID_PREFIX } from '../lib/storageKeys'
+
 // Small id/time/crypto helpers used across the data layer.
 
 export function newId(): string {
@@ -15,7 +17,7 @@ export function nowIso(): string {
 /**
  * Generate a readable, collision-resistant study id ("cord") the CHP can hand
  * to a community member. Shape: `<PREFIX>-<6 alnum>` (e.g. `KAR-7F3K9Q`). The
- * prefix is derived from the ward name (first 3 letters) or defaults to `AR`.
+ * prefix is derived from the ward name (first 3 letters) or defaults to `LA` (Linda Afya).
  * 6 base-32 chars ≈ 1 in a billion, so per-CHP roster collisions are unlikely;
  * the field stays editable so a CHP can type a pre-printed card number instead.
  */
@@ -25,7 +27,7 @@ export function generateStudyId(wardName?: string): string {
     (wardName ?? '')
       .replace(/[^a-zA-Z]/g, '')
       .slice(0, 3)
-      .toUpperCase() || 'AR'
+      .toUpperCase() || DEFAULT_STUDY_ID_PREFIX
   let body = ''
   if (typeof crypto !== 'undefined' && crypto.getRandomValues) {
     const bytes = new Uint8Array(6)

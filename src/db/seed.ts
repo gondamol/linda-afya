@@ -46,12 +46,12 @@ interface DemoPerson {
 
 // A spread of profiles producing low / elevated / high combined risk.
 const DEMO_PEOPLE: DemoPerson[] = [
-  { study_id: 'SIAYA-0001', name: 'Akinyi Owino', sex: 'female', dob: '1995-04-12', weightKg: 62, heightCm: 165, waistCm: 76, onMeds: false, highGlucoseHx: false, hasDiabetes: false, isSmoker: false, sbp: 118, dbp: 76 },
-  { study_id: 'SIAYA-0002', name: 'Omondi Otieno', sex: 'male', dob: '1968-09-03', weightKg: 92, heightCm: 170, waistCm: 104, onMeds: true, highGlucoseHx: true, hasDiabetes: true, isSmoker: true, sbp: 168, dbp: 98 },
-  { study_id: 'SIAYA-0003', name: 'Anyango Achieng', sex: 'female', dob: '1972-01-20', weightKg: 80, heightCm: 160, waistCm: 92, onMeds: false, highGlucoseHx: false, hasDiabetes: false, isSmoker: false, sbp: 146, dbp: 92 },
-  { study_id: 'SIAYA-0004', name: 'Ouma Were', sex: 'male', dob: '1985-06-30', weightKg: 70, heightCm: 175, waistCm: 86, onMeds: false, highGlucoseHx: false, hasDiabetes: false, isSmoker: true, sbp: 128, dbp: 82 },
-  { study_id: 'SIAYA-0005', name: 'Adhiambo Juma', sex: 'female', dob: '1959-11-08', weightKg: 88, heightCm: 158, waistCm: 96, onMeds: true, highGlucoseHx: false, hasDiabetes: false, isSmoker: false, sbp: 152, dbp: 88 },
-  { study_id: 'SIAYA-0006', name: 'Otieno Okoth', sex: 'male', dob: '1990-03-15', weightKg: 68, heightCm: 172, waistCm: 82, onMeds: false, highGlucoseHx: false, hasDiabetes: false, isSmoker: false, sbp: 120, dbp: 78 },
+  { study_id: 'SIAYA-0001', name: 'Member 00001', sex: 'female', dob: '1995-04-12', weightKg: 62, heightCm: 165, waistCm: 76, onMeds: false, highGlucoseHx: false, hasDiabetes: false, isSmoker: false, sbp: 118, dbp: 76 },
+  { study_id: 'SIAYA-0002', name: 'Member 00002', sex: 'male', dob: '1968-09-03', weightKg: 92, heightCm: 170, waistCm: 104, onMeds: true, highGlucoseHx: true, hasDiabetes: true, isSmoker: true, sbp: 168, dbp: 98 },
+  { study_id: 'SIAYA-0003', name: 'Member 00003', sex: 'female', dob: '1972-01-20', weightKg: 80, heightCm: 160, waistCm: 92, onMeds: false, highGlucoseHx: false, hasDiabetes: false, isSmoker: false, sbp: 146, dbp: 92 },
+  { study_id: 'SIAYA-0004', name: 'Member 00004', sex: 'male', dob: '1985-06-30', weightKg: 70, heightCm: 175, waistCm: 86, onMeds: false, highGlucoseHx: false, hasDiabetes: false, isSmoker: true, sbp: 128, dbp: 82 },
+  { study_id: 'SIAYA-0005', name: 'Member 00005', sex: 'female', dob: '1959-11-08', weightKg: 88, heightCm: 158, waistCm: 96, onMeds: true, highGlucoseHx: false, hasDiabetes: false, isSmoker: false, sbp: 152, dbp: 88 },
+  { study_id: 'SIAYA-0006', name: 'Member 00006', sex: 'male', dob: '1990-03-15', weightKg: 68, heightCm: 172, waistCm: 82, onMeds: false, highGlucoseHx: false, hasDiabetes: false, isSmoker: false, sbp: 120, dbp: 78 },
 ]
 
 function buildAssessment(p: DemoPerson, memberId: string, chpId: string): Assessment {
@@ -115,7 +115,7 @@ export async function seedIfEmpty(): Promise<void> {
       id: DEMO_CHP.id,
       phone: DEMO_CHP.phone,
       role: 'chp',
-      name: 'Akinyi (Demo CHP)',
+      name: 'Demo CHP 01',
       ward_id: wardId,
       pin_hash: await hashPin(DEMO_CHP.pin, DEMO_CHP.id),
       created_at: nowIso(),
@@ -124,7 +124,7 @@ export async function seedIfEmpty(): Promise<void> {
       id: DEMO_SUPERVISOR.id,
       phone: DEMO_SUPERVISOR.phone,
       role: 'supervisor',
-      name: 'Otieno (Demo Supervisor)',
+      name: 'Demo Supervisor 01',
       ward_id: wardId,
       pin_hash: await hashPin(DEMO_SUPERVISOR.pin, DEMO_SUPERVISOR.id),
       created_at: nowIso(),

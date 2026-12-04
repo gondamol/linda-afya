@@ -9,7 +9,7 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 IMAGE="${PG_IMAGE:-postgres:16-alpine}"
-NAME="pimavital-rls-$$"
+NAME="linda-afya-rls-$$"
 
 cleanup() { docker rm -f "$NAME" >/dev/null 2>&1 || true; }
 trap cleanup EXIT

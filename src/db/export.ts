@@ -142,7 +142,7 @@ export async function buildAssessmentsCsv(): Promise<string> {
 }
 
 /** Trigger a browser download of the de-identified CSV. */
-export async function downloadAssessmentsCsv(filename = 'afya-risk-assessments.csv'): Promise<void> {
+export async function downloadAssessmentsCsv(filename = 'linda-afya-assessments.csv'): Promise<void> {
   const csv = await buildAssessmentsCsv()
   const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' })
   const url = URL.createObjectURL(blob)

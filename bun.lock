@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "pimavital-android",
+      "name": "linda-afya",
       "dependencies": {
         "@anthropic-ai/sdk": "^0.104.1",
         "@google/genai": "^2.18.0",

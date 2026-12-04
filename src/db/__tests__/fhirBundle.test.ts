@@ -16,7 +16,7 @@ async function seedOne() {
     dob: '1975-01-01',
     sex: 'female',
     ward_id: null,
-    name: 'Jane Achieng', // PII — must NOT appear in the bundle
+    name: 'Member 00202', // PII — must NOT appear in the bundle
     phone: '+254700000001',
     national_id: '12345678',
     gps_lat: null,
@@ -59,7 +59,7 @@ describe('buildAllFhirBundle', () => {
     // Subject is the study id...
     expect(str).toContain('KAR-ABC123')
     // ...and no direct identifier leaks.
-    expect(str).not.toContain('Jane Achieng')
+    expect(str).not.toContain('Member 00202')
     expect(str).not.toContain('+254700000001')
     expect(str).not.toContain('12345678')
     // member uuid is an internal key, not a subject reference in FHIR output

@@ -4,6 +4,7 @@ import { CloudSyncCard } from '../components/CloudSyncCard'
 import { Layout } from '../components/Layout'
 import { useI18n } from '../i18n/I18nContext'
 import type { Role } from '../db/types'
+import { BRAND } from '../brand'
 
 const ROLE_KEY: Record<Role, 'role_chp' | 'role_supervisor' | 'role_chp'> = {
   chp: 'role_chp',
@@ -80,7 +81,7 @@ export function More() {
         {t('logout')}
       </button>
 
-      <p className="mt-4 text-center text-xs text-gray-400">Afya Risk · v1.0</p>
+      <p className="mt-4 text-center text-xs text-gray-400">{BRAND.name} · v1.0</p>
     </Layout>
   )
 }

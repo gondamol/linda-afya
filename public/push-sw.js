@@ -10,7 +10,8 @@ self.addEventListener('push', (event) => {
   } catch {
     data = {}
   }
-  const title = data.title || 'Afya Risk'
+  // Fallback only; the server sends BRAND.name (src/brand.ts) as the title.
+  const title = data.title || 'Linda Afya'
   const body = data.body || ''
   const url = data.url || '/screen'
   event.waitUntil(

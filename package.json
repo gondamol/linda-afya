@@ -1,8 +1,8 @@
 {
-  "name": "pimavital-android",
+  "name": "linda-afya",
   "private": true,
   "version": "1.0.0",
-  "description": "PimaVital: Offline-first Cardiometabolic Screening, AI Doctor Navigator, and African Nutrition PWA for Android",
+  "description": "Linda Afya: offline-first screening, education and referral for diabetes and high blood pressure in Kenya",
   "type": "module",
   "scripts": {
     "dev": "tsx server.ts",
@@ -13,6 +13,7 @@
     "typecheck": "tsc -b --noEmit && tsc -p tsconfig.api.json",
     "test": "vitest run",
     "check:sw": "node scripts/check-sw.mjs",
+    "icons": "node scripts/generate-icons.mjs",
     "ci": "npm run typecheck && npm run lint && npm test && npm run build",
     "test:rls": "bash scripts/test-rls.sh"
   },
@@ -37,6 +38,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@resvg/resvg-js": "^2.6.2",
     "@testing-library/jest-dom": "^7.0.1",
     "@testing-library/react": "^16.3.2",
     "@testing-library/user-event": "^14.6.6",

@@ -18,7 +18,7 @@ vi.mock('react-router-dom', async () => {
 
 describe('ExpandableTips Component', () => {
   beforeEach(() => {
-    localStorage.setItem('afya-lang', 'en')
+    localStorage.setItem('linda-afya:lang', 'en')
     mockNavigate.mockReset()
   })
 
@@ -110,7 +110,7 @@ describe('ExpandableTips Component', () => {
     expect(screen.queryByText(/10-Minute Post-Meal Walk/i)).not.toBeInTheDocument()
   })
 
-  it('triggers PimaVital Coach consultation when clicking "Ask the PimaVital Coach"', async () => {
+  it('triggers Linda Afya Coach consultation when clicking "Ask the Linda Afya Coach"', async () => {
     const user = userEvent.setup()
     render(
       <MemoryRouter>
@@ -120,7 +120,7 @@ describe('ExpandableTips Component', () => {
       </MemoryRouter>
     )
 
-    const askDoctorBtn = screen.getByRole('button', { name: /Ask the PimaVital Coach/i })
+    const askDoctorBtn = screen.getByRole('button', { name: /Ask the Linda Afya Coach/i })
     await user.click(askDoctorBtn)
 
     expect(mockNavigate).toHaveBeenCalledWith(
@@ -129,7 +129,7 @@ describe('ExpandableTips Component', () => {
   })
 
   it('supports Swahili localization', () => {
-    localStorage.setItem('afya-lang', 'sw')
+    localStorage.setItem('linda-afya:lang', 'sw')
     render(
       <MemoryRouter>
         <I18nProvider>
@@ -141,6 +141,6 @@ describe('ExpandableTips Component', () => {
     expect(screen.getByText(/Dondoo za Afya Zinazopanuka/i)).toBeInTheDocument()
     expect(screen.getByText(/Matembezi ya Dakika 10 Baada ya Mlo/i)).toBeInTheDocument()
     expect(screen.getByText(/⚡ Kitendo cha Leo \(Action Item\):/i)).toBeInTheDocument()
-    expect(screen.getByText(/Muulize Kocha wa PimaVital/i)).toBeInTheDocument()
+    expect(screen.getByText(/Muulize Kocha wa Linda Afya/i)).toBeInTheDocument()
   })
 })

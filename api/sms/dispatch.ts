@@ -11,11 +11,12 @@
 
 import { createClient } from '@supabase/supabase-js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { BRAND } from '../../src/brand'
 
 const BATCH = 500
 const MSG = {
-  sw: 'Habari kutoka Linda Afya. Ni wakati wa kupima afya yako tena. Fungua programu. Jibu ACHA kuacha.',
-  en: 'Hello from Linda Afya. It is time to re-check your health. Open the app. Reply STOP to opt out.',
+  sw: `Habari kutoka ${BRAND.name}. Ni wakati wa kupima afya yako tena. Fungua programu. Jibu ACHA kuacha.`,
+  en: `Hello from ${BRAND.name}. It is time to re-check your health. Open the app. Reply STOP to opt out.`,
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

@@ -25,12 +25,12 @@ describe('OfflineQueueToast', () => {
     })
 
     expect(screen.getByText(/Offline Mode Active|Hali ya Nje ya Mtandao/i)).toBeInTheDocument()
-    expect(screen.getByText(/Kocha wa PimaVital|the PimaVital Coach/i)).toBeInTheDocument()
+    expect(screen.getByText(/Kocha wa Linda Afya|the Linda Afya Coach/i)).toBeInTheDocument()
   })
 
   it('shows queued questions count when items exist in localStorage', async () => {
     localStorage.setItem(
-      'afya_expert_offline_queue',
+      'linda-afya:coach-queue',
       JSON.stringify([
         { id: 'q1', status: 'queued_offline', question: 'Test question' },
         { id: 'q2', status: 'queued_offline', question: 'Second question' },

@@ -43,9 +43,11 @@ research/data/
 
 # --- Internal working documents (NEVER commit) ---
 # Strategy, vision, grants, design notes, concept notes — local only.
-# The only public markdown in this repo is README.md.
+# Public markdown is whitelisted below; everything else stays local.
 *.md
 !README.md
+# Public project docs are whitelisted explicitly, one path at a time.
+!CHANGELOG.md
 research_*.txt
 *_notes.*
 *.docx

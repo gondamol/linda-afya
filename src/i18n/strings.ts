@@ -3,12 +3,14 @@
 // the default for the CHP/patient-facing UI; English (en) is available via the
 // language toggle for supervisors/researchers.
 
+import { BRAND } from '../brand'
+
 export type Lang = 'sw' | 'en'
 
 type Entry = { en: string; sw: string }
 
 export const STRINGS = {
-  app_name: { en: 'PimaVital', sw: 'PimaVital' },
+  app_name: { en: BRAND.name, sw: BRAND.name },
   app_tagline: {
     en: 'Cardiometabolic & NCD Screening, Health Coach & CHP Field App',
     sw: 'Uchunguzi wa Moyo, Kisukari, Kocha wa Afya na Huduma za CHP',
@@ -72,8 +74,8 @@ export const STRINGS = {
   profile: { en: 'Profile', sw: 'Wasifu' },
   about: { en: 'About', sw: 'Kuhusu' },
   about_text: {
-    en: 'Afya Risk helps Community Health Promoters screen, educate, and follow community members for diabetes and hypertension risk — offline-first.',
-    sw: 'Afya Risk husaidia Wahudumu wa Afya kuchunguza, kufundisha, na kufuatilia wanajamii kuhusu hatari ya kisukari na shinikizo la damu — bila kuhitaji intaneti.',
+    en: 'Linda Afya helps Community Health Promoters screen, educate, and follow community members for diabetes and hypertension risk — offline-first.',
+    sw: 'Linda Afya husaidia Wahudumu wa Afya kuchunguza, kufundisha, na kufuatilia wanajamii kuhusu hatari ya kisukari na shinikizo la damu — bila kuhitaji intaneti.',
   },
   data_privacy: { en: 'Data & privacy', sw: 'Data na faragha' },
   privacy_text: {
@@ -302,6 +304,7 @@ export const STRINGS = {
   },
 
   // --- Public website (Linda Afya) ---
+  site_nav_open_app: { en: 'Open the app', sw: 'Fungua programu' },
   site_nav_home: { en: 'Home', sw: 'Nyumbani' },
   site_nav_approach: { en: 'Approach', sw: 'Mbinu' },
   site_nav_science: { en: 'The science', sw: 'Sayansi' },

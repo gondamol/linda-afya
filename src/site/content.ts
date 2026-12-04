@@ -5,15 +5,13 @@
 // tool, not a diagnosis; remission is a goal under study, never a promise.
 
 import type { Bilingual } from '../learn/content'
+import { BRAND as CORE_BRAND } from '../brand'
 
-export const GITHUB_URL = 'https://github.com/gondamol/afya-risk'
+export const GITHUB_URL = CORE_BRAND.repoUrl
 
 export const BRAND = {
-  name: 'Linda Afya',
-  tagline: {
-    en: 'Protect health. Detect early. Thrive.',
-    sw: 'Linda afya. Gundua mapema. Stawi.',
-  } as Bilingual,
+  name: CORE_BRAND.name,
+  tagline: CORE_BRAND.tagline as Bilingual,
   funderLine: {
     en: 'Community-delivered prevention of diabetes and high blood pressure — on Kenya’s Community Health Promoter rails.',
     sw: 'Kinga ya kisukari na shinikizo la damu inayotolewa na jamii — kupitia Wahudumu wa Afya wa Kenya.',
@@ -23,6 +21,10 @@ export const BRAND = {
 export interface Stat {
   value: string
   label: Bilingual
+  /** Short citation shown under the number. Every stat must have one. */
+  source: string
+  /** DOI or URL of the source. */
+  sourceId: string
 }
 
 /** The problem in numbers — headline stats for the landing band. */
@@ -33,10 +35,16 @@ export const STATS: Stat[] = [
       en: 'of people with high blood pressure even know they have it',
       sw: 'ya wenye shinikizo la damu wanaojua wanalo',
     },
+    source: 'Kenya STEPS 2015 — Mohamed SF et al., 2018, BMC Public Health',
+    sourceId: '10.1186/s12889-018-6052-y',
   },
   {
     value: '~7%',
     label: { en: 'of people with diabetes have it under control', sw: 'ya wenye kisukari waliodhibiti' },
+    // "Only 7% of those diagnosed with diabetes had their blood glucose under
+    // control" (fasting glucose < 7 mmol/L among those on treatment).
+    source: 'Kenya STEPS 2015 — Mohamed SF et al., 2018, BMC Public Health',
+    sourceId: '10.1186/s12889-018-6053-x',
   },
   {
     value: '100,000+',
@@ -44,6 +52,9 @@ export const STATS: Stat[] = [
       en: 'government Community Health Promoters we can reach',
       sw: 'Wahudumu wa Afya wa serikali tunaoweza kuwafikia',
     },
+    // MoH reports 107,831 CHPs deployed across 47 counties (rollout Oct 2023).
+    source: 'Ministry of Health Kenya, CHP rollout 2023',
+    sourceId: 'https://www.health.go.ke/node/1181',
   },
   {
     value: '0',
@@ -51,12 +62,14 @@ export const STATS: Stat[] = [
       en: 'trials of community-delivered diabetes remission in sub-Saharan Africa to date',
       sw: 'majaribio ya kupona kisukari kupitia jamii Afrika Kusini mwa Jangwa la Sahara hadi sasa',
     },
+    source: 'Duhuze Karera MG et al., 2023, Diabetes Metab Syndr Obes (scoping review)',
+    sourceId: '10.2147/DMSO.S403054',
   },
 ]
 
 export const STATS_SOURCE: Bilingual = {
-  en: 'Sources: Kenya STEPS 2015 (Mohamed 2018); Duhuze Karera 2023. Full citations on the Science page.',
-  sw: 'Vyanzo: STEPS Kenya 2015 (Mohamed 2018); Duhuze Karera 2023. Marejeo kamili kwenye ukurasa wa Sayansi.',
+  en: 'Sources: Kenya STEPS 2015 (Mohamed 2018, hypertension and diabetes papers); Ministry of Health Kenya 2023; Duhuze Karera 2023. Full citations on the Science page.',
+  sw: 'Vyanzo: STEPS Kenya 2015 (Mohamed 2018, makala za shinikizo na kisukari); Wizara ya Afya Kenya 2023; Duhuze Karera 2023. Marejeo kamili kwenye ukurasa wa Sayansi.',
 }
 
 /** Confident, value-led eyebrow for the hero (NOT a "we need money" line). */

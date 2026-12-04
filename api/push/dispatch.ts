@@ -15,6 +15,7 @@
 import { createClient } from '@supabase/supabase-js'
 import webpush from 'web-push'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
+import { BRAND } from '../../src/brand'
 
 const BATCH = 500
 
@@ -31,7 +32,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
   const vapidPublic = process.env.VAPID_PUBLIC_KEY
   const vapidPrivate = process.env.VAPID_PRIVATE_KEY
-  const vapidSubject = process.env.VAPID_SUBJECT || 'mailto:admin@afya-risk.app'
+  const vapidSubject = process.env.VAPID_SUBJECT || `mailto:${BRAND.contactEmail}`
   if (!url || !serviceKey || !vapidPublic || !vapidPrivate) {
     res.status(503).json({ error: 'push_not_configured' })
     return
@@ -62,7 +63,7 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       .eq('user_id', row.user_id)
 
     const payload = JSON.stringify({
-      title: 'Afya Risk',
+      title: BRAND.name,
       body: 'Time for your health re-check. Open to screen again.',
       url: '/screen',
     })

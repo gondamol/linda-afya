@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
 import { STRINGS, type Lang, type StringKey } from './strings'
+import { STORAGE_KEYS } from '../lib/storageKeys'
 
 type Vars = Record<string, string | number>
 
@@ -10,7 +11,7 @@ interface I18nValue {
 }
 
 const I18nContext = createContext<I18nValue | null>(null)
-const STORAGE_KEY = 'afya-lang'
+const STORAGE_KEY = STORAGE_KEYS.lang
 
 function initialLang(): Lang {
   if (typeof localStorage !== 'undefined') {

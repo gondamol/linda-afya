@@ -19,34 +19,43 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
     <div className="flex min-h-screen flex-col bg-gray-50">
       <header className="sticky top-0 z-20 bg-gradient-to-r from-brand to-brand-dark text-white shadow-sm">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-3 gap-y-2 px-4 py-3">
-          <Link to="/" className="mr-auto flex items-center gap-2">
+          <Link to="/about" className="mr-auto flex items-center gap-2">
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white/15 text-white">
               <Logo className="h-6 w-6" />
             </span>
             <span className="text-lg font-extrabold tracking-tight">{BRAND.name}</span>
           </Link>
           <nav className="flex flex-wrap items-center gap-1">
-            <NavLink to="/" className={navLink} end>
+            <NavLink to="/about" className={navLink} end>
               {t('site_nav_home')}
             </NavLink>
-            <NavLink to="/enterprise" className={navLink}>
-              Enterprise & ROI
+            <NavLink to="/approach" className={navLink}>
+              {t('site_nav_approach')}
             </NavLink>
-            <NavLink to="/doctor" className={navLink}>
-              AI Doctor
+            <NavLink to="/science" className={navLink}>
+              {t('site_nav_science')}
             </NavLink>
-            <NavLink to="/food" className={navLink}>
-              Meal Analyzer
+            <NavLink to="/team" className={navLink}>
+              {t('site_nav_team')}
             </NavLink>
-            <NavLink to="/twin" className={navLink}>
-              Twin Simulator
+            <NavLink to="/insights" className={navLink}>
+              {t('site_nav_insights')}
             </NavLink>
-            <NavLink to="/screen" className={navLink}>
-              {t('site_cta_screen')}
+            <NavLink to="/docs" className={navLink}>
+              {t('site_nav_docs')}
             </NavLink>
-            <NavLink to="/app" className={navLink}>
-              CHP Portal
+            <NavLink to="/" className={navLink} end>
+              {t('site_nav_open_app')}
             </NavLink>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="min-h-tap rounded-lg px-3 py-1.5 text-sm font-semibold text-white/75 transition-colors hover:text-white"
+              aria-label={t('site_nav_github')}
+            >
+              GitHub ↗
+            </a>
             <span className="ml-1">
               <LangToggle />
             </span>

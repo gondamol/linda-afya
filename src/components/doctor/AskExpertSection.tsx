@@ -17,8 +17,10 @@ import {
 } from 'lucide-react'
 import type { QueuedExpertQuestion, UserBiometricProfile } from '../../types/navigator'
 import { useI18n } from '../../i18n/I18nContext'
+import { BRAND } from '../../brand'
+import { STORAGE_KEYS } from '../../lib/storageKeys'
 
-const QUEUE_STORAGE_KEY = 'afya_expert_offline_queue'
+const QUEUE_STORAGE_KEY = STORAGE_KEYS.coachQueue
 
 interface Props {
   profile: UserBiometricProfile
@@ -103,7 +105,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
     setSyncFeedback(
       lang === 'sw'
         ? `Inatuma maswali ${pending.length} yaliyokuwa kwenye foleni kwa daktari wa AI...`
-        : `Transmitting ${pending.length} queued question(s) to the PimaVital Coach...`
+        : `Transmitting ${pending.length} queued question(s) to the ${BRAND.coachName.en}...`
     )
 
     let successCount = 0
@@ -166,7 +168,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
       setSyncFeedback(
         lang === 'sw'
           ? `✓ Maswali ${successCount} yamejibiwa na mtaalamu wa AI!`
-          : `✓ ${successCount} queued question(s) answered by the PimaVital Coach.`
+          : `✓ ${successCount} queued question(s) answered by the ${BRAND.coachName.en}.`
       )
       setTimeout(() => setSyncFeedback(null), 6000)
     } else {
@@ -358,7 +360,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
               </span>
               {lang === 'sw'
                 ? 'Unaweza kuandika na kuhifadhi maswali yako sasa. Yatahifadhiwa salama kwenye simu hii na yatasasishwa na daktari wa AI mara tu utakapo unganishwa na mtandao.'
-                : 'You can write and submit your clinical questions now. They are stored locally on your device and will automatically sync with the PimaVital Coach when internet is detected.'}
+                : `You can write and submit your clinical questions now. They are stored locally on your device and will automatically sync with the ${BRAND.coachName.en} when internet is detected.`}
             </div>
           </div>
         )}

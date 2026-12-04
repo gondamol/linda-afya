@@ -1,7 +1,27 @@
 /// <reference types="vitest/config" />
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { BRAND } from './src/brand.ts'
+
+/** Fills the %BRAND_*% placeholders in index.html from src/brand.ts, so the
+ *  page title and meta tags follow the brand config like everything else. */
+function brandHtml(): Plugin {
+  const values: Record<string, string> = {
+    '%BRAND_NAME%': BRAND.name,
+    '%BRAND_DESCRIPTION%': BRAND.description,
+    '%BRAND_THEME%': BRAND.colors.theme,
+  }
+  return {
+    name: 'brand-html',
+    transformIndexHtml(html) {
+      return html.replace(/%BRAND_[A-Z]+%/g, (key) => {
+        if (!(key in values)) throw new Error(`Unknown brand placeholder ${key} in index.html`)
+        return values[key]
+      })
+    },
+  }
+}
 
 // https://vite.dev/config/
 export default defineConfig({
@@ -11,6 +31,7 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    brandHtml(),
     VitePWA({
       registerType: 'autoUpdate',
       // Icons are already matched by globPatterns below; letting the plugin add
@@ -22,22 +43,21 @@ export default defineConfig({
       // precached, so installs/shortcuts could break offline.)
       manifest: {
         id: '/',
-        name: 'PimaVital — NCD & Metabolic Screening',
-        short_name: 'PimaVital',
-        description:
-          'Offline-first cardiometabolic risk screening, African meal analysis, and AI health companion for Kenya',
+        name: BRAND.name,
+        short_name: BRAND.shortName,
+        description: BRAND.description,
         start_url: '/',
         scope: '/',
         display: 'standalone',
         orientation: 'portrait-primary',
         lang: 'sw',
-        background_color: '#064e3b',
-        theme_color: '#0d7d56',
+        background_color: BRAND.colors.background,
+        theme_color: BRAND.colors.theme,
         categories: ['health', 'medical'],
         icons: [
           { src: 'pwa-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
-          { src: 'pwa-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          { src: 'pwa-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
           { src: 'favicon.svg', sizes: 'any', type: 'image/svg+xml' },
         ],
         shortcuts: [
@@ -51,7 +71,7 @@ export default defineConfig({
           {
             name: 'AI Health Navigator',
             short_name: 'AI Navigator',
-            description: 'Ask the PimaVital health navigator',
+            description: `Ask the ${BRAND.coachName.en}`,
             url: '/doctor',
             icons: [{ src: 'pwa-192.png', sizes: '192x192' }],
           },

@@ -10,8 +10,10 @@ import {
 import { AndroidShell } from '../components/AndroidShell'
 import { useI18n } from '../i18n/I18nContext'
 import type { ReversalPlanResult } from '../types/navigator'
+import { BRAND } from '../brand'
+import { STORAGE_KEYS } from '../lib/storageKeys'
 
-const STORAGE_PLAN_PROGRESS_KEY = 'afya_reversal_plan_progress'
+const STORAGE_PLAN_PROGRESS_KEY = STORAGE_KEYS.planProgress
 
 export function ReversalPlan() {
   const { lang } = useI18n()
@@ -226,7 +228,7 @@ export function ReversalPlan() {
               to="/doctor"
               className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-xs font-bold text-white hover:bg-brand-dark shadow transition"
             >
-              Ask the PimaVital Coach <ChevronRight className="h-3.5 w-3.5" />
+              Ask the {BRAND.coachName.en} <ChevronRight className="h-3.5 w-3.5" />
             </Link>
             <Link
               to="/food"
