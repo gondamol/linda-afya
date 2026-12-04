@@ -5,9 +5,9 @@
 // Keep this module dependency-free: it is imported by the browser bundle, by
 // vite.config.ts (Node, at build time) and by the serverless functions in api/.
 //
-// Internal identifiers are deliberately NOT derived from this file. The Dexie
-// database name ('afya-risk'), localStorage keys ('afya-*') and Supabase
-// table names stay fixed so existing installs keep their data after a rename.
+// Internal identifiers (IndexedDB name, localStorage keys, FHIR systems) are
+// deliberately NOT derived from this file. They live in src/lib/storageKeys.ts,
+// so changing the display name never orphans data stored on phones.
 
 export const BRAND = {
   /** Full product name, shown in headers, titles and share text. */
@@ -24,7 +24,7 @@ export const BRAND = {
   description:
     'Offline-first screening, education and referral for diabetes and high blood pressure in Kenya, for the public and Community Health Promoters.',
   /** Public production URL, used in share text. */
-  url: 'https://pimavital-android-app.vercel.app',
+  url: 'https://lindaafya.vercel.app',
   repoUrl: 'https://github.com/gondamol/linda-afya',
   /** Public contact address for partners and funders (site calls-to-action). */
   contactEmail: 'info@gpakgirls.org',

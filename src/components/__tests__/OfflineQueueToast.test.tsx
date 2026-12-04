@@ -30,7 +30,7 @@ describe('OfflineQueueToast', () => {
 
   it('shows queued questions count when items exist in localStorage', async () => {
     localStorage.setItem(
-      'afya_expert_offline_queue',
+      'linda-afya:coach-queue',
       JSON.stringify([
         { id: 'q1', status: 'queued_offline', question: 'Test question' },
         { id: 'q2', status: 'queued_offline', question: 'Second question' },

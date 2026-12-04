@@ -18,8 +18,9 @@ import {
 import type { QueuedExpertQuestion, UserBiometricProfile } from '../../types/navigator'
 import { useI18n } from '../../i18n/I18nContext'
 import { BRAND } from '../../brand'
+import { STORAGE_KEYS } from '../../lib/storageKeys'
 
-const QUEUE_STORAGE_KEY = 'afya_expert_offline_queue'
+const QUEUE_STORAGE_KEY = STORAGE_KEYS.coachQueue
 
 interface Props {
   profile: UserBiometricProfile

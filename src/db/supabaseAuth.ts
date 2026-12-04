@@ -17,13 +17,14 @@
 import { isSupabaseConfigured, supabase } from './supabase'
 import { isOnline } from './sync'
 import type { Role } from './types'
+import { DEFAULT_CHP_EMAIL_DOMAIN } from '../lib/storageKeys'
 
 // Supabase's signup validator rejects domains without valid MX records, so the
 // synthetic-identity domain must be a REAL domain you control. Configure it via
 // VITE_CHP_EMAIL_DOMAIN. No mail is ever sent to these addresses (email
 // confirmation must be disabled), so a catch-all/real domain is enough.
 const EMAIL_DOMAIN =
-  (import.meta.env.VITE_CHP_EMAIL_DOMAIN as string | undefined) || 'chp.afya-risk.app'
+  (import.meta.env.VITE_CHP_EMAIL_DOMAIN as string | undefined) || DEFAULT_CHP_EMAIL_DOMAIN
 
 export function syntheticEmail(phone: string): string {
   const digits = phone.replace(/\D/g, '')

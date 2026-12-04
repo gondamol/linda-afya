@@ -6,6 +6,7 @@
 
 import { db } from './db'
 import type { Assessment } from './types'
+import { FHIR_SYSTEMS } from '../lib/storageKeys'
 
 interface FhirObservation {
   resourceType: 'Observation'
@@ -23,7 +24,7 @@ interface FhirObservation {
 }
 
 const LOINC = 'http://loinc.org'
-const STUDY_ID_SYSTEM = 'urn:afya-risk:study-id'
+const STUDY_ID_SYSTEM = FHIR_SYSTEMS.studyId
 
 /**
  * Serialise an assessment as a FHIR R4 Bundle (collection) of Observations.
@@ -42,7 +43,7 @@ export function assessmentToFhirBundle(a: Assessment, studyId: string) {
     code: {
       coding: [
         {
-          system: 'urn:afya-risk:instrument',
+          system: FHIR_SYSTEMS.instrument,
           code: 'findrisc-ke',
           display: 'Simplified Kenyan FINDRISC score',
         },
@@ -60,7 +61,7 @@ export function assessmentToFhirBundle(a: Assessment, studyId: string) {
     code: {
       coding: [
         {
-          system: 'urn:afya-risk:instrument',
+          system: FHIR_SYSTEMS.instrument,
           code: 'who-ish-cvd-afre',
           display: 'WHO/ISH 10-year CVD risk (AFR E, no cholesterol)',
         },
@@ -122,7 +123,7 @@ export function assessmentToFhirBundle(a: Assessment, studyId: string) {
       obs.push({
         resourceType: 'Observation',
         status: 'final',
-        code: { coding: [{ system: 'urn:afya-risk:risk-factor', code: key, display: key }] },
+        code: { coding: [{ system: FHIR_SYSTEMS.riskFactor, code: key, display: key }] },
         subject,
         effectiveDateTime: when,
         valueString: String(value),

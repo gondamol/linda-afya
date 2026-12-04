@@ -138,7 +138,7 @@ export function AndroidShell({
                         Pima<span className="text-emerald-400">Vital</span>
                       </span>
                       <span className="inline-flex items-center rounded-md bg-emerald-950 px-1.5 py-0.5 text-[9px] font-semibold text-emerald-400 border border-emerald-800/60">
-                        APK v2.4
+                        Beta
                       </span>
                     </div>
                   </div>

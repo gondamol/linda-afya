@@ -13,6 +13,7 @@ import type {
   Ward,
 } from './types'
 import type { SelfScreen } from './selfScreen'
+import { DB_NAME } from '../lib/storageKeys'
 
 export class AfyaDB extends Dexie {
   users!: Table<User, string>
@@ -27,7 +28,7 @@ export class AfyaDB extends Dexie {
   smsLog!: Table<SmsLogRow, string>
 
   constructor() {
-    super('afya-risk')
+    super(DB_NAME)
     this.version(1).stores({
       // Only indexed columns are listed; other fields are stored but not indexed.
       users: 'id, phone, role, ward_id',

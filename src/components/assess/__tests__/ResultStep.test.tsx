@@ -47,7 +47,7 @@ beforeEach(async () => {
     pin_hash: 'x',
     created_at: nowIso(),
   })
-  localStorage.setItem('afya-session-uid', CHP_ID)
+  localStorage.setItem('linda-afya:session-uid', CHP_ID)
 })
 
 function renderStep(onSaved = vi.fn()) {
@@ -80,7 +80,7 @@ describe('ResultStep — high-risk integration', () => {
   it('persists a member and assessment on Finish', async () => {
     const onSaved = renderStep()
     // Wait until AuthProvider has restored the session user.
-    await waitFor(() => expect(localStorage.getItem('afya-session-uid')).toBe(CHP_ID))
+    await waitFor(() => expect(localStorage.getItem('linda-afya:session-uid')).toBe(CHP_ID))
 
     await userEvent.click(screen.getByText('Maliza na hifadhi'))
 

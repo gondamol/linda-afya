@@ -10,7 +10,7 @@ import { DocsHub, DocsTopic } from '../Docs'
 import { DOC_TOPICS } from '../../../site/docs'
 
 function renderAt(path: string, element: React.ReactNode, pattern = path) {
-  localStorage.setItem('afya-lang', 'en')
+  localStorage.setItem('linda-afya:lang', 'en')
   return render(
     <MemoryRouter initialEntries={[path]}>
       <I18nProvider>

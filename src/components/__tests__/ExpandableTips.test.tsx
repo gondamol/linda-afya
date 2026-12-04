@@ -18,7 +18,7 @@ vi.mock('react-router-dom', async () => {
 
 describe('ExpandableTips Component', () => {
   beforeEach(() => {
-    localStorage.setItem('afya-lang', 'en')
+    localStorage.setItem('linda-afya:lang', 'en')
     mockNavigate.mockReset()
   })
 
@@ -129,7 +129,7 @@ describe('ExpandableTips Component', () => {
   })
 
   it('supports Swahili localization', () => {
-    localStorage.setItem('afya-lang', 'sw')
+    localStorage.setItem('linda-afya:lang', 'sw')
     render(
       <MemoryRouter>
         <I18nProvider>

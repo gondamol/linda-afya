@@ -6,7 +6,7 @@ import { Landing } from '../Landing'
 import { STATS } from '../../../site/content'
 
 function renderLanding() {
-  localStorage.setItem('afya-lang', 'en')
+  localStorage.setItem('linda-afya:lang', 'en')
   return render(
     <MemoryRouter>
       <I18nProvider>

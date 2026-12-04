@@ -11,6 +11,7 @@ import { hashPin, newId, nowIso } from '../db/ids'
 import { backfillSyncQueue, enqueue, flushSyncQueue } from '../db/sync'
 import { ensureCloudSession, signOutCloud } from '../db/supabaseAuth'
 import type { Role, User } from '../db/types'
+import { STORAGE_KEYS } from '../lib/storageKeys'
 
 // Establish the Supabase session (when online/configured) and, on success,
 // backfill existing local data into the outbox and drain it. Fire-and-forget:
@@ -43,7 +44,7 @@ export interface RegisterInput {
 }
 
 const AuthContext = createContext<AuthValue | null>(null)
-const SESSION_KEY = 'afya-session-uid'
+const SESSION_KEY = STORAGE_KEYS.sessionUid
 
 function normalisePhone(phone: string): string {
   return phone.replace(/\s+/g, '')

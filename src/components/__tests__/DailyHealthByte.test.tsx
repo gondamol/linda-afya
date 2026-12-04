@@ -18,7 +18,7 @@ vi.mock('react-router-dom', async () => {
 
 describe('DailyHealthByte Component', () => {
   beforeEach(() => {
-    localStorage.setItem('afya-lang', 'en')
+    localStorage.setItem('linda-afya:lang', 'en')
     mockNavigate.mockReset()
   })
 
@@ -122,7 +122,7 @@ describe('DailyHealthByte Component', () => {
   })
 
   it('renders in Swahili when language is switched', () => {
-    localStorage.setItem('afya-lang', 'sw')
+    localStorage.setItem('linda-afya:lang', 'sw')
     const customByte = DAILY_HEALTH_BYTES[0]
     render(
       <MemoryRouter>

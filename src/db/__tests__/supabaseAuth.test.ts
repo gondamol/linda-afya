@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { derivedPassword, syntheticEmail } from '../supabaseAuth'
 import { mapForCloud } from '../sync'
 
-const DOMAIN = (import.meta.env.VITE_CHP_EMAIL_DOMAIN as string | undefined) || 'chp.afya-risk.app'
+const DOMAIN = (import.meta.env.VITE_CHP_EMAIL_DOMAIN as string | undefined) || 'chp.linda-afya.app'
 
 describe('supabaseAuth — synthetic credentials', () => {
   it('builds a stable, valid synthetic email from the phone digits', () => {

@@ -23,7 +23,7 @@ const mockProfile: UserBiometricProfile = {
 
 describe('CommonHealthQuestions Component', () => {
   beforeEach(() => {
-    localStorage.setItem('afya-lang', 'en')
+    localStorage.setItem('linda-afya:lang', 'en')
   })
 
   it('renders common NCD health questions and category filters in English', () => {
@@ -111,7 +111,7 @@ describe('CommonHealthQuestions Component', () => {
   })
 
   it('renders in Swahili when lang is sw', () => {
-    localStorage.setItem('afya-lang', 'sw')
+    localStorage.setItem('linda-afya:lang', 'sw')
     const onConsultAI = vi.fn()
     render(
       <I18nProvider>

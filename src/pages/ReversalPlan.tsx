@@ -11,8 +11,9 @@ import { AndroidShell } from '../components/AndroidShell'
 import { useI18n } from '../i18n/I18nContext'
 import type { ReversalPlanResult } from '../types/navigator'
 import { BRAND } from '../brand'
+import { STORAGE_KEYS } from '../lib/storageKeys'
 
-const STORAGE_PLAN_PROGRESS_KEY = 'afya_reversal_plan_progress'
+const STORAGE_PLAN_PROGRESS_KEY = STORAGE_KEYS.planProgress
 
 export function ReversalPlan() {
   const { lang } = useI18n()

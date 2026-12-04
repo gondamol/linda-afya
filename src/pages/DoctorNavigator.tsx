@@ -25,8 +25,9 @@ import { db } from '../db/db'
 import type { UserBiometricProfile, DoctorMessage } from '../types/navigator'
 import { emergencyAdvisory, navigatorTriage } from '../ai/triage'
 import { BRAND } from '../brand'
+import { STORAGE_KEYS } from '../lib/storageKeys'
 
-const STORAGE_PROFILE_KEY = 'afya_member_bio_profile'
+const STORAGE_PROFILE_KEY = STORAGE_KEYS.bioProfile
 
 export function DoctorNavigator() {
   const { lang } = useI18n()
@@ -44,7 +45,7 @@ export function DoctorNavigator() {
   useEffect(() => {
     const updateCount = () => {
       try {
-        const raw = localStorage.getItem('afya_expert_offline_queue')
+        const raw = localStorage.getItem(STORAGE_KEYS.coachQueue)
         if (raw) {
           const list = JSON.parse(raw)
           setQueuedCount(list.filter((q: { status: string }) => q.status === 'queued_offline' || q.status === 'sending').length)

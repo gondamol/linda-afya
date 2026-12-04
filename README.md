@@ -16,7 +16,7 @@ Languages: Kiswahili (default) and English.
 
 > **Not a medical device.** Linda Afya supports screening, health education and referral. It does not diagnose, prescribe or recommend doses.
 
-Linda Afya was previously called PimaVital; it also absorbs the older `afya-risk` prototype. The brand name, coach name, colours and URLs live in `src/brand.ts`, so a rename is a one-file change. Internal identifiers (the IndexedDB name `afya-risk`, `afya-*` storage keys, Supabase tables) are unchanged so existing installs keep their data.
+Linda Afya was previously called PimaVital; it also absorbs the older `afya-risk` prototype. The brand name, coach name, colours and URLs live in `src/brand.ts`, so a rename is a one-file change. Internal identifiers (IndexedDB name, localStorage keys, FHIR identifier systems, the CHP login e-mail domain) live in `src/lib/storageKeys.ts` under the `linda-afya` namespace. They are fixed literals, not derived from the display name, so a future rebrand does not orphan data on phones. Production: https://lindaafya.vercel.app (the old `pimavital-android-app.vercel.app` address redirects there).
 
 ---
 

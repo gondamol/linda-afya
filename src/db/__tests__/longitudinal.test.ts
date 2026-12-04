@@ -35,7 +35,7 @@ describe('generateStudyId', () => {
   })
 
   it('defaults to AR when no ward is given', () => {
-    expect(generateStudyId()).toMatch(/^AR-[A-Z2-9]{6}$/)
+    expect(generateStudyId()).toMatch(/^LA-[A-Z2-9]{6}$/)
   })
 
   it('is collision-resistant across many draws', () => {
