@@ -2,7 +2,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
-import { BRAND } from './src/brand'
+import { BRAND } from './src/brand.ts'
 
 /** Fills the %BRAND_*% placeholders in index.html from src/brand.ts, so the
  *  page title and meta tags follow the brand config like everything else. */
