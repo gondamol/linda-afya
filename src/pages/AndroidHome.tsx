@@ -18,6 +18,7 @@ import {
 import { AndroidShell } from '../components/AndroidShell'
 import { DailyHealthByte } from '../components/DailyHealthByte'
 import { useI18n } from '../i18n/I18nContext'
+import { du } from '../i18n/dangerUi'
 import { useAuth } from '../auth/AuthContext'
 import { usePublicSession } from '../auth/usePublicSession'
 import { listSelfScreens } from '../db/selfScreen'
@@ -238,6 +239,15 @@ export function AndroidHome() {
           {/* Daily High-Impact Clinical Health Byte */}
           <DailyHealthByte className="h-full flex flex-col justify-between" />
         </div>
+
+        {/* Danger-sign self-check: always one tap from home. */}
+        <button
+          type="button"
+          onClick={() => navigate('/screen/danger')}
+          className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-red-500 bg-red-50 px-4 py-3 text-sm font-bold text-red-800 active:scale-[0.98] transition"
+        >
+          🚨 {du('self_cta', lang)}
+        </button>
 
         {/* 2. High-Value Personalized Tools & Quick Services (Optimized 2-Col/3-Col CSS Grid) */}
         <div className="space-y-2 pt-0.5">
