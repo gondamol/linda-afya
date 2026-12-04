@@ -10,6 +10,8 @@ import { isUncontrolledOnTreatment, needsLinkage } from '../db/careCascade'
 import type { CombinedRiskLevel } from '../scoring/types'
 import { useI18n } from '../i18n/I18nContext'
 import type { StringKey } from '../i18n/strings'
+import { du } from '../i18n/dangerUi'
+import { LEVEL_LABELS } from '../i18n/dangerStrings'
 
 const LEVEL_DOT: Record<CombinedRiskLevel, string> = {
   low: 'bg-risk-green',
@@ -23,7 +25,7 @@ const LEVEL_KEY: Record<CombinedRiskLevel, StringKey> = {
 }
 
 export function Dashboard() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const { user } = useAuth()
   const isChp = user?.role === 'chp'
 
@@ -38,6 +40,26 @@ export function Dashboard() {
       ? await db.assessments.where('chp_id').equals(user.id).toArray()
       : await db.assessments.toArray()
     const assessments = allAssessments.filter((a) => memberIds.has(a.member_id))
+    const allDanger = isChp
+      ? await db.dangerChecks.where('chp_id').equals(user.id).toArray()
+      : await db.dangerChecks.toArray()
+    const dangerChecks = allDanger.filter((d) => memberIds.has(d.member_id))
+    const dangerByMember = new Map<string, typeof dangerChecks>()
+    for (const d of dangerChecks) {
+      const arr = dangerByMember.get(d.member_id) ?? []
+      arr.push(d)
+      dangerByMember.set(d.member_id, arr)
+    }
+    // Danger-sign referrals still awaiting "did they reach care?", urgent first.
+    const dangerPending = dangerChecks
+      .filter((d) => d.level !== 'HOME_FOLLOW_UP' && d.referral_outcome === 'pending')
+      .sort(
+        (a, b) =>
+          (a.level === 'URGENT_REFERRAL' ? 0 : 1) - (b.level === 'URGENT_REFERRAL' ? 0 : 1) ||
+          a.check_date.localeCompare(b.check_date),
+      )
+      .slice(0, 8)
+      .map((d) => ({ id: d.id, level: d.level, date: d.check_date, study_id: studyById.get(d.member_id) ?? '—' }))
 
     // Latest per member drives the risk counts.
     const latest = new Map<string, (typeof assessments)[number]>()
@@ -54,9 +76,10 @@ export function Dashboard() {
       arr.push(a)
       byMember.set(a.member_id, arr)
     }
-    const worklist = (predicate: (h: typeof assessments) => boolean) =>
+    for (const id of dangerByMember.keys()) if (!byMember.has(id)) byMember.set(id, [])
+    const worklist = (predicate: (h: typeof assessments, d: typeof dangerChecks) => boolean) =>
       [...byMember.entries()]
-        .filter(([, h]) => predicate(h))
+        .filter(([id, h]) => predicate(h, dangerByMember.get(id) ?? []))
         .map(([member_id]) => ({ member_id, study_id: studyById.get(member_id) ?? '—' }))
         .slice(0, 8)
     const linkage = worklist(needsLinkage)
@@ -88,6 +111,7 @@ export function Dashboard() {
       due,
       linkage,
       uncontrolled,
+      dangerPending,
     }
   }, [user?.id, isChp])
 
@@ -107,6 +131,30 @@ export function Dashboard() {
       <Link to="/find" className="btn-primary mt-4 w-full text-base">
         ＋ {t('new_assessment')}
       </Link>
+
+      {/* Danger-sign referrals to confirm: most important worklist, so first. */}
+      {data && data.dangerPending.length > 0 ? (
+        <section className="mt-6">
+          <h2 className="mb-2 font-bold">🚨 {du('worklist', lang)}</h2>
+          <ul className="space-y-2">
+            {data.dangerPending.map((d) => (
+              <li key={d.id}>
+                <Link to={`/referral/${d.id}`} className="card flex items-center gap-3">
+                  <span
+                    className={`h-2.5 w-2.5 flex-shrink-0 rounded-full ${
+                      d.level === 'URGENT_REFERRAL' ? 'bg-risk-red' : 'bg-risk-orange'
+                    }`}
+                  />
+                  <span className="flex-1 font-semibold">{d.study_id}</span>
+                  <span className="text-xs font-semibold text-gray-600">
+                    {LEVEL_LABELS[d.level].title[lang]} · {d.date.slice(0, 10)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       {/* Follow-ups due */}
       {data && data.due.length > 0 ? (

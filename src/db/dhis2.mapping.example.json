@@ -10,7 +10,10 @@
     "referred": "<dhis2-dataElement-UID>",
     "linked": "<dhis2-dataElement-UID>",
     "treated": "<dhis2-dataElement-UID>",
-    "controlled": "<dhis2-dataElement-UID>"
+    "controlled": "<dhis2-dataElement-UID>",
+    "danger_urgent": "<dhis2-dataElement-UID>",
+    "danger_24h": "<dhis2-dataElement-UID>",
+    "danger_reached_care": "<dhis2-dataElement-UID>"
   },
   "categoryOptionCombo": "<optional-default-categoryOptionCombo-UID>"
 }

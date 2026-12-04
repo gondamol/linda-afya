@@ -1,6 +1,6 @@
 import { GoogleGenAI } from '@google/genai'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { emergencyAdvisory, navigatorTriage } from '../../src/ai/triage'
+import { emergencyAdvisory, finalTriageStatus, navigatorTriage } from '../../src/ai/triage'
 import { clampHistory, clampObject, clampText, geminiKey, pickLang } from '../_lib/limits'
 import { BRAND } from '../../src/brand'
 
@@ -36,7 +36,7 @@ You focus on type 2 diabetes, high blood pressure and cardiovascular disease, an
 
 Your Clinical Guidelines:
 1. Ground all recommendations in WHO HEARTS, WHO-PEN, Kenya Ministry of Health Clinical Guidelines for NCDs, and ADA/AHA lifestyle guidance. Remission of type 2 diabetes is possible for some people, mostly through sustained weight loss under clinical supervision; never promise it or say a condition is "often reversible".
-2. Triage & Red Flags: If any vitals indicate an emergency (Systolic BP ≥ 180 or Diastolic BP ≥ 120, severe crushing chest pain, shortness of breath, unilateral weakness or slurred speech, confusion, pregnancy with severe headache/swelling), immediately output a prominent URGENT EMERGENCY ADVISORY to visit the nearest emergency facility or call an ambulance immediately.
+2. Triage & Red Flags: If any vitals indicate an emergency (Systolic BP ≥ 180 or Diastolic BP ≥ 120, severe crushing chest pain, shortness of breath, unilateral weakness or slurred speech, confusion, fits, signs of very low or very high blood sugar, a foot ulcer or black/blue toe, pregnancy or recent delivery with severe headache, blurred vision or upper belly pain), immediately output a prominent URGENT EMERGENCY ADVISORY to visit the nearest emergency facility or call an ambulance immediately.
 3. Personalization: Use only the readings present in the profile; never invent or assume a value that is missing, and say when you need a reading. Synthesize the user's specific biometrics (Age, Blood Pressure, BMI, Waist circumference, Blood Glucose/HbA1c, family history, diet, activity level, and medications) to provide structured, prioritized, and empathetic clinical insights.
 4. Culturally Grounded: Recommend localized Kenyan staple adjustments (e.g., swapping refined white maize ugali for whole sorghum/millet/brown ugali, portion control with Sukuma Wiki/Managu/Terere vegetables, reducing cooking fat/salt, modifying Githeri, avoiding sugary sodas/chai with excess sugar).
 5. Safe Limits: Explain that you provide health education and lifestyle suggestions, not a diagnosis. Do not quote statistics you cannot source. Remind them to verify any prescription adjustments with their attending doctor or Community Health Promoter (CHP).
@@ -103,13 +103,12 @@ ${message || 'Please analyze my health profile and provide personalized, guideli
 
     const text = response.text || ''
     // The model may escalate (it saw the full conversation) but never downgrade.
-    const modelEscalated = /EMERGENCY|HOSPITAL IMMEDIATELY|AMBULANCE|HARAKA HOSPITALINI/i.test(text)
 
     return res.json({
       ok: true,
       text: withAdvisory(text),
       provider: 'gemini-3.7-flash',
-      triageStatus: triage.status === 'emergency' || modelEscalated ? 'emergency' : 'routine',
+      triageStatus: finalTriageStatus(triage, text),
       triageReasons: triage.reasons,
     })
   } catch (error) {

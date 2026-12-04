@@ -12,7 +12,7 @@ import { db } from './db'
 import { supabase } from './supabase'
 import { cascadeCounts } from './careCascade'
 import { latestAssessment } from './longitudinal'
-import type { Assessment, CommunityMember } from './types'
+import type { Assessment, CommunityMember, DangerSignCheck } from './types'
 
 export type Dhis2Metric =
   | 'screened'
@@ -21,6 +21,9 @@ export type Dhis2Metric =
   | 'linked'
   | 'treated'
   | 'controlled'
+  | 'danger_urgent'
+  | 'danger_24h'
+  | 'danger_reached_care'
 
 export interface WardCount {
   ward_id: string
@@ -31,6 +34,12 @@ export interface WardCount {
   linked: number
   treated: number
   controlled: number
+  /** Danger-sign checks in the period that gave an urgent referral. */
+  danger_urgent: number
+  /** Danger-sign checks in the period that gave a referral within 24 h. */
+  danger_24h: number
+  /** Of those referrals, how many the CHP confirmed reached care. */
+  danger_reached_care: number
 }
 
 export interface WardCountsPayload {
@@ -47,37 +56,47 @@ export function currentPeriod(now: Date = new Date()): string {
   return `${y}${m}`
 }
 
+/** YYYYMM of an ISO timestamp (UTC), to match currentPeriod(). */
+const periodOf = (iso: string) => iso.slice(0, 4) + iso.slice(5, 7)
+
 /**
  * Aggregate the cohort into de-identified per-ward cascade counts. A cumulative
  * current-state snapshot (latest visit per member drives high_risk; the cascade
- * funnel is monotonic). Members with no ward are grouped under ward_id ''.
- * Pure and testable — no DB, no PII.
+ * funnel is monotonic). Danger-sign referrals feed the funnel; the danger_*
+ * metrics count checks made IN the period. Members with no ward are grouped
+ * under ward_id ''. Pure and testable — no DB, no PII.
  */
 export function buildWardCounts(
   members: CommunityMember[],
   assessments: Assessment[],
   wardNames: Map<string, string>,
   period: string,
+  dangerChecks: DangerSignCheck[] = [],
 ): WardCountsPayload {
   const wardOf = new Map(members.map((m) => [m.id, m.ward_id ?? '']))
 
-  const histByWard = new Map<string, Assessment[][]>()
-  const byMember = new Map<string, Assessment[]>()
-  for (const a of assessments) {
-    const arr = byMember.get(a.member_id) ?? []
-    arr.push(a)
-    byMember.set(a.member_id, arr)
+  const byMember = new Map<string, { history: Assessment[]; danger: DangerSignCheck[] }>()
+  const entry = (id: string) => {
+    let e = byMember.get(id)
+    if (!e) byMember.set(id, (e = { history: [], danger: [] }))
+    return e
   }
-  for (const [memberId, history] of byMember) {
+  for (const a of assessments) entry(a.member_id).history.push(a)
+  for (const d of dangerChecks) entry(d.member_id).danger.push(d)
+
+  const byWard = new Map<string, { histories: Assessment[][]; danger: DangerSignCheck[][] }>()
+  for (const [memberId, e] of byMember) {
     const ward = wardOf.get(memberId) ?? ''
-    const arr = histByWard.get(ward) ?? []
-    arr.push(history)
-    histByWard.set(ward, arr)
+    const w = byWard.get(ward) ?? { histories: [], danger: [] }
+    w.histories.push(e.history)
+    w.danger.push(e.danger)
+    byWard.set(ward, w)
   }
 
   const wards: WardCount[] = []
-  for (const [ward, histories] of histByWard) {
-    const c = cascadeCounts(histories)
+  for (const [ward, { histories, danger }] of byWard) {
+    const c = cascadeCounts(histories, danger)
+    const inPeriod = danger.flat().filter((d) => periodOf(d.check_date) === period)
     const high_risk = histories.filter(
       (h) => latestAssessment(h)?.combined_risk_level === 'high',
     ).length
@@ -90,6 +109,9 @@ export function buildWardCounts(
       linked: c.linked,
       treated: c.treated,
       controlled: c.controlled,
+      danger_urgent: inPeriod.filter((d) => d.level === 'URGENT_REFERRAL').length,
+      danger_24h: inPeriod.filter((d) => d.level === 'REFER_24H').length,
+      danger_reached_care: inPeriod.filter((d) => d.referral_outcome === 'reached_care').length,
     })
   }
   // Stable order: largest cohort first.
@@ -99,13 +121,14 @@ export function buildWardCounts(
 
 /** Build the ward-count payload from the local store. */
 export async function buildWardCountsFromDb(period = currentPeriod()): Promise<WardCountsPayload> {
-  const [members, assessments, wards] = await Promise.all([
+  const [members, assessments, wards, dangerChecks] = await Promise.all([
     db.members.toArray(),
     db.assessments.toArray(),
     db.wards.toArray(),
+    db.dangerChecks.toArray(),
   ])
   const wardNames = new Map(wards.map((w) => [w.id, w.name]))
-  return buildWardCounts(members, assessments, wardNames, period)
+  return buildWardCounts(members, assessments, wardNames, period, dangerChecks)
 }
 
 export type Dhis2PushResult =

@@ -7,7 +7,7 @@ import {
   needsLinkage,
 } from '../careCascade'
 import { hasAnyOutcome, normaliseOutcomes } from '../outcomes'
-import type { Assessment } from '../types'
+import type { Assessment, DangerSignCheck } from '../types'
 import type { Outcomes } from '../outcomes'
 
 function visit(date: string, extra: Partial<Assessment> = {}): Assessment {
@@ -200,5 +200,73 @@ describe('outcomes persistence of new fields', () => {
     expect(hasAnyOutcome({ diabetesControlled: false })).toBe(true)
     expect(normaliseOutcomes({ referralCompleted: true })).toEqual({ referralCompleted: true })
     expect(normaliseOutcomes({})).toBeUndefined()
+  })
+})
+
+function danger(extra: Partial<DangerSignCheck> = {}): DangerSignCheck {
+  return {
+    id: 'd1',
+    member_id: 'm1',
+    chp_id: 'chp1',
+    assessment_id: null,
+    check_date: '2026-03-01T00:00:00.000Z',
+    rules_version: 'test',
+    pregnancy_status: 'not_applicable',
+    sbp: null,
+    dbp: null,
+    glucose_value: null,
+    glucose_unit: null,
+    glucose_mmol: null,
+    signs: ['foot_ulcer'],
+    level: 'URGENT_REFERRAL',
+    reasons: ['diabetic_foot'],
+    source_ids: [],
+    referral_facility: null,
+    referral_outcome: 'pending',
+    outcome_at: null,
+    created_at: '2026-03-01T00:00:00.000Z',
+    ...extra,
+  }
+}
+
+describe('danger-sign checks in the cascade', () => {
+  const screenedOnly = [visit('2026-01-01')]
+
+  it('a danger-sign referral counts as referred and needs linkage', () => {
+    expect(careStage(screenedOnly, [danger()])).toBe('referred')
+    expect(needsLinkage(screenedOnly, [danger()])).toBe(true)
+  })
+
+  it('reached care counts as linked', () => {
+    expect(careStage(screenedOnly, [danger({ referral_outcome: 'reached_care' })])).toBe('linked')
+  })
+
+  it('not reached stays referred; home follow-up is not a referral', () => {
+    expect(careStage(screenedOnly, [danger({ referral_outcome: 'not_reached' })])).toBe('referred')
+    expect(careStage(screenedOnly, [danger({ level: 'HOME_FOLLOW_UP', referral_outcome: 'not_referred' })])).toBe('screened')
+  })
+
+  it('never lowers a stage reached through visits', () => {
+    const treated = [visit('2026-01-01', { outcomes: { onBpMeds: true } as Outcomes, sbp: 150, dbp: 95 })]
+    expect(careStage(treated, [danger()])).toBe('treated')
+  })
+
+  it('works with danger checks only', () => {
+    expect(careStage([], [danger()])).toBe('referred')
+  })
+
+  it('cascadeCounts aligns danger checks by person and stays monotonic', () => {
+    const c = cascadeCounts(
+      [screenedOnly, screenedOnly, [], []],
+      [[danger()], [danger({ referral_outcome: 'reached_care' })], [danger()]],
+    )
+    expect(c.screened).toBe(3)
+    expect(c.referred).toBe(3)
+    expect(c.linked).toBe(1)
+    expect(c.referred).toBeGreaterThanOrEqual(c.linked)
+  })
+
+  it('cascadeCounts without danger checks is unchanged', () => {
+    expect(cascadeCounts([screenedOnly, []]).screened).toBe(1)
   })
 })

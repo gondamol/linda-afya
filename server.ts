@@ -3,6 +3,8 @@ import path from 'path'
 import { createServer as createViteServer } from 'vite'
 import { GoogleGenAI } from '@google/genai'
 import { BRAND } from './src/brand'
+import { anthropicComplete, runReferralSummary } from './api/_lib/referralSummary'
+import { clampObject } from './api/_lib/limits'
 
 const app = express()
 const PORT = 3000
@@ -376,6 +378,12 @@ app.post('/api/guidance', async (req, res) => {
     console.error('Guidance API error:', err)
     return res.status(500).json({ error: 'Failed to generate guidance' })
   }
+})
+
+// Same logic and guards as production (api/_lib/referralSummary.ts).
+app.post('/api/referral-summary', async (req, res) => {
+  const out = await runReferralSummary(clampObject(req.body, 4000), anthropicComplete(process.env.ANTHROPIC_API_KEY))
+  return res.status(out.status).json(out.body)
 })
 
 // ==========================================

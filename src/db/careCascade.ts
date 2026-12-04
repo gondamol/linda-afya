@@ -9,7 +9,7 @@
 // same derivations drive the member view, the CHP worklists, and the supervisor
 // cohort dashboard.
 
-import type { Assessment } from './types'
+import type { Assessment, DangerSignCheck } from './types'
 import { latestAssessment } from './longitudinal'
 
 /** WHO HEARTS / Simple.org BP-control threshold: controlled = BP < 140/90. */
@@ -67,8 +67,8 @@ const STAGE_RANK: Record<CareStage, number> = {
  *  - controlled: the latest visit is controlled on every treated condition
  * Stages are monotonic: a higher stage implies all lower ones.
  */
-export function careStage(history: Assessment[]): CareStage {
-  if (history.length === 0) return 'screened'
+export function careStage(history: Assessment[], dangerChecks: DangerSignCheck[] = []): CareStage {
+  if (history.length === 0 && dangerChecks.length === 0) return 'screened'
   const latest = latestAssessment(history)
 
   if (controlledNow(latest)) return 'controlled'
@@ -84,9 +84,11 @@ export function careStage(history: Assessment[]): CareStage {
       o?.confirmedDiabetes
     )
   })
-  if (linked) return 'linked'
+  // A danger-sign referral the CHP confirmed the person reached.
+  if (linked || dangerChecks.some((c) => c.referral_outcome === 'reached_care')) return 'linked'
 
   if (history.some((a) => a.referral_made)) return 'referred'
+  if (dangerChecks.some((c) => c.level !== 'HOME_FOLLOW_UP')) return 'referred'
   return 'screened'
 }
 
@@ -94,8 +96,8 @@ export function careStage(history: Assessment[]): CareStage {
  * The person was referred but has not yet reached care — the CHP's "confirm
  * they got to the clinic" worklist.
  */
-export function needsLinkage(history: Assessment[]): boolean {
-  return careStage(history) === 'referred'
+export function needsLinkage(history: Assessment[], dangerChecks: DangerSignCheck[] = []): boolean {
+  return careStage(history, dangerChecks) === 'referred'
 }
 
 /**
@@ -133,9 +135,11 @@ export interface CascadeCounts {
 /**
  * Care-cascade funnel counts across a set of per-person histories. Counts are
  * monotonic (each stage ≥ the next) because they count everyone who reached
- * *at least* that stage.
+ * *at least* that stage. `dangerChecks[i]`, if given, holds person i's
+ * danger-sign checks: a referral from one counts as referred, and a confirmed
+ * "reached care" as linked. A person with only danger checks counts as screened.
  */
-export function cascadeCounts(histories: Assessment[][]): CascadeCounts {
+export function cascadeCounts(histories: Assessment[][], dangerChecks: DangerSignCheck[][] = []): CascadeCounts {
   const counts: CascadeCounts = {
     screened: 0,
     referred: 0,
@@ -147,10 +151,11 @@ export function cascadeCounts(histories: Assessment[][]): CascadeCounts {
   let bpDenom = 0
   let bpControlled = 0
 
-  for (const h of histories) {
-    if (h.length === 0) continue
+  for (const [i, h] of histories.entries()) {
+    const d = dangerChecks[i] ?? []
+    if (h.length === 0 && d.length === 0) continue
     counts.screened++
-    const rank = STAGE_RANK[careStage(h)]
+    const rank = STAGE_RANK[careStage(h, d)]
     if (rank >= STAGE_RANK.referred) counts.referred++
     if (rank >= STAGE_RANK.linked) counts.linked++
     if (rank >= STAGE_RANK.treated) counts.treated++

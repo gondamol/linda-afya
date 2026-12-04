@@ -37,6 +37,9 @@ const Login = page(() => import('./pages/Login'), 'Login')
 const Register = page(() => import('./pages/Register'), 'Register')
 const Saved = page(() => import('./pages/Saved'), 'Saved')
 const More = page(() => import('./pages/More'), 'More')
+const DangerCheck = page(() => import('./pages/DangerCheck'), 'DangerCheck')
+const ReferralNoteView = page(() => import('./pages/ReferralNoteView'), 'ReferralNoteView')
+const DangerSelfCheck = page(() => import('./pages/DangerSelfCheck'), 'DangerSelfCheck')
 const SupervisorDashboard = page(() => import('./pages/SupervisorDashboard'), 'SupervisorDashboard')
 // Public programme site (funders, partners, counties), ported from afya-risk.
 const Landing = page(() => import('./pages/site/Landing'), 'Landing')
@@ -99,6 +102,7 @@ export default function App() {
         <Route path="/screen/new" element={<SelfScreen />} />
         <Route path="/screen/result/:id" element={<SelfResult />} />
         <Route path="/screen/account" element={<SelfAccount />} />
+        <Route path="/screen/danger" element={<DangerSelfCheck />} />
       
         {/* AI Doctor Clinical Navigator */}
         <Route path="/doctor" element={<DoctorNavigator />} />
@@ -133,6 +137,8 @@ export default function App() {
         <Route path="/members" element={<Protected><MemberList /></Protected>} />
         <Route path="/member/:memberId" element={<Protected><MemberDetail /></Protected>} />
         <Route path="/member/:memberId/edit" element={<Protected><EditMember /></Protected>} />
+        <Route path="/danger-check/:memberId" element={<Protected><DangerCheck /></Protected>} />
+        <Route path="/referral/:checkId" element={<Protected><ReferralNoteView /></Protected>} />
         <Route path="/learn" element={<Protected><Learn /></Protected>} />
         <Route path="/learn/:topicId" element={<Protected><LearnTopic /></Protected>} />
         <Route path="/more" element={<Protected><More /></Protected>} />

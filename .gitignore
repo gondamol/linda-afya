@@ -48,6 +48,7 @@ research/data/
 !README.md
 # Public project docs are whitelisted explicitly, one path at a time.
 !CHANGELOG.md
+!docs/**/*.md
 research_*.txt
 *_notes.*
 *.docx

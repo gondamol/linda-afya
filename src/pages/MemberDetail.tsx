@@ -15,9 +15,12 @@ import type { SmsKind } from '../db/types'
 import type { StringKey } from '../i18n/strings'
 import { deleteAssessment, deleteMember } from '../db/repo'
 import { flushSyncQueue } from '../db/sync'
-import type { Assessment } from '../db/types'
+import type { Assessment, DangerSignCheck } from '../db/types'
 import type { CombinedRiskLevel } from '../scoring/types'
 import { useI18n } from '../i18n/I18nContext'
+import { du } from '../i18n/dangerUi'
+import { LEVEL_LABELS } from '../i18n/dangerStrings'
+import { listDangerChecksByMember } from '../db/dangerChecks'
 
 const LEVEL_KEY: Record<CombinedRiskLevel, 'combined_low' | 'combined_elevated' | 'combined_high'> = {
   low: 'combined_low',
@@ -31,7 +34,7 @@ const LEVEL_PILL: Record<CombinedRiskLevel, string> = {
 }
 
 export function MemberDetail() {
-  const { t } = useI18n()
+  const { t, lang } = useI18n()
   const navigate = useNavigate()
   const { user } = useAuth()
   const { memberId = '' } = useParams()
@@ -45,13 +48,14 @@ export function MemberDetail() {
       .equals(memberId)
       .reverse()
       .sortBy('assessment_date')
-    return { member, pii, assessments }
+    const dangerChecks = await listDangerChecksByMember(memberId)
+    return { member, pii, assessments, dangerChecks }
   }, [memberId])
 
   if (data === undefined) return <Layout title={t('loading')}>{t('loading')}</Layout>
   if (data === null) return <Layout title={t('my_members')} onBack={() => navigate('/members')}>—</Layout>
 
-  const { member, pii, assessments } = data
+  const { member, pii, assessments, dangerChecks } = data
   // Owner CHP can edit & delete their own; supervisors/admins can delete any.
   const isOwner = user?.id === member.chp_id
   const canEdit = isOwner
@@ -93,16 +97,50 @@ export function MemberDetail() {
         </div>
       </div>
 
+      {isOwner ? (
+        <Link
+          to={`/danger-check/${member.id}`}
+          className="btn mb-4 w-full border-2 border-risk-red bg-white text-risk-red"
+        >
+          🚨 {du('start_check', lang)}
+        </Link>
+      ) : null}
+
+      {dangerChecks.length > 0 ? (
+        <section className="mb-4">
+          <h3 className="mb-2 font-bold">{du('history', lang)}</h3>
+          <ul className="space-y-2">
+            {dangerChecks.slice(0, 5).map((c) => (
+              <li key={c.id}>
+                <Link to={`/referral/${c.id}`} className="card flex items-center gap-3">
+                  <span
+                    className={`h-2.5 w-2.5 flex-shrink-0 rounded-full ${
+                      c.level === 'URGENT_REFERRAL'
+                        ? 'bg-risk-red'
+                        : c.level === 'REFER_24H'
+                          ? 'bg-risk-orange'
+                          : 'bg-risk-green'
+                    }`}
+                  />
+                  <span className="flex-1 text-sm">{c.check_date.slice(0, 10)}</span>
+                  <span className="text-xs font-semibold text-gray-600">{LEVEL_LABELS[c.level].title[lang]}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
       <FollowupBanner assessments={assessments} />
 
-      <CareStatus assessments={assessments} />
+      <CareStatus assessments={assessments} dangerChecks={dangerChecks} />
 
       {isOwner ? (
         <SmsReminders
           memberId={member.id}
           phone={pii?.phone ?? null}
           optIn={pii?.sms_opt_in ?? false}
-          needsLinkage={careStage(assessments) === 'referred'}
+          needsLinkage={careStage(assessments, dangerChecks) === 'referred'}
         />
       ) : null}
 
@@ -190,10 +228,10 @@ const CARE_STAGE_KEY: Record<CareStage, StringKey> = {
 
 /** Where this person sits in the care cascade, plus an "uncontrolled — review"
  *  warning when they are on treatment but not yet controlled. */
-function CareStatus({ assessments }: { assessments: Assessment[] }) {
+function CareStatus({ assessments, dangerChecks }: { assessments: Assessment[]; dangerChecks: DangerSignCheck[] }) {
   const { t } = useI18n()
-  if (assessments.length === 0) return null
-  const stage = careStage(assessments)
+  if (assessments.length === 0 && dangerChecks.length === 0) return null
+  const stage = careStage(assessments, dangerChecks)
   const uncontrolled = isUncontrolledOnTreatment(assessments)
   return (
     <div className="mb-4">

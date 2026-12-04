@@ -62,6 +62,10 @@ create function test.assessment(id uuid, member uuid, chp uuid) returns void lan
     cvd_risk_colour, has_dm, is_smoker, bmi, waist_cm, age_at_assessment, combined_risk_level)
   values (id, member, chp, 'test', 12, 'orange', false, false, 29.1, 98, 45, 'high')
 $$;
+create function test.danger(id uuid, member uuid, chp uuid) returns void language sql as $$
+  insert into danger_sign_checks (id, member_id, chp_id, rules_version, signs, level, reasons, source_ids)
+  values (id, member, chp, 'test', '{chest_pain}', 'URGENT_REFERRAL', '{target_organ_sign}', '{test}')
+$$;
 grant execute on all functions in schema test to anon, authenticated, service_role;
 
 -- Auth accounts exist before profiles (as in Supabase).
@@ -129,6 +133,15 @@ select test.member('a0000000-0000-0000-0000-000000000001', :chp_a);
 select test.assessment('a1000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000001', :chp_a);
 select test.ok((select count(*) from community_members) = 1, 'CHP A sees own member');
 select test.ok((select count(*) from assessments) = 1, 'CHP A sees own assessment');
+select test.danger('a2000000-0000-0000-0000-000000000001', 'a0000000-0000-0000-0000-000000000001', :chp_a);
+select test.ok((select count(*) from danger_sign_checks) = 1, 'CHP A sees own danger-sign check');
+select test.ok(test.affected($$update danger_sign_checks set referral_outcome = 'reached_care'$$) = 1,
+  'CHP A can record the referral outcome on own check');
+select test.fails(format($$select test.danger('a2000000-0000-0000-0000-000000000099', 'a0000000-0000-0000-0000-000000000001', %L)$$, :chp_b),
+  'CHP A cannot insert a danger-sign check owned by CHP B');
+select test.fails($$insert into danger_sign_checks (member_id, chp_id, rules_version, level)
+  values ('a0000000-0000-0000-0000-000000000001', 'aaaaaaaa-0000-0000-0000-00000000000a', 'test', 'MAYBE')$$,
+  'danger-sign level must be one of the three rule levels');
 select test.fails(format($$select test.member('a0000000-0000-0000-0000-000000000099', %L)$$, :chp_b),
   'CHP A cannot insert a member owned by CHP B');
 reset role;
@@ -140,6 +153,11 @@ select test.ok((select count(*) from assessments) = 0, 'CHP B cannot see CHP A''
 select test.ok((select count(*) from users) = 1, 'CHP B sees only their own users row');
 select test.ok(test.affected($$update assessments set referral_made = true$$) = 0,
   'CHP B cannot update CHP A''s assessments');
+select test.ok((select count(*) from danger_sign_checks) = 0, 'CHP B cannot see CHP A''s danger-sign checks');
+select test.ok(test.affected($$update danger_sign_checks set level = 'HOME_FOLLOW_UP'$$) = 0,
+  'CHP B cannot downgrade CHP A''s danger-sign checks');
+select test.ok(test.affected($$delete from danger_sign_checks$$) = 0,
+  'CHP B cannot delete CHP A''s danger-sign checks');
 select test.ok(test.affected($$delete from community_members$$) = 0,
   'CHP B cannot delete CHP A''s members');
 reset role;
@@ -154,7 +172,11 @@ select test.ok((select count(*) from assessments) = 1, 'supervisor reads all ass
 select test.ok((select count(*) from users) = 3, 'supervisor reads all user profiles');
 select test.ok(test.affected($$update assessments set referral_made = true$$) = 0,
   'supervisor cannot edit a CHP''s assessments');
+select test.ok((select count(*) from danger_sign_checks) = 1, 'supervisor reads all danger-sign checks');
+select test.ok(test.affected($$update danger_sign_checks set level = 'HOME_FOLLOW_UP'$$) = 0,
+  'supervisor cannot edit a CHP''s danger-sign checks');
 select test.ok(test.affected($$delete from assessments$$) = 1, 'supervisor can delete assessments');
+select test.ok(test.affected($$delete from danger_sign_checks$$) = 1, 'supervisor can delete danger-sign checks');
 reset role;
 
 -- ===========================================================================
@@ -163,6 +185,7 @@ reset role;
 select set_config('request.jwt.claim.sub', '', false);
 set role anon;
 select test.ok((select count(*) from community_members) = 0, 'anon sees no members');
+select test.ok((select count(*) from danger_sign_checks) = 0, 'anon sees no danger-sign checks');
 select test.ok((select count(*) from users) = 0, 'anon sees no users');
 select test.ok((select count(*) from self_screens) = 0, 'anon sees no self-screens');
 select test.fails($$insert into self_screens (id, user_id) values (gen_random_uuid(), 'dddddddd-0000-0000-0000-00000000000d')$$,

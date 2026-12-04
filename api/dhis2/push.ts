@@ -18,8 +18,27 @@
 import { createClient } from '@supabase/supabase-js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
 
-type Metric = 'screened' | 'high_risk' | 'referred' | 'linked' | 'treated' | 'controlled'
-const METRICS: Metric[] = ['screened', 'high_risk', 'referred', 'linked', 'treated', 'controlled']
+type Metric =
+  | 'screened'
+  | 'high_risk'
+  | 'referred'
+  | 'linked'
+  | 'treated'
+  | 'controlled'
+  | 'danger_urgent'
+  | 'danger_24h'
+  | 'danger_reached_care'
+const METRICS: Metric[] = [
+  'screened',
+  'high_risk',
+  'referred',
+  'linked',
+  'treated',
+  'controlled',
+  'danger_urgent',
+  'danger_24h',
+  'danger_reached_care',
+]
 
 interface Mapping {
   orgUnits: Record<string, string>
@@ -35,6 +54,10 @@ interface WardCount {
   linked: number
   treated: number
   controlled: number
+  // Optional: older clients do not send these.
+  danger_urgent?: number
+  danger_24h?: number
+  danger_reached_care?: number
 }
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {

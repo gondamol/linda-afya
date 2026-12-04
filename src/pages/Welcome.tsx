@@ -1,3 +1,4 @@
+import { BRAND } from '../brand'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion, AnimatePresence } from 'motion/react'
@@ -101,7 +102,7 @@ export function Welcome() {
             <div>
               <div className="flex items-center gap-1.5">
                 <span className="font-black text-lg tracking-tight text-white">
-                  Pima<span className="text-emerald-400">Vital</span>
+                  {BRAND.name.split(' ')[0]} <span className="text-emerald-400">{BRAND.name.split(' ').slice(1).join(' ')}</span>
                 </span>
                 <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-950/90 text-emerald-400 border border-emerald-700/60">
                   Kenya

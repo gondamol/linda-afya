@@ -101,3 +101,23 @@
     }
   }
 }
+
+/* Printable referral note: print only the note, in black on white. */
+@media print {
+  .no-print,
+  header,
+  nav {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+  .referral-note {
+    box-shadow: none;
+    padding: 0;
+    color: #000;
+  }
+  .referral-note header {
+    display: block !important;
+  }
+}

@@ -94,4 +94,45 @@ describe('buildWardCounts', () => {
     expect(out.wards[0].ward_id).toBe('')
     expect(out.wards[0].screened).toBe(1)
   })
+
+  it('counts danger-sign referrals in the period and feeds them into the funnel', () => {
+    const members = [member('m1', 'w1'), member('m2', 'w1')]
+    const base = {
+      chp_id: 'chp1',
+      assessment_id: null,
+      rules_version: 'test',
+      pregnancy_status: 'not_applicable' as const,
+      sbp: null,
+      dbp: null,
+      glucose_value: null,
+      glucose_unit: null,
+      glucose_mmol: null,
+      signs: [],
+      reasons: [],
+      source_ids: [],
+      referral_facility: null,
+      outcome_at: null,
+      created_at: '2026-06-01',
+    }
+    const danger = [
+      { ...base, id: 'd1', member_id: 'm1', check_date: '2026-06-03T10:00:00Z', level: 'URGENT_REFERRAL' as const, referral_outcome: 'reached_care' as const },
+      { ...base, id: 'd2', member_id: 'm1', check_date: '2026-06-20T10:00:00Z', level: 'REFER_24H' as const, referral_outcome: 'pending' as const },
+      // Previous month: counts in the funnel, not in the period metrics.
+      { ...base, id: 'd3', member_id: 'm2', check_date: '2026-05-30T10:00:00Z', level: 'URGENT_REFERRAL' as const, referral_outcome: 'pending' as const },
+    ]
+    const out = buildWardCounts(members, [visit('m1', 'low')], wardNames, '202606', danger)
+    const w1 = out.wards.find((w) => w.ward_id === 'w1')!
+    expect(w1.danger_urgent).toBe(1)
+    expect(w1.danger_24h).toBe(1)
+    expect(w1.danger_reached_care).toBe(1)
+    expect(w1.screened).toBe(2) // m2 has only a danger check
+    expect(w1.referred).toBe(2)
+    expect(w1.linked).toBe(1)
+    expect(JSON.stringify(out)).not.toMatch(/"d[123]"|m1|m2/)
+  })
+
+  it('reports zero danger metrics with no checks', () => {
+    const out = buildWardCounts([member('m1', 'w1')], [visit('m1', 'low')], wardNames, '202606')
+    expect(out.wards[0]).toMatchObject({ danger_urgent: 0, danger_24h: 0, danger_reached_care: 0 })
+  })
 })

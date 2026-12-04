@@ -28,6 +28,10 @@ export const FHIR_SYSTEMS = {
   studyId: 'urn:linda-afya:study-id',
   instrument: 'urn:linda-afya:instrument',
   riskFactor: 'urn:linda-afya:risk-factor',
+  dangerCheck: 'urn:linda-afya:danger-check',
+  dangerSign: 'urn:linda-afya:danger-sign',
+  dangerReason: 'urn:linda-afya:danger-reason',
+  referralLevel: 'urn:linda-afya:referral-level',
 } as const
 
 /** Default domain for the synthetic e-mail addresses behind CHP phone logins
