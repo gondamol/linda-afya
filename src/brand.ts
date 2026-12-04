@@ -26,6 +26,8 @@ export const BRAND = {
   /** Public production URL, used in share text. */
   url: 'https://pimavital-android-app.vercel.app',
   repoUrl: 'https://github.com/gondamol/linda-afya',
+  /** Public contact address for partners and funders (site calls-to-action). */
+  contactEmail: 'info@gpakgirls.org',
   colors: {
     /** Manifest theme_color and <meta name="theme-color">. */
     theme: '#0d7d56',

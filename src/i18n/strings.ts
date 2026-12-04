@@ -304,6 +304,7 @@ export const STRINGS = {
   },
 
   // --- Public website (Linda Afya) ---
+  site_nav_open_app: { en: 'Open the app', sw: 'Fungua programu' },
   site_nav_home: { en: 'Home', sw: 'Nyumbani' },
   site_nav_approach: { en: 'Approach', sw: 'Mbinu' },
   site_nav_science: { en: 'The science', sw: 'Sayansi' },

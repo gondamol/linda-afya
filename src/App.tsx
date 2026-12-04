@@ -38,6 +38,14 @@ const Register = page(() => import('./pages/Register'), 'Register')
 const Saved = page(() => import('./pages/Saved'), 'Saved')
 const More = page(() => import('./pages/More'), 'More')
 const SupervisorDashboard = page(() => import('./pages/SupervisorDashboard'), 'SupervisorDashboard')
+// Public programme site (funders, partners, counties), ported from afya-risk.
+const Landing = page(() => import('./pages/site/Landing'), 'Landing')
+const Science = page(() => import('./pages/site/Science'), 'Science')
+const Approach = page(() => import('./pages/site/Approach'), 'Approach')
+const Team = page(() => import('./pages/site/Team'), 'Team')
+const Insights = page(() => import('./pages/site/Insights'), 'Insights')
+const DocsHub = page(() => import('./pages/site/Docs'), 'DocsHub')
+const DocsTopic = page(() => import('./pages/site/Docs'), 'DocsTopic')
 
 function Protected({ children, roles }: { children: React.ReactNode; roles?: ('chp' | 'supervisor' | 'admin')[] }) {
   return <ProtectedRoute roles={roles}>{children}</ProtectedRoute>
@@ -100,6 +108,15 @@ export default function App() {
         <Route path="/food" element={<AfricanMealAnalyzer />} />
         <Route path="/twin" element={<MetabolicTwin />} />
         <Route path="/plan" element={<ReversalPlan />} />
+
+        {/* Public programme site */}
+        <Route path="/about" element={<Landing />} />
+        <Route path="/science" element={<Science />} />
+        <Route path="/approach" element={<Approach />} />
+        <Route path="/team" element={<Team />} />
+        <Route path="/insights" element={<Insights />} />
+        <Route path="/docs" element={<DocsHub />} />
+        <Route path="/docs/:topicId" element={<DocsTopic />} />
 
         {/* Health Education Library */}
         <Route path="/library" element={<PublicLibrary />} />

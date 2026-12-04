@@ -234,6 +234,14 @@ export function Welcome() {
               <Users className="h-3.5 w-3.5" />
               <span>{lang === 'sw' ? 'Je, wewe ni Mhudumu wa Afya (CHP)? Ingia hapa' : "I'm a Community Health Worker (CHP) →"}</span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => navigate('/about')}
+              className="text-xs text-slate-400 hover:text-slate-200 hover:underline py-1 font-medium"
+            >
+              {lang === 'sw' ? 'Kuhusu mpango huu · Washirika na wafadhili' : 'About the programme · Partners and funders'}
+            </button>
           </div>
         </div>
 
