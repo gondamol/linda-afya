@@ -137,7 +137,8 @@ class SyntheticSource(ExportDirSource):
     @classmethod
     def build(cls, cache_dir: Path, seed: int = 20261205, members: int = 3000, months: int = 18, clean: bool = False) -> "SyntheticSource":
         key = hashlib.sha256(f"{seed}-{members}-{months}-{clean}".encode()).hexdigest()[:12]
-        out = cache_dir / f"synthetic-{key}"
+        # Absolute: the generator runs from the repo root, not the caller's cwd.
+        out = (cache_dir / f"synthetic-{key}").resolve()
         if not (out / "manifest.json").exists():
             cmd = ["npm", "run", "-s", "synth", "--", "--seed", str(seed), "--members", str(members), "--months", str(months), "--out", str(out)]
             if clean:

@@ -205,6 +205,16 @@ def test_every_model_and_column_is_documented(messy_run):
             assert actual == documented, f"{m.table} undocumented: {actual - documented}"
 
 
+def test_relative_cache_path_lands_where_the_pipeline_reads(tmp_path, monkeypatch):
+    # Regression: the generator runs from the repo root, so a relative cache
+    # folder must be resolved against the caller's working directory first.
+    monkeypatch.chdir(tmp_path)
+    src = SyntheticSource.build(Path("rel_cache"), seed=9, members=50)
+    assert src.path.is_absolute()
+    assert (tmp_path / "rel_cache").exists()
+    assert (src.path / "wards.ndjson").exists()
+
+
 def test_cli_runs_end_to_end(tmp_path, cache):
     # The one-command entry point CI uses.
     src = SyntheticSource.build(cache, seed=9, members=300)

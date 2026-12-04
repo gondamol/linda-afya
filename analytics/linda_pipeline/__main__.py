@@ -27,6 +27,8 @@ def main(argv: list[str] | None = None) -> int:
     d = sub.add_parser("docs", help="write the data dictionary")
     d.add_argument("--check", action="store_true", help="fail if the committed file is out of date")
     args = ap.parse_args(argv)
+    if args.cmd == "run":
+        args.warehouse = args.warehouse.resolve()
 
     if args.cmd == "docs":
         text = render_dictionary()
