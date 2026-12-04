@@ -1,0 +1,91 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildReferralNote > builds the English note (snapshot) 1`] = `
+"REFERRAL AND HANDOVER NOTE
+
+Refer urgently, now
+Take the person to the nearest health facility now. If they cannot travel safely, call 999 or 112.
+
+Refer urgently, now. Reason: Signs of low blood sugar; Blood sugar reading is low; Blood pressure is dangerously high.
+
+Person
+Study ID: LA-SYN-0042
+Age: 58 years
+Pregnancy: Not pregnant
+
+Danger signs found
+• Sweating heavily (cold sweat)
+• Confused or behaving strangely
+
+Readings
+Blood pressure: 186/104 mmHg
+Blood sugar (finger-prick): 54 mg/dL (3 mmol/L)
+
+Screening results
+Diabetes risk (FINDRISC): 16 / 18
+10-year heart risk (WHO/ISH colour): orange (20–29%)
+Overall screening level: high
+
+Referral
+Level: Refer urgently, now
+Referred to: Sub-county hospital (synthetic)
+CHP ID: CHP-SYN-7
+Checked at: 2026-11-20 09:15 UTC
+Note generated: 2026-11-20 09:30 UTC
+Rules version: danger-signs-2026.12
+
+For the receiving facility
+Seen by / date: ______________________
+Outcome: ______________________
+
+- Kenya National Clinical Guidelines for the Management of Diabetes Mellitus, 2nd ed. (2018)
+- WHO HEARTS-D: diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1) (2020)
+- Kenya National Guidelines for Cardiovascular Diseases Management (2018)
+
+Screening and referral note from a community health promoter. It is not a diagnosis. The receiving facility decides on assessment and care according to the national guidelines."
+`;
+
+exports[`buildReferralNote > builds the Swahili note (snapshot) 1`] = `
+"BARUA YA RUFAA NA MAKABIDHIANO
+
+Mpeleke hospitali haraka, sasa hivi
+Mpeleke mtu huyu kituo cha afya kilicho karibu sasa hivi. Kama hawezi kusafiri salama, piga 999 au 112.
+
+Mpeleke hospitali haraka, sasa hivi. Sababu: Dalili za sukari kushuka sana; Kipimo cha sukari kiko chini; Shinikizo la damu liko juu kwa hatari.
+
+Mhusika
+Nambari ya utafiti: LA-SYN-0042
+Umri: miaka 58
+Ujauzito: Si mjamzito
+
+Dalili za hatari zilizopatikana
+• Anatokwa jasho jingi (jasho baridi)
+• Amechanganyikiwa au ana tabia isiyo ya kawaida
+
+Vipimo
+Shinikizo la damu: 186/104 mmHg
+Sukari ya damu (kidole): 54 mg/dL (3 mmol/L)
+
+Matokeo ya uchunguzi
+Hatari ya kisukari (FINDRISC): 16 / 18
+Hatari ya moyo miaka 10 (rangi ya WHO/ISH): machungwa (20–29%)
+Kiwango cha jumla cha uchunguzi: juu
+
+Rufaa
+Kiwango: Mpeleke hospitali haraka, sasa hivi
+Amepelekwa: Sub-county hospital (synthetic)
+Nambari ya CHP: CHP-SYN-7
+Muda wa uchunguzi: 2026-11-20 09:15 UTC
+Barua imetengenezwa: 2026-11-20 09:30 UTC
+Toleo la kanuni: danger-signs-2026.12
+
+Kwa kituo kinachompokea
+Ameonwa na / tarehe: ______________________
+Matokeo: ______________________
+
+- Kenya National Clinical Guidelines for the Management of Diabetes Mellitus, 2nd ed. (2018)
+- WHO HEARTS-D: diagnosis and management of type 2 diabetes (WHO/UCN/NCD/20.1) (2020)
+- Kenya National Guidelines for Cardiovascular Diseases Management (2018)
+
+Barua ya uchunguzi na rufaa kutoka kwa mhudumu wa afya ya jamii. Si utambuzi wa ugonjwa. Kituo kinachompokea kitaamua uchunguzi na matibabu kulingana na miongozo ya kitaifa."
+`;
