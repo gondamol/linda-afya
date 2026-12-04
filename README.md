@@ -99,7 +99,7 @@ Design rules that the code follows:
 
 ## Design system
 
-Colours live in `src/design/tokens.ts` (light and dark palettes) and are exposed as CSS variables in `src/index.css` and as semantic Tailwind classes (`bg-canvas`, `bg-surface`, `text-ink`, `text-muted`, `bg-primary`, `text-primary-ink`, `bg-accent`, `text-risk-high-ink`, …). Use the semantic classes, not raw palette colours. Amber (`btn-accent`) is for the main call to action only. Risk colours always come with a text label and an icon. The theme follows the phone setting; the toggle overrides it and is remembered. Dark mode is enabled only on screens that have been converted (`DARK_READY_PREFIXES` in `src/theme/theme.ts`).
+Colours live in `src/design/tokens.ts` (light and dark palettes) and are exposed as CSS variables in `src/index.css` and as semantic Tailwind classes (`bg-canvas`, `bg-surface`, `text-ink`, `text-muted`, `bg-primary`, `text-primary-ink`, `bg-accent`, `text-risk-high-ink`, …). Use the semantic classes, not raw palette colours. Amber (`btn-accent`) is for the main call to action only. Risk colours always come with a text label and an icon. The theme follows the phone setting; the toggle overrides it and is remembered. Dark mode is enabled only on screens that have been converted (`DARK_READY_PREFIXES` in `src/theme/theme.ts`). Today that is the public site, the public app and the self-screen flow; the CHP app and supervisor dashboard are next. A solid risk fill (`bg-risk-high`) always takes its own text colour (`text-risk-on-high`); `src/design/__tests__/riskPairs.test.ts` enforces it.
 
 ## Offline behaviour & the service worker
 
@@ -262,8 +262,8 @@ Designed for the **Kenya Data Protection Act 2019** and the **Digital Health Act
 
 ## Testing & CI
 
-- **Vitest + Testing Library + fake-indexeddb.** 650+ tests cover scoring, danger-sign rules, referral notes, triage, guidance, longitudinal logic, FHIR/DHIS2 mapping, SMS commands, export and auth helpers.
-- **Accessibility.** `src/design/__tests__/tokens.test.ts` checks every text/background colour pair against WCAG 2.1 AA in both themes and that `src/index.css` matches the tokens; `src/test/__tests__/a11y.site.test.tsx` runs axe-core on the public site in light and dark.
+- **Vitest + Testing Library + fake-indexeddb.** 690+ tests cover scoring, danger-sign rules, referral notes, triage, guidance, longitudinal logic, FHIR/DHIS2 mapping, SMS commands, export and auth helpers.
+- **Accessibility.** `src/design/__tests__/tokens.test.ts` checks every text/background colour pair against WCAG 2.1 AA in both themes and that `src/index.css` matches the tokens; `src/test/__tests__/a11y.site.test.tsx` and `a11y.app.test.tsx` run axe-core on the public site and public app in light and dark.
 - **RLS tests** (`npm run test:rls`) apply all migrations to a real Postgres and check every access rule: CHP isolation, supervisor scope, role escalation, public-user isolation, and server-only tables.
 - **GitHub Actions** (`.github/workflows/ci.yml`) runs typecheck, lint, tests and build (including the service-worker check), plus the RLS suite as a separate job, on every push to `main` and on every pull request.
 

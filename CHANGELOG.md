@@ -4,6 +4,14 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Design refresh, part 2: public app and self-screen flow
+
+- **Public app on design tokens:** the app shell, home dashboard, welcome screen, five-step self-screen, result screen, health coach, meal analyser, metabolic twin and 30-day plan now use semantic colours instead of a dark-only slate palette, so they work in light and dark.
+- **Dark mode** now covers the public app and self-screen flow; the app header has the theme toggle.
+- **Accessibility:** form labels linked to inputs, 3:1 input borders, 44px header buttons with accessible names, valid heading order, named sliders and chat log; axe tests on eight public app screens in both themes.
+- **Fixed contrast regressions** from part 1: risk badges now use each risk colour's own text colour (white on orange was 3.6:1), checked by a new test. Moderate-risk text and the dark-theme teal tint were adjusted to keep AA on every surface.
+- Removed an unused dark-only colour file (`src/styles/theme.ts`).
+
 ### Design refresh, part 1: tokens, theme and public site
 
 - **Design tokens** (`src/design/tokens.ts`) with CSS variables and semantic Tailwind colours: teal primary, blue secondary, amber for the main call to action only, slate neutrals and a four-step risk scale. Colours from the brief that fail WCAG AA as text keep a fill role and get a darker or lighter text variant; a test checks every pair in both themes.
