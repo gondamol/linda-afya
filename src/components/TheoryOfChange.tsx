@@ -22,24 +22,24 @@ import {
 // Sphere → surface treatment. Saturation gradient communicates the
 // accountability ceiling (control → influence → interest), VLIR-style.
 const SPHERE_PANEL: Record<Sphere, string> = {
-  control: 'bg-brand/[0.08] ring-1 ring-inset ring-brand/20',
-  influence: 'bg-brand/[0.04] ring-1 ring-inset ring-brand/10',
-  interest: 'bg-gray-50 ring-1 ring-inset ring-gray-200/80',
+  control: 'bg-primary/[0.08] ring-1 ring-inset ring-primary/20',
+  influence: 'bg-primary/[0.04] ring-1 ring-inset ring-primary/10',
+  interest: 'bg-canvas ring-1 ring-inset ring-line',
 }
 const SPHERE_BADGE: Record<Sphere, string> = {
-  control: 'bg-brand text-white',
-  influence: 'bg-brand/70 text-white',
-  interest: 'bg-gray-500 text-white',
+  control: 'bg-primary text-white',
+  influence: 'bg-primary-hover text-white',
+  interest: 'bg-muted text-surface',
 }
 const SPHERE_DOT: Record<Sphere, string> = {
-  control: 'bg-brand',
-  influence: 'bg-brand/55',
-  interest: 'bg-gray-400',
+  control: 'bg-primary',
+  influence: 'bg-primary-soft5',
+  interest: 'bg-muted',
 }
 const SPHERE_RAIL: Record<Sphere, string> = {
-  control: 'bg-brand',
-  influence: 'bg-brand/55',
-  interest: 'bg-gray-400',
+  control: 'bg-primary',
+  influence: 'bg-primary-soft5',
+  interest: 'bg-muted',
 }
 
 function LoopMark({ className = 'h-6 w-6' }: { className?: string }) {
@@ -78,11 +78,11 @@ export function TheoryOfChange() {
   return (
     <div className="space-y-8 sm:space-y-10">
       {/* Programme in one breath — funder should be able to repeat this */}
-      <section className="rounded-2xl border border-brand/15 bg-white p-5 sm:p-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-brand">
+      <section className="rounded-2xl border border-line bg-surface p-5 sm:p-6">
+        <p className="text-xs font-semibold uppercase tracking-wide text-primary-ink">
           {SECTION_LABELS.programmeBreath[lang]}
         </p>
-        <p className="mt-2 max-w-3xl text-pretty text-base font-semibold leading-snug text-gray-900 sm:text-lg">
+        <p className="mt-2 max-w-3xl text-pretty text-base font-semibold leading-snug text-ink sm:text-lg">
           {PROGRAMME_SUMMARY[lang]}
         </p>
       </section>
@@ -122,9 +122,9 @@ export function TheoryOfChange() {
       </section>
 
       {/* Impact — the VLIR “dream” */}
-      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-brand to-brand-dark p-6 text-white sm:p-8">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-20 -left-10 h-40 w-40 rounded-full bg-white/5 blur-2xl" />
+      <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-primary-hover p-6 text-white sm:p-8">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-surface/10 blur-2xl" />
+        <div className="pointer-events-none absolute -bottom-20 -left-10 h-40 w-40 rounded-full bg-surface/5 blur-2xl" />
         <div className="relative">
           <p className="text-xs font-semibold uppercase tracking-wide text-white/70">
             {SECTION_LABELS.dream[lang]}
@@ -140,23 +140,23 @@ export function TheoryOfChange() {
         {TOC_QUESTIONS.map((item, i) => (
           <div
             key={i}
-            className="rounded-2xl border border-gray-100 bg-white px-4 py-3.5 shadow-sm"
+            className="rounded-2xl border border-line bg-surface px-4 py-3.5 shadow-sm"
           >
-            <p className="text-xs font-bold uppercase tracking-wide text-brand">{item.q[lang]}</p>
-            <p className="mt-1 text-sm font-semibold leading-snug text-gray-800">{item.a[lang]}</p>
+            <p className="text-xs font-bold uppercase tracking-wide text-primary-ink">{item.q[lang]}</p>
+            <p className="mt-1 text-sm font-semibold leading-snug text-ink">{item.a[lang]}</p>
           </div>
         ))}
       </div>
 
-      <p className="max-w-3xl text-sm leading-relaxed text-gray-600">{TOC_INTRO[lang]}</p>
+      <p className="max-w-3xl text-sm leading-relaxed text-muted">{TOC_INTRO[lang]}</p>
 
       {/* Spheres legend */}
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <span className="text-xs font-semibold text-gray-500">
+        <span className="text-xs font-semibold text-muted">
           {SECTION_LABELS.spheres[lang]}
         </span>
         {SPHERES.map((s) => (
-          <span key={s.key} className="inline-flex items-center gap-2 text-xs font-semibold text-gray-600">
+          <span key={s.key} className="inline-flex items-center gap-2 text-xs font-semibold text-muted">
             <span className={`h-2.5 w-2.5 rounded-full ${SPHERE_DOT[s.key]}`} />
             {s.label[lang]}
           </span>
@@ -171,7 +171,7 @@ export function TheoryOfChange() {
             <div key={i} className="flex flex-1 items-center">
               <div className={`h-1.5 w-full rounded-full ${SPHERE_RAIL[col.sphere]}`} />
               {i < COLUMNS.length - 1 ? (
-                <svg className="mx-0.5 h-3 w-3 flex-shrink-0 text-brand/40" viewBox="0 0 12 12" fill="currentColor">
+                <svg className="mx-0.5 h-3 w-3 flex-shrink-0 text-primary-ink/40" viewBox="0 0 12 12" fill="currentColor">
                   <path d="M4 2l5 4-5 4V2z" />
                 </svg>
               ) : null}
@@ -192,18 +192,18 @@ export function TheoryOfChange() {
                   >
                     {i + 1}
                   </span>
-                  <h3 className="mt-2 text-sm font-extrabold tracking-tight text-gray-900">
+                  <h2 className="mt-2 text-sm font-extrabold tracking-tight text-ink">
                     {col.stage[lang]}
-                  </h3>
+                  </h2>
                 </div>
               </div>
-              <span className="mt-1 inline-flex w-fit items-center gap-1.5 text-[11px] font-semibold text-gray-500">
+              <span className="mt-1 inline-flex w-fit items-center gap-1.5 text-[11px] font-semibold text-muted">
                 <span className={`h-1.5 w-1.5 rounded-full ${SPHERE_DOT[col.sphere]}`} />
                 {SPHERES.find((s) => s.key === col.sphere)?.label[lang]}
               </span>
               <ul className="mt-3 flex flex-1 flex-col gap-2.5">
                 {col.items.map((it, j) => (
-                  <li key={j} className="flex gap-2 text-xs leading-snug text-gray-700">
+                  <li key={j} className="flex gap-2 text-xs leading-snug text-ink">
                     <span
                       className={`mt-1.5 h-1 w-1 flex-shrink-0 rounded-full ${SPHERE_DOT[col.sphere]}`}
                       aria-hidden="true"
@@ -215,7 +215,7 @@ export function TheoryOfChange() {
               {/* Mobile/tablet flow cue between stacked cards */}
               {i < COLUMNS.length - 1 ? (
                 <span
-                  className="pointer-events-none absolute -bottom-2.5 left-1/2 z-10 -translate-x-1/2 text-brand/40 sm:hidden"
+                  className="pointer-events-none absolute -bottom-2.5 left-1/2 z-10 -translate-x-1/2 text-primary-ink/40 sm:hidden"
                   aria-hidden="true"
                 >
                   <svg viewBox="0 0 16 10" className="h-2.5 w-4" fill="currentColor">
@@ -229,12 +229,12 @@ export function TheoryOfChange() {
       </section>
 
       {/* Care cascade — delivery spine (horizontal on sm+) */}
-      <section className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
+      <section className="rounded-2xl border border-line bg-surface p-5 shadow-sm sm:p-6">
         <div className="flex flex-wrap items-end justify-between gap-2">
-          <h3 className="text-sm font-extrabold tracking-tight text-gray-900">
+          <h2 className="text-sm font-extrabold tracking-tight text-ink">
             {SECTION_LABELS.cascade[lang]}
-          </h3>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-gray-400">
+          </h2>
+          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
             {SECTION_LABELS.deliverySpine[lang]}
           </p>
         </div>
@@ -246,15 +246,15 @@ export function TheoryOfChange() {
               <div
                 className={`flex min-h-[3.25rem] flex-1 items-center justify-center rounded-xl px-1.5 py-2 text-center text-[11px] font-bold leading-tight text-white sm:text-xs ${
                   step.goal
-                    ? 'bg-risk-green shadow-sm ring-2 ring-risk-green/25 ring-offset-2 ring-offset-white'
-                    : 'bg-brand'
+                    ? 'bg-risk-low shadow-sm ring-2 ring-risk-low/25 ring-offset-2 ring-offset-surface'
+                    : 'bg-primary'
                 }`}
               >
                 {step.label[lang]}
               </div>
               {i < CASCADE.length - 1 ? (
                 <span
-                  className="pointer-events-none absolute -right-1.5 top-[1.4rem] z-10 text-gray-300"
+                  className="pointer-events-none absolute -right-1.5 top-[1.4rem] z-10 text-muted/50"
                   aria-hidden="true"
                 >
                   <svg viewBox="0 0 10 14" className="h-3 w-2" fill="currentColor">
@@ -264,7 +264,7 @@ export function TheoryOfChange() {
               ) : null}
               <span
                 className={`mt-1.5 text-center text-[10px] font-bold tabular-nums ${
-                  step.goal ? 'text-risk-green' : 'text-gray-400'
+                  step.goal ? 'text-risk-low-ink' : 'text-muted'
                 }`}
               >
                 {i + 1}
@@ -286,7 +286,7 @@ export function TheoryOfChange() {
               <div key={i} className="flex items-center gap-2">
                 <div
                   className={`flex min-h-[2.25rem] items-center rounded-lg px-3 text-xs font-bold text-white ${
-                    step.goal ? 'bg-risk-green' : 'bg-brand'
+                    step.goal ? 'bg-risk-low' : 'bg-primary'
                   }`}
                   style={{ width: `${width}%` }}
                 >
@@ -297,18 +297,18 @@ export function TheoryOfChange() {
           })}
         </div>
 
-        <p className="mt-4 max-w-3xl text-xs leading-relaxed text-gray-500">{CASCADE_NOTE[lang]}</p>
+        <p className="mt-4 max-w-3xl text-xs leading-relaxed text-muted">{CASCADE_NOTE[lang]}</p>
       </section>
 
       {/* Data / uptake loop — VLIR “conditions for uptake” */}
-      <section className="relative overflow-hidden rounded-2xl bg-brand/5 p-5 ring-1 ring-inset ring-brand/15 sm:p-6">
+      <section className="relative overflow-hidden rounded-2xl bg-primary-soft p-5 ring-1 ring-inset ring-primary/15 sm:p-6">
         <div className="flex items-start gap-4">
-          <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-brand text-white shadow-sm">
+          <span className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl bg-primary text-white shadow-sm">
             <LoopMark className="h-6 w-6" />
           </span>
           <div className="min-w-0">
-            <h3 className="text-base font-extrabold tracking-tight text-gray-900">{LOOP.title[lang]}</h3>
-            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-gray-600">{LOOP.body[lang]}</p>
+            <h2 className="text-base font-extrabold tracking-tight text-ink">{LOOP.title[lang]}</h2>
+            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-muted">{LOOP.body[lang]}</p>
           </div>
         </div>
       </section>
@@ -316,10 +316,10 @@ export function TheoryOfChange() {
       {/* Assumptions — honesty on the arrows */}
       <section>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-sm font-extrabold tracking-tight text-gray-900">
+          <h2 className="text-sm font-extrabold tracking-tight text-ink">
             {SECTION_LABELS.assumptions[lang]}
-          </h3>
-          <p className="text-xs text-gray-500">
+          </h2>
+          <p className="text-xs text-muted">
             {SECTION_LABELS.assumptionsSub[lang]}
           </p>
         </div>
@@ -327,12 +327,12 @@ export function TheoryOfChange() {
           {ASSUMPTIONS.map((a) => (
             <li
               key={a.n}
-              className="flex gap-3 rounded-2xl border border-gray-100 bg-white p-4 shadow-sm"
+              className="flex gap-3 rounded-2xl border border-line bg-surface p-4 shadow-sm"
             >
-              <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-gray-900 text-xs font-bold text-white">
+              <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-lg bg-ink text-xs font-bold text-surface">
                 {a.n}
               </span>
-              <span className="text-xs leading-relaxed text-gray-700">{a.text[lang]}</span>
+              <span className="text-xs leading-relaxed text-ink">{a.text[lang]}</span>
             </li>
           ))}
         </ol>
