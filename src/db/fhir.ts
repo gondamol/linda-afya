@@ -162,7 +162,7 @@ export async function buildAllFhirBundle(): Promise<FhirBundle> {
 }
 
 /** Trigger a browser download of the de-identified FHIR R4 bundle. */
-export async function downloadFhirBundle(filename = 'afya-risk-fhir.json'): Promise<void> {
+export async function downloadFhirBundle(filename = 'linda-afya-fhir.json'): Promise<void> {
   const bundle = await buildAllFhirBundle()
   const blob = new Blob([JSON.stringify(bundle, null, 2)], {
     type: 'application/fhir+json;charset=utf-8;',
