@@ -81,7 +81,7 @@ export function Register() {
           ))}
         </select>
 
-        {error ? <p className="mt-3 text-sm font-semibold text-risk-red">{error}</p> : null}
+        {error ? <p className="mt-3 text-sm font-semibold text-risk-urgent-ink">{error}</p> : null}
 
         <button type="submit" className="btn-primary mt-6 w-full" disabled={busy}>
           {busy ? t('loading') : t('create_account_btn')}

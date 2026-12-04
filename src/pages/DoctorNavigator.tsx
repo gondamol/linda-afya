@@ -428,7 +428,7 @@ export function DoctorNavigator() {
 
                 <div className="flex items-center justify-between rounded-xl bg-gray-50 p-3">
                   <div className="flex items-center gap-2">
-                    <Heart className="h-4 w-4 text-risk-red" />
+                    <Heart className="h-4 w-4 text-risk-urgent-ink" />
                     <div>
                       <div className="text-xs text-gray-500 font-medium">FINDRISC T2D Risk</div>
                       <div className="text-sm font-bold text-gray-900">{profile.findriscScore != null ? `Score ${profile.findriscScore}` : 'Not screened yet'}</div>

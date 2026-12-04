@@ -97,7 +97,7 @@ export function Coach() {
                 m.role === 'user'
                   ? 'ml-auto bg-brand text-white'
                   : m.emergency
-                    ? 'bg-risk-deepred text-white'
+                    ? 'bg-risk-urgent text-risk-on-urgent'
                     : 'bg-white text-gray-800 shadow-sm'
               }`}
             >

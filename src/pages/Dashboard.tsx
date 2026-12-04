@@ -123,7 +123,7 @@ export function Dashboard() {
       <div className="grid grid-cols-2 gap-3 animate-in">
         <Stat icon="👥" value={data?.members ?? 0} label={t('my_members')} />
         <Stat icon="🩺" value={data?.screened ?? 0} label={t('sup_total_screened')} />
-        <Stat icon="🔴" value={data?.high ?? 0} label={t('sup_high_risk')} tone="text-risk-red" />
+        <Stat icon="🔴" value={data?.high ?? 0} label={t('sup_high_risk')} tone="text-risk-urgent-ink" />
         <Stat icon="🟠" value={data?.elevated ?? 0} label={t('sup_elevated_risk')} tone="text-risk-orange" />
       </div>
 
@@ -172,7 +172,7 @@ export function Dashboard() {
                   <span className="flex-1 font-semibold">{d.study_id}</span>
                   <span
                     className={`text-xs font-semibold ${
-                      d.status === 'overdue' ? 'text-risk-red' : 'text-risk-orange'
+                      d.status === 'overdue' ? 'text-risk-urgent-ink' : 'text-risk-orange'
                     }`}
                   >
                     {d.status === 'overdue' ? t('followup_overdue') : d.next?.slice(0, 10)}

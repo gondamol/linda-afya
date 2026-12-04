@@ -24,11 +24,11 @@ const BAND_LABEL: Record<RiskBand, StringKey> = {
 }
 // Shared 5-band colour scale: green → yellow → orange → red → deep-red.
 const BAND_PILL: Record<RiskBand, string> = {
-  low: 'bg-risk-green text-white',
-  borderline: 'bg-risk-yellow text-gray-900',
-  raised: 'bg-risk-orange text-white',
-  high: 'bg-risk-red text-white',
-  very_high: 'bg-risk-deepred text-white',
+  low: 'bg-risk-low text-risk-on-low',
+  borderline: 'bg-risk-moderate text-risk-on-moderate',
+  raised: 'bg-risk-high text-risk-on-high',
+  high: 'bg-risk-urgent text-risk-on-urgent',
+  very_high: 'bg-risk-urgent text-risk-on-urgent',
 }
 const BAND_BAR: Record<RiskBand, string> = {
   low: 'bg-risk-green',

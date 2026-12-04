@@ -211,7 +211,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
       />
 
       {htn?.isCrisis ? (
-        <p className="mt-3 rounded-xl bg-risk-deepred p-3 text-center font-bold text-white">
+        <p className="mt-3 rounded-xl bg-risk-urgent p-3 text-center font-bold text-risk-on-urgent">
           ⚠ {t('crisis_warning')}
         </p>
       ) : null}
@@ -226,7 +226,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
             return (
               <p
                 className={`mt-3 rounded-xl px-4 py-2 text-center text-sm font-semibold ${
-                  controlled ? 'bg-risk-green/15 text-risk-green' : 'bg-risk-red/10 text-risk-red'
+                  controlled ? 'bg-risk-green/15 text-risk-low-ink' : 'bg-risk-red/10 text-risk-urgent-ink'
                 }`}
               >
                 {controlled ? `✓ ${t('result_bp_controlled')}` : `⚠ ${t('result_bp_uncontrolled')}`}

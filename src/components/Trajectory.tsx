@@ -16,8 +16,8 @@ const TREND_LABEL = {
   single: 'trend_stable',
 } as const satisfies Record<string, StringKey>
 const TREND_STYLE = {
-  improved: 'bg-risk-green text-white',
-  worsened: 'bg-risk-red text-white',
+  improved: 'bg-risk-low text-risk-on-low',
+  worsened: 'bg-risk-urgent text-risk-on-urgent',
   stable: 'bg-gray-200 text-gray-700',
   single: 'bg-gray-200 text-gray-700',
 } as const
@@ -65,7 +65,7 @@ function MetricRow({
         <span className="w-16 text-right text-sm font-semibold">
           {format(latest)}
           {arrow ? (
-            <span className={delta! > 0 ? 'text-risk-red' : 'text-risk-green'}> {arrow}</span>
+            <span className={delta! > 0 ? 'text-risk-urgent-ink' : 'text-risk-low-ink'}> {arrow}</span>
           ) : null}
         </span>
       </span>

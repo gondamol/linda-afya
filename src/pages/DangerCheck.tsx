@@ -89,7 +89,7 @@ export function DangerCheck() {
         {result.level === 'HOME_FOLLOW_UP' ? (
           <ReferralBanner lang={lang} level={result.level} reasons={result.reasons} />
         ) : (
-          <p className="font-bold text-risk-red">{LEVEL_LABELS[result.level].title[lang]}</p>
+          <p className="font-bold text-risk-urgent-ink">{LEVEL_LABELS[result.level].title[lang]}</p>
         )}
       </div>
 

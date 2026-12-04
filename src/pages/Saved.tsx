@@ -8,7 +8,7 @@ export function Saved() {
   return (
     <Layout title={t('app_name')}>
       <div className="mt-10 text-center">
-        <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-risk-green text-4xl text-white">
+        <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-risk-low text-4xl text-risk-on-low">
           ✓
         </div>
         <p className="text-xl font-bold">{t('saved_ok')}</p>

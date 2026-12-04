@@ -72,7 +72,7 @@ export function More() {
       </div>
 
       <button
-        className="btn-secondary mt-6 w-full border-risk-red text-risk-red"
+        className="btn-secondary mt-6 w-full border-risk-red text-risk-urgent-ink"
         onClick={() => {
           logout()
           navigate('/login')

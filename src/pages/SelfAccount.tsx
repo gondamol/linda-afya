@@ -108,7 +108,7 @@ export function SelfAccount() {
             required
           />
 
-          {err ? <p className="mt-3 text-sm font-semibold text-risk-red">{err}</p> : null}
+          {err ? <p className="mt-3 text-sm font-semibold text-risk-urgent-ink">{err}</p> : null}
           {msg ? <p className="mt-3 text-sm font-semibold text-brand">{msg}</p> : null}
 
           <button type="submit" className="btn-primary mt-6 w-full" disabled={busy}>
@@ -191,10 +191,10 @@ function SmsOptIn() {
         value={phone}
         onChange={(e) => setPhone(e.target.value)}
       />
-      {err ? <p className="mt-2 text-sm font-semibold text-risk-red">{err}</p> : null}
+      {err ? <p className="mt-2 text-sm font-semibold text-risk-urgent-ink">{err}</p> : null}
       {optedIn ? (
         <div className="mt-3">
-          <p className="text-sm font-semibold text-risk-green">✓ {t('sms_consumer_on')}</p>
+          <p className="text-sm font-semibold text-risk-low-ink">✓ {t('sms_consumer_on')}</p>
           <button
             type="button"
             className="btn-secondary mt-2 w-full"

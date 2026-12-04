@@ -1,17 +1,17 @@
 import type { CombinedRiskLevel, CvdColour } from '../scoring/types'
 
 const CVD_BG: Record<CvdColour, string> = {
-  green: 'bg-risk-green text-white',
-  yellow: 'bg-risk-yellow text-gray-900',
-  orange: 'bg-risk-orange text-white',
-  red: 'bg-risk-red text-white',
-  deepred: 'bg-risk-deepred text-white',
+  green: 'bg-risk-low text-risk-on-low',
+  yellow: 'bg-risk-moderate text-risk-on-moderate',
+  orange: 'bg-risk-high text-risk-on-high',
+  red: 'bg-risk-urgent text-risk-on-urgent',
+  deepred: 'bg-risk-urgent text-risk-on-urgent',
 }
 
 const LEVEL_BG: Record<CombinedRiskLevel, string> = {
-  low: 'bg-risk-green text-white',
-  elevated: 'bg-risk-orange text-white',
-  high: 'bg-risk-red text-white',
+  low: 'bg-risk-low text-risk-on-low',
+  elevated: 'bg-risk-high text-risk-on-high',
+  high: 'bg-risk-urgent text-risk-on-urgent',
 }
 
 export function CvdBadge({ colour, label }: { colour: CvdColour; label: string }) {

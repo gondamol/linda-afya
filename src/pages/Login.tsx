@@ -77,7 +77,7 @@ export function Login() {
           required
         />
 
-        {error ? <p className="mt-3 text-sm font-semibold text-risk-red">{t('login_failed')}</p> : null}
+        {error ? <p className="mt-3 text-sm font-semibold text-risk-urgent-ink">{t('login_failed')}</p> : null}
 
         <button type="submit" className="btn-primary mt-6 w-full" disabled={busy}>
           {busy ? t('loading') : t('login_btn')}

@@ -28,9 +28,9 @@ const LEVEL_KEY: Record<CombinedRiskLevel, 'combined_low' | 'combined_elevated' 
   high: 'combined_high',
 }
 const LEVEL_PILL: Record<CombinedRiskLevel, string> = {
-  low: 'bg-risk-green text-white',
-  elevated: 'bg-risk-orange text-white',
-  high: 'bg-risk-red text-white',
+  low: 'bg-risk-low text-risk-on-low',
+  elevated: 'bg-risk-high text-risk-on-high',
+  high: 'bg-risk-urgent text-risk-on-urgent',
 }
 
 export function MemberDetail() {
@@ -100,7 +100,7 @@ export function MemberDetail() {
       {isOwner ? (
         <Link
           to={`/danger-check/${member.id}`}
-          className="btn mb-4 w-full border-2 border-risk-red bg-white text-risk-red"
+          className="btn mb-4 w-full border-2 border-risk-red bg-white text-risk-urgent-ink"
         >
           🚨 {du('start_check', lang)}
         </Link>
@@ -167,7 +167,7 @@ export function MemberDetail() {
               <button
                 onClick={() => void onDeleteAssessment(a.id)}
                 aria-label={t('delete_assessment')}
-                className="min-h-tap min-w-tap text-risk-red"
+                className="min-h-tap min-w-tap text-risk-urgent-ink"
               >
                 🗑
               </button>
@@ -183,7 +183,7 @@ export function MemberDetail() {
       {canDelete ? (
         <button
           onClick={() => void onDeleteMember()}
-          className="btn-secondary mt-3 w-full border-risk-red text-risk-red"
+          className="btn-secondary mt-3 w-full border-risk-red text-risk-urgent-ink"
         >
           🗑 {t('delete_member')}
         </button>
@@ -201,8 +201,8 @@ function FollowupBanner({ assessments }: { assessments: Assessment[] }) {
   if (!next || status === 'none') return null
   const date = next.slice(0, 10)
   const styles: Record<string, string> = {
-    overdue: 'bg-risk-red text-white',
-    due_soon: 'bg-risk-orange text-white',
+    overdue: 'bg-risk-urgent text-risk-on-urgent',
+    due_soon: 'bg-risk-high text-risk-on-high',
     scheduled: 'bg-gray-100 text-gray-700',
   }
   const label =
@@ -240,7 +240,7 @@ function CareStatus({ assessments, dangerChecks }: { assessments: Assessment[]; 
         <span className="font-bold text-brand">{t(CARE_STAGE_KEY[stage])}</span>
       </div>
       {uncontrolled ? (
-        <p className="mt-2 rounded-xl bg-risk-red px-4 py-3 text-sm font-semibold text-white">
+        <p className="mt-2 rounded-xl bg-risk-urgent px-4 py-3 text-sm font-semibold text-risk-on-urgent">
           ⚠ {t('control_uncontrolled_banner')}
         </p>
       ) : null}
@@ -332,7 +332,7 @@ function SmsReminders({
               {result ? (
                 <p
                   className={`text-sm font-semibold ${
-                    result.res.ok ? 'text-risk-green' : 'text-risk-orange'
+                    result.res.ok ? 'text-risk-low-ink' : 'text-risk-orange'
                   }`}
                 >
                   {result.res.ok ? t('sms_sent') : t(SMS_RESULT_KEY[result.res.reason])}
@@ -360,13 +360,13 @@ function OutcomeBadges({ assessment }: { assessment: Assessment }) {
   // Derived BP control, shown only for someone on BP treatment with a measured BP.
   if (o.onBpMeds) {
     const bp = isBpControlled(assessment)
-    if (bp === true) chips.push({ key: 'bpok', label: t('badge_controlled'), cls: 'bg-risk-green/15 text-risk-green' })
-    if (bp === false) chips.push({ key: 'bpno', label: t('badge_uncontrolled'), cls: 'bg-risk-red/10 text-risk-red' })
+    if (bp === true) chips.push({ key: 'bpok', label: t('badge_controlled'), cls: 'bg-risk-green/15 text-risk-low-ink' })
+    if (bp === false) chips.push({ key: 'bpno', label: t('badge_uncontrolled'), cls: 'bg-risk-red/10 text-risk-urgent-ink' })
   }
   if (hasAnyComplication(o.complications))
-    chips.push({ key: 'comp', label: t('badge_complication'), cls: 'bg-risk-red/10 text-risk-red' })
+    chips.push({ key: 'comp', label: t('badge_complication'), cls: 'bg-risk-red/10 text-risk-urgent-ink' })
   if (o.diabetesRemission || o.htnRemission)
-    chips.push({ key: 'rem', label: t('badge_remission'), cls: 'bg-risk-green/15 text-risk-green' })
+    chips.push({ key: 'rem', label: t('badge_remission'), cls: 'bg-risk-green/15 text-risk-low-ink' })
   if (chips.length === 0) return null
   return (
     <div className="mt-1 flex flex-wrap gap-1">

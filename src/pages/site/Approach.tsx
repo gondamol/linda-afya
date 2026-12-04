@@ -12,7 +12,7 @@ const PATHWAY_TONE = [
   'bg-primary text-white',
   'bg-primary-hover text-white',
   'bg-secondary text-white',
-  'bg-risk-low text-white',
+  'bg-risk-low text-risk-on-low',
 ] as const
 
 /** /approach — Theory of Change + evidence ladder.
