@@ -3,14 +3,34 @@
 //
 // Dark mode is applied only on routes whose screens use the design tokens.
 // Screens not yet refreshed hard-code light colours and would be unreadable
-// in dark mode, so they stay light until they are converted (PR 3b/3c add
-// their prefixes here).
+// in dark mode, so they stay light until they are converted (the CHP app,
+// supervisor dashboard, /screen/account and /library join in 3c).
 
 export type ThemePref = 'system' | 'light' | 'dark'
 export type ResolvedTheme = 'light' | 'dark'
 
 /** Route prefixes whose screens support dark mode. */
-export const DARK_READY_PREFIXES = ['/about', '/approach', '/science', '/team', '/insights', '/docs'] as const
+export const DARK_READY_PREFIXES = [
+  // Public site (3a)
+  '/about',
+  '/approach',
+  '/science',
+  '/team',
+  '/insights',
+  '/docs',
+  // Public app and self-screen flow (3b). '/' matches only the home page.
+  '/',
+  '/welcome',
+  '/dashboard',
+  '/screen/new',
+  '/screen/result',
+  '/screen/danger',
+  '/doctor',
+  '/coach',
+  '/food',
+  '/twin',
+  '/plan',
+] as const
 
 export function routeSupportsDark(pathname: string): boolean {
   return DARK_READY_PREFIXES.some((p) => pathname === p || pathname.startsWith(p + '/'))

@@ -36,6 +36,12 @@ describe('theme logic', () => {
     expect(routeSupportsDark('/docs/privacy')).toBe(true)
     expect(routeSupportsDark('/aboutx')).toBe(false)
     expect(routeSupportsDark('/app')).toBe(false)
+    // Public app (3b): '/' is exact, /screen/account is still light-only.
+    expect(routeSupportsDark('/')).toBe(true)
+    expect(routeSupportsDark('/screen/result/abc')).toBe(true)
+    expect(routeSupportsDark('/screen/account')).toBe(false)
+    expect(routeSupportsDark('/library')).toBe(false)
+    expect(routeSupportsDark('/member/1')).toBe(false)
     expect(shouldApplyDark('dark', false, '/science')).toBe(true)
     expect(shouldApplyDark('dark', true, '/app')).toBe(false)
   })
