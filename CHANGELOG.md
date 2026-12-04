@@ -4,6 +4,14 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Known gaps closed
+
+- **SMS inbound callback authenticated:** `/api/sms/inbound` requires `SMS_INBOUND_SECRET` (query `?token=` or `x-webhook-token` header, compared in constant time) and answers 503 when it is not set.
+- **Rate limits** on `/api/coach` (20/min), `/api/guidance` and `/api/referral-summary` (30/min) and `/api/gemini/*` (20/min) per client IP, with `429` and `Retry-After`.
+- **Dev/prod parity:** `server.ts` mounts the same handlers as Vercel (`api/_lib/routes.ts`), applies the `vercel.json` rewrites and headers, and no longer has its own Gemini routes. A test checks the route table against `api/`.
+- **Content-Security-Policy** in `vercel.json`: same-origin scripts, styles and workers; network to this origin and Supabase; no framing or plugins. Checked in Chrome with no violations across the app.
+- **Copy review:** the "reversal plan" is now the *30-day lifestyle plan* (`/api/gemini/lifestyle-plan`), without promised blood-pressure, HbA1c or weight results and with a "talk to a health worker before changing how you eat if you take medicine" note. "Reverse"/"remission" promises are gone from the app, coach, learn content, FAQ and AI prompts; remission stays only as a clinician-recorded outcome and a research question. The metabolic twin and the enterprise ROI tool are labelled illustrative. A test guards consumer copy against reversal or cure claims.
+
 ### Design refresh, part 3: CHP app and supervisor dashboard
 
 - **CHP app and supervisor dashboard on design tokens:** app chrome, tab bar, sign-in and registration, dashboard, find, member list and detail, assessment steps, danger check, referral note, learn topics, settings and the supervisor dashboard.

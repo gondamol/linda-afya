@@ -59,7 +59,7 @@ Linda Afya was previously called PimaVital; it also absorbs the older `afya-risk
 **Self-care (public)**
 - Bilingual AI coach and health navigator with deterministic emergency triage (see [Clinical safety](#clinical-safety)).
 - African meal glycaemic analyser (ugali, chapati, githeri, sukuma wiki, mukimo) with local swaps.
-- 30-day lifestyle plan and a 10-year "metabolic twin" trajectory simulator.
+- 30-day lifestyle plan (everyday habits; no medicines, no promised results) and an **illustrative** "metabolic twin" that shows how habits push heart risk up or down. Its numbers are a teaching aid, not a person's real risk or a validated model.
 - Optional web-push reminders.
 
 **Interoperability**
@@ -93,7 +93,7 @@ Design rules that the code follows:
 3. **De-identify before leaving the device.** Payloads sent to LLMs are built by `src/ai/payload.ts` and contain risk bands and a few measurements, never names, phone numbers, IDs, dates of birth or GPS.
 4. **Small-cell suppression server-side.** `/api/insights` drops wards with fewer than 10 people screened before anything reaches a browser.
 
-`server.ts` is a local Express server for development (Vite middleware plus some API routes). Production on Vercel uses the `api/` functions instead. See the [known gaps](#known-gaps-before-commercial-launch) about parity between the two.
+`server.ts` is a local Express server for development and self-hosting. It mounts the same handlers Vercel deploys from `api/` (listed in `api/_lib/routes.ts`; a test checks the table matches the files), applies the API rewrites and response headers from `vercel.json`, and serves the SPA. Local behaviour therefore matches production.
 
 ---
 
@@ -158,6 +158,7 @@ All variables are listed in `.env.example`. Variables prefixed `VITE_` are embed
 | `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` | client | Auth and sync (protected by RLS) |
 | `VITE_CHP_EMAIL_DOMAIN` | client | Synthetic email domain for CHP phone-number logins (no mail is sent) |
 | `AT_USERNAME`, `AT_API_KEY`, `AT_SENDER_ID`, `AT_BASE_URL` | server | Africa's Talking SMS |
+| `SMS_INBOUND_SECRET` | server | Shared secret (16+ characters) for the Africa's Talking inbound callback. Unset → `/api/sms/inbound` answers 503 |
 | `CRON_SECRET` | server | Bearer secret for `/api/sms/dispatch` and `/api/push/dispatch` |
 | `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `VITE_VAPID_PUBLIC_KEY` | both | Web Push |
 | `DHIS2_BASE_URL`, `DHIS2_PAT` *or* `DHIS2_USERNAME`/`DHIS2_PASSWORD`, `DHIS2_MAPPING` | server | KHIS aggregate push |
@@ -168,6 +169,8 @@ All variables are listed in `.env.example`. Variables prefixed `VITE_` are embed
 
 All routes are Vercel functions under `api/`. Shared helpers live in `api/_lib/`; the underscore prefix means Vercel does not deploy them as routes.
 
+**Rate limits.** `/api/coach` (20/min), `/api/guidance` and `/api/referral-summary` (30/min) and `/api/gemini/*` (20/min) are limited per client IP and answer `429` with `Retry-After` when exceeded. The counter lives in each function instance's memory, so it caps bursts but is not a global quota: for a platform-wide limit, also add a Vercel WAF rate-limit rule on `/api/*`. A 429 never blocks screening or referral, which run offline.
+
 | Route | Auth | Notes |
 |---|---|---|
 | `POST /api/coach` | none | Public self-care coach (Claude). De-identified context only. Last 12 turns. |
@@ -175,12 +178,12 @@ All routes are Vercel functions under `api/`. Shared helpers live in `api/_lib/`
 | `POST /api/guidance` | none | Enriches offline CHP guidance (Claude). Never contradicts the referral level. |
 | `POST /api/gemini/doctor-navigator` | none | Health navigator. **Deterministic triage runs first** and cannot be downgraded by the model. Inputs are bounded. |
 | `POST /api/gemini/meal-analysis` | none | Meal glycaemic/sodium analysis. Description capped at 500 chars. |
-| `POST /api/gemini/reversal-plan` | none | 30-day plan. Profile and goals bounded. |
-| `POST /api/gemini/enterprise-roi` | none | Illustrative payer ROI model. **Assumption-driven, not observed outcomes.** |
+| `POST /api/gemini/lifestyle-plan` | none | 30-day lifestyle plan (health education). Profile and goals bounded; never names medicines, suggests fasting or promises results. Renamed from `reversal-plan`. |
+| `POST /api/gemini/enterprise-roi` | none | **Illustrative** payer ROI scenario from rough, unvalidated assumptions; the response carries `illustrative: true` and a disclaimer. Not for pricing or funding decisions. |
 | `GET /api/insights` | none | De-identified aggregates with small-cell suppression (n < 10). |
 | `POST /api/sms/send` | Supabase user | Send a recall SMS to a consented number. |
 | `POST /api/sms/dispatch` | `CRON_SECRET` | Batch recall. |
-| `POST /api/sms/inbound` | none (AT callback) | Handles `STOP`/opt-out. |
+| `POST /api/sms/inbound` | `SMS_INBOUND_SECRET` | Africa's Talking callback; handles `STOP`/opt-out. Configure the callback URL as `/api/sms/inbound?token=<secret>` (or send `x-webhook-token`). |
 | `POST /api/push/dispatch` | `CRON_SECRET` | Batch web-push reminders. |
 | `POST /api/dhis2/push` | Supabase user | Push per-ward counts to KHIS. |
 
@@ -196,10 +199,11 @@ Error responses never include upstream error messages or stack traces.
 - `/assets/*` → one-year `immutable` (hashed filenames)
 - `/api/*` → `no-store`
 - Baseline security headers: `nosniff`, `Referrer-Policy`, `X-Frame-Options: DENY`, and a `Permissions-Policy` that allows geolocation only for this origin (used when a CHP records a household location)
+- A `Content-Security-Policy`: scripts, styles, fonts and workers from this origin only; network requests to this origin and the Supabase project (`*.supabase.co`); no framing, plugins or inline script. If you add a third-party origin (analytics, error tracking), add it to `connect-src` in `vercel.json`.
 
 Set the environment variables in the Vercel project for Production and Preview separately. To run the dispatch jobs on a schedule, add a `crons` entry to `vercel.json` and set `CRON_SECRET`; Vercel Cron sends it as a bearer token.
 
-**Self-hosted.** `npm run build && npm start` runs Express on port 3000, serving `dist/` plus the dev API routes in `server.ts`. The server bundle is written to `dist-server/`, not `dist/`, so it is never published as a static file.
+**Self-hosted.** `npm run build && npm start` runs Express on port 3000, serving `dist/` and the same `api/` handlers and headers as Vercel. The server bundle is written to `dist-server/`, not `dist/`, so it is never published as a static file.
 
 `public/_redirects` provides SPA fallback for Netlify/Cloudflare Pages-style hosts.
 
@@ -274,13 +278,13 @@ Designed for the **Kenya Data Protection Act 2019** and the **Digital Health Act
 Tracked honestly so reviewers and funders see the real state:
 
 1. **CHP vs public accounts are not separated in the database.** Any signed-in account, including a public self-screen user, can create its own `users` row as a `chp` and write members and assessments under its own id. It can never see anyone else's data, but such rows would be counted by `/api/insights`. Fix: invite-only CHP onboarding (server-created accounts) and an `is_verified_chp` flag checked by the write policies.
-2. **No rate limiting on public AI endpoints.** Inputs are bounded, but add Vercel WAF rate-limit rules (or per-user quotas) on `/api/coach`, `/api/guidance` and `/api/gemini/*` before public launch.
-3. **Dev/prod API parity.** `server.ts` implements `/api/coach` and `/api/guidance` with Gemini, while production uses Claude via `api/`. Local behaviour can differ from production.
-4. **`/api/sms/inbound` is unauthenticated.** Add a shared-secret query parameter or source verification for Africa's Talking callbacks.
-5. **No Content-Security-Policy yet.** Add one once all third-party origins (Supabase project URL, push endpoints) are enumerated.
-6. **Observability.** No error tracking or uptime monitoring. Add Sentry (or similar) with PII scrubbing.
-7. **Wards are not synced.** Sync nulls `ward_id` because ward ids are generated per device, so per-ward cloud aggregates are empty until a canonical server-side ward list exists.
-8. **Clinical validation.** Screening performance (sensitivity, specificity, referral completion) has not yet been measured in a Kenyan field cohort.
+2. **Rate limits are per instance.** The AI endpoints have per-client limits, but they are counted in each function instance's memory. Add a Vercel WAF rate-limit rule on `/api/*` for a platform-wide quota before public launch.
+3. **Observability.** No error tracking or uptime monitoring. Add Sentry (or similar) with PII scrubbing, and add its origin to the CSP.
+4. **Wards are not synced.** Sync nulls `ward_id` because ward ids are generated per device, so per-ward cloud aggregates are empty until a canonical server-side ward list exists.
+5. **Illustrative tools need clinical review.** The metabolic twin's curves and the enterprise ROI rates are teaching shapes and rough assumptions, labelled as such. Replace them with a validated risk model and sourced rates before any real use.
+6. **Clinical validation.** Screening performance (sensitivity, specificity, referral completion) has not yet been measured in a Kenyan field cohort.
+
+Resolved: authentication on `/api/sms/inbound` (shared secret), per-client rate limits on the AI endpoints, dev/prod parity (`server.ts` mounts the `api/` handlers), a Content-Security-Policy, and a copy review that renamed the "reversal" plan to a lifestyle plan.
 
 ---
 
