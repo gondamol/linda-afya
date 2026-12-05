@@ -2,7 +2,7 @@
 // (like learn/content.ts), kept out of the i18n chrome table because it is
 // long-form. Evidence claims are tied to verified peer-reviewed sources
 // (see docs/SCIENCE.md). Framing discipline: this is a SCREENING & PREVENTION
-// tool, not a diagnosis; remission is a goal under study, never a promise.
+// tool, not a diagnosis. The research plan is kept in private/, not here.
 
 import type { Bilingual } from '../learn/content'
 import { BRAND as CORE_BRAND } from '../brand'
@@ -56,20 +56,11 @@ export const STATS: Stat[] = [
     source: 'Ministry of Health Kenya, CHP rollout 2023',
     sourceId: 'https://www.health.go.ke/node/1181',
   },
-  {
-    value: '0',
-    label: {
-      en: 'trials of community-delivered diabetes remission in sub-Saharan Africa to date',
-      sw: 'majaribio ya kupona kisukari kupitia jamii Afrika Kusini mwa Jangwa la Sahara hadi sasa',
-    },
-    source: 'Duhuze Karera MG et al., 2023, Diabetes Metab Syndr Obes (scoping review)',
-    sourceId: '10.2147/DMSO.S403054',
-  },
 ]
 
 export const STATS_SOURCE: Bilingual = {
-  en: 'Sources: Kenya STEPS 2015 (Mohamed 2018, hypertension and diabetes papers); Ministry of Health Kenya 2023; Duhuze Karera 2023. Full citations on the Science page.',
-  sw: 'Vyanzo: STEPS Kenya 2015 (Mohamed 2018, makala za shinikizo na kisukari); Wizara ya Afya Kenya 2023; Duhuze Karera 2023. Marejeo kamili kwenye ukurasa wa Sayansi.',
+  en: 'Sources: Kenya STEPS 2015 (Mohamed 2018, hypertension and diabetes papers); Ministry of Health Kenya 2023. Full citations on the Science page.',
+  sw: 'Vyanzo: STEPS Kenya 2015 (Mohamed 2018, makala za shinikizo na kisukari); Wizara ya Afya Kenya 2023. Marejeo kamili kwenye ukurasa wa Sayansi.',
 }
 
 /** Confident, value-led eyebrow for the hero (NOT a "we need money" line). */
@@ -85,184 +76,8 @@ export const MISSION: Bilingual = {
 }
 
 export const FUNDER_CTA: Bilingual = {
-  en: 'This is a fundable programme package: a working offline platform, a county-ready implementation plan, and a staged research ladder from local risk-tool science to community-delivered remission. The software is already built and tested — what remains is funding the rollout: CHP training, county implementation, and the evidence to scale nationally.',
-  sw: 'Hiki ni kifurushi cha programu kinachoweza kufadhiliwa: jukwaa linalofanya kazi bila intaneti, mpango wa utekelezaji wa kaunti, na ngazi ya utafiti kutoka sayansi ya vipimo vya hatari vya kienyeji hadi kupona kupitia jamii. Programu tayari imejengwa na kujaribiwa — kilichobaki ni kufadhili utekelezaji: mafunzo ya CHP, utekelezaji wa kaunti, na ushahidi wa kuupanua kitaifa.',
-}
-
-/** Three work packages — public programme structure (no funder-routing language). */
-export const WORK_PACKAGES: {
-  intro: Bilingual
-  items: { id: string; num: string; h: Bilingual; p: Bilingual }[]
-} = {
-  intro: {
-    en: 'One programme, three packages. Partners can support a single package or the full stack — each has clear deliverables and evidence outputs.',
-    sw: 'Mpango mmoja, vifurushi vitatu. Washirika wanaweza kuunga mkono kifurushi kimoja au yote — kila kimoja kina matokeo na ushahidi wake.',
-  },
-  items: [
-    {
-      id: 'screen',
-      num: '01',
-      h: {
-        en: 'Screen, link & train at county scale',
-        sw: 'Chunguza, unganisha na funza kwa kiwango cha kaunti',
-      },
-      p: {
-        en: 'Roll out CHP screening, referral and follow-up on government devices; co-design training; report the WHO-HEARTS cascade ward-by-ward into DHIS2/KHIS. Implementation deliverables counties can budget against.',
-        sw: 'Panua uchunguzi wa CHP, rufaa na ufuatiliaji kwenye vifaa vya serikali; buni mafunzo pamoja; ripoti mtiririko wa WHO-HEARTS wadi kwa wadi kwenye DHIS2/KHIS. Matokeo ya utekelezaji ambayo kaunti zinaweza kupangia bajeti.',
-      },
-    },
-    {
-      id: 'calibrate',
-      num: '02',
-      h: {
-        en: 'Local risk science Kenya can trust',
-        sw: 'Sayansi ya hatari ya kienyeji Kenya inaweza kuamini',
-      },
-      p: {
-        en: 'Derive and equity-audit an explainable cardiometabolic risk model on Kenyan measured data — going beyond “does it discriminate?” to calibration, clinical net benefit, and fairness by sex and place. The same model ships offline in the app.',
-        sw: 'Tengeneza na ukague usawa wa mfano wa hatari wa moyo na kimetaboliki kwa data ya Kenya iliyopimwa — zaidi ya “je inatofautisha?” hadi urekebishaji, manufaa ya kliniki, na usawa kwa jinsia na mahali. Mfano huo huo hufanya kazi bila intaneti kwenye programu.',
-      },
-    },
-    {
-      id: 'remission',
-      num: '03',
-      h: {
-        en: 'Community-delivered remission (first in the region)',
-        sw: 'Kupona kupitia jamii (la kwanza kanda hii)',
-      },
-      p: {
-        en: 'Feasibility, then a powered study, of whether CHP-supported lifestyle change can bring early type 2 diabetes into remission — adapted to Kenyan body phenotypes and food environments, not copied from UK trials. Remission is a goal under study, never a promise.',
-        sw: 'Uwezekano, kisha utafiti wenye nguvu, wa kama mabadiliko ya mtindo wa maisha yanayoungwa mkono na CHP yanaweza kugeuza kisukari cha awali — yaliyorekebishwa kwa miili na mazingira ya chakula ya Kenya, si kunakili majaribio ya Uingereza. Kupona ni lengo linalosomwa, si ahadi.',
-      },
-    },
-  ],
-}
-
-/** Why Kenyan phenotype science matters — public-safe (no unpublished % claims). */
-export const PHENOTYPE_INSIGHT: {
-  kicker: Bilingual
-  h: Bilingual
-  body: Bilingual
-  points: Bilingual[]
-} = {
-  kicker: {
-    en: 'Why tools and trials built elsewhere need Kenyan science',
-    sw: 'Kwa nini vifaa na majaribio yaliyojengwa kwingine yanahitaji sayansi ya Kenya',
-  },
-  h: {
-    en: 'Risk scores and remission protocols from high-income countries do not automatically fit Kenyan bodies or delivery systems.',
-    sw: 'Vipimo vya hatari na itifaki za kupona kutoka nchi za kipato cha juu hazilingani kiotomatiki na miili au mifumo ya utoaji huduma ya Kenya.',
-  },
-  body: {
-    en: 'Kenya’s national STEPS survey measured blood pressure, fasting glucose, height, weight and waist — the gold standard for asking questions published prevalence papers have not answered. Two studies we will run on this approved dataset are designed to be novel, not another prevalence count.',
-    sw: 'Utafiti wa kitaifa wa STEPS wa Kenya ulipima shinikizo la damu, sukari ya damu baada ya kufunga, urefu, uzito na kiuno — kiwango cha dhahabu cha kuuliza maswali ambayo makala za kuenea hayajajibu. Tafiti mbili tutakazoendesha kwenye seti hii iliyoidhinishwa zimebuniwa kuwa mpya, si kuhesabu kuenea tena.',
-  },
-  points: [
-    {
-      en: 'Study A — Decision value, not just discrimination: recalibrate community risk tools with calibration curves, clinical net benefit and equity by sex — beyond existing AUROC-only work on STEPS.',
-      sw: 'Utafiti A — Manufaa ya uamuzi, si utofautishaji tu: rekebisha vifaa vya hatari vya jamii kwa mikondo ya urekebishaji, manufaa ya kliniki na usawa wa jinsia — zaidi ya kazi iliyopo ya AUROC pekee kwenye STEPS.',
-    },
-    {
-      en: 'Study B — African phenotype for remission design: characterise anthropometry among people with raised glucose or blood pressure to adapt eligibility and lifestyle targets — so a future trial is Kenyan by design, not a copy of DiRECT.',
-      sw: 'Utafiti B — Phenotype ya Kiafrika kwa muundo wa kupona: bainisha anthropometria miongoni mwa wenye sukari au shinikizo lililoinuka ili kurekebisha sifa za kujiunga na malengo ya mtindo wa maisha — ili jaribio lijalo liwe la Kenya kwa muundo, si nakala ya DiRECT.',
-    },
-  ],
-}
-
-/** Cross-cutting: gender + climate as design principles, not side notes. */
-export const CROSS_CUTTING: {
-  intro: Bilingual
-  items: { id: string; h: Bilingual; p: Bilingual }[]
-} = {
-  intro: {
-    en: 'Every work package is designed with equity and sustainability in view — the themes funders increasingly require as core science, not annexes.',
-    sw: 'Kila kifurushi kimebuniwa kwa kuzingatia usawa na uendelevu — mada ambazo wafadhili wanazidi kuhitaji kama sayansi kuu, si viambatanisho.',
-  },
-  items: [
-    {
-      id: 'gender',
-      h: { en: 'Gender-transformative delivery', sw: 'Utoaji unaobadilisha jinsia' },
-      p: {
-        en: 'Risk pathways differ by sex; so do clinic access, food decisions and time for lifestyle change. We disaggregate the care cascade and equity-audit tools so women and men are not scored or followed with a one-size model.',
-        sw: 'Njia za hatari zinatofautiana kwa jinsia; vivyo ufikiaji wa kliniki, maamuzi ya chakula na muda wa mabadiliko ya mtindo wa maisha. Tunatenganisha mtiririko wa huduma na kukagua usawa wa vifaa ili wanawake na wanaume wasipimwe au kufuatiliwa kwa mfano mmoja.',
-      },
-    },
-    {
-      id: 'climate',
-      h: { en: 'Climate-aware, food-secure prevention', sw: 'Kinga inayozingatia hali ya hewa na chakula' },
-      p: {
-        en: 'Drought, floods and food-price shocks reshape diet and activity in Western Kenya. The programme links cardiometabolic risk to food security and local food-based lifestyle support — offline tools that still work when systems are stressed.',
-        sw: 'Ukame, mafuriko na mshtuko wa bei ya chakula hubadilisha lishe na shughuli Magharibi mwa Kenya. Mpango unaunganisha hatari ya moyo na kimetaboliki na usalama wa chakula na msaada wa mtindo wa maisha wa vyakula vya ndani — vifaa bila intaneti vinavyofanya kazi hata mifumo ikisisitizwa.',
-      },
-    },
-    {
-      id: 'sustain',
-      h: { en: 'Sustainable on government rails', sw: 'Endelevu kwenye miundombinu ya serikali' },
-      p: {
-        en: 'Built for the CHP workforce and eCHIS devices Kenya already funds; open methods and aggregate reporting into KHIS so counties own the intelligence after a grant ends.',
-        sw: 'Imejengwa kwa nguvu kazi ya CHP na vifaa vya eCHIS ambavyo Kenya tayari inafadhili; mbinu huria na ripoti za jumla kwenye KHIS ili kaunti zimiliki akili baada ya ruzuku kuisha.',
-      },
-    },
-  ],
-}
-
-/** Companion implementation/action-research studies that run alongside the
- *  platform — shows this is a research PROGRAMME, not just an app. */
-export const RESEARCH_PROGRAM: { intro: Bilingual; items: { h: Bilingual; p: Bilingual }[] } = {
-  intro: {
-    en: 'Action and implementation research: care delivery and evidence generation run together. Each line below is a fundable output; the first two STEPS-based studies are chosen specifically to avoid duplicating published prevalence work.',
-    sw: 'Utafiti wa hatua na utekelezaji: utoaji wa huduma na uzalishaji wa ushahidi huenda pamoja. Kila mstari hapa chini ni matokeo yanayoweza kufadhiliwa; tafiti mbili za kwanza za STEPS zimechaguliwa hasa kuepuka kurudia kazi iliyochapishwa ya kuenea.',
-  },
-  items: [
-    {
-      h: {
-        en: 'STEPS Study A — calibration, net benefit & equity',
-        sw: 'Utafiti A wa STEPS — urekebishaji, manufaa na usawa',
-      },
-      p: {
-        en: 'Head-to-head decision analysis of FINDRISC and WHO non-lab charts on measured outcomes — calibration and fairness, not another prevalence paper (Mugume 2023 reported discrimination only).',
-        sw: 'Uchambuzi wa uamuzi wa FINDRISC na chati za WHO bila maabara kwenye matokeo yaliyopimwa — urekebishaji na usawa, si makala nyingine ya kuenea (Mugume 2023 iliripoti utofautishaji pekee).',
-      },
-    },
-    {
-      h: {
-        en: 'STEPS Study B — phenotype for African remission design',
-        sw: 'Utafiti B wa STEPS — phenotype kwa muundo wa kupona Afrika',
-      },
-      p: {
-        en: 'Anthropometry and clinical profile of adults with HTN/raised glucose vs high-income trial populations — so eligibility and lifestyle targets fit Kenya before any remission trial starts.',
-        sw: 'Anthropometria na wasifu wa kliniki wa watu wazima wenye shinikizo/sukari iliyoinuka dhidi ya majaribio ya nchi za kipato cha juu — ili sifa na malengo ya mtindo wa maisha yalingane na Kenya kabla ya jaribio la kupona kuanza.',
-      },
-    },
-    {
-      h: { en: 'Community-delivered remission study', sw: 'Utafiti wa kupona kupitia jamii' },
-      p: {
-        en: 'Feasibility, then trial: can CHP-supported lifestyle change achieve drug-free remission of early T2DM — a first for sub-Saharan Africa (none identified to date).',
-        sw: 'Uwezekano, kisha jaribio: je mabadiliko ya mtindo wa maisha yanayoungwa mkono na CHP yanaweza kuleta kupona bila dawa kwa T2DM ya awali — la kwanza Afrika Kusini mwa Jangwa (hakuna lililopatikana hadi sasa).',
-      },
-    },
-    {
-      h: { en: 'Health economics & cost-effectiveness', sw: 'Uchumi wa afya na ufanisi wa gharama' },
-      p: {
-        en: 'Cost per person screened and per case controlled — the evidence counties and the MoH need to budget for community NCD prevention.',
-        sw: 'Gharama kwa kila mtu aliyechunguzwa na kila kesi iliyodhibitiwa — ushahidi ambao kaunti na Wizara ya Afya zinahitaji kupanga bajeti ya kinga ya magonjwa sugu.',
-      },
-    },
-    {
-      h: { en: 'CHP training & implementation evaluation', sw: 'Tathmini ya mafunzo na utekelezaji wa CHP' },
-      p: {
-        en: 'Co-design and evaluate the CHP training package against a baseline — what it takes to deliver NCD prevention at community scale.',
-        sw: 'Buni pamoja na tathmini kifurushi cha mafunzo ya CHP dhidi ya msingi — kinachohitajika kutoa kinga ya magonjwa sugu kwa kiwango cha jamii.',
-      },
-    },
-    {
-      h: { en: 'Evidence for county & national NCD policy', sw: 'Ushahidi wa sera za magonjwa sugu za kaunti na kitaifa' },
-      p: {
-        en: 'Aggregate, ward-level NCD intelligence (via DHIS2/KHIS) to inform planning, UHC, and Kenya’s NCD strategy.',
-        sw: 'Akili ya magonjwa sugu ya kiwango cha wadi (kupitia DHIS2/KHIS) kuongoza upangaji, UHC, na mkakati wa magonjwa sugu wa Kenya.',
-      },
-    },
-  ],
+  en: 'The software is already built and tested. What remains is funding the rollout: CHP training, county implementation, and the evidence to scale nationally. Contact us for the full programme proposal.',
+  sw: 'Programu tayari imejengwa na kujaribiwa. Kilichobaki ni kufadhili utekelezaji: mafunzo ya CHP, utekelezaji wa kaunti, na ushahidi wa kuupanua kitaifa. Wasiliana nasi kupata pendekezo kamili la mpango.',
 }
 
 /** Proof of execution — the team has already studied NCD care in Seme/Kisumu.
@@ -309,7 +124,7 @@ export const ALIGNMENT: { intro: Bilingual; items: { h: Bilingual; p: Bilingual 
     },
     {
       h: { en: 'Open science & local ownership', sw: 'Sayansi huria na umiliki wa kienyeji' },
-      p: { en: 'Open-source and community-owned by design, so counties and the health system own the data and the model outright.', sw: 'Msimbo huria na unaomilikiwa na jamii kwa muundo, ili kaunti na mfumo wa afya wamiliki data na kipimo kikamilifu.' },
+      p: { en: 'Open-source and community-owned by design, so counties and the health system own the data and the tools outright.', sw: 'Msimbo huria na unaomilikiwa na jamii kwa muundo, ili kaunti na mfumo wa afya wamiliki data na zana kikamilifu.' },
     },
   ],
 }
@@ -323,8 +138,8 @@ export interface SiteSection {
 }
 
 export const HERO: Bilingual = {
-  en: 'Diabetes and high blood pressure are rising fast in Western Kenya, and usually caught too late. Linda Afya is a community prevention programme and implementation-research platform. It equips Kenya’s Community Health Promoters to find risk early, link people to care, and generate local evidence — including Africa’s first community-delivered remission study. We are seeking funding and partners to implement.',
-  sw: 'Kisukari na shinikizo la damu vinaongezeka kwa kasi Magharibi mwa Kenya, na mara nyingi hugunduliwa kuchelewa. Linda Afya ni mpango wa kinga ya jamii na jukwaa la utafiti wa utekelezaji. Huwawezesha Wahudumu wa Afya wa Kenya kupata hatari mapema, kuunganisha watu kwenye huduma, na kuzalisha ushahidi wa kienyeji — ikiwemo utafiti wa kwanza wa kupona kupitia jamii Afrika. Tunatafuta ufadhili na washirika kutekeleza.',
+  en: 'Diabetes and high blood pressure are rising fast in Western Kenya, and usually caught too late. Linda Afya is a community prevention programme and implementation-research platform. It equips Kenya’s Community Health Promoters to find risk early, link people to care, and generate local evidence. We are seeking funding and partners to implement.',
+  sw: 'Kisukari na shinikizo la damu vinaongezeka kwa kasi Magharibi mwa Kenya, na mara nyingi hugunduliwa kuchelewa. Linda Afya ni mpango wa kinga ya jamii na jukwaa la utafiti wa utekelezaji. Huwawezesha Wahudumu wa Afya wa Kenya kupata hatari mapema, kuunganisha watu kwenye huduma, na kuzalisha ushahidi wa kienyeji. Tunatafuta ufadhili na washirika kutekeleza.',
 }
 
 export const SECTIONS: SiteSection[] = [
@@ -357,7 +172,7 @@ export const SECTIONS: SiteSection[] = [
     bullets: [
       { en: 'Screen — validated FINDRISC + WHO non-lab CVD risk + blood-pressure triage.', sw: 'Chunguza — FINDRISC iliyothibitishwa + hatari ya moyo ya WHO bila maabara + tathmini ya shinikizo.' },
       { en: 'Refer & link — track who reached the clinic, started treatment, and is controlled.', sw: 'Rufaa na uunganisho — fuatilia aliyefika kliniki, aliyeanza matibabu, na aliyedhibitiwa.' },
-      { en: 'Follow over time — repeat visits, trajectories, and remission tracking.', sw: 'Fuatilia kwa muda — ziara za kurudia, mwelekeo, na ufuatiliaji wa kupona.' },
+      { en: 'Follow over time — repeat visits and trajectories.', sw: 'Fuatilia kwa muda — ziara za kurudia na mwelekeo.' },
     ],
   },
   {
@@ -379,8 +194,7 @@ export const SECTIONS: SiteSection[] = [
     },
     bullets: [
       { en: 'A consented, community life-course cohort: we follow the same people for years.', sw: 'Kundi la jamii la maisha lenye ridhaa: tunamfuatilia mtu yule yule kwa miaka.' },
-      { en: 'We follow people after referral — linkage, control and, as a research question, remission of early diabetes.', sw: 'Tunawafuatilia watu baada ya rufaa — kuunganishwa, udhibiti na, kama swali la utafiti, kupona kwa kisukari cha awali.' },
-      { en: 'A local risk score that keeps recalibrating as Kenyan data accrues.', sw: 'Alama ya hatari ya kienyeji inayoendelea kujirekebisha kadri data ya Kenya inavyoongezeka.' },
+      { en: 'We follow people after referral — whether they reached care and whether their blood pressure and blood sugar are controlled.', sw: 'Tunawafuatilia watu baada ya rufaa — kama walifika kwenye huduma na kama shinikizo la damu na sukari vimedhibitiwa.' },
       { en: 'Social, economic and mobility factors built in — the real drivers of the NCD transition.', sw: 'Vipengele vya kijamii, kiuchumi na uhamaji vimejengwa ndani — visababishi halisi vya mabadiliko ya magonjwa sugu.' },
       { en: 'Offline-first and equity-aware, with privacy and data sovereignty by design.', sw: 'Bila intaneti kwanza na inayozingatia usawa, yenye faragha na umiliki wa data kwa muundo.' },
     ],
@@ -434,26 +248,10 @@ export const EVIDENCE: EvidenceItem[] = [
     source: 'Mugume IB et al., 2023, PLOS ONE',
     id: '10.1371/journal.pone.0276858',
   },
-  {
-    claim: {
-      en: 'In the UK DiRECT trial, primary-care weight management achieved drug-free type 2 diabetes remission in 46% at 1 year — the rationale (not proof) for testing community-delivered remission in Kenya.',
-      sw: 'Katika jaribio la DiRECT la Uingereza, udhibiti wa uzito katika huduma ya msingi ulileta kupona kwa kisukari aina ya 2 bila dawa kwa 46% baada ya mwaka mmoja — msingi (si uthibitisho) wa kujaribu kupona kunakotolewa na jamii nchini Kenya.',
-    },
-    source: 'Lean MEJ et al., 2018/2019, Lancet & Lancet Diabetes Endocrinol',
-    id: '10.1016/S0140-6736(17)33102-1',
-  },
-  {
-    claim: {
-      en: 'A 2023 scoping review identified NO sub-Saharan African trial testing whether lifestyle change alone can achieve type 2 diabetes remission — an open scientific frontier.',
-      sw: 'Mapitio ya 2023 hayakupata jaribio lolote la Afrika Kusini mwa Jangwa la Sahara linalochunguza kama mabadiliko ya mtindo wa maisha pekee yanaweza kuleta kupona kwa kisukari aina ya 2 — eneo jipya la kisayansi.',
-    },
-    source: 'Duhuze Karera MG et al., 2023, Diabetes Metab Syndr Obes',
-    id: '10.2147/DMSO.S403054',
-  },
 ]
 
 /** Standing disclaimer shown across the public site (safe-claim discipline). */
 export const DISCLAIMER: Bilingual = {
-  en: 'Linda Afya is a screening and prevention tool — not a diagnosis. Remission is a goal we are studying, not a promise, and any change to medication must be guided by a clinician.',
-  sw: 'Linda Afya ni kifaa cha uchunguzi na kinga — si utambuzi wa ugonjwa. Kupona ni lengo tunalolisoma, si ahadi, na mabadiliko yoyote ya dawa lazima yaongozwe na mtaalamu wa afya.',
+  en: 'Linda Afya is a screening and prevention tool — not a diagnosis. Any change to medication must be guided by a clinician.',
+  sw: 'Linda Afya ni kifaa cha uchunguzi na kinga — si utambuzi wa ugonjwa. Mabadiliko yoyote ya dawa lazima yaongozwe na mtaalamu wa afya.',
 }

@@ -4,6 +4,11 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Research plan moved off the public site
+
+- The work packages, the STEPS studies, the research programme, the evidence ladder (trial roadmap) and the hints pointing at the research gap are removed from the public site and its JavaScript bundle. Everything is kept verbatim in `private/` (`funding-strategy.md`, plus exact snapshots of the original site files). The landscape and funding notes moved there too.
+- `private.boundary.test.ts` fails if anything under `src/` imports from `private/`, or if the protected phrases come back into shipped code.
+
 ### Animated lessons and a clearer home
 
 - **Lessons:** every library topic is now a short lesson, one section per screen, with an animated illustration (beating heart, filling risk meter, half-greens plate, walking figure, BP gauge, waist tape and others). It has a progress bar, Back/Next, swipe and arrow keys, and a finish screen that leads to the next lesson. The illustrations are plain SVG/CSS: they work offline, follow light and dark mode, and stop moving for people who ask their phone for reduced motion. Finished lessons get a tick (kept on the phone).

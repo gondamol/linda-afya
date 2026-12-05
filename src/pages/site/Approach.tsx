@@ -3,7 +3,7 @@ import { SiteShell } from '../../components/SiteShell'
 import { SiteIcon } from '../../components/SiteIcons'
 import { TheoryOfChange } from '../../components/TheoryOfChange'
 import { useI18n } from '../../i18n/I18nContext'
-import { LADDER, LADDER_INTRO, PATHWAYS } from '../../site/toc'
+import { PATHWAYS } from '../../site/toc'
 
 const CONTACT_EMAIL = 'info@gpakgirls.org'
 
@@ -66,52 +66,6 @@ export function Approach() {
             </div>
           ))}
         </div>
-      </section>
-
-      {/* Evidence ladder → trials */}
-      <section className="mt-12 overflow-hidden rounded-2xl border border-line bg-surface shadow-sm">
-        <div className="border-b border-line bg-canvas/80 px-6 py-5 sm:px-8">
-          <h2 className="flex items-center gap-2.5 text-balance text-xl font-extrabold tracking-tight text-ink">
-            <SiteIcon name="trial" className="h-6 w-6 flex-shrink-0 text-primary-ink" />
-            {t('approach_ladder_title')}
-          </h2>
-          <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">{LADDER_INTRO[lang]}</p>
-        </div>
-        <ol className="divide-y divide-gray-100">
-          {LADDER.map((rung, i) => {
-            const isTrial = rung.phase.startsWith('C')
-            return (
-              <li key={i} className="flex gap-4 px-6 py-5 sm:px-8">
-                <div className="flex flex-col items-center">
-                  <span
-                    className={`flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl text-sm font-extrabold text-white ${
-                      isTrial ? 'bg-risk-low' : 'bg-primary'
-                    }`}
-                  >
-                    {rung.phase}
-                  </span>
-                  {i < LADDER.length - 1 ? (
-                    <span className="my-1 w-px flex-1 bg-line" aria-hidden="true" />
-                  ) : null}
-                </div>
-                <div className="flex-1 pb-0.5 pt-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <h3 className="text-base font-bold tracking-tight text-ink">{rung.h[lang]}</h3>
-                    {isTrial ? (
-                      <span className="rounded-full bg-surface px-2 ring-1 ring-inset ring-risk-low/40 py-0.5 text-xs font-bold uppercase tracking-wide text-risk-low-ink">
-                        {t('approach_trial_tag')}
-                      </span>
-                    ) : null}
-                  </div>
-                  <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted">{rung.p[lang]}</p>
-                </div>
-              </li>
-            )
-          })}
-        </ol>
-        <p className="mx-6 mb-6 mt-1 rounded-xl bg-accent-soft p-3 text-xs leading-relaxed text-warn-ink sm:mx-8">
-          {t('approach_ladder_note')}
-        </p>
       </section>
 
       {/* CTA */}

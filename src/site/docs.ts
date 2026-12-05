@@ -2,7 +2,7 @@
 // as data (like learn/content.ts), rendered by the DocsHub (/docs) and DocsTopic
 // (/docs/:id) pages. Audience: funders, the Ministry of Health, implementers, and
 // developers. Framing discipline: screening & prevention, not diagnosis;
-// remission is a goal under study, never a promise.
+// the research plan is kept in private/, not here.
 
 import type { Bilingual } from '../learn/content'
 
@@ -32,8 +32,8 @@ export const DOC_TOPICS: DocTopic[] = [
     sections: [
       {
         p: {
-          en: 'Linda Afya is an offline-first platform that helps Community Health Promoters (CHPs) in Kenya detect diabetes and high blood pressure early, refer people to care, and follow each person over time toward control and — for early disease, under clinical supervision — remission. It starts in Siaya and Kisumu counties and is built to scale on Kenya’s existing CHP workforce.',
-          sw: 'Linda Afya ni jukwaa linalofanya kazi bila intaneti ambalo husaidia Wahudumu wa Afya (CHP) nchini Kenya kugundua kisukari na shinikizo la damu mapema, kupeleka watu kwa huduma, na kumfuatilia kila mtu kwa muda kuelekea udhibiti na — kwa ugonjwa wa awali, chini ya usimamizi wa kitabibu — kupona. Inaanzia kaunti za Siaya na Kisumu na imejengwa kupanuka kupitia nguvu kazi ya CHP iliyopo Kenya.',
+          en: 'Linda Afya is an offline-first platform that helps Community Health Promoters (CHPs) in Kenya detect diabetes and high blood pressure early, refer people to care, and follow each person over time toward control. It starts in Siaya and Kisumu counties and is built to scale on Kenya’s existing CHP workforce.',
+          sw: 'Linda Afya ni jukwaa linalofanya kazi bila intaneti ambalo husaidia Wahudumu wa Afya (CHP) nchini Kenya kugundua kisukari na shinikizo la damu mapema, kupeleka watu kwa huduma, na kumfuatilia kila mtu kwa muda kuelekea udhibiti. Inaanzia kaunti za Siaya na Kisumu na imejengwa kupanuka kupitia nguvu kazi ya CHP iliyopo Kenya.',
         },
       },
       {
@@ -47,8 +47,8 @@ export const DOC_TOPICS: DocTopic[] = [
       {
         h: { en: 'Important', sw: 'Muhimu' },
         p: {
-          en: 'Linda Afya screens and refers; it does not diagnose. Remission is a goal under study, not a promise, and any change to medication must be guided by a clinician.',
-          sw: 'Linda Afya huchunguza na kupeleka rufaa; haitambui ugonjwa. Kupona ni lengo linalosomwa, si ahadi, na mabadiliko yoyote ya dawa lazima yaongozwe na mtaalamu wa afya.',
+          en: 'Linda Afya screens and refers; it does not diagnose. Any change to medication must be guided by a clinician.',
+          sw: 'Linda Afya huchunguza na kupeleka rufaa; haitambui ugonjwa. Mabadiliko yoyote ya dawa lazima yaongozwe na mtaalamu wa afya.',
         },
       },
     ],
@@ -96,8 +96,8 @@ export const DOC_TOPICS: DocTopic[] = [
       },
       {
         p: {
-          en: 'These are imported, internationally-derived tools — a starting point, not a finished instrument. The platform generates the data needed to locally recalibrate them into a Siaya/Kenya community risk score. See the evidence on the Science page.',
-          sw: 'Hivi ni vifaa vilivyoletwa, vilivyotengenezwa kimataifa — mwanzo, si kifaa kilichokamilika. Jukwaa huzalisha data inayohitajika kuvirekebisha kienyeji kuwa alama ya hatari ya jamii ya Siaya/Kenya. Ona ushahidi kwenye ukurasa wa Sayansi.',
+          en: 'These are imported, internationally-derived tools — a starting point, not a finished instrument, and not yet validated for routine use in Kenya. See the evidence on the Science page.',
+          sw: 'Hivi ni vifaa vilivyoletwa, vilivyotengenezwa kimataifa — mwanzo, si kifaa kilichokamilika, na bado havijathibitishwa kwa matumizi ya kawaida nchini Kenya. Ona ushahidi kwenye ukurasa wa Sayansi.',
         },
       },
     ],
@@ -144,8 +144,8 @@ export const DOC_TOPICS: DocTopic[] = [
       },
       {
         p: {
-          en: 'The platform is built to the Kenya Data Protection Act 2019. Research use (recalibrating the score, a remission cohort) is a separate purpose requiring its own consent and ethics approval.',
-          sw: 'Jukwaa limejengwa kulingana na Sheria ya Ulinzi wa Data ya Kenya 2019. Matumizi ya utafiti (kurekebisha alama, kundi la kupona) ni kusudi tofauti linalohitaji ridhaa yake na idhini ya maadili.',
+          en: 'The platform is built to the Kenya Data Protection Act 2019. Any research use is a separate purpose requiring its own consent and ethics approval.',
+          sw: 'Jukwaa limejengwa kulingana na Sheria ya Ulinzi wa Data ya Kenya 2019. Matumizi yoyote ya utafiti ni kusudi tofauti linalohitaji ridhaa yake na idhini ya maadili.',
         },
       },
     ],

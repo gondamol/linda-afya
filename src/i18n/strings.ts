@@ -336,18 +336,6 @@ export const STRINGS = {
   site_cta_research: { en: 'Research consortium', sw: 'Ushirikiano wa utafiti' },
   site_cta_connect: { en: 'Connect', sw: 'Unganika' },
   site_cta_proposal: { en: 'Request the proposal & budget', sw: 'Omba pendekezo na bajeti' },
-  site_packages_title: {
-    en: 'Three fundable work packages',
-    sw: 'Vifurushi vitatu vinavyoweza kufadhiliwa',
-  },
-  site_cross_title: {
-    en: 'Gender, climate & sustainability — by design',
-    sw: 'Jinsia, hali ya hewa na uendelevu — kwa muundo',
-  },
-  site_research_title: {
-    en: 'Evidence we will generate (not just an app)',
-    sw: 'Ushahidi tutakaouzalisha (si programu tu)',
-  },
   site_stats_title: { en: 'The problem in numbers', sw: 'Tatizo kwa namba' },
   site_evidence_title: { en: 'The evidence base we build on', sw: 'Msingi wa ushahidi tunaotumia' },
   site_evidence_more: { en: 'See all the evidence', sw: 'Ona ushahidi wote' },
@@ -360,8 +348,8 @@ export const STRINGS = {
   site_track_title: { en: 'A team already in the field', sw: 'Timu iliyopo nyanjani tayari' },
   site_track_link: { en: 'Meet the team & see our work', sw: 'Kutana na timu na uone kazi yetu' },
   site_toc_teaser: {
-    en: 'See exactly how a routine community visit becomes measurable prevention — and how we plan to prove it, from feasibility to trials.',
-    sw: 'Ona hasa jinsi ziara ya kawaida ya jamii inavyokuwa kinga inayopimika — na jinsi tunavyopanga kuithibitisha, kutoka uwezekano hadi majaribio.',
+    en: 'See exactly how a routine community visit becomes measurable prevention',
+    sw: 'Ona hasa jinsi ziara ya kawaida ya jamii inavyokuwa kinga inayopimika',
   },
   site_toc_link: { en: 'See the Theory of Change', sw: 'Ona Nadharia ya Mabadiliko' },
   site_alignment_title: {
@@ -376,19 +364,13 @@ export const STRINGS = {
   },
   approach_title: { en: 'Theory of Change', sw: 'Nadharia ya Mabadiliko' },
   approach_intro: {
-    en: 'Why this programme is needed, how a community visit becomes prevention, and the staged path by which we build fundable evidence — from pilot to trial-ready cohort.',
-    sw: 'Kwa nini mpango huu unahitajika, jinsi ziara ya jamii inavyokuwa kinga, na njia ya hatua ya kujenga ushahidi unaoweza kufadhiliwa — kutoka majaribio hadi kundi tayari kwa jaribio.',
+    en: 'Why this programme is needed and how a community visit becomes prevention.',
+    sw: 'Kwa nini mpango huu unahitajika na jinsi ziara ya jamii inavyokuwa kinga.',
   },
-  approach_pathways_title: { en: 'Four pathways of change', sw: 'Njia nne za mabadiliko' },
+  approach_pathways_title: { en: 'Pathways of change', sw: 'Njia za mabadiliko' },
   approach_pathways_intro: {
-    en: 'The dream is reached along four reinforcing pathways. Each is a distinct, testable line of change — find the missed, control and follow up, calibrate the tools, inform policy.',
-    sw: 'Ndoto hufikiwa kupitia njia nne zinazoimarishana. Kila moja ni mstari tofauti, unaoweza kupimwa — pata waliokoswa, dhibiti na fuatilia, rekebisha vipimo, ongoza sera.',
-  },
-  approach_ladder_title: { en: 'From idea to evidence: the staged ladder', sw: 'Kutoka wazo hadi ushahidi: ngazi ya hatua' },
-  approach_trial_tag: { en: 'Trial', sw: 'Jaribio' },
-  approach_ladder_note: {
-    en: 'Discipline first: the platform screens and refers — it does not diagnose. Any remission work is on early type 2 diabetes only, under clinician supervision, with lab-confirmed outcomes. We do not claim a validated Kenyan risk score until confirmatory testing and pre-registered analysis are in the protocol.',
-    sw: 'Nidhamu kwanza: jukwaa huchunguza na kupeleka rufaa — halitambui ugonjwa. Kazi yoyote ya kupona ni kwa kisukari cha awali pekee, chini ya usimamizi wa tabibu, na matokeo yaliyothibitishwa na maabara. Hatudai kipimo cha hatari cha Kenya kilichothibitishwa hadi upimaji wa uthibitisho na uchambuzi uliosajiliwa mapema viwe kwenye itifaki.',
+    en: 'The dream is reached along reinforcing pathways — find the missed, control and follow up, inform policy.',
+    sw: 'Ndoto hufikiwa kupitia njia zinazoimarishana — pata waliokoswa, dhibiti na fuatilia, ongoza sera.',
   },
   approach_cta_line: {
     en: 'Want the full proposal, logframe and budget?',

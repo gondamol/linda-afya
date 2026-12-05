@@ -104,7 +104,7 @@ export function TheoryOfChange() {
               </Link>
             </p>
           </div>
-          <div className="grid grid-cols-1 divide-y divide-white/10 border-t border-white/10 sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:border-l lg:border-t-0">
+          <div className="grid grid-cols-1 divide-y divide-white/10 border-t border-white/10 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:border-l lg:border-t-0">
             {NEED_STATS.map((s, i) => (
               <div key={i} className="flex flex-col justify-center p-5 sm:p-6">
                 <p
