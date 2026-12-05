@@ -8,10 +8,10 @@
 // keeps the offline guidance.
 
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { runGuidance } from './_lib/assistant'
-import { claudeChat } from './_lib/models'
-import { referralSummaryHandler } from './_lib/referralSummary'
-import { enforceRateLimit } from './_lib/rateLimit'
+import { runGuidance } from './_lib/assistant.js'
+import { claudeChat } from './_lib/models.js'
+import { referralSummaryHandler } from './_lib/referralSummary.js'
+import { enforceRateLimit } from './_lib/rateLimit.js'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!enforceRateLimit(req, res, 'guidance')) return

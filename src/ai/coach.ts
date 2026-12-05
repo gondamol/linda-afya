@@ -5,7 +5,7 @@
 // (risk bands + a few measurements) is ever sent — no name, phone, ID or GPS.
 // Typed messages pass through redactIdentifiers() before they leave the device.
 
-import { redactTurns } from './redact'
+import { redactTurns } from './redact.js'
 
 export interface CoachMsg {
   role: 'user' | 'assistant'

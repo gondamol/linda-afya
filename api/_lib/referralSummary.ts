@@ -13,9 +13,9 @@
 
 import Anthropic from '@anthropic-ai/sdk'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { checkReferralSummary, sanitizeSummaryRequest } from '../../src/referral/summaryGuard'
-import { clampObject } from './limits'
-import type { SummaryRequest } from '../../src/referral/note'
+import { checkReferralSummary, sanitizeSummaryRequest } from '../../src/referral/summaryGuard.js'
+import { clampObject } from './limits.js'
+import type { SummaryRequest } from '../../src/referral/note.js'
 
 export const REFERRAL_SUMMARY_SYSTEM = `You reword a short referral summary written by a rules engine for a
 Community Health Promoter (CHP) in Kenya. The CHP gives the note to a health

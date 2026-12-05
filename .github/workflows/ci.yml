@@ -20,6 +20,8 @@ jobs:
       - run: npm test
       # Build also runs scripts/check-sw.mjs, which fails on a broken precache list.
       - run: npm run build
+      # Each serverless function must load under plain Node ESM, as on Vercel.
+      - run: npm run check:api
 
   rls:
     # Applies every Supabase migration to a throwaway Postgres (Docker) and

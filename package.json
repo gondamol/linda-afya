@@ -23,7 +23,8 @@
     "check:sw": "node scripts/check-sw.mjs",
     "icons": "node scripts/generate-icons.mjs",
     "ci": "npm run typecheck && npm run lint && npm test && npm run build",
-    "test:rls": "bash scripts/test-rls.sh"
+    "test:rls": "bash scripts/test-rls.sh",
+    "check:api": "node scripts/check-api-esm.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.104.1",

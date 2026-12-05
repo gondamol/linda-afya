@@ -6,15 +6,15 @@
 // or dose, soften or cancel the referral, give a later time than the rules,
 // invent a reading, or answer in the wrong language.
 
-import { looksLikeLanguage, mentionsMedicineOrDose, softensReferral } from '../ai/outputGuards'
+import { looksLikeLanguage, mentionsMedicineOrDose, softensReferral } from '../ai/outputGuards.js'
 import {
   ALL_DANGER_SIGNS,
   type DangerReason,
   type DangerSignId,
   type PregnancyStatus,
   type ReferralLevel,
-} from '../scoring/dangerSignTypes'
-import type { SummaryRequest } from './note'
+} from '../scoring/dangerSignTypes.js'
+import type { SummaryRequest } from './note.js'
 
 const LEVELS: readonly ReferralLevel[] = ['URGENT_REFERRAL', 'REFER_24H', 'HOME_FOLLOW_UP']
 const PREGNANCY: readonly PregnancyStatus[] = ['pregnant', 'postpartum', 'not_pregnant', 'unknown', 'not_applicable']

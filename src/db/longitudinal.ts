@@ -3,9 +3,9 @@
 // dependency-free and fully offline so the same logic drives the member view,
 // the CHP dashboard, and the supervisor cohort dashboard.
 
-import type { Assessment } from './types'
-import { isRemissionFlagged } from './outcomes'
-import type { CombinedRiskLevel } from '../scoring/types'
+import type { Assessment } from './types.js'
+import { isRemissionFlagged } from './outcomes.js'
+import type { CombinedRiskLevel } from '../scoring/types.js'
 
 /** Default re-screen cadence (months) by overall risk level. WHO PEN/HEARTS-
  *  aligned; the CHP can override the next-visit date per visit. */

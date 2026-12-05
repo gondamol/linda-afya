@@ -2,7 +2,7 @@
 // Categories per ACC/AHA 2017 thresholds. Note this is independent of the
 // WHO CVD chart, which needs only systolic BP.
 
-import type { HtnCategory } from './types'
+import type { HtnCategory } from './types.js'
 
 export interface HtnResult {
   category: HtnCategory

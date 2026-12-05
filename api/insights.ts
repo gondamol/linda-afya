@@ -13,10 +13,10 @@
 
 import { createClient } from '@supabase/supabase-js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { cascadeCounts } from '../src/db/careCascade'
-import { isInRemission, latestAssessment } from '../src/db/longitudinal'
-import type { Assessment, DangerSignCheck } from '../src/db/types'
-import { SMALL_CELL_MIN } from '../src/indicators/definitions'
+import { cascadeCounts } from '../src/db/careCascade.js'
+import { isInRemission, latestAssessment } from '../src/db/longitudinal.js'
+import type { Assessment, DangerSignCheck } from '../src/db/types.js'
+import { SMALL_CELL_MIN } from '../src/indicators/definitions.js'
 
 // Same threshold as the analytics pipeline (src/indicators/definitions.json).
 const MIN_CELL = SMALL_CELL_MIN

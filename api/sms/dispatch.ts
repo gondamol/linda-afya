@@ -11,7 +11,7 @@
 
 import { createClient } from '@supabase/supabase-js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { BRAND } from '../../src/brand'
+import { BRAND } from '../../src/brand.js'
 
 const BATCH = 500
 const MSG = {

@@ -4,7 +4,7 @@
 
 import Anthropic from '@anthropic-ai/sdk'
 import { GoogleGenAI } from '@google/genai'
-import { geminiKey } from './limits'
+import { geminiKey } from './limits.js'
 
 export interface Turn {
   role: 'user' | 'assistant'

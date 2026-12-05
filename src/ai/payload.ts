@@ -7,17 +7,17 @@
 // device. Age is sent as a number (not a date of birth). This keeps inference
 // aligned with Kenya DPA 2019 / GDPR data-minimisation.
 
-import { redactIdentifiers } from './redact'
-import type { GuidanceItem } from './types'
-import type { RiskFactors } from '../db/riskFactors'
-import type { Lang } from '../i18n/strings'
+import { redactIdentifiers } from './redact.js'
+import type { GuidanceItem } from './types.js'
+import type { RiskFactors } from '../db/riskFactors.js'
+import type { Lang } from '../i18n/strings.js'
 import type {
   CombinedRiskLevel,
   CvdColour,
   FindriscBand,
   HtnCategory,
   Sex,
-} from '../scoring/types'
+} from '../scoring/types.js'
 
 /** The only clinical fields permitted to leave the device. No identifiers. */
 export interface LlmProfile {

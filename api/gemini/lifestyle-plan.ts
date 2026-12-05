@@ -3,8 +3,8 @@
 
 import { GoogleGenAI } from '@google/genai'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { clampObject, geminiKey, pickLang } from '../_lib/limits'
-import { enforceRateLimit } from '../_lib/rateLimit'
+import { clampObject, geminiKey, pickLang } from '../_lib/limits.js'
+import { enforceRateLimit } from '../_lib/rateLimit.js'
 
 function getGenAI(): GoogleGenAI | null {
   const apiKey = geminiKey()

@@ -9,9 +9,9 @@
 // same derivations drive the member view, the CHP worklists, and the supervisor
 // cohort dashboard.
 
-import type { Assessment, DangerSignCheck } from './types'
-import { latestAssessment } from './longitudinal'
-import { BP_CONTROL } from '../indicators/definitions'
+import type { Assessment, DangerSignCheck } from './types.js'
+import { latestAssessment } from './longitudinal.js'
+import { BP_CONTROL } from '../indicators/definitions.js'
 
 /** WHO HEARTS / Simple.org BP-control threshold: controlled = BP < 140/90.
  *  Defined once in src/indicators/definitions.json (shared with analytics/). */
