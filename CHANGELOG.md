@@ -4,6 +4,12 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Design: public home page hero
+
+- The hero picture is now the product itself, drawn in code: a phone showing a self-screen result, with a CHP referral note. All values are made up, and the figure says so.
+- Two buttons instead of five: "Fund the programme" and "See the evidence". App links sit on one quiet line, "Using the app?".
+- The tagline shows one sentence per line.
+
 ### English by default
 
 - The app, the public site and the danger-sign self-check now open in **English**. The Kiswahili button stays on every page, and a visitor who picks Kiswahili keeps it on later visits. `<html lang>` follows the language shown.
