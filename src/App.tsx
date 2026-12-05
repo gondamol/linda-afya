@@ -40,6 +40,8 @@ const More = page(() => import('./pages/More'), 'More')
 const DangerCheck = page(() => import('./pages/DangerCheck'), 'DangerCheck')
 const ReferralNoteView = page(() => import('./pages/ReferralNoteView'), 'ReferralNoteView')
 const DangerSelfCheck = page(() => import('./pages/DangerSelfCheck'), 'DangerSelfCheck')
+// Research prototype (feature flag, off by default): src/labs/rdt-reader/README.md
+const RdtReaderPage = page(() => import('./labs/rdt-reader/RdtReaderPage'), 'RdtReaderPage')
 const SupervisorDashboard = page(() => import('./pages/SupervisorDashboard'), 'SupervisorDashboard')
 // Public programme site (funders, partners, counties), ported from afya-risk.
 const Landing = page(() => import('./pages/site/Landing'), 'Landing')
@@ -103,6 +105,7 @@ export default function App() {
         <Route path="/screen/result/:id" element={<SelfResult />} />
         <Route path="/screen/account" element={<SelfAccount />} />
         <Route path="/screen/danger" element={<DangerSelfCheck />} />
+        <Route path="/labs/rdt" element={<RdtReaderPage />} />
       
         {/* AI Doctor Clinical Navigator */}
         <Route path="/doctor" element={<DoctorNavigator />} />

@@ -23,6 +23,10 @@ export const STORAGE_KEYS = {
   planProgress: 'linda-afya:plan-progress',
   /** Colour theme choice: 'light' | 'dark'. Absent = follow the phone. */
   theme: 'linda-afya:theme',
+  /** Research prototype flag: 'on' enables the test-strip reader on this device. */
+  labsRdtReader: 'linda-afya:labs:rdt-reader',
+  /** Test-strip readings confirmed by a CHP (results only, never images). */
+  labsRdtReadings: 'linda-afya:labs:rdt-readings',
 } as const
 
 /** FHIR identifier / code systems for exported resources. */
