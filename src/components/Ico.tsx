@@ -136,5 +136,5 @@ export function Ico({ e, className = 'h-[1.1em] w-[1.1em]' }: { e: string; class
   if (dot) return <span aria-hidden="true" className={`inline-block h-[0.75em] w-[0.75em] shrink-0 rounded-full align-middle ${dot}`} />
   const Icon = ICONS[e]
   if (!Icon) return null
-  return <Icon aria-hidden="true" className={`inline-block shrink-0 align-[-0.15em] ${className}`} />
+  return <Icon aria-hidden="true" className={`me-1 inline-block shrink-0 align-[-0.15em] ${className}`} />
 }

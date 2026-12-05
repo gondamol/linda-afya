@@ -83,7 +83,7 @@ export function MemberDetail() {
             {pii?.name ? <p className="text-lg font-bold">{pii.name}</p> : null}
             <p className="text-sm text-muted">
               {member.study_id} · {t(member.sex === 'male' ? 'male' : 'female')} ·{' '}
-              {ageFromDob(member.dob)} {t('q_age').toLowerCase()}
+              {t('age_n_years', { n: ageFromDob(member.dob) })}
             </p>
             {pii?.phone ? <p className="text-sm text-muted">{pii.phone}</p> : null}
             {pii?.national_id ? (

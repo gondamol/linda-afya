@@ -146,6 +146,8 @@ export const STRINGS = {
   // --- FINDRISC form ---
   findrisc_title: { en: 'Diabetes risk (FINDRISC)', sw: 'Hatari ya kisukari (FINDRISC)' },
   q_age: { en: 'Age (years)', sw: 'Umri (miaka)' },
+  age_n_years: { en: '{n} years', sw: 'miaka {n}' },
+  pii_hint: { en: 'kept on this phone only', sw: 'inabaki kwenye simu hii tu' },
   q_weight: { en: 'Weight (kg)', sw: 'Uzito (kg)' },
   q_height: { en: 'Height (cm)', sw: 'Urefu (cm)' },
   q_bmi: { en: 'BMI', sw: 'BMI' },
