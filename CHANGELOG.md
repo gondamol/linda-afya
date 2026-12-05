@@ -4,6 +4,10 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Design: app welcome
+
+- The installed app's first screen is one clear page, replacing the three-slide carousel and its empty gaps. It has a headline, three short points (check your risk, clear next steps, track over time), "Start the free check" and "Create a free account", then CHP login and About.
+
 ### Design: app home
 
 - **One column** that fits the phone-width screen. Desktop no longer squeezes cards into five narrow columns.
