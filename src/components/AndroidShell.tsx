@@ -138,7 +138,7 @@ export function AndroidShell({
                       <span className="font-extrabold text-base tracking-tight text-ink">
                         {BRAND.name.split(' ')[0]} <span className="text-primary-ink">{BRAND.name.split(' ').slice(1).join(' ')}</span>
                       </span>
-                      <span className="inline-flex items-center rounded-md bg-primary-soft px-1.5 py-0.5 text-[9px] font-semibold text-primary-ink border border-primary-ink/30">
+                      <span className="inline-flex items-center rounded-md bg-primary-soft px-1.5 py-0.5 text-xs font-semibold text-primary-ink">
                         Beta
                       </span>
                     </div>
@@ -149,45 +149,33 @@ export function AndroidShell({
               {title && (
                 <div className="min-w-0 flex-1 ml-1">
                   <h1 className="text-sm font-bold text-ink truncate">{title}</h1>
-                  {subtitle && <p className="text-[11px] text-muted truncate">{subtitle}</p>}
+                  {subtitle && <p className="text-xs text-muted truncate">{subtitle}</p>}
                 </div>
               )}
             </div>
 
             {/* Right: Actions (Network, Language, Share/Install, Sync) */}
             <div className="flex items-center gap-1.5 shrink-0">
-              {/* Online/Offline Status Pill */}
-              <div
-                className={`flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-medium border ${
-                  isOnline
-                    ? 'bg-primary-soft border-primary-ink/30 text-primary-ink'
-                    : 'bg-accent-soft border-accent/50 text-warn-ink'
-                }`}
-                title={isOnline ? 'Online — Cloud Sync Active' : 'Offline Mode — Local Dexie Database Active'}
-              >
-                {isOnline ? (
-                  <>
-                    <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
-                    <span className="hidden sm:inline">Online</span>
-                  </>
-                ) : (
-                  <>
-                    <WifiOff className="h-2.5 w-2.5 text-warn-ink" />
-                    <span>Offline</span>
-                  </>
-                )}
-              </div>
+              {/* Offline pill: shown only when offline (online is the normal state). */}
+              {!isOnline && (
+                <div
+                  className="flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold border bg-accent-soft border-accent/50 text-warn-ink"
+                  title={lang === 'sw' ? 'Huna intaneti: data inahifadhiwa kwenye simu' : 'Offline: your data is kept on this phone'}
+                >
+                  <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{lang === 'sw' ? 'Bila intaneti' : 'Offline'}</span>
+                </div>
+              )}
 
               {/* Install / Share APK icon */}
               <button
                 type="button"
                 onClick={handleInstallPWA}
-                className="min-h-tap min-w-tap justify-center px-2.5 rounded-lg bg-primary-soft hover:bg-primary-soft text-primary-ink border border-primary-ink/30 flex items-center gap-1 text-[11px] font-semibold active:scale-95 transition"
+                className="min-h-tap min-w-tap justify-center rounded-lg text-ink hover:bg-raised flex items-center active:scale-95 transition"
                 title="Install or Share Android App"
                 aria-label={isInstalled ? 'Share' : 'Install'}
               >
-                <Download className="h-3 w-3" />
-                <span className="hidden xs:inline">{isInstalled ? 'Share' : 'Install'}</span>
+                <Download className="h-5 w-5" aria-hidden="true" />
               </button>
 
               <ThemeToggle className="!rounded-lg" />
@@ -197,7 +185,7 @@ export function AndroidShell({
                 type="button"
                 onClick={() => setLang(lang === 'sw' ? 'en' : 'sw')}
                 aria-label={lang === 'sw' ? 'SW: badilisha lugha kwenda Kiingereza' : 'EN: switch language to Swahili'}
-                className="min-h-tap min-w-tap px-2 rounded-lg bg-raised hover:bg-line text-ink border border-line text-[11px] font-bold active:scale-95 transition"
+                className="min-h-tap min-w-tap px-2 rounded-lg bg-raised hover:bg-line text-ink border border-line text-sm font-bold active:scale-95 transition"
                 title="Badili Lugha / Switch Language"
               >
                 {lang === 'sw' ? 'SW' : 'EN'}
@@ -206,10 +194,11 @@ export function AndroidShell({
           </div>
         </header>
 
-        {/* Sub-Header Quick Modes Banner (Citizen vs CHP Field Worker) */}
+        {/* CHP mode bar: only inside the CHP app, to switch back to self-check. */}
+        {isChpActive && (
         <div className="bg-surface/60 border-b border-line px-3 py-1.5 flex items-center justify-between text-xs">
           <div className="flex items-center gap-1.5">
-            <span className="text-muted text-[11px]">
+            <span className="text-muted text-xs">
               {lang === 'sw' ? 'Hali ya Programu:' : 'App Mode:'}
             </span>
             <span className="font-semibold text-primary-ink flex items-center gap-1">
@@ -231,7 +220,7 @@ export function AndroidShell({
             {!isChpActive ? (
               <button
                 onClick={() => navigate(user ? '/app' : '/login')}
-                className="text-[11px] font-medium text-secondary-ink hover:text-secondary-ink flex items-center gap-0.5 active:scale-95 transition"
+                className="text-xs font-semibold text-secondary-ink hover:text-secondary-ink flex items-center gap-0.5 active:scale-95 transition"
               >
                 <span>{lang === 'sw' ? 'Ingia kama CHP' : 'CHP Mode'}</span>
                 <ChevronRight className="h-3 w-3" />
@@ -239,7 +228,7 @@ export function AndroidShell({
             ) : (
               <button
                 onClick={() => navigate('/')}
-                className="text-[11px] font-medium text-primary-ink hover:text-primary-ink flex items-center gap-0.5 active:scale-95 transition"
+                className="text-xs font-semibold text-primary-ink hover:text-primary-ink flex items-center gap-0.5 active:scale-95 transition"
               >
                 <span>{lang === 'sw' ? 'Pima Binafsi' : 'Self-Test Mode'}</span>
                 <ChevronRight className="h-3 w-3" />
@@ -247,6 +236,7 @@ export function AndroidShell({
             )}
           </div>
         </div>
+        )}
 
         {/* Main Content Area */}
         <main className={`flex-1 overflow-y-auto ${showBottomNav ? 'pb-24' : 'pb-8'}`}>
@@ -269,7 +259,7 @@ export function AndroidShell({
                 <div className={`px-4 py-0.5 rounded-full transition ${isHomeActive ? 'bg-primary-soft border border-primary-ink/30' : ''}`}>
                   <Home className="h-5 w-5" />
                 </div>
-                <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
+                <span className="text-xs font-semibold mt-0.5 tracking-tight">
                   {lang === 'sw' ? 'Nyumbani' : 'Home'}
                 </span>
               </button>
@@ -285,7 +275,7 @@ export function AndroidShell({
                 <div className={`px-4 py-0.5 rounded-full transition ${isScreenActive ? 'bg-primary-soft border border-primary-ink/30' : ''}`}>
                   <Activity className="h-5 w-5" />
                 </div>
-                <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
+                <span className="text-xs font-semibold mt-0.5 tracking-tight">
                   {lang === 'sw' ? 'Pima Afya' : 'Screen'}
                 </span>
               </button>
@@ -301,7 +291,7 @@ export function AndroidShell({
                 <div className={`px-4 py-0.5 rounded-full transition ${isDoctorActive ? 'bg-primary-soft border border-primary-ink/30' : ''}`}>
                   <Bot className="h-5 w-5" />
                 </div>
-                <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
+                <span className="text-xs font-semibold mt-0.5 tracking-tight">
                   {lang === 'sw' ? 'Kocha' : 'Coach'}
                 </span>
               </button>
@@ -317,7 +307,7 @@ export function AndroidShell({
                 <div className={`px-4 py-0.5 rounded-full transition ${isProfileActive ? 'bg-primary-soft border border-primary-ink/30' : ''}`}>
                   <User className="h-5 w-5" />
                 </div>
-                <span className="text-[10px] font-semibold mt-0.5 tracking-tight">
+                <span className="text-xs font-semibold mt-0.5 tracking-tight">
                   {lang === 'sw' ? 'Wasifu' : 'Profile'}
                 </span>
               </button>

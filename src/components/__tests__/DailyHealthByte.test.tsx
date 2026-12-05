@@ -35,7 +35,7 @@ describe('DailyHealthByte Component', () => {
       </MemoryRouter>
     )
 
-    expect(screen.getByText(/Daily Health Byte/i)).toBeInTheDocument()
+    expect(screen.getByText(/Tip of the day/i)).toBeInTheDocument()
     expect(screen.getByText(/Today's Action:/i)).toBeInTheDocument()
     expect(screen.getByText(/How it works in your body/i)).toBeInTheDocument()
     expect(screen.getByText(/Ask the Linda Afya Coach/i)).toBeInTheDocument()
@@ -132,7 +132,7 @@ describe('DailyHealthByte Component', () => {
       </MemoryRouter>
     )
 
-    expect(screen.getByText(/Baiti ya Afya ya Leo/i)).toBeInTheDocument()
+    expect(screen.getByText(/Dondoo ya leo/i)).toBeInTheDocument()
     expect(screen.getByText(/Matembezi ya Dakika 10 Baada ya Mlo/i)).toBeInTheDocument()
     expect(screen.getByText(/Kitendo cha Leo:/i)).toBeInTheDocument()
     expect(screen.getByText(/Muulize Kocha wa Linda Afya/i)).toBeInTheDocument()
