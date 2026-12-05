@@ -4,6 +4,15 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Test-strip photo reader (research prototype)
+
+- **`src/labs/rdt-reader/`** at `/labs/rdt`, behind a feature flag that is **off by default**. Every screen is labelled "Research prototype. Not for clinical decisions."
+- **Suggests** control and test line seen, control only, invalid or unreadable, with a confidence note and reasons. It never names a disease, says "positive"/"negative" or gives a dose.
+- **The CHP must confirm or override** before a result is saved. Overrides are recorded.
+- **On-device only:** no network code, no image stored or sent, EXIF discarded with the file. Only results are kept, locally.
+- **Synthetic strip images** generated in code; no third-party images.
+- Tests cover the analyser (named samples, a 300-strip synthetic sweep) and the screen (flag, labelling, confirmation, no fetch, no image stored, no diagnosis words, axe). There is a model card in `docs/model-cards/rdt-reader.md`.
+
 ### Documentation that shows the thinking
 
 - **`docs/architecture.md`:** a Mermaid diagram of the app, sync, API, model providers, Supabase, analytics and evaluation, with trust boundaries and CI.

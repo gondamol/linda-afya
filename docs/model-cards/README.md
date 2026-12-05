@@ -9,5 +9,6 @@ One card per score and per AI feature: what it is for, what it must not be used 
 | [bp-and-combined-risk.md](bp-and-combined-risk.md) | BP categories and the combined referral level |
 | [danger-signs.md](danger-signs.md) | Adult danger-sign referral rules |
 | [ai-assistants.md](ai-assistants.md) | AI coach, navigator, CHP guidance and referral-note wording |
+| [rdt-reader.md](rdt-reader.md) | Test-strip photo reader (research prototype, off by default) |
 
 The synthetic dataset has its own [data card](../data-card-synthetic.md).
