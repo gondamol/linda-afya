@@ -4,6 +4,10 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Cheaper default model
+
+- The Claude default is now `claude-sonnet-5-5` ($2 / $10 per million tokens, versus $5 / $25 for `claude-opus-4-8`). Production sets the same through `LLM_MODEL`. The request shape (adaptive thinking, low effort, no temperature) works unchanged. The Swahili chest-pain test still opens with the 999/112 advisory.
+
 ### Design: CHP screens
 
 - The registration form says "kept on this phone only" instead of "(PII)" next to name, phone and national ID.
