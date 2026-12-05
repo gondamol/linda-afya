@@ -135,7 +135,7 @@ export function AndroidShell({
                   </div>
                   <div>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-extrabold text-base tracking-tight text-ink">
+                      <span translate="no" className="font-extrabold text-base tracking-tight text-ink">
                         {BRAND.name.split(' ')[0]} <span className="text-primary-ink">{BRAND.name.split(' ').slice(1).join(' ')}</span>
                       </span>
                       <span className="inline-flex items-center rounded-md bg-primary-soft px-1.5 py-0.5 text-xs font-semibold text-primary-ink">

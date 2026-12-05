@@ -4,6 +4,12 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Supabase project and small fixes
+
+- **Database:** a new Supabase project (`linda-afya`, ap-south-1, next to the Vercel functions in Mumbai) with migrations 0001–0015 applied. The public URL and anon key are set in Vercel.
+- **Migration 0015** (from the Supabase security advisor): pins `set_updated_at`'s search path, and stops signed-out callers from running `current_role_name()`.
+- **Translation:** the brand name is marked `translate="no"`. Browser translators were turning "Linda Afya" into "Linda Health".
+
 ### Design and fixes: coach, meal guide and 30-day plan
 
 - **30-day plan:** it showed no tasks when the server call failed. The plan now lives in `src/data/lifestylePlan.ts` in English and Kiswahili, shows at once (offline too), and is also the server's no-key fallback. Equal-width week buttons, real checkboxes, progress counted from the plan, every label in both languages.
