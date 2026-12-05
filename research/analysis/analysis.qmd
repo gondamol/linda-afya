@@ -201,7 +201,7 @@ plt.show()
 
 ## Power for the evaluation
 
-Parallel cluster design, as an orientation for `research/evaluation_design.md`. **The effect sizes and ICCs are illustrative assumptions, not estimates.** A stepped-wedge calculation (Hussey and Hughes) needs a pilot ICC.
+Parallel cluster design, as an orientation for `research/evaluation_design.md`. The control-arm linkage (49%) is the LARK trial's figure for CHW referral in western Kenya (Vedanthan et al. 2019). The ICCs span the distribution Adams et al. (2004) found across 1,039 primary-care variables (median 0.010, interquartile range 0 to 0.032), with 0.05 as a pessimistic case. The effect sizes are the smallest differences worth detecting, a design choice rather than an estimate. A stepped-wedge calculation (Hussey and Hughes) needs a pilot ICC.
 
 ```{python}
 #| label: power
@@ -213,9 +213,9 @@ def n_two_props(p1, p2, alpha=0.05, power=0.8):
     return math.ceil((za * math.sqrt(2 * pbar * (1 - pbar)) + zb * math.sqrt(p1 * (1 - p1) + p2 * (1 - p2))) ** 2 / (p1 - p2) ** 2)
 
 rows = []
-for p1, p2 in [(0.40, 0.55), (0.40, 0.50)]:
+for p1, p2 in [(0.49, 0.64), (0.49, 0.59)]:
     n = n_two_props(p1, p2)
-    for icc in (0.02, 0.05):
+    for icc in (0.01, 0.03, 0.05):
         for m in (30, 60):
             de = 1 + (m - 1) * icc
             N = math.ceil(n * de)
@@ -226,7 +226,7 @@ md(pd.DataFrame(rows))
 
 ```{python}
 #| label: fig-power
-#| fig-cap: "Power by clusters per arm for linkage 40% → 55%, 30 referred people per cluster, α = 0.05. Illustrative assumptions."
+#| fig-cap: "Power by clusters per arm for linkage 49% → 64%, 30 referred people per cluster, α = 0.05."
 def power_clusters(k, p1, p2, m, icc, alpha=0.05):
     de = 1 + (m - 1) * icc
     n_eff = k * m / de
@@ -235,13 +235,13 @@ def power_clusters(k, p1, p2, m, icc, alpha=0.05):
 
 ks = np.arange(2, 31)
 fig, ax = plt.subplots(figsize=(7, 3.2))
-for icc in (0.02, 0.05, 0.10):
-    ax.plot(ks, [power_clusters(k, 0.40, 0.55, 30, icc) for k in ks], label=f"ICC {icc}")
+for icc in (0.01, 0.03, 0.05):
+    ax.plot(ks, [power_clusters(k, 0.49, 0.64, 30, icc) for k in ks], label=f"ICC {icc}")
 ax.axhline(0.8, color="grey", lw=0.8, ls="--")
 ax.set_xlabel("Clusters per arm")
 ax.set_ylabel("Power")
 ax.legend(frameon=False)
-ax.set_title("Power for the primary outcome (illustrative)")
+ax.set_title("Power for the primary outcome")
 plt.tight_layout()
 plt.show()
 ```

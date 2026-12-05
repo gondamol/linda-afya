@@ -117,7 +117,7 @@ export function samplePerson(rng: Rng): Person {
   const raisedBp = rng.chance(pct(RAISED_BP_PCT))
   const onBpMeds = raisedBp && rng.chance(ON_BP_MEDS_IF_RAISED[sex])
   // Treated and controlled people sit below 140/90 despite counting as raised.
-  const inRaisedRegion = raisedBp && !(onBpMeds && rng.chance(CONTROLLED_IF_TREATED))
+  const inRaisedRegion = raisedBp && !(onBpMeds && rng.chance(CONTROLLED_IF_TREATED[sex]))
   const [sbp, dbp] = samplePair(rng, sex, band, inRaisedRegion)
 
   // Glycaemia: diabetes, else IFG (IFG prevalence is of everyone, so it is

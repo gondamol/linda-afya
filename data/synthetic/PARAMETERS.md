@@ -41,7 +41,9 @@ Risk levels and danger-sign referral levels are computed by the app's own code (
 | Mean systolic BP | e.g. men 18–69: 126.9 mmHg, women 18–69: 122.1 mmHg | Appendix Table B20 |
 | Mean diastolic BP | e.g. men 18–69: 80.3 mmHg, women 18–69: 81.0 mmHg | Appendix Table B21 |
 | On BP medicine, among people with raised BP | men 4.9%, women 12% | Table 3.8.8 (men: 2.2% + 2.7%); text: "88 percent [of women] not on treatment" |
-| Controlled, among treated | 45% (2.2 / 4.9) | Table 3.8.8, men's rows (also applied to women, see assumptions) |
+| Controlled, among treated | men 45% (2.2 / 4.9); women 41% (4.8 / 11.7) | Table 3.8.8, ages 18–69 |
+| Diabetes already diagnosed | 44% of people with diabetes | Mohamed et al. 2018, *BMC Public Health* 18:1215 (same STEPS data): "Only 43.7% were aware of their glycemic condition" |
+| Linkage after referral | 49% reach a facility | LARK cluster trial of CHW referral in western Kenya, all arms (Vedanthan et al. 2019, *J Am Coll Cardiol* 74:1897). Facility record or self-report, so possibly high |
 | Raised fasting glucose (≥7.0 mmol/L) or on diabetes medicine | e.g. women 45–59: 6.0% | Table 3.9.2 |
 | Impaired fasting glycaemia | e.g. women 60–69: 8.1% | Table 3.9.1 |
 | Mean fasting glucose (no diabetes or IFG) | e.g. men 18–29: 4.3 mmol/L | Appendix Table B22 |
@@ -59,17 +61,15 @@ These shape realism. They are not estimates of real-world effects. Where a publi
 | Parameter | Value | Why it is an assumption |
 |---|---|---|
 | SD of SBP / DBP within a stratum; their correlation | 16 / 10 mmHg; 0.6 | The report gives means and CIs only. These SDs are typical of population surveys. |
-| Controlled share among treated **women** | 45% (the men's figure) | The women's rows of Table 3.8.8 were not used. |
 | Visit-to-visit BP noise | SBP 6, DBP 4 mmHg | Not reported. Applied from the second visit on; the first visit records the baseline drawn from the survey's measured distribution. |
 | Glucose shape | normal SD 0.5; IFG uniform 6.1–6.9; diabetes 7.0 + exponential (mean 2.5), cap 25 mmol/L; reading noise 0.5 | Shape only; the prevalences above are sourced. |
-| Diabetes already diagnosed | 50% of people with diabetes | Not taken from the report. |
 | Earlier "high sugar" history among people with IFG | 20% | Feeds one FINDRISC item. |
 | BMI within a category | uniform within the category; obese 30 + exponential (mean 3.5), cap 50 | Shape only; category shares are sourced. |
 | Waist rises with BMI | 2.0 cm per BMI unit around the stratum mean, residual SD 5 cm | Shape only; stratum means are sourced. |
 | Enrolment | first visits spread over the first 6 months | Programme design. |
 | Follow-up timing | due date from the app's `FOLLOWUP_MONTHS` (12 / 3 / 1 months by risk level); mean 20 days late; 10% of due visits missed | Programme behaviour. |
 | Drop-out | 2% per month | Programme behaviour. |
-| Linkage after referral | 55% reach a facility; median 21 days (log-normal, SD of log 0.8) | No Kenyan community-referral figure used. |
+| Time to linkage | median 21 days (log-normal, SD of log 0.8) | The share who link is sourced (above); the timing is not. |
 | After linkage | 75% start BP medicine, 80% start diabetes medicine; 70% good adherence | Programme behaviour. |
 | Treatment effect, for realism only | SBP −14 / DBP −7 mmHg and glucose −2.0 mmol/L, reached over 3 months, halved with poor adherence | A mechanism to make trajectories move, **not an effect estimate**. |
 | BP drift without medicine | +1 mmHg SBP per year | Shape only. |

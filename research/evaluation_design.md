@@ -1,6 +1,6 @@
 # Impact evaluation design note
 
-**Status.** This is a design note, not a protocol. No evaluation has been run. The worked power calculation uses illustrative assumptions, labelled as such, and the notebook (`research/analysis/analysis.qmd`) reproduces it.
+**Status.** This is a design note, not a protocol. No evaluation has been run. The worked power calculation takes its control-arm rate and ICC range from published studies, and the notebook (`research/analysis/analysis.qmd`) reproduces it.
 
 ## Question
 
@@ -30,22 +30,27 @@ A county rarely switches on a new tool everywhere at once. CHPs are trained in b
 
 The app's own indicators (`research/indicators.md`) are **not** the primary outcome source. They exist only in intervention periods, and a tool cannot fairly grade itself. They support process evaluation.
 
-## Sample size (illustrative)
+## Sample size
 
 For orientation only, a parallel cluster design, with this arithmetic in the notebook:
 
-- **Assumptions (not sourced):** linkage within 90 days rises from 40% to 55% (an absolute 15 points), two-sided α = 0.05, 80% power.
-- **Individual randomisation would need** 173 referred people per arm.
-- **Design effect** = 1 + (m − 1) · ICC, where m is referred people per cluster:
+- **Control-arm linkage: 49%.** This is the overall linkage to care after CHW referral in the LARK cluster trial in western Kenya (Vedanthan et al. 2019). LARK counted a facility record or a self-reported visit, so the true rate may be lower. A Kenya and Uganda trial found 66% linkage within 30 days in its referral-only control arm (Hickey et al. 2022), so the local baseline varies and a pilot should measure it.
+- **Effect: an absolute 15 points (49% to 64%).** This is the smallest difference worth detecting, a design choice, not an estimate of what the app will do. For scale, a transport refund plus reminder calls raised 30-day linkage by 30 points (Hickey et al. 2022).
+- Two-sided α = 0.05, 80% power.
+- **Individual randomisation would need** 171 referred people per arm.
+- **Design effect** = 1 + (m − 1) · ICC, where m is referred people per cluster.
+- **ICC range.** Across 1,039 variables from 31 primary-care cluster studies, the median ICC was 0.010 (interquartile range 0 to 0.032; Adams et al. 2004). LARK reported an ICC of 0.01 for systolic BP. The table uses 0.01, 0.03 and a pessimistic 0.05:
 
 | ICC | m | Design effect | People per arm | Clusters per arm |
 |---|---|---|---|---|
-| 0.02 | 30 | 1.58 | 274 | 10 |
-| 0.02 | 60 | 2.18 | 378 | 7 |
-| 0.05 | 30 | 2.45 | 424 | 15 |
-| 0.05 | 60 | 3.95 | 684 | 12 |
+| 0.01 | 30 | 1.29 | 221 | 8 |
+| 0.01 | 60 | 1.59 | 272 | 5 |
+| 0.03 | 30 | 1.87 | 320 | 11 |
+| 0.03 | 60 | 2.77 | 474 | 8 |
+| 0.05 | 30 | 2.45 | 419 | 14 |
+| 0.05 | 60 | 3.95 | 676 | 12 |
 
-A smaller effect (40% to 50%) needs roughly twice as many clusters. A stepped wedge usually needs fewer clusters than this for the same power when the ICC is moderate, but its power depends on the number of steps, the cluster-period size and the assumed time trend. Compute it with the Hussey and Hughes (2007) method, for example with the R package `swCRTdesign`, once a pilot has estimated the ICC and the control-period linkage rate. **Do not take an ICC from this note**: measure it.
+A smaller effect (49% to 59%) needs about twice as many clusters: 17 to 32 per arm at 30 referred people per cluster. A stepped wedge usually needs fewer clusters than this for the same power when the ICC is moderate, but its power depends on the number of steps, the cluster-period size and the assumed time trend. Compute it with the Hussey and Hughes (2007) method, for example with the R package `swCRTdesign`, once a pilot has estimated the ICC and the control-period linkage rate. No published ICC exists for linkage after community referral in Kenya. The range above is a planning range, so measure the ICC in the pilot.
 
 ## Analysis
 
@@ -86,9 +91,12 @@ All of these must be in place before any data collection:
 
 ## References
 
+- Adams G, Gulliford MC, Ukoumunne OC, et al. Patterns of intra-cluster correlation from primary care research to inform study design and analysis. *J Clin Epidemiol* 2004;57:785–794. doi:10.1016/j.jclinepi.2003.12.013
 - Hemming K, et al. The stepped wedge cluster randomised trial: rationale, design, analysis, and reporting. *BMJ* 2015;350:h391.
 - Hemming K, et al. Reporting of stepped wedge cluster randomised trials: extension of the CONSORT 2010 statement with explanation and elaboration. *BMJ* 2018;363:k1614.
+- Hickey MD, Owaraganise A, Sang N, et al. Effect of a one-time financial incentive on linkage to chronic hypertension care in Kenya and Uganda: a randomized controlled trial. *PLoS One* 2022;17:e0277312. doi:10.1371/journal.pone.0277312
 - Hussey MA, Hughes JP. Design and analysis of stepped wedge cluster randomized trials. *Contemp Clin Trials* 2007;28:182–191.
 - Kenya Data Protection Act, 2019; Data Protection (Registration of Data Controllers and Data Processors) Regulations, 2021.
 - Kenya Science, Technology and Innovation Act, 2013.
+- Vedanthan R, Kamano JH, DeLong AK, et al. Community health workers improve linkage to hypertension care in western Kenya. *J Am Coll Cardiol* 2019;74:1897–1906. doi:10.1016/j.jacc.2019.08.003
 - WHO. *HEARTS technical package for cardiovascular disease management in primary health care.*
