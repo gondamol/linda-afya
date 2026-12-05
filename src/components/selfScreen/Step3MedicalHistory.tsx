@@ -132,7 +132,7 @@ export function Step3MedicalHistory({
             <div className="space-y-2">
               <label className="block text-xs font-bold text-ink">
                 {lang === 'sw'
-                  ? 'Je, unatumia dawa za kisukari kwa sasa (k.m. Metformin, Insulin, Glibenclamide)?'
+                  ? 'Je, unatumia dawa au sindano za insulini kwa ajili ya kisukari kwa sasa?'
                   : 'Are you currently taking medication or insulin for diabetes?'}
               </label>
 
@@ -221,8 +221,8 @@ export function Step3MedicalHistory({
             </label>
             <p className="text-xs text-muted mt-0.5">
               {lang === 'sw'
-                ? 'Mfano: Amlodipine, Losartan, Enalapril, au Hydrochlorothiazide.'
-                : 'Examples: Amlodipine, Losartan, Nifedipine, Enalapril, or HCTZ.'}
+                ? 'Kwa mfano, dawa ya kila siku uliyopewa na mhudumu wa afya kwa ajili ya shinikizo la damu.'
+                : 'For example, a daily medicine a health worker gave you for blood pressure.'}
             </p>
           </div>
         </div>

@@ -897,7 +897,7 @@ export const STRINGS = {
   self_recheck_title: { en: 'Check again', sw: 'Pima tena' },
   self_recheck_on: { en: 'Plan your next check around {date}.', sw: 'Panga uchunguzi wako ujao karibu na {date}.' },
   self_recheck_overdue: { en: "It's time to check again.", sw: 'Ni wakati wa kupima tena.' },
-  self_reminder_enable: { en: '🔔 Remind me', sw: '🔔 Nikumbushe' },
+  self_reminder_enable: { en: 'Remind me', sw: 'Nikumbushe' },
   self_reminder_on: { en: 'Reminder is on for this device.', sw: 'Ukumbusho umewashwa kwa kifaa hiki.' },
   self_reminder_set_title: { en: 'Reminder set', sw: 'Ukumbusho umewekwa' },
   self_reminder_set_body: { en: 'We will remind you around {date}.', sw: 'Tutakukumbusha karibu na {date}.' },

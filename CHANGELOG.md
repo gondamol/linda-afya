@@ -4,6 +4,17 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Design and content fixes: self-check and result
+
+- **Result screen:** one status card with plain wording. The emergency box is calmer, shows only for high and very high risk, has tap-to-call buttons and is titled "When to get help now". One "What to do next" list replaces two overlapping ones, and the 13-tip carousel is gone. Follow-up timings per risk band are unchanged. The page is about 25% shorter.
+- **No medicine names in consumer copy:**
+  - Removed from the BP-medication question (EN and SW), the Swahili diabetes-medication question, an "Ask later" example ("Amlodipine 5mg") and two common-questions answers.
+  - A new test fails if consumer copy names a specific drug or drug class.
+- **Missed-dose answer:** it gave timing rules with an unsourced 4-hour cut-off. It now says to ask a health worker or pharmacist, because the answer depends on the medicine.
+- **Hibiscus tip:** now matches its cited trial (three cups a day, a modest effect). The comparison with ACE inhibitors is removed, and a caution about herbal teas with BP medicine is added.
+- **Review step:** "Scoring runs 100% locally… verified algorithms" now says the score is worked out on the phone with FINDRISC and the WHO/ISH charts.
+- **Fixes:** the "Don't know" waist button no longer overflows the card, and "Remind me" no longer shows two bells.
+
 ### Fix: Swahili chest pain missed by emergency triage
 
 - Found on the live site: "Nina maumivu makali ya kifua sasa hivi" (severe chest pain now) was not flagged, so the fixed 999/112 advice was missing. The model happened to advise urgent care, but the rules must not rely on that.

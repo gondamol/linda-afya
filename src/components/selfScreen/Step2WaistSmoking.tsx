@@ -55,12 +55,12 @@ export function Step2WaistSmoking({
             placeholder={lang === 'sw' ? 'mfano: 85 cm' : 'e.g. 85 cm'}
             value={waist}
             onChange={(e) => setWaist(e.target.value)}
-            className="flex-1 min-h-[48px] px-4 rounded-xl bg-surface border-2 border-control focus:border-primary-ink text-ink text-base font-semibold focus:outline-none transition"
+            className="min-w-0 flex-1 min-h-[48px] px-4 rounded-xl bg-surface border-2 border-control focus:border-primary-ink text-ink text-base font-semibold focus:outline-none transition"
           />
           <button
             type="button"
             onClick={() => setWaist('')}
-            className={`min-h-[48px] px-3.5 rounded-xl border text-xs font-semibold active:scale-95 transition ${
+            className={`min-h-[48px] shrink-0 whitespace-nowrap px-3.5 rounded-xl border text-sm font-semibold active:scale-95 transition ${
               waist === ''
                 ? 'bg-raised border-primary-ink/30 text-primary-ink'
                 : 'bg-surface border-line text-muted hover:text-ink'

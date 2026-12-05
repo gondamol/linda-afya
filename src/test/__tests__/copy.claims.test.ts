@@ -50,6 +50,13 @@ describe('copy stays within screening, education and referral', () => {
     expect(CONSUMER.flatMap((p) => offending(p, re, disclaims))).toEqual([])
   })
 
+  it('consumer copy never names a specific medicine', () => {
+    // The app may say "blood pressure medicine" or "insulin" as a hormone, but
+    // never names a drug, class or brand: that is a health worker's job.
+    const re = /\b(amlodipine|nifedipine|losartan|valsartan|telmisartan|enalapril|lisinopril|captopril|ramipril|hydrochlorothiazide|hctz|bendroflumethiazide|atenolol|metoprolol|propranolol|metformin|glibenclamide|gliclazide|glimepiride|sitagliptin|atorvastatin|simvastatin|rosuvastatin|aspirin|ace inhibitors?|beta.?blockers?|calcium.channel blockers?)\b/i
+    expect([...CONSUMER, 'src/i18n/dangerStrings.ts'].flatMap((p) => offending(p, re))).toEqual([])
+  })
+
   it('the old reversal-plan route is gone', () => {
     expect(() => statSync('api/gemini/reversal-plan.ts')).toThrow()
     expect(statSync('api/gemini/lifestyle-plan.ts').isFile()).toBe(true)
