@@ -65,7 +65,7 @@ export async function runReferralSummary(raw: unknown, complete: CompleteFn | nu
   }
 }
 
-const MODEL = process.env.LLM_MODEL || 'claude-opus-4-8'
+const MODEL = process.env.LLM_MODEL || 'claude-sonnet-5-5'
 
 /** Anthropic-backed CompleteFn, or null with no key (no-key mode → 503). */
 export function anthropicComplete(apiKey: string | undefined): CompleteFn | null {
