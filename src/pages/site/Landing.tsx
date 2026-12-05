@@ -7,17 +7,13 @@ import {
   ALIGNMENT,
   BRAND,
   CATEGORY,
-  CROSS_CUTTING,
   EVIDENCE,
   FUNDER_CTA,
   HERO,
-  PHENOTYPE_INSIGHT,
-  RESEARCH_PROGRAM,
   SECTIONS,
   STATS,
   STATS_SOURCE,
   TRACK_RECORD,
-  WORK_PACKAGES,
 } from '../../site/content'
 
 import { BRAND as CORE_BRAND } from '../../brand'
@@ -29,11 +25,9 @@ const mailto = (subject: string) => `mailto:${CONTACT_EMAIL}?subject=${encodeURI
 // Accent colour per stat tile so the headline numbers carry weight.
 const STAT_TONE = ['text-risk-urgent-ink', 'text-risk-high-ink', 'text-primary-ink', 'text-secondary-ink']
 
-const WP_ICONS = ['how', 'research', 'trial'] as const
-const CROSS_ICONS = ['team', 'insights', 'scale'] as const
 
 /** Public landing page for Linda Afya (site root "/").
- *  Proposal-packaged: funder work packages first-class; CHP app secondary. */
+ *  The research plan and work packages are kept in private/, not on the public site. */
 export function Landing() {
   const { t, lang } = useI18n()
   return (
@@ -92,7 +86,7 @@ export function Landing() {
         <h2 className="mb-4 text-balance text-xl font-extrabold tracking-tight text-ink">
           {t('site_stats_title')}
         </h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
           {STATS.map((s, i) => (
             <div
               key={i}
@@ -112,90 +106,6 @@ export function Landing() {
           ))}
         </div>
         <p className="mt-3 text-xs text-muted">{STATS_SOURCE[lang]}</p>
-      </section>
-
-      {/* Three fundable work packages — proposal spine */}
-      <section className="mt-12 rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
-        <h2 className="flex items-center gap-2.5 text-balance text-xl font-extrabold tracking-tight text-ink">
-          <SiteIcon name="approach" className="h-6 w-6 flex-shrink-0 text-primary-ink" />
-          {t('site_packages_title')}
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">{WORK_PACKAGES.intro[lang]}</p>
-        <div className="mt-6 grid gap-4 lg:grid-cols-3">
-          {WORK_PACKAGES.items.map((wp, i) => (
-            <div
-              key={wp.id}
-              className="flex flex-col rounded-2xl border border-line bg-canvas/70 p-5 transition-shadow hover:shadow-md"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <span className="text-xs font-bold tracking-widest text-primary-ink">{wp.num}</span>
-                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-ink">
-                  <SiteIcon name={WP_ICONS[i]} className="h-5 w-5" />
-                </span>
-              </div>
-              <h3 className="mt-3 text-balance text-base font-bold tracking-tight text-ink">{wp.h[lang]}</h3>
-              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted">{wp.p[lang]}</p>
-            </div>
-          ))}
-        </div>
-        <div className="mt-6 flex flex-wrap gap-3">
-          <a
-            href={mailto('Funding — Linda Afya work packages')}
-            className="min-h-tap inline-flex items-center rounded-xl bg-primary px-5 py-2.5 text-sm font-bold text-white transition hover:bg-primary-hover"
-          >
-            {t('site_cta_fund')} →
-          </a>
-          <Link
-            to="/approach"
-            className="min-h-tap inline-flex items-center rounded-xl border border-primary-ink px-5 py-2.5 text-sm font-bold text-primary-ink transition hover:bg-primary-soft"
-          >
-            {t('site_toc_link')}
-          </Link>
-        </div>
-      </section>
-
-      {/* STEPS phenotype / unique science band */}
-      <section className="mt-12 overflow-hidden rounded-3xl border border-line bg-gradient-to-br from-accent-soft to-surface p-6 shadow-sm sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-wide text-warn-ink">{PHENOTYPE_INSIGHT.kicker[lang]}</p>
-        <h2 className="mt-2 max-w-3xl text-balance text-xl font-extrabold tracking-tight text-ink sm:text-2xl">
-          {PHENOTYPE_INSIGHT.h[lang]}
-        </h2>
-        <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink">{PHENOTYPE_INSIGHT.body[lang]}</p>
-        <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-          {PHENOTYPE_INSIGHT.points.map((pt, i) => (
-            <li
-              key={i}
-              className="flex gap-3 rounded-2xl border border-line bg-surface/80 p-4 text-sm leading-snug text-ink"
-            >
-              <span className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-lg bg-accent-soft text-xs font-extrabold text-warn-ink">
-                {i === 0 ? 'A' : 'B'}
-              </span>
-              <span>{pt[lang]}</span>
-            </li>
-          ))}
-        </ul>
-        <Link to="/science" className="mt-5 inline-block text-sm font-semibold text-primary-ink">
-          {t('site_evidence_more')} →
-        </Link>
-      </section>
-
-      {/* Gender · climate · sustainability */}
-      <section className="mt-12">
-        <h2 className="text-balance text-xl font-extrabold tracking-tight text-ink">
-          {t('site_cross_title')}
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">{CROSS_CUTTING.intro[lang]}</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
-          {CROSS_CUTTING.items.map((it, i) => (
-            <div key={it.id} className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-soft text-primary-ink">
-                <SiteIcon name={CROSS_ICONS[i]} className="h-5 w-5" />
-              </span>
-              <p className="mt-3 font-bold text-ink">{it.h[lang]}</p>
-              <p className="mt-1.5 text-sm leading-relaxed text-muted">{it.p[lang]}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* Narrative sections */}
@@ -249,26 +159,6 @@ export function Landing() {
         <Link to="/team" className="mt-4 inline-block text-sm font-semibold text-primary-ink">
           {t('site_track_link')} →
         </Link>
-      </section>
-
-      {/* Research program detail */}
-      <section className="mt-12 rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
-        <h2 className="flex items-center gap-2.5 text-balance text-xl font-extrabold tracking-tight text-ink">
-          <SiteIcon name="research" className="h-6 w-6 flex-shrink-0 text-primary-ink" />
-          {t('site_research_title')}
-        </h2>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">{RESEARCH_PROGRAM.intro[lang]}</p>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {RESEARCH_PROGRAM.items.map((it, i) => (
-            <div
-              key={i}
-              className="rounded-2xl border border-line bg-canvas/60 p-4 transition-colors hover:bg-canvas"
-            >
-              <p className="font-bold text-primary-ink">{it.h[lang]}</p>
-              <p className="mt-1 text-sm leading-snug text-muted">{it.p[lang]}</p>
-            </div>
-          ))}
-        </div>
       </section>
 
       {/* Theory of Change teaser */}
