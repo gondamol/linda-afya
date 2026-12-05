@@ -6,7 +6,7 @@ export function SyncStatus() {
   const { t } = useI18n()
   const { online, pending, syncing, cloudEnabled, triggerSync } = useSync()
 
-  const dot = online ? 'bg-green-300' : 'bg-amber-300'
+  const dot = online ? 'bg-risk-low' : 'bg-risk-moderate'
   // Compact: just a status dot, plus a small count only when items are pending,
   // so the header keeps room for the page title. Full text in the tooltip.
   const fullLabel = !online ? t('offline') : pending > 0 ? t('pending_sync', { n: pending }) : t('all_synced')
@@ -16,7 +16,7 @@ export function SyncStatus() {
       type="button"
       onClick={() => void triggerSync()}
       disabled={!cloudEnabled || !online || pending === 0 || syncing}
-      className="min-h-tap flex min-w-tap items-center justify-center gap-1 rounded-full bg-white/15 px-2 text-xs font-semibold text-white"
+      className="min-h-tap flex min-w-tap items-center justify-center gap-1 rounded-full px-2 text-xs font-semibold text-ink hover:bg-raised"
       title={cloudEnabled ? `${fullLabel} — ${t('sync_now')}` : fullLabel}
       aria-label={fullLabel}
     >
