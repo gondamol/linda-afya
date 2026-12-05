@@ -4,6 +4,12 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Design and fixes: coach, meal guide and 30-day plan
+
+- **30-day plan:** it showed no tasks when the server call failed. The plan now lives in `src/data/lifestylePlan.ts` in English and Kiswahili, shows at once (offline too), and is also the server's no-key fallback. Equal-width week buttons, real checkboxes, progress counted from the plan, every label in both languages.
+- **Meal guide:** the no-key fallback invented numbers for any meal ("cuts blood glucose spike by 40%", a fixed score, glycaemic load and calories). It is replaced by `src/data/mealGuide.ts`, a rules-based guide to common Kenyan foods that gives qualitative guidance only (effect on blood sugar, salt, swaps). The page uses it offline too. Model replies now pass the same safety screen as the other AI routes, and the page shows no numbers. The result appears directly under the input. Quick picks are chips. All labels are in both languages.
+- **Coach:** the chat comes first, with a three-way switch (chat, common questions, ask later) and a compact "Your readings" card. The duplicate tool buttons, the evidence teaser and the standards box are gone. BP labels come from the app's own triage. The suggested questions are bilingual, and the one about medication side effects is replaced.
+
 ### Fix: every API route crashed on Vercel
 
 - Every serverless function failed on production with `ERR_MODULE_NOT_FOUND`. The project is an ES module package, Vercel compiles each function file on its own, and Node's ESM loader needs explicit file extensions. The coach, guidance, navigator, insights, lifestyle plan and other routes therefore never answered. Their pages fell back to offline content or showed nothing.
