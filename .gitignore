@@ -59,6 +59,7 @@ research/data/
 !data/synthetic/PARAMETERS.md
 !research/*.md
 !evals/SCORECARD.md
+!private/**/*.md
 research_*.txt
 *_notes.*
 *.docx
