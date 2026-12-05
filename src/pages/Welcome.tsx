@@ -38,10 +38,10 @@ const SLIDES: Slide[] = [
     iconBg: 'bg-primary-soft border-primary-ink/30',
     titleEn: 'Screen Risk in 3 Minutes',
     titleSw: 'Pima Hatari Ndani ya Dakika 3',
-    descEn: 'Validated WHO HEARTS & FINDRISC assessment for diabetes, blood pressure, and heart health. Works 100% offline with zero data bundles required.',
-    descSw: 'Kipimo rasmi cha WHO & FINDRISC cha kisukari, shinikizo la damu, na moyo. Hufanya kazi bila intaneti au bando.',
-    badgeEn: 'Offline & Instant',
-    badgeSw: 'Bila Bando na Papo Hapo',
+    descEn: 'A short check of diabetes, blood pressure and heart risk, based on FINDRISC and the WHO/ISH risk charts. It works without internet once the app has loaded.',
+    descSw: 'Kipimo kifupi cha hatari ya kisukari, shinikizo la damu na moyo, kwa kutumia FINDRISC na chati za hatari za WHO/ISH. Kinafanya kazi bila intaneti baada ya programu kufunguka mara ya kwanza.',
+    badgeEn: 'Works offline',
+    badgeSw: 'Bila intaneti',
   },
   {
     id: 'doctor',
@@ -50,22 +50,22 @@ const SLIDES: Slide[] = [
     iconBg: 'bg-primary-soft border-primary-ink/30',
     titleEn: 'A personal health coach',
     titleSw: 'Kocha wako wa afya',
-    descEn: 'Health information, not a diagnosis, in English and Kiswahili, meal glycemic feedback on Kenyan staples (Ugali, Sukuma, Githeri), and instant triage.',
-    descSw: 'Pata ushauri wa kitaalamu kwa Kiswahili na Kiingereza, uchambuzi wa vyakula vya kienyeji, na mwongozo wa haraka wa afya.',
-    badgeEn: '24/7 Health Coach',
-    badgeSw: 'Mwongozo wa Saa 24/7',
+    descEn: 'Health information, not a diagnosis, in English and Kiswahili, with feedback on Kenyan meals such as ugali, sukuma and githeri. It tells you when to seek care.',
+    descSw: 'Taarifa za afya, si utambuzi, kwa Kiswahili na Kiingereza, pamoja na maoni kuhusu vyakula vya Kenya kama ugali, sukuma na githeri. Inakuambia wakati wa kutafuta huduma.',
+    badgeEn: 'Health information',
+    badgeSw: 'Taarifa za afya',
   },
   {
     id: 'track',
     icon: TrendingUp,
     iconColor: 'text-secondary-ink',
     iconBg: 'bg-secondary/10 border-secondary-ink/30',
-    titleEn: 'Metabolic Digital Twin & 30-Day Plan',
-    titleSw: 'Pacha wa Kimetaboliki na Mpango wa Siku 30',
+    titleEn: 'See how habits shape risk',
+    titleSw: 'Ona jinsi tabia zinavyoathiri hatari',
     descEn: 'See an illustrative picture of how habits shape risk, follow a 30-day lifestyle plan, and track your readings over time.',
-    descSw: 'Tazama jinsi afya yako itakavyokuwa katika miaka 10, fuata mpango wa kubadili mlo, na fuatilia maendeleo yako salama.',
-    badgeEn: 'Lifelong Tracking',
-    badgeSw: 'Ufuatiliaji wa Muda Mrefu',
+    descSw: 'Tazama picha ya mfano ya jinsi tabia zinavyoathiri hatari, fuata mpango wa mtindo wa maisha wa siku 30, na fuatilia vipimo vyako.',
+    badgeEn: 'Track your readings',
+    badgeSw: 'Fuatilia vipimo vyako',
   },
 ]
 
@@ -117,10 +117,9 @@ export function Welcome() {
           <button
             type="button"
             onClick={() => setLang(lang === 'sw' ? 'en' : 'sw')}
-            className="min-h-[44px] px-3.5 rounded-xl bg-surface/90 hover:bg-raised border border-line text-xs font-bold text-ink flex items-center gap-1.5 active:scale-95 transition shadow-sm"
+            className="min-h-[44px] shrink-0 whitespace-nowrap px-3.5 rounded-xl bg-surface/90 hover:bg-raised border border-line text-xs font-bold text-ink flex items-center gap-1.5 active:scale-95 transition shadow-sm"
           >
-            <span className="text-[10px] text-muted">Lugha:</span>
-            <span className="text-primary-ink">{lang === 'sw' ? 'SW (Kiswahili)' : 'EN (English)'}</span>
+            <span className="text-primary-ink">{lang === 'sw' ? 'Kiswahili' : 'English'}</span>
           </button>
         </header>
 
@@ -223,7 +222,7 @@ export function Welcome() {
           <div className="pt-2 flex flex-col items-center gap-2 text-center">
             <div className="flex items-center gap-1.5 text-[11px] text-muted">
               <ShieldCheck className="h-3.5 w-3.5 text-primary-ink" />
-              <span>{lang === 'sw' ? 'Data zako zimehifadhiwa salama kwenye simu' : 'Offline-first • Private & Secure • Free for Kenya'}</span>
+              <span>{lang === 'sw' ? 'Data zako zimehifadhiwa salama kwenye simu' : 'Your results stay on this phone'}</span>
             </div>
 
             <button

@@ -69,10 +69,10 @@ export function CommonHealthQuestions({ profile, onConsultAI }: Props) {
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="font-bold text-ink text-base leading-tight">
-                  {lang === 'sw' ? 'Maswali ya Kawaida ya Afya (Bila Mtandao)' : 'Common Health Questions (100% Offline)'}
+                  {lang === 'sw' ? 'Maswali ya Kawaida ya Afya (Bila Mtandao)' : 'Common Health Questions (works offline)'}
                 </h2>
                 <span className="rounded-full bg-primary-soft text-primary-ink border border-primary-ink/30 px-2 py-0.5 text-[10px] font-bold">
-                  {lang === 'sw' ? 'Bila Bando' : 'Zero Data Required'}
+                  {lang === 'sw' ? 'Bila intaneti' : 'No internet needed'}
                 </span>
               </div>
               <p className="text-xs text-muted mt-1 max-w-xl leading-relaxed">

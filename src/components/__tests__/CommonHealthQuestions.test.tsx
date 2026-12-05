@@ -36,7 +36,7 @@ describe('CommonHealthQuestions Component', () => {
 
     // Heading and badge
     expect(screen.getByText(/Common Health Questions/i)).toBeInTheDocument()
-    expect(screen.getByText(/Zero Data Required/i)).toBeInTheDocument()
+    expect(screen.getByText(/No internet needed/i)).toBeInTheDocument()
 
     // Questions visible
     expect(
@@ -120,7 +120,7 @@ describe('CommonHealthQuestions Component', () => {
     )
 
     expect(screen.getByText(/Maswali ya Kawaida ya Afya/i)).toBeInTheDocument()
-    expect(screen.getByText(/Bila Bando/i)).toBeInTheDocument()
+    expect(screen.getByText(/^Bila intaneti$/i)).toBeInTheDocument()
     expect(
       screen.getByText(/Nambari za kipimo cha shinikizo la damu/i)
     ).toBeInTheDocument()

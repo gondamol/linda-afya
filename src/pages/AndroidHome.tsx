@@ -209,7 +209,7 @@ export function AndroidHome() {
                     <Sparkles className="h-3 w-3 text-primary-ink" />
                     {lang === 'sw' ? 'Uchunguzi wa Bure' : 'Free 3-Min Check'}
                   </span>
-                  <span className="text-[10.5px] sm:text-[11px] text-muted">100% Offline</span>
+                  <span className="text-[10.5px] sm:text-[11px] text-muted">{lang === 'sw' ? 'Bila intaneti' : 'Works offline'}</span>
                 </div>
 
                 <h2 className="mt-2.5 text-base sm:text-lg font-black text-ink tracking-tight leading-snug">
@@ -219,8 +219,8 @@ export function AndroidHome() {
                 </h2>
                 <p className="mt-1 text-[11.5px] sm:text-xs text-ink leading-relaxed">
                   {lang === 'sw'
-                    ? 'Pata alama yako ya FINDRISC na WHO CVD bila vipimo vya damu maabara, kisha uone mwongozo wa vyakula na daktari wa AI.'
-                    : 'Get your personalized FINDRISC & WHO CVD score, African meal guidelines, & 24/7 AI doctor insights.'}
+                    ? 'Pata alama yako ya FINDRISC na WHO CVD bila vipimo vya damu maabara, kisha uone mwongozo wa vyakula na taarifa za afya.'
+                    : 'Get your FINDRISC and WHO heart-risk score without a blood test, plus meal guidance and health information.'}
                 </p>
               </div>
 
@@ -301,7 +301,7 @@ export function AndroidHome() {
                   <span className="truncate">{lang === 'sw' ? 'Kocha wa Afya' : 'Health Coach'}</span>
                 </h4>
                 <p className="text-[10px] sm:text-[10.5px] text-muted mt-0.5 line-clamp-2">
-                  {lang === 'sw' ? 'Tathmini ya daktari 24/7' : 'Endocrinology chat'}
+                  {lang === 'sw' ? 'Taarifa za afya, si utambuzi' : 'Health information, not a diagnosis'}
                 </p>
               </div>
             </button>
