@@ -293,7 +293,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
   const suggestedQuestions = [
     'How do I manage morning blood pressure spikes naturally without changing drug doses?',
     'What traditional Kenyan staple can replace white maize ugali for diabetic glycemic control?',
-    'Is it normal to experience mild dizziness after starting Amlodipine 5mg?',
+    'Is it normal to feel a little dizzy after starting a new blood pressure medicine?',
     'What are the warning signs of hypertensive emergency that require urgent hospital visit?',
   ]
 

@@ -100,8 +100,8 @@ export function CommonHealthQuestions({ profile, onConsultAI }: Props) {
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder={
               lang === 'sw'
-                ? 'Tafuta swali au mada (k.m. chumvi, sembe, sukari ya asubuhi, dozi uliyosahau)...'
-                : 'Search questions or keywords (e.g. salt, ugali swap, fasting glucose, missed dose)...'
+                ? 'Tafuta swali au mada (k.m. chumvi, sembe, sukari ya asubuhi, kutembea)...'
+                : 'Search questions or keywords (e.g. salt, ugali swap, fasting glucose, walking)...'
             }
             className="w-full rounded-xl border border-control bg-surface pl-10 pr-4 py-2.5 text-xs text-ink placeholder:text-muted focus:border-primary-ink focus:outline-none shadow-2xs transition"
           />

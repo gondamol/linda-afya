@@ -2,11 +2,12 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import {
-  Activity,
+  Bell,
   Bot,
   Calendar,
   Check,
   ChevronRight,
+  Home,
   PhoneCall,
   RotateCcw,
   Share2,
@@ -16,7 +17,6 @@ import {
 } from 'lucide-react'
 import { AndroidShell } from '../components/AndroidShell'
 import { RiskLenses } from '../components/RiskLenses'
-import { ExpandableTips } from '../components/ExpandableTips'
 import { guidanceEngine } from '../ai/guidance'
 import { ageFromDob } from '../db/ids'
 import { followupStatus } from '../db/longitudinal'
@@ -31,7 +31,6 @@ import { scoreCvd } from '../scoring/cvd'
 import { bmiFromMeasurements, scoreFindrisc } from '../scoring/findrisc'
 import { triageBp } from '../scoring/htn'
 import { combineRisk } from '../scoring/combined'
-import { getRecommendedHealthBytes } from '../data/dailyHealthBytes'
 import type { RiskBand } from '../scoring/perCondition'
 import { useI18n } from '../i18n/I18nContext'
 import { BRAND } from '../brand'
@@ -50,72 +49,68 @@ function relevantTopics(
 }
 
 interface HeroStyle {
-  bgGradient: string
-  borderColor: string
-  textColor: string
-  badgeBg: string
-  icon: string
+  edge: string
+  dot: string
+  labelEn: string
+  labelSw: string
   titleEn: string
   titleSw: string
   msgEn: string
   msgSw: string
 }
 
+// Follow-up timing per band is unchanged from the earlier wording (next month,
+// this week, as soon as possible); only the language is plainer.
 const HERO_MAP: Record<RiskBand, HeroStyle> = {
   low: {
-    bgGradient: 'from-primary-soft via-surface to-primary-soft',
-    borderColor: 'border-primary-ink/30',
-    textColor: 'text-primary-ink',
-    badgeBg: 'bg-primary-soft text-primary-ink border-primary-ink/30',
-    icon: '🟢',
-    titleEn: 'Great news! Your risk is low.',
-    titleSw: 'Habari njema! Hatari yako ni ndogo.',
-    msgEn: 'Keep maintaining your balanced African diet, regular walking, and healthy lifestyle habits.',
-    msgSw: 'Endelea kudumisha mlo bora wa asili, mazoezi ya kila siku, na tabia njema za afya.',
+    edge: 'border-l-risk-low',
+    dot: 'bg-risk-low',
+    labelEn: 'Low risk',
+    labelSw: 'Hatari ndogo',
+    titleEn: 'Good news: your risk is low.',
+    titleSw: 'Habari njema: hatari yako ni ndogo.',
+    msgEn: 'Keep up healthy eating, regular walking and your other good habits.',
+    msgSw: 'Endelea na mlo bora, kutembea mara kwa mara na tabia zako nyingine njema.',
   },
   borderline: {
-    bgGradient: 'from-accent-soft via-surface to-accent-soft',
-    borderColor: 'border-accent/50',
-    textColor: 'text-warn-ink',
-    badgeBg: 'bg-accent-soft text-warn-ink border-accent/50',
-    icon: '🟡',
+    edge: 'border-l-risk-moderate',
+    dot: 'bg-risk-moderate',
+    labelEn: 'Borderline risk',
+    labelSw: 'Hatari ya wastani',
     titleEn: 'Your risk is borderline.',
     titleSw: 'Hatari yako ni ya wastani.',
-    msgEn: 'Small changes made right now can prevent major blood pressure and diabetes complications.',
-    msgSw: 'Mabadiliko madogo ya mlo na mazoezi sasa yanaweza kuzuia matatizo makubwa baadaye.',
+    msgEn: 'Small changes to food and activity now can help keep your risk down.',
+    msgSw: 'Mabadiliko madogo ya mlo na mazoezi sasa yanaweza kusaidia kupunguza hatari yako.',
   },
   raised: {
-    bgGradient: 'from-accent-soft via-surface to-risk-high/10',
-    borderColor: 'border-accent/50',
-    textColor: 'text-warn-ink',
-    badgeBg: 'bg-accent-soft text-warn-ink border-accent/50',
-    icon: '🟠',
-    titleEn: 'Action needed: Raised risk detected.',
-    titleSw: 'Hatua inahitajika: Hatari imeongezeka.',
-    msgEn: 'We recommend seeing a healthcare provider or community health promoter (CHP) within the next month.',
-    msgSw: 'Inashauriwa kumwona mhudumu wa afya au daktari ndani ya mwezi ujao kwa uchunguzi zaidi.',
+    edge: 'border-l-risk-high',
+    dot: 'bg-risk-high',
+    labelEn: 'Raised risk',
+    labelSw: 'Hatari imeongezeka',
+    titleEn: 'Your risk is raised.',
+    titleSw: 'Hatari yako imeongezeka.',
+    msgEn: 'Please see a health worker or Community Health Promoter within the next month to check these results.',
+    msgSw: 'Tafadhali mwone mhudumu wa afya au Mhudumu wa Afya ya Jamii ndani ya mwezi ujao ili kukagua matokeo haya.',
   },
   high: {
-    bgGradient: 'from-risk-urgent/10 via-surface to-risk-urgent/10',
-    borderColor: 'border-risk-urgent/50',
-    textColor: 'text-risk-urgent-ink',
-    badgeBg: 'bg-risk-urgent/10 text-risk-urgent-ink border-risk-urgent/50',
-    icon: '🔴',
-    titleEn: 'Urgent: Please visit a health facility this week.',
-    titleSw: 'Dharura: Tafadhali tembelea kituo cha afya wiki hii.',
-    msgEn: 'Multiple elevated cardiometabolic indicators detected. Professional clinical evaluation is recommended.',
-    msgSw: 'Vipimo vinaonyesha viashiria vilivyoongezeka. Unashauriwa kufanya tathmini ya daktari hospitalini.',
+    edge: 'border-l-risk-urgent',
+    dot: 'bg-risk-urgent',
+    labelEn: 'High risk',
+    labelSw: 'Hatari kubwa',
+    titleEn: 'Please visit a health facility this week.',
+    titleSw: 'Tafadhali tembelea kituo cha afya wiki hii.',
+    msgEn: 'Your answers show high risk. A health worker can confirm the results and advise you.',
+    msgSw: 'Majibu yako yanaonyesha hatari kubwa. Mhudumu wa afya anaweza kuthibitisha matokeo na kukushauri.',
   },
   very_high: {
-    bgGradient: 'from-risk-urgent/10 via-canvas to-risk-urgent/10',
-    borderColor: 'border-risk-urgent/50',
-    textColor: 'text-risk-urgent-ink',
-    badgeBg: 'bg-risk-urgent/10 text-risk-urgent-ink border-risk-urgent/50',
-    icon: '🔴',
-    titleEn: 'Urgent: Immediate clinical evaluation required.',
-    titleSw: 'Dharura: Tathmini ya haraka ya daktari inahitajika.',
-    msgEn: 'High cardiovascular and metabolic risk score. Please consult a qualified doctor at a nearby hospital promptly.',
-    msgSw: 'Alama ya juu ya hatari ya moyo na kimetaboliki. Tafadhali muone daktari hospitalini bila kuchelewa.',
+    edge: 'border-l-risk-urgent',
+    dot: 'bg-risk-urgent',
+    labelEn: 'Very high risk',
+    labelSw: 'Hatari kubwa sana',
+    titleEn: 'Please see a health worker as soon as possible.',
+    titleSw: 'Tafadhali mwone mhudumu wa afya haraka iwezekanavyo.',
+    msgEn: 'Your answers show very high risk. Go to a health facility promptly to confirm the results.',
+    msgSw: 'Majibu yako yanaonyesha hatari kubwa sana. Nenda kituo cha afya bila kuchelewa ili kuthibitisha matokeo.',
   },
 }
 
@@ -145,7 +140,7 @@ export function SelfResult() {
     return (
       <AndroidShell title={t('self_result_title')} onBack={() => navigate('/')}>
         <div className="p-8 text-center space-y-4">
-          <p className="text-sm text-muted">Result record not found on this phone.</p>
+          <p className="text-sm text-muted">{lang === 'sw' ? 'Matokeo haya hayapo kwenye simu hii.' : 'This result is not on this phone.'}</p>
           <button onClick={() => navigate('/')} className="btn-primary">
             {lang === 'sw' ? 'Rudi Nyumbani' : 'Return Home'}
           </button>
@@ -191,14 +186,6 @@ export function SelfResult() {
       riskFactors: {},
     })
     .slice(0, 4)
-
-  const tailoredHealthBytes = getRecommendedHealthBytes({
-    hasDiabetes: rec.has_diabetes,
-    findriscScore: rec.findrisc_score,
-    sbp: rec.sbp,
-    dbp: rec.dbp,
-    worstBand: rec.worst_band,
-  })
 
   const hero = HERO_MAP[rec.worst_band] || HERO_MAP.low
   const dueDate = rec.next_screen_at.slice(0, 10)
@@ -258,238 +245,110 @@ export function SelfResult() {
     }
   }
 
+  const L = (en: string, sw: string) => (lang === 'sw' ? sw : en)
+  const card = 'rounded-2xl border border-line bg-surface shadow-sm'
+  const nextLinks = [
+    isRaisedOrWorse && { to: '/doctor', icon: Bot, tone: 'bg-primary-soft text-primary-ink', title: L('Ask the health coach', 'Muulize kocha wa afya'), desc: L('Questions about these results, in English or Kiswahili', 'Maswali kuhusu matokeo haya, kwa Kiswahili au Kiingereza') },
+    (rec.has_diabetes || findrisc.score >= 12) && { to: '/food', icon: Utensils, tone: 'bg-accent-soft text-warn-ink', title: L('Check your meals', 'Kagua milo yako'), desc: L('How Kenyan meals affect blood sugar, with easy swaps', 'Jinsi vyakula vya Kenya vinavyoathiri sukari, na mbadala rahisi') },
+    (rec.on_antihypertensives || (rec.sbp != null && rec.sbp >= 140)) && { to: '/plan', icon: Calendar, tone: 'bg-primary-soft text-primary-ink', title: L('Start the 30-day plan', 'Anza mpango wa siku 30'), desc: L('Small weekly steps: less salt, more activity', 'Hatua ndogo za kila wiki: chumvi kidogo, mazoezi zaidi') },
+    (!publicUser || isFirstScreen) && { to: '/screen/account', icon: UserPlus, tone: 'bg-secondary/10 text-secondary-ink', title: L('Save your results', 'Hifadhi matokeo yako'), desc: L('Free account: keep your history and get reminders', 'Akaunti ya bure: hifadhi historia na upate ukumbusho') },
+  ].filter(Boolean) as { to: string; icon: typeof Bot; tone: string; title: string; desc: string }[]
+
   return (
     <AndroidShell
-      title={lang === 'sw' ? 'Matokeo ya Uchunguzi' : 'Your Screening Results'}
-      subtitle={`${age} yrs • ${rec.sex} • ${rec.created_at.slice(0, 10)}`}
+      title={L('Your result', 'Matokeo yako')}
+      subtitle={`${rec.created_at.slice(0, 10)} · ${age} ${L('yrs', 'miaka')}`}
       onBack={() => navigate('/')}
     >
-      <div className="p-4 space-y-4 max-w-md mx-auto text-ink pb-16">
-        
-        {/* 1. Risk Result Hero Card with Traffic Light Metaphor */}
-        <div className={`rounded-3xl bg-gradient-to-br ${hero.bgGradient} p-5 border ${hero.borderColor} shadow-2xl relative overflow-hidden`}>
-          <div className="flex items-center justify-between gap-2">
-            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black border ${hero.badgeBg} uppercase tracking-wider`}>
-              <Ico e={hero.icon} />
-              <span>{rec.worst_band.replace('_', ' ')}</span>
-            </span>
-            <span className="text-xs text-muted font-medium">
-              {rec.created_at.slice(0, 10)}
-            </span>
-          </div>
-
-          <h2 className="mt-3 text-xl font-black text-ink tracking-tight leading-snug">
-            {lang === 'sw' ? hero.titleSw : hero.titleEn}
-          </h2>
-
-          <p className="mt-1 text-xs text-ink leading-relaxed font-normal">
-            {lang === 'sw' ? hero.msgSw : hero.msgEn}
-          </p>
-
-          {/* Quick Doctor Share & Re-screen Action Pill */}
-          <div className="mt-4 flex gap-2 pt-2 border-t border-white/10">
-            <button
-              type="button"
-              onClick={handleShareWithDoctor}
-              className="flex-1 py-2.5 px-3 rounded-xl bg-surface/10 hover:bg-surface/20 text-ink font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition"
-            >
-              {copied ? <Check className="h-3.5 w-3.5 text-primary-ink" /> : <Share2 className="h-3.5 w-3.5" />}
-              <span>{copied ? (lang === 'sw' ? 'Imenakiliwa!' : 'Copied!') : (lang === 'sw' ? 'Mtumie Daktari' : 'Share with Doctor')}</span>
+      <div className="mx-auto max-w-md space-y-5 px-4 pb-24 pt-4 text-ink">
+        {/* Status */}
+        <section className={`${card} border-l-4 ${hero.edge} p-5`} aria-labelledby="result-title">
+          <span className="inline-flex items-center gap-2 text-sm font-bold">
+            <span className={`h-3 w-3 rounded-full ${hero.dot}`} aria-hidden="true" />
+            {L(hero.labelEn, hero.labelSw)}
+          </span>
+          <h1 id="result-title" className="mt-2 text-xl font-extrabold leading-snug tracking-tight">{L(hero.titleEn, hero.titleSw)}</h1>
+          <p className="mt-2 text-base leading-relaxed text-muted">{L(hero.msgEn, hero.msgSw)}</p>
+          <div className="mt-4 grid grid-cols-2 gap-2">
+            <button type="button" onClick={handleShareWithDoctor} className="btn-secondary min-h-tap rounded-xl text-sm">
+              {copied ? <Check className="mr-1.5 h-4 w-4" aria-hidden="true" /> : <Share2 className="mr-1.5 h-4 w-4" aria-hidden="true" />}
+              {copied ? L('Copied', 'Imenakiliwa') : L('Share', 'Tuma')}
             </button>
-
-            <button
-              type="button"
-              onClick={() => navigate('/screen/new')}
-              className="py-2.5 px-3 rounded-xl bg-surface/90 hover:bg-raised text-ink font-semibold text-xs border border-line flex items-center justify-center gap-1 active:scale-95 transition"
-            >
-              <RotateCcw className="h-3.5 w-3.5" />
-              <span>{lang === 'sw' ? 'Pima Tena' : 'Re-test'}</span>
+            <button type="button" onClick={() => navigate('/screen/new')} className="btn-secondary min-h-tap rounded-xl text-sm">
+              <RotateCcw className="mr-1.5 h-4 w-4" aria-hidden="true" />
+              {L('Check again', 'Pima tena')}
             </button>
           </div>
-        </div>
-
-        {/* Emergency Banner: ONLY displayed when High or Very High */}
-        {isHighRisk && (
-          <div className="rounded-2xl bg-risk-urgent/10 border-2 border-risk-urgent/50 p-4 space-y-2.5 shadow-xl animate-in">
-            <div className="flex items-center gap-2 text-risk-urgent-ink font-black text-sm">
-              <ShieldAlert className="h-5 w-5 text-risk-urgent-ink shrink-0" />
-              <span>{lang === 'sw' ? 'Tahadhari ya Dharura (Emergency Notice)' : 'Urgent Clinical Action Recommended'}</span>
-            </div>
-            <p className="text-xs text-risk-urgent-ink leading-relaxed">
-              {lang === 'sw'
-                ? 'Kama unahisi maumivu ya kifua, kizunguzungu kikali, kupoteza uwezo wa kuongea au nguvu upande mmoja, fika kituo cha dharura mara moja.'
-                : 'If you experience crushing chest pain, shortness of breath, sudden facial weakness, or acute dizziness, seek immediate emergency care.'}
-            </p>
-            <div className="pt-1 flex items-center justify-between text-xs font-bold text-risk-urgent-ink">
-              <a href="tel:999" className="flex items-center gap-1 underline">
-                <PhoneCall className="h-3 w-3" />
-                <span>Kenya: 999 / 112</span>
-              </a>
-              <a href="tel:1199" className="flex items-center gap-1 underline">
-                <span>Red Cross: 1199</span>
-              </a>
-            </div>
-          </div>
-        )}
-
-        {/* 2. Condition-Specific Cards (FINDRISC, CVD, Blood Pressure) */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between px-1">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted">
-              {lang === 'sw' ? 'Tathmini ya Kila Ugonjwa' : 'Condition Breakdown'}
-            </h3>
-            <span className="text-xs text-muted">WHO / FINDRISC</span>
-          </div>
-
-          <div className="bg-surface/80 rounded-2xl p-4 border border-line shadow-md">
-            <RiskLenses findrisc={findrisc} cvd={cvd} htn={htn} />
-          </div>
-        </div>
-
-        {/* 3. Personalized Next Steps Section */}
-        <div className="space-y-2.5">
-          <div className="flex items-center justify-between px-1">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted">
-              {lang === 'sw' ? 'Hatua Zinazopendekezwa Kwako' : 'Your Personalized Next Steps'}
-            </h3>
-            <span className="text-xs text-primary-ink font-semibold">Priority</span>
-          </div>
-
-          {/* CTA 1: AI Doctor Guidance (if raised or worse) */}
-          {isRaisedOrWorse && (
-            <button
-              type="button"
-              onClick={() => navigate('/doctor')}
-              className="w-full p-4 rounded-2xl bg-gradient-to-r from-primary-soft via-surface to-primary-soft border border-primary-ink/30 text-left flex items-center justify-between gap-3 active:scale-98 transition group shadow-lg"
-            >
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-2xl bg-primary-soft text-primary-ink flex items-center justify-center shrink-0 group-hover:scale-105 transition">
-                  <Bot className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-sm text-ink">
-                    {lang === 'sw' ? `Ongea na ${BRAND.coachName.sw}` : `Ask the ${BRAND.coachName.en}`}
-                  </h4>
-                  <p className="text-xs text-ink mt-0.5">
-                    {lang === 'sw'
-                      ? 'Pata mwongozo maalum kuhusu matokeo haya ya hatari.'
-                      : 'Get clinical next steps & local clinic preparation in EN/SW.'}
-                  </p>
-                </div>
-              </div>
-              <ChevronRight className="h-5 w-5 text-primary-ink group-hover:translate-x-0.5 transition shrink-0" />
-            </button>
-          )}
-
-          {/* CTA 2: Save Results / Create Account (if not logged in or first screen) */}
-          {(!publicUser || isFirstScreen) && (
-            <button
-              type="button"
-              onClick={() => navigate('/screen/account')}
-              className="w-full p-4 rounded-2xl bg-gradient-to-r from-primary-soft via-surface to-surface border border-primary-ink/30 text-left flex items-center justify-between gap-3 active:scale-98 transition group shadow-lg"
-            >
-              <div className="flex items-center gap-3">
-                <div className="h-10 w-10 rounded-2xl bg-primary-soft text-primary-ink flex items-center justify-center shrink-0 group-hover:scale-105 transition">
-                  <UserPlus className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-sm text-ink">
-                    {lang === 'sw' ? 'Hifadhi Matokeo Yako — Fungua Akaunti' : 'Save Your Results — Create Free Account'}
-                  </h4>
-                  <p className="text-xs text-ink mt-0.5">
-                    {lang === 'sw'
-                      ? 'Weka kumbukumbu ya vipimo na ufuatiliaji wa muda mrefu.'
-                      : 'Never lose your health history & receive scheduled checkup SMS.'}
-                  </p>
-                </div>
-              </div>
-              <ChevronRight className="h-5 w-5 text-primary-ink group-hover:translate-x-0.5 transition shrink-0" />
-            </button>
-          )}
-
-          {/* CTA 3: Glycemic Impact of Kenyan Meals (if diabetes or raised FINDRISC) */}
-          {(rec.has_diabetes || findrisc.score >= 12) && (
-            <button
-              type="button"
-              onClick={() => navigate('/food')}
-              className="w-full p-3.5 rounded-2xl bg-surface/90 border border-accent/50 text-left flex items-center justify-between gap-3 active:scale-98 transition group"
-            >
-              <div className="flex items-center gap-3">
-                <div className="h-9 w-9 rounded-xl bg-accent-soft text-warn-ink flex items-center justify-center shrink-0">
-                  <Utensils className="h-4 w-4" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-xs text-ink">
-                    {lang === 'sw' ? 'Pima Athari ya Vyakula Vyako (Ugali, Chapati, Githeri)' : 'Analyze Your Meal’s Glycemic Impact'}
-                  </h4>
-                  <p className="text-xs text-muted">
-                    {lang === 'sw' ? 'Jifunze kubadili wanga ili kudhibiti sukari.' : 'Unrefined traditional grain swaps for blood glucose control.'}
-                  </p>
-                </div>
-              </div>
-              <ChevronRight className="h-4 w-4 text-warn-ink shrink-0" />
-            </button>
-          )}
-
-          {/* CTA 4: 30-Day Protocol (if BP meds or hypertension) */}
-          {(rec.on_antihypertensives || (rec.sbp && rec.sbp >= 140)) && (
-            <button
-              type="button"
-              onClick={() => navigate('/plan')}
-              className="w-full p-3.5 rounded-2xl bg-surface/90 border border-primary-ink/30 text-left flex items-center justify-between gap-3 active:scale-98 transition group"
-            >
-              <div className="flex items-center gap-3">
-                <div className="h-9 w-9 rounded-xl bg-primary-soft text-primary-ink flex items-center justify-center shrink-0">
-                  <Calendar className="h-4 w-4" />
-                </div>
-                <div>
-                  <h4 className="font-bold text-xs text-ink">
-                    {lang === 'sw' ? 'Mpango wa Siku 30 wa Kudhibiti Shinikizo' : '30-Day Blood Pressure Reduction Protocol'}
-                  </h4>
-                  <p className="text-xs text-muted">
-                    {lang === 'sw' ? 'Mlo usio na chumvi nyingi na mwongozo wa mazoezi.' : 'Evidence-based sodium reduction and daily activity tracker.'}
-                  </p>
-                </div>
-              </div>
-              <ChevronRight className="h-4 w-4 text-primary-ink shrink-0" />
-            </button>
-          )}
-        </div>
-
-        {/* 4. Actionable Clinical Guidance Checklist */}
-        <section className="space-y-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-muted px-1">
-            {lang === 'sw' ? 'Miongozo ya Afya ya Papo Hapo' : 'Clinical Health Guidance'}
-          </h3>
-          <ul className="space-y-2">
-            {guidance.map((g) => (
-              <li key={g.id} className="p-3.5 rounded-2xl bg-surface/80 border border-line flex items-start gap-3">
-                <span className="mt-1 h-2 w-2 rounded-full bg-primary shrink-0" />
-                <div>
-                  <p className="text-xs font-bold text-ink">{t(g.titleKey)}</p>
-                  <p className="text-xs text-ink mt-0.5 leading-relaxed">{t(g.messageKey)}</p>
-                </div>
-              </li>
-            ))}
-          </ul>
         </section>
 
-        {/* 5. In-Depth Expandable Health Tips (Tap to view actionable mechanisms without leaving page) */}
-        <ExpandableTips
-          tips={tailoredHealthBytes}
-          title={lang === 'sw' ? 'Dondoo za Afya Zilizoboreshwa Kwako' : 'Tailored Health Tips (Tap to Expand)'}
-          subtitle={lang === 'sw' ? 'Gusa kuona sayansi, vitendo vya leo na mlo wa kienyeji' : 'Tap to reveal biological mechanisms & daily action items'}
-          defaultExpandedId={tailoredHealthBytes[0]?.id}
-          maxItems={4}
-          theme="dark"
-          id="self-result-expandable-tips"
-        />
+        {/* When to get help now: high and very high only */}
+        {isHighRisk && (
+          <section role="note" className="rounded-2xl border-2 border-risk-urgent/50 bg-risk-urgent/10 p-4 text-risk-urgent-ink">
+            <h2 className="flex items-center gap-2 text-base font-bold">
+              <ShieldAlert className="h-5 w-5 shrink-0" aria-hidden="true" />
+              {L('When to get help now', 'Wakati wa kupata msaada sasa')}
+            </h2>
+            <p className="mt-1.5 text-sm leading-relaxed">
+              {L(
+                'Chest pain, trouble breathing, sudden weakness or a drooping face, or severe dizziness: go to emergency care now.',
+                'Maumivu ya kifua, shida ya kupumua, udhaifu wa ghafla au uso kulegea upande mmoja, au kizunguzungu kikali: nenda huduma ya dharura sasa.',
+              )}
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2 text-sm font-bold">
+              <a href="tel:999" className="inline-flex min-h-tap items-center gap-1.5 rounded-xl bg-risk-urgent px-3 text-risk-on-urgent">
+                <PhoneCall className="h-4 w-4" aria-hidden="true" /> 999 / 112
+              </a>
+              <a href="tel:1199" className="inline-flex min-h-tap items-center rounded-xl border border-risk-urgent/50 px-3">
+                {L('Kenya Red Cross 1199', 'Msalaba Mwekundu 1199')}
+              </a>
+            </div>
+          </section>
+        )}
 
-        {/* 6. Health Education Topics */}
-        <section className="space-y-2">
-          <h3 className="text-xs font-bold uppercase tracking-wider text-muted px-1">
-            {t('self_learn_title')}
-          </h3>
+        {/* Risk by condition */}
+        <section className={`${card} p-4`} aria-label={L('Risk by condition', 'Hatari kwa kila hali')}>
+          <RiskLenses findrisc={findrisc} cvd={cvd} htn={htn} />
+        </section>
+
+        {/* What to do next */}
+        <section aria-labelledby="next-title">
+          <h2 id="next-title" className="mb-2 text-base font-bold">{L('What to do next', 'Nini cha kufanya sasa')}</h2>
+          {guidance.length ? (
+            <ul className={`${card} divide-y divide-line`}>
+              {guidance.map((g) => (
+                <li key={g.id} className="flex gap-3 px-4 py-3">
+                  <Check className="mt-0.5 h-5 w-5 shrink-0 text-primary-ink" aria-hidden="true" />
+                  <span>
+                    <span className="block text-base font-semibold">{t(g.titleKey)}</span>
+                    <span className="mt-0.5 block text-sm leading-relaxed text-muted">{t(g.messageKey)}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          {nextLinks.length ? (
+            <ul className={`${card} mt-3 divide-y divide-line overflow-hidden`}>
+              {nextLinks.map((n) => (
+                <li key={n.to}>
+                  <button type="button" onClick={() => navigate(n.to)} className="flex min-h-[64px] w-full items-center gap-3 px-4 py-3 text-left hover:bg-canvas">
+                    <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${n.tone}`}>
+                      <n.icon className="h-5 w-5" aria-hidden="true" />
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-base font-semibold">{n.title}</span>
+                      <span className="block text-sm text-muted">{n.desc}</span>
+                    </span>
+                    <ChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </section>
+
+        {/* Learn more */}
+        <section aria-labelledby="learn-title">
+          <h2 id="learn-title" className="mb-2 text-base font-bold">{t('self_learn_title')}</h2>
           <div className="flex flex-wrap gap-2">
             {relevantTopics(rec.diabetes_band, rec.bp_band, rec.cvd_band).map((topicId) => {
               const topic = getTopic(topicId)
@@ -498,65 +357,40 @@ export function SelfResult() {
                 <Link
                   key={topicId}
                   to={`/library/${topicId}`}
-                  className="rounded-xl border border-primary-ink/30 bg-primary-soft px-3 py-2 text-xs font-semibold text-primary-ink hover:bg-primary-soft flex items-center gap-1.5 active:scale-95 transition"
+                  className="inline-flex min-h-tap items-center gap-1.5 rounded-full border border-line bg-surface px-3.5 text-sm font-semibold text-primary-ink hover:bg-primary-soft"
                 >
                   <Ico e={topic.icon} />
-                  <span>{topic.title[lang]}</span>
+                  {topic.title[lang]}
                 </Link>
               )
             })}
           </div>
         </section>
 
-        {/* 6. Scheduled Follow-up Recheck */}
-        <section className="p-4 rounded-2xl bg-surface/90 border border-line space-y-2">
-          <div className="flex items-center justify-between">
-            <h4 className="text-xs font-bold text-ink">
-              {t('self_recheck_title')}
-            </h4>
-            <span className="text-xs font-bold text-primary-ink">
-              {dueDate}
-            </span>
+        {/* Next check */}
+        <section className={`${card} p-4`} aria-labelledby="recheck-title">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 id="recheck-title" className="text-base font-bold">{t('self_recheck_title')}</h2>
+            <span className="text-sm font-bold text-primary-ink">{dueDate}</span>
           </div>
-          <p className="text-xs text-ink">
-            {overdue ? t('self_recheck_overdue') : t('self_recheck_on', { date: dueDate })}
-          </p>
+          <p className="mt-1 text-sm text-muted">{overdue ? t('self_recheck_overdue') : t('self_recheck_on', { date: dueDate })}</p>
           {reminderOn ? (
-            <p className="text-xs font-bold text-primary-ink flex items-center gap-1 pt-1">
-              <Check className="h-3.5 w-3.5" />
-              <span>{t('self_reminder_on')}</span>
+            <p className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-primary-ink">
+              <Check className="h-4 w-4" aria-hidden="true" />
+              {t('self_reminder_on')}
             </p>
           ) : (
-            <button
-              type="button"
-              onClick={() => void enableReminder()}
-              className="mt-2 w-full py-2.5 px-3 rounded-xl bg-raised hover:bg-line text-ink text-xs font-bold border border-line active:scale-95 transition"
-            >
-              <Ico e="🔔" /> {t('self_reminder_enable')}
+            <button type="button" onClick={() => void enableReminder()} className="btn-secondary mt-3 min-h-tap w-full rounded-xl text-sm">
+              <Bell className="mr-1.5 h-4 w-4" aria-hidden="true" />
+              {t('self_reminder_enable')}
             </button>
           )}
         </section>
 
-        {/* Footer CTAs */}
-        <div className="pt-2 space-y-2">
-          <button
-            type="button"
-            onClick={() => navigate('/screen/new')}
-            className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-primary to-primary-hover hover:from-primary hover:to-primary-hover text-white font-black text-sm flex items-center justify-center gap-2 active:scale-98 transition shadow-lg shadow-black/10"
-          >
-            <Activity className="h-4 w-4" />
-            <span>{t('self_screen_again')}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => navigate('/')}
-            className="w-full py-3 px-4 rounded-2xl bg-surface hover:bg-raised text-ink font-bold text-xs border border-line flex items-center justify-center gap-1 active:scale-98 transition"
-          >
-            <span>{lang === 'sw' ? 'Rudi kwenye Dashibodi' : 'Return to Dashboard'}</span>
-          </button>
-        </div>
-
+        <button type="button" onClick={() => navigate('/')} className="btn-primary min-h-[48px] w-full rounded-xl text-base">
+          <Home className="mr-2 h-5 w-5" aria-hidden="true" />
+          {L('Back to home', 'Rudi nyumbani')}
+        </button>
       </div>
     </AndroidShell>
   )

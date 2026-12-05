@@ -117,8 +117,8 @@ Katika majaribio ya kitabibu, baadhi ya watu waliogunduliwa karibuni na kisukari
 • **Kiwango:** Zaidi ya 7.0 mmol/L (asubuhi kabla ya kula) au zaidi ya 11.1 mmol/L.
 • **Dalili:** Kiu kikali kisichoisha, kukojoa mara kwa mara usiku, macho kuona ukungu, uchovu mkali, vidonda kutopona.
 • **Hatua:** Kunywa maji mengi safi, epuka vyakula vyenye sukari/wanga, tumia dawa zako, na muone daktari.`,
-    clinicalNoteEn: 'Always carry 3 glucose sweets or sugar packets if taking Glibenclamide or Insulin.',
-    clinicalNoteSw: 'Beba pakiti ndogo ya sukari au peremende iwapo unatumia dawa za Glibenclamide au Insulin.',
+    clinicalNoteEn: 'If you take diabetes medicine that can lower blood sugar, carry a few glucose sweets or sugar packets.',
+    clinicalNoteSw: 'Ukitumia dawa ya kisukari inayoweza kushusha sukari, beba peremende au pakiti ndogo za sukari.',
     suggestedPrompt: 'What should my target fasting and post-meal glucose ranges be, and how do I prevent morning hypoglycemia?',
   },
   {
@@ -174,10 +174,10 @@ Katika majaribio ya kitabibu, baadhi ya watu waliogunduliwa karibuni na kisukari
     summaryEn: 'No! Normal readings usually mean the medicine is working effectively. Stopping abruptly can cause dangerous rebound spikes.',
     summarySw: 'Hapana! Vipimo kuwa vya kawaida inamaanisha dawa inafanya kazi. Kuacha ghafla kunaweza kusababisha shinikizo kupanda kwa kasi ya hatari.',
     answerEn: `• **The "Silent Control" Rule:** When your blood pressure measures 120/80 or your blood sugar reads 5.5 mmol/L, it is **because the medication is doing its job** — not necessarily that the underlying condition has vanished.
-• **Danger of Sudden Rebound:** Stopping drugs like Amlodipine, Losartan, or Enalapril without medical taper can trigger dangerous **rebound hypertension**, increasing stroke risk.
+• **Danger of Sudden Rebound:** Stopping blood pressure medicine suddenly, without your health worker's advice, can make blood pressure rise sharply (**rebound hypertension**) and raise the risk of stroke.
 • **Safe Path to Dose Reduction:** If sustained lifestyle changes (diet, 10kg weight loss) permanently lower your baseline, your medical doctor or clinical officer will safely taper your dosages under observation.`,
     answerSw: `• **Ukweli wa Dawa:** Vipimo vyako vikiwa 120/80 au sukari 5.5 mmol/L, inamaanisha **dawa inafanya kazi vizuri mwilini**, si kwamba ugonjwa umekwisha kabisa.
-• **Hatari ya Kuacha Ghafla:** Kuacha dawa za shinikizo (k.m. Amlodipine, Losartan) ghafla husababisha shinikizo kupanda kwa kasi sana (*rebound spike*) na kuleta hatari ya kiharusi (stroke).
+• **Hatari ya Kuacha Ghafla:** Kuacha dawa za shinikizo ghafla bila ushauri wa mhudumu wa afya husababisha shinikizo kupanda kwa kasi sana (*rebound spike*) na kuleta hatari ya kiharusi (stroke).
 • **Jinsi ya Kupunguza Dawa:** Ukiendelea na mlo bora na kupunguza uzito, daktari wako kwenye kituo cha afya ndiye atakayepunguza dozi hatua kwa hatua kwa usalama.`,
     clinicalNoteEn: 'Take your medications at the exact same time each day for steady 24-hour plasma concentration.',
     clinicalNoteSw: 'Meza dawa zako kwa wakati mmoja ule ule kila siku ili kulinda mishipa ya damu masaa 24.',
@@ -188,16 +188,16 @@ Katika majaribio ya kitabibu, baadhi ya watu waliogunduliwa karibuni na kisukari
     category: 'medication',
     questionEn: 'What should I do if I forget to take my scheduled dose of blood pressure or diabetes medicine?',
     questionSw: 'Nifanye nini nikisahau kumeza dozi yangu ya dawa ya shinikizo la damu au kisukari?',
-    summaryEn: 'Take it as soon as you remember, unless it is close to your next scheduled dose. Never double up doses!',
-    summarySw: 'Meza mara tu unapo kumbuka, isipokuwa kama muda wa dozi inayofuata umekaribia. Kamwe usimeze dozi mbili kwa pamoja!',
-    answerEn: `• **General Rule:** Take the missed dose as soon as you remember that same day.
-• **If near the next dose (within 4 hours):** Skip the missed dose entirely and take your next regular dose at the usual time.
-• **NEVER double up:** Do not swallow two tablets at once to "make up" for yesterday — this can trigger a dangerous sudden crash in blood pressure or severe hypoglycemia.
-• **Tip for Adherence:** Link your pill time with an unmissable daily habit, such as morning brushing of teeth or post-dinner family time.`,
-    answerSw: `• **Kanuni ya Jumla:** Meza dozi uliyosahau mara tu unapoikumbuka siku hiyo hiyo.
-• **Kama dozi inayofuata imekaribia (chini ya masaa 4):** Acha ile uliyosahau na usubiri kumeza dozi ya kawaida kwa wakati wake.
-• **KAMWE usimeze vidonge viwili kwa pamoja:** Kumeza dozi mbili kunaweza kusababisha shinikizo kushuka chini sana au sukari kuanguka ghafla.
-• **Ushauri:** Weka ukumbusho wa kumeza dawa sambamba na tabia ya kila siku kama vile kupiga mswaki asubuhi au baada ya chakula cha jioni.`,
+    summaryEn: 'Ask your health worker or pharmacist what to do for your medicine. Never take a double dose unless they tell you to.',
+    summarySw: 'Muulize mhudumu wa afya au mfamasia nini cha kufanya kwa dawa yako. Usimeze dozi mbili kwa pamoja isipokuwa wakikuambia.',
+    answerEn: `• **It depends on the medicine:** What to do after a missed dose is different for different medicines, so ask your health worker or pharmacist, or read the leaflet that came with it.
+• **Do not double up** unless they tell you to: taking two at once to "make up" can make blood pressure or blood sugar drop too low.
+• **Feeling unwell?** If you feel very dizzy, faint, confused or have chest pain, get help now.
+• **Tip for remembering:** Link your medicine time to a daily habit, such as brushing your teeth, or set a phone alarm.`,
+    answerSw: `• **Inategemea dawa:** Nini cha kufanya baada ya kusahau dozi ni tofauti kwa dawa tofauti, kwa hiyo muulize mhudumu wa afya au mfamasia, au soma karatasi iliyokuja na dawa.
+• **Usimeze dozi mbili kwa pamoja** isipokuwa wakikuambia: kumeza mbili kwa mara moja kunaweza kushusha shinikizo au sukari kupita kiasi.
+• **Unajisikia vibaya?** Ukihisi kizunguzungu kikali, kuzimia, kuchanganyikiwa au maumivu ya kifua, pata msaada sasa.
+• **Ushauri wa kukumbuka:** Unganisha muda wa dawa na tabia ya kila siku kama kupiga mswaki, au weka kengele kwenye simu.`,
     clinicalNoteEn: 'If you frequently forget doses, ask your health worker for a 7-day pill organizer box.',
     clinicalNoteSw: 'Kama unajikuta unasahau mara kwa mara, tumia kasha dogo la kupanga vidonge vya siku 7 za wiki.',
     suggestedPrompt: 'What should I do if I experience dizziness or fatigue after taking my morning medication dose?',

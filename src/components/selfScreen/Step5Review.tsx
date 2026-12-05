@@ -183,7 +183,7 @@ export function Step5Review({
         <span>
           {lang === 'sw'
             ? 'Uchambuzi hufanyika papo hapo kwenye simu yako bila kutuma data za siri mtandaoni.'
-            : 'Scoring runs 100% locally on this device via verified WHO HEARTS & FINDRISC algorithms.'}
+            : 'Your score is worked out on this phone, using FINDRISC and the WHO/ISH risk charts. Nothing is sent.'}
         </span>
       </div>
 
