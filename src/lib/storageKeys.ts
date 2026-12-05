@@ -21,6 +21,7 @@ export const STORAGE_KEYS = {
   bioProfile: 'linda-afya:bio-profile',
   /** Progress through the 30-day lifestyle plan. */
   planProgress: 'linda-afya:plan-progress',
+  lessonsDone: 'linda-afya:lessons-done',
   /** Colour theme choice: 'light' | 'dark'. Absent = follow the phone. */
   theme: 'linda-afya:theme',
   /** Research prototype flag: 'on' enables the test-strip reader on this device. */

@@ -1,0 +1,172 @@
+// Small animated illustrations for the lessons. Plain SVG + CSS keyframes
+// (src/index.css, "la-" classes): no images to download, they work offline,
+// follow the light/dark theme, and stop moving when the phone asks for
+// reduced motion. Each is decorative (aria-hidden): the lesson text carries
+// the meaning.
+
+import type { ReactElement } from 'react'
+
+import type { SceneId } from './scenes'
+
+const Heart = () => (
+  <>
+    <path
+      className="la-beat fill-risk-urgent"
+      d="M100 104 C 60 78 52 58 64 44 C 74 33 92 36 100 50 C 108 36 126 33 136 44 C 148 58 140 78 100 104 Z"
+    />
+    <path className="la-draw stroke-primary" fill="none" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" d="M20 120 H70 L80 104 L92 132 L104 112 L112 120 H180" />
+  </>
+)
+
+const Silent = () => (
+  <>
+    <path className="fill-risk-urgent opacity-40" d="M96 110 C 56 84 48 64 60 50 C 70 39 88 42 96 56 C 104 42 122 39 132 50 C 144 64 136 84 96 110 Z" />
+    <text className="la-zz fill-muted" x="140" y="44" fontSize="18" fontWeight="700">z</text>
+    <text className="la-zz la-delay-1 fill-muted" x="152" y="32" fontSize="22" fontWeight="700">z</text>
+    <text className="la-zz la-delay-2 fill-muted" x="166" y="20" fontSize="26" fontWeight="700">Z</text>
+  </>
+)
+
+const Shield = () => (
+  <>
+    <path className="la-pop fill-primary-soft stroke-primary" strokeWidth="3" d="M100 18 L150 36 V70 C150 100 128 118 100 128 C72 118 50 100 50 70 V36 Z" />
+    <path className="la-draw stroke-primary" fill="none" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" d="M78 72 L94 88 L124 56" />
+  </>
+)
+
+const Five = () => {
+  const xs = [28, 64, 100, 136, 172]
+  const tone = ['fill-primary', 'fill-secondary', 'fill-accent', 'fill-risk-high', 'fill-primary']
+  return (
+    <>
+      {xs.map((x, i) => (
+        <g key={x} className={`la-pop la-delay-${i}`}>
+          <circle cx={x} cy="70" r="16" className={tone[i]} />
+          <circle cx={x} cy="70" r="6" className="fill-surface" />
+        </g>
+      ))}
+      <path className="la-draw stroke-line" fill="none" strokeWidth="2" strokeDasharray="4 4" d="M28 104 H172" />
+    </>
+  )
+}
+
+/** Upper half-circle arc around (100, cy), from fraction a0 to a1 (0 = left, 1 = right). */
+const arc = (r: number, a0: number, a1: number, cy = 116) => {
+  const p = (a: number) => [100 + r * Math.cos(Math.PI * (1 - a)), cy - r * Math.sin(Math.PI * (1 - a))]
+  const [x0, y0] = p(a0)
+  const [x1, y1] = p(a1)
+  return `M${x0.toFixed(1)} ${y0.toFixed(1)} A ${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`
+}
+
+const Meter = () => (
+  <>
+    <path d={arc(70, 0, 0.38)} className="stroke-risk-low" strokeWidth="14" fill="none" />
+    <path d={arc(70, 0.4, 0.68)} className="stroke-risk-moderate" strokeWidth="14" fill="none" />
+    <path d={arc(70, 0.7, 1)} className="stroke-risk-urgent" strokeWidth="14" fill="none" />
+    <g className="la-needle" style={{ transformOrigin: '100px 116px' }}>
+      <path d="M100 116 L100 56" className="stroke-ink" strokeWidth="4" strokeLinecap="round" />
+    </g>
+    <circle cx="100" cy="116" r="7" className="fill-ink" />
+  </>
+)
+
+const Chart = () => {
+  const tones = ['fill-risk-low', 'fill-risk-low', 'fill-risk-moderate', 'fill-risk-low', 'fill-risk-moderate', 'fill-risk-high', 'fill-risk-moderate', 'fill-risk-high', 'fill-risk-urgent']
+  return (
+    <>
+      {tones.map((t, i) => (
+        <rect key={i} x={46 + (i % 3) * 38} y={18 + Math.floor(i / 3) * 36} width="32" height="30" rx="6" className={`la-pop la-delay-${i % 5} ${t}`} />
+      ))}
+    </>
+  )
+}
+
+const Scale = () => (
+  <>
+    <rect x="44" y="40" width="112" height="84" rx="18" className="fill-surface stroke-line" strokeWidth="3" />
+    <path d={arc(34, 0.05, 0.95, 86)} className="stroke-line" strokeWidth="6" fill="none" />
+    <g className="la-wobble" style={{ transformOrigin: '100px 86px' }}>
+      <path d="M100 86 L100 58" className="stroke-primary" strokeWidth="4" strokeLinecap="round" />
+    </g>
+    <circle cx="100" cy="86" r="5" className="fill-primary" />
+  </>
+)
+
+const Tape = () => (
+  <>
+    <ellipse cx="100" cy="74" rx="44" ry="52" className="fill-raised" />
+    <ellipse cx="100" cy="80" rx="48" ry="12" fill="none" className="la-draw stroke-accent" strokeWidth="8" />
+    <path d="M60 80 h8 M76 82 h0 M92 84 v6 M108 84 v6 M124 82 v4" className="stroke-ink" strokeWidth="2" />
+  </>
+)
+
+const Gauge = () => (
+  <>
+    <circle cx="100" cy="72" r="50" className="fill-surface stroke-line" strokeWidth="4" />
+    <path d={arc(40, 0.08, 0.6, 72)} className="stroke-risk-low" strokeWidth="6" fill="none" />
+    <path d={arc(40, 0.62, 0.92, 72)} className="stroke-risk-urgent" strokeWidth="6" fill="none" />
+    <g className="la-wobble" style={{ transformOrigin: '100px 72px' }}>
+      <path d="M100 72 L100 38" className="stroke-ink" strokeWidth="4" strokeLinecap="round" />
+    </g>
+    <circle cx="100" cy="72" r="6" className="fill-ink" />
+    <path d="M100 122 V134" className="stroke-line" strokeWidth="6" strokeLinecap="round" />
+  </>
+)
+
+const Plate = () => (
+  <>
+    <circle cx="100" cy="72" r="56" className="fill-surface stroke-line" strokeWidth="4" />
+    <path d="M100 72 L100 20 A 52 52 0 0 1 100 124 Z" className="la-grow fill-risk-low" style={{ transformOrigin: '100px 72px' }} />
+    <path d="M100 72 L100 124 A 52 52 0 0 1 48 72 Z" className="la-grow la-delay-2 fill-accent" style={{ transformOrigin: '100px 72px' }} />
+    <path d="M100 72 L48 72 A 52 52 0 0 1 100 20 Z" className="la-grow la-delay-3 fill-secondary" style={{ transformOrigin: '100px 72px' }} />
+  </>
+)
+
+const Walker = () => (
+  <>
+    <path className="la-road stroke-line" strokeWidth="4" strokeDasharray="10 8" d="M0 126 H200" />
+    <g className="la-stride">
+      <circle cx="100" cy="34" r="10" className="fill-primary" />
+      <path d="M100 46 L100 84 M100 56 L84 72 M100 56 L116 70 M100 84 L86 116 M100 84 L114 116" className="stroke-primary" strokeWidth="7" strokeLinecap="round" fill="none" />
+    </g>
+  </>
+)
+
+const Talk = () => (
+  <>
+    <g className="la-pop">
+      <rect x="24" y="22" width="96" height="46" rx="16" className="fill-primary-soft stroke-primary" strokeWidth="2" />
+      <path d="M44 66 L40 82 L60 68" className="fill-primary-soft stroke-primary" strokeWidth="2" />
+      <path d="M40 40 H104 M40 52 H86" className="stroke-primary" strokeWidth="4" strokeLinecap="round" />
+    </g>
+    <g className="la-pop la-delay-3">
+      <rect x="80" y="74" width="96" height="44" rx="16" className="fill-accent-soft stroke-accent" strokeWidth="2" />
+      <path d="M156 116 L162 130 L142 118" className="fill-accent-soft stroke-accent" strokeWidth="2" />
+      <path d="M96 92 H160 M96 104 H140" className="stroke-accent" strokeWidth="4" strokeLinecap="round" />
+    </g>
+  </>
+)
+
+const SCENES: Record<SceneId, () => ReactElement> = {
+  heart: Heart,
+  silent: Silent,
+  shield: Shield,
+  five: Five,
+  meter: Meter,
+  chart: Chart,
+  scale: Scale,
+  tape: Tape,
+  gauge: Gauge,
+  plate: Plate,
+  walker: Walker,
+  talk: Talk,
+}
+
+export function LessonScene({ scene, className = '' }: { scene: SceneId; className?: string }) {
+  const Scene = SCENES[scene]
+  return (
+    <svg viewBox="0 0 200 140" aria-hidden="true" focusable="false" className={className}>
+      <Scene />
+    </svg>
+  )
+}

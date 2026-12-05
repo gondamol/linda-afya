@@ -203,3 +203,76 @@
     display: block !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+ * Lesson illustrations (src/learn/LessonScene.tsx). Decorative only; all of
+ * it stops for people who ask their phone for reduced motion.
+ * ------------------------------------------------------------------------- */
+@layer components {
+  .la-beat,
+  .la-pop,
+  .la-stride,
+  .la-zz {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  /* These pivot on a point given in drawing units (inline transform-origin). */
+  .la-grow,
+  .la-wobble,
+  .la-needle {
+    transform-box: view-box;
+  }
+  .la-beat { animation: la-beat 1.6s ease-in-out infinite; }
+  .la-pop { animation: la-pop 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .la-grow { animation: la-pop 0.6s ease-out both; }
+  .la-draw { stroke-dasharray: 420; stroke-dashoffset: 420; animation: la-draw 1.4s ease-out 0.2s forwards; }
+  .la-zz { animation: la-zz 2.4s ease-in-out infinite; }
+  .la-needle { animation: la-needle 2.2s cubic-bezier(0.25, 1, 0.5, 1) both; }
+  .la-wobble { animation: la-wobble 2.4s ease-in-out infinite; }
+  .la-stride { animation: la-stride 0.8s ease-in-out infinite; }
+  .la-road { animation: la-road 0.8s linear infinite; }
+  .la-delay-1 { animation-delay: 0.15s; }
+  .la-delay-2 { animation-delay: 0.3s; }
+  .la-delay-3 { animation-delay: 0.45s; }
+  .la-delay-4 { animation-delay: 0.6s; }
+
+  @keyframes la-beat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.1); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.06); }
+  }
+  @keyframes la-pop {
+    from { transform: scale(0); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+  @keyframes la-draw { to { stroke-dashoffset: 0; } }
+  @keyframes la-zz {
+    0% { transform: translateY(6px); opacity: 0; }
+    40% { opacity: 1; }
+    100% { transform: translateY(-10px); opacity: 0; }
+  }
+  @keyframes la-needle {
+    from { transform: rotate(-80deg); }
+    60% { transform: rotate(30deg); }
+    to { transform: rotate(20deg); }
+  }
+  @keyframes la-wobble {
+    0%, 100% { transform: rotate(-30deg); }
+    50% { transform: rotate(25deg); }
+  }
+  @keyframes la-stride {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  @keyframes la-road { to { stroke-dashoffset: -18; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .la-beat, .la-pop, .la-grow, .la-draw, .la-zz, .la-needle, .la-wobble, .la-stride, .la-road {
+      animation: none;
+    }
+    .la-draw { stroke-dashoffset: 0; }
+    .la-zz { opacity: 1; }
+    .la-needle { transform: rotate(20deg); }
+  }
+}

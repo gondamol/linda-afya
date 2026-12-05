@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { AndroidShell } from '../components/AndroidShell'
 import { DailyHealthByte } from '../components/DailyHealthByte'
+import { LessonRow } from '../learn/LessonList'
 import { useI18n } from '../i18n/I18nContext'
 import { du } from '../i18n/dangerUi'
 import { useAuth } from '../auth/AuthContext'
@@ -33,42 +34,42 @@ const BAND_META: Record<
   low: {
     border: 'border-l-risk-low',
     dot: 'bg-risk-low',
-    labelEn: 'Low Risk',
-    labelSw: 'Hatari Ndogo',
-    descEn: 'Metabolic markers are within healthy targets.',
-    descSw: 'Vipimo vyako viko kwenye viwango vizuri vya afya.',
+    labelEn: 'Low risk',
+    labelSw: 'Hatari ndogo',
+    descEn: 'Your risk is low. Keep up your healthy habits.',
+    descSw: 'Hatari yako ni ndogo. Endelea na tabia zako njema.',
   },
   borderline: {
     border: 'border-l-risk-moderate',
     dot: 'bg-risk-moderate',
-    labelEn: 'Borderline Risk',
-    labelSw: 'Hatari ya Wastani',
-    descEn: 'Early changes to daily habits can help keep risk down.',
-    descSw: 'Mabadiliko ya mapema ya tabia za kila siku yanaweza kusaidia kupunguza hatari.',
+    labelEn: 'Borderline risk',
+    labelSw: 'Hatari ya wastani',
+    descEn: 'Your risk is borderline. Small changes now can help keep it down.',
+    descSw: 'Hatari yako ni ya wastani. Mabadiliko madogo sasa yanaweza kusaidia kuipunguza.',
   },
   raised: {
     border: 'border-l-risk-high',
     dot: 'bg-risk-high',
-    labelEn: 'Raised Risk',
-    labelSw: 'Hatari Imeongezeka',
-    descEn: 'Consult a health worker or CHP for follow-up check.',
-    descSw: 'Muone mhudumu wa afya kwa uchunguzi zaidi.',
+    labelEn: 'Raised risk',
+    labelSw: 'Hatari imeongezeka',
+    descEn: 'Your risk is raised. See a health worker within the next month.',
+    descSw: 'Hatari yako imeongezeka. Mwone mhudumu wa afya ndani ya mwezi ujao.',
   },
   high: {
     border: 'border-l-risk-urgent',
     dot: 'bg-risk-urgent',
-    labelEn: 'High Risk',
-    labelSw: 'Hatari Kubwa',
-    descEn: 'Clinical appointment recommended this week.',
-    descSw: 'Tembelea kituo cha afya wiki hii kwa matibabu.',
+    labelEn: 'High risk',
+    labelSw: 'Hatari kubwa',
+    descEn: 'Please visit a health facility this week.',
+    descSw: 'Tafadhali tembelea kituo cha afya wiki hii.',
   },
   very_high: {
     border: 'border-l-risk-urgent',
     dot: 'bg-risk-urgent',
-    labelEn: 'Very High Risk',
-    labelSw: 'Hatari Kubwa Sana',
-    descEn: 'Immediate clinical evaluation recommended.',
-    descSw: 'Tathmini ya dharura ya daktari inahitajika.',
+    labelEn: 'Very high risk',
+    labelSw: 'Hatari kubwa sana',
+    descEn: 'Please see a health worker as soon as possible.',
+    descSw: 'Tafadhali mwone mhudumu wa afya haraka iwezekanavyo.',
   },
 }
 
@@ -76,6 +77,15 @@ function getDaysUntilDue(dueDateStr: string): number {
   const target = new Date(dueDateStr).getTime()
   const now = new Date().getTime()
   return Math.ceil((target - now) / (1000 * 60 * 60 * 24))
+}
+
+/** WHO/ISH chart colour, in words (green is under 10% ten-year risk). */
+const CVD_WORD: Record<string, { en: string; sw: string; dot: string }> = {
+  green: { en: 'Low', sw: 'Ndogo', dot: 'bg-risk-low' },
+  yellow: { en: 'Moderate', sw: 'Wastani', dot: 'bg-risk-moderate' },
+  orange: { en: 'Raised', sw: 'Juu', dot: 'bg-risk-high' },
+  red: { en: 'High', sw: 'Kubwa', dot: 'bg-risk-urgent' },
+  deepred: { en: 'Very high', sw: 'Kubwa sana', dot: 'bg-risk-urgent' },
 }
 
 interface Tool {
@@ -108,6 +118,10 @@ export function AndroidHome() {
   const due = latestScreen ? followupStatus(latestScreen.next_screen_at) : 'none'
   const daysDue = latestScreen ? getDaysUntilDue(latestScreen.next_screen_at) : 0
   const latestBand = latestScreen?.worst_band ? BAND_META[latestScreen.worst_band] : null
+  const nextDate = latestScreen
+    ? new Date(latestScreen.next_screen_at).toLocaleDateString(lang === 'sw' ? 'sw-KE' : 'en-KE', { day: 'numeric', month: 'short', year: 'numeric' })
+    : ''
+  const heart = latestScreen ? CVD_WORD[latestScreen.cvd_colour] ?? CVD_WORD.green : null
 
   const greeting = publicUser?.email
     ? `${L('Welcome', 'Karibu')}, ${publicUser.email.split('@')[0]}`
@@ -156,7 +170,9 @@ export function AndroidHome() {
                 <Clock className="h-4 w-4" aria-hidden="true" />
                 {due === 'overdue'
                   ? L('Next check overdue', 'Kipimo kimechelewa')
-                  : daysDue > 0
+                  : daysDue > 60
+                    ? L(`Next check ${nextDate}`, `Kipimo kijacho ${nextDate}`)
+                    : daysDue > 0
                     ? L(`Next check in ${daysDue} days`, `Kipimo kijacho baada ya siku ${daysDue}`)
                     : L('Next check due today', 'Kipimo kijacho ni leo')}
               </span>
@@ -166,16 +182,22 @@ export function AndroidHome() {
             </h2>
             <dl className="mt-4 grid grid-cols-3 gap-2">
               <div className="rounded-xl bg-canvas p-3">
-                <dt className="text-xs text-muted">{L('Diabetes', 'Kisukari')}</dt>
-                <dd className="mt-0.5 text-base font-bold">FINDRISC {latestScreen.findrisc_score}</dd>
+                <dt className="text-xs text-muted">{L('Diabetes score', 'Alama ya kisukari')}</dt>
+                <dd className="mt-0.5 text-base font-bold">
+                  {latestScreen.findrisc_score}
+                  <span className="ml-1 text-xs font-normal text-muted">FINDRISC</span>
+                </dd>
               </div>
               <div className="rounded-xl bg-canvas p-3">
                 <dt className="text-xs text-muted">{L('Heart risk', 'Hatari ya moyo')}</dt>
-                <dd className="mt-0.5 text-base font-bold capitalize">{latestScreen.cvd_colour}</dd>
+                <dd className="mt-0.5 flex items-center gap-1.5 text-base font-bold">
+                  <span className={`h-2.5 w-2.5 rounded-full ${heart?.dot}`} aria-hidden="true" />
+                  {heart ? L(heart.en, heart.sw) : '—'}
+                </dd>
               </div>
               <div className="rounded-xl bg-canvas p-3">
                 <dt className="text-xs text-muted">{L('Blood pressure', 'Shinikizo')}</dt>
-                <dd className="mt-0.5 text-base font-bold">{latestScreen.sbp && latestScreen.dbp ? `${latestScreen.sbp}/${latestScreen.dbp}` : '—'}</dd>
+                <dd className="mt-0.5 text-base font-bold">{latestScreen.sbp && latestScreen.dbp ? `${latestScreen.sbp}/${latestScreen.dbp}` : <span className="text-sm font-semibold text-muted">{L('Not checked', 'Haijapimwa')}</span>}</dd>
               </div>
             </dl>
             <div className="mt-4 grid grid-cols-2 gap-2">
@@ -218,6 +240,9 @@ export function AndroidHome() {
           <Siren className="h-5 w-5" aria-hidden="true" />
           {du('self_cta', lang)}
         </button>
+
+        {/* Short animated lessons */}
+        <LessonRow basePath="/library" />
 
         {/* Tools */}
         <section aria-labelledby="tools-title">
