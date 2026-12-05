@@ -4,6 +4,10 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### English by default
+
+- The app, the public site and the danger-sign self-check now open in **English**. The Kiswahili button stays on every page, and a visitor who picks Kiswahili keeps it on later visits. `<html lang>` follows the language shown.
+
 ### Public site at the root
 
 - **`/` shows the public site** to first-time visitors in a browser. Returning visitors and signed-in users still get the app home, and the installed app still opens on the app welcome. "Open the app" now goes to `/welcome`.
