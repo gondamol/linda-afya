@@ -4,6 +4,12 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Design: one app header, lighter CHP home
+
+- **One header style:** the CHP app, library and account pages used a teal gradient header, unlike the white header on the self-check side. `Layout` now uses the same white header, back button, sync dot and language toggle.
+- **CHP home:** removed the second, expandable tips module. It repeated the tip of the day, and its heading was always in Kiswahili because of a broken language check.
+- **Search placeholder:** "Cord, name…" now reads "Study code, name, phone or national ID". The Swahili said "kodi" (tax or rent) and now says "namba ya utafiti".
+
 ### Supabase project and small fixes
 
 - **Database:** a new Supabase project (`linda-afya`, ap-south-1, next to the Vercel functions in Mumbai) with migrations 0001–0015 applied. The public URL and anon key are set in Vercel.

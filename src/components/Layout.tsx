@@ -23,20 +23,24 @@ export function Layout({ children, title, onBack, tabs, subtitle }: Props) {
 
   return (
     <div className="mx-auto flex min-h-dvh max-w-md flex-col bg-canvas">
-      <header className="sticky top-0 z-10 bg-gradient-to-r from-primary to-primary-hover px-3 py-2 text-white shadow">
+      <header className="sticky top-0 z-10 border-b border-line bg-surface/95 px-3 py-2 text-ink backdrop-blur-md">
         <div className="flex items-center gap-2">
           {onBack ? (
-            <button onClick={onBack} className="min-h-tap min-w-tap text-xl" aria-label={t('back')}>
+            <button
+              onClick={onBack}
+              className="flex min-h-tap min-w-tap items-center justify-center rounded-full bg-raised text-lg font-bold hover:bg-line"
+              aria-label={t('back')}
+            >
               ←
             </button>
           ) : null}
           <div className="min-w-0 flex-1">
             <h1 className="truncate text-lg font-bold leading-tight">{title ?? t('app_name')}</h1>
-            {subtitle ? <p className="truncate text-xs text-white/70">{subtitle}</p> : null}
+            {subtitle ? <p className="truncate text-xs text-muted">{subtitle}</p> : null}
           </div>
           <SyncStatus />
-          <ThemeToggle className="!border-white/40 !bg-transparent !text-white hover:!bg-white/10" />
-          <LangToggle />
+          <ThemeToggle />
+          <LangToggle variant="plain" />
         </div>
       </header>
 

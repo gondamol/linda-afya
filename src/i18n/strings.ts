@@ -108,12 +108,12 @@ export const STRINGS = {
   // --- Find / repeat-visit gate ---
   find_person: { en: 'Find or add a person', sw: 'Tafuta au ongeza mtu' },
   find_intro: {
-    en: 'Search by cord, name, phone, or national ID. Found them? Open to add a new visit. New person? Register below.',
-    sw: 'Tafuta kwa kodi, jina, simu, au kitambulisho. Umempata? Fungua kuongeza ziara mpya. Mtu mpya? Sajili hapa chini.',
+    en: 'Search by study code, name, phone or national ID. Found them? Open to add a new visit. New person? Register below.',
+    sw: 'Tafuta kwa namba ya utafiti, jina, simu, au kitambulisho. Umempata? Fungua kuongeza ziara mpya. Mtu mpya? Sajili hapa chini.',
   },
   search_any_id: {
-    en: 'Cord, name, phone, or national ID…',
-    sw: 'Kodi, jina, simu, au kitambulisho…',
+    en: 'Study code, name, phone or national ID…',
+    sw: 'Namba ya utafiti, jina, simu au kitambulisho…',
   },
   existing_person: { en: 'Existing person', sw: 'Mtu aliyepo' },
   no_match: {
