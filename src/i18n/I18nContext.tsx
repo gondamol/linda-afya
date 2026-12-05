@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { STRINGS, type Lang, type StringKey } from './strings'
 import { STORAGE_KEYS } from '../lib/storageKeys'
 
@@ -18,11 +18,16 @@ function initialLang(): Lang {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (saved === 'en' || saved === 'sw') return saved
   }
-  return 'sw' // Swahili-first
+  return 'en' // English by default; Kiswahili is one tap away (LangToggle)
 }
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>(initialLang)
+
+  // Keep <html lang> in step with the language shown (index.html defaults to en).
+  useEffect(() => {
+    if (typeof document !== 'undefined') document.documentElement.lang = lang
+  }, [lang])
 
   const setLang = useCallback((l: Lang) => {
     setLangState(l)

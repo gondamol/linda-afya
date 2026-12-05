@@ -48,6 +48,8 @@ beforeEach(async () => {
     created_at: nowIso(),
   })
   localStorage.setItem('linda-afya:session-uid', CHP_ID)
+  // These checks use the Swahili referral wording.
+  localStorage.setItem('linda-afya:lang', 'sw')
 })
 
 function renderStep(onSaved = vi.fn()) {

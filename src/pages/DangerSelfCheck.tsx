@@ -1,4 +1,4 @@
-// Public short danger-sign self-check. Swahili by default (with a toggle that
+// Public short danger-sign self-check. English by default (with a toggle that
 // only affects this page), no account, nothing saved or sent: the rules run on
 // the device.
 
@@ -14,7 +14,7 @@ import { evaluateDangerSigns } from '../scoring/dangerSigns'
 import type { DangerSignInput } from '../scoring/dangerSignTypes'
 
 export function DangerSelfCheck() {
-  const [lang, setLang] = useState<Lang>('sw')
+  const [lang, setLang] = useState<Lang>('en')
   const [input, setInput] = useState<DangerSignInput>({ signs: {} })
   const result = evaluateDangerSigns(input)
 
@@ -23,7 +23,7 @@ export function DangerSelfCheck() {
       <div className="mb-3 flex items-center justify-between">
         <Link to="/" className="min-h-tap font-semibold text-primary-ink">← {BRAND.name}</Link>
         <div role="group" aria-label="Language" className="flex gap-1">
-          {(['sw', 'en'] as const).map((l) => (
+          {(['en', 'sw'] as const).map((l) => (
             <button
               key={l}
               aria-pressed={lang === l}

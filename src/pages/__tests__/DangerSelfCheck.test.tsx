@@ -12,8 +12,16 @@ const renderPage = () =>
   )
 
 describe('DangerSelfCheck (public)', () => {
-  it('starts in Swahili with no danger found', () => {
+  it('starts in English with no danger found', () => {
     renderPage()
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Check for danger signs')
+    expect(screen.getByRole('status')).toHaveTextContent('No danger signs found')
+    expect(screen.queryByRole('alert')).toBeNull()
+  })
+
+  it('switches to Swahili with no danger found', async () => {
+    renderPage()
+    await userEvent.click(screen.getByRole('button', { name: 'Kiswahili' }))
     expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Angalia dalili za hatari')
     expect(screen.getByRole('status')).toHaveTextContent('Hakuna dalili za hatari')
     expect(screen.queryByRole('alert')).toBeNull()
@@ -21,6 +29,7 @@ describe('DangerSelfCheck (public)', () => {
 
   it('shows an urgent banner with emergency numbers when a sign is ticked', async () => {
     renderPage()
+    await userEvent.click(screen.getByRole('button', { name: 'Kiswahili' }))
     await userEvent.click(screen.getByLabelText('Maumivu au kubanwa kifuani'))
     const alert = screen.getByRole('alert')
     expect(alert).toHaveTextContent('Mpeleke hospitali haraka')
@@ -47,6 +56,7 @@ describe('DangerSelfCheck (public)', () => {
 
   it('never shows a medicine name', async () => {
     const { container } = renderPage()
+    await userEvent.click(screen.getByRole('button', { name: 'Kiswahili' }))
     await userEvent.click(screen.getByLabelText('Anatokwa jasho jingi (jasho baridi)'))
     expect(container.textContent).not.toMatch(/insulin|metformin|glucose tablet|vidonge/i)
   })
