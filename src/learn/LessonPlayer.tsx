@@ -138,7 +138,14 @@ export function LessonPlayer({ topic, basePath }: Props) {
         </div>
       ) : null}
 
-      {topic.source ? <p className="mt-4 text-sm text-muted">{L('Source', 'Chanzo')}: {topic.source}</p> : null}
+      {topic.source || topic.reviewStatus === 'pending' ? (
+        <p className="mt-4 text-sm text-muted">
+          {topic.source ? `${L('Source', 'Chanzo')}: ${topic.source}` : null}
+          {topic.reviewStatus === 'pending' ? (
+            <span className="block">{L('Awaiting review by a Kenyan clinician.', 'Inasubiri kukaguliwa na mtaalamu wa afya wa Kenya.')}</span>
+          ) : null}
+        </p>
+      ) : null}
     </div>
   )
 }

@@ -13,6 +13,12 @@ export type SceneId =
   | 'plate'
   | 'walker'
   | 'talk'
+  | 'salt'
+  | 'smokefree'
+  | 'breathe'
+  | 'cup'
+  | 'calendar'
+  | 'foot'
 
 /** Which scene illustrates each section of each topic (by section index). */
 const TOPIC_SCENES: Record<string, SceneId[]> = {
@@ -21,7 +27,16 @@ const TOPIC_SCENES: Record<string, SceneId[]> = {
   'cvd-chart': ['chart', 'five', 'chart'],
   numbers: ['scale', 'tape', 'gauge'],
   prevent: ['plate', 'walker'],
-  communicate: ['talk', 'talk'],
+  communicate: ['talk', 'talk', 'talk'],
+  salt: ['salt', 'salt', 'plate'],
+  smoking: ['smokefree', 'heart', 'talk'],
+  stress: ['breathe', 'breathe', 'talk'],
+  move: ['walker', 'heart', 'walker'],
+  sugar: ['cup', 'cup', 'plate'],
+  alcohol: ['cup', 'shield'],
+  medicines: ['calendar', 'calendar', 'talk'],
+  'bp-reading': ['gauge', 'gauge', 'gauge'],
+  feet: ['foot', 'foot', 'foot'],
 }
 
 export function sceneFor(topicId: string, step: number): SceneId {

@@ -4,6 +4,12 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Nine new lessons (15 in all)
+
+- New animated lessons: cut the salt, stop smoking, handle stress, move more, less sugar and more vegetables, alcohol, taking your medicines (no medicine names), getting a good BP reading, and foot care for diabetes. Six new illustrations: salt shaker, smoke-free sign, breathing circle, sugar cup, medicine calendar, foot check.
+- Every figure comes from the WHO fact sheet or guide named on the lesson (salt under 5 g a day, sugar under 10% of energy, at least 150 minutes of activity a week, at least 400 g of fruit and vegetables, WHO's quit-smoking timeline). New lessons show "Awaiting review by a Kenyan clinician" until reviewed.
+- "Talking with families" grows from one step to three. All core lessons now name a source.
+
 ### Research plan moved off the public site
 
 - The work packages, the STEPS studies, the research programme, the evidence ladder (trial roadmap) and the hints pointing at the research gap are removed from the public site and its JavaScript bundle. Everything is kept verbatim in `private/` (`funding-strategy.md`, plus exact snapshots of the original site files). The landscape and funding notes moved there too.
