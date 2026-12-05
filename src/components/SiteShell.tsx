@@ -47,7 +47,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white">
               <Logo className="h-6 w-6" />
             </span>
-            <span className="text-lg font-extrabold tracking-tight">{BRAND.name}</span>
+            <span translate="no" className="text-lg font-extrabold tracking-tight">{BRAND.name}</span>
           </Link>
 
           <nav aria-label={t('site_nav_main')} className="hidden items-center gap-1 lg:flex">
@@ -123,7 +123,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
               <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary text-white">
                 <Logo className="h-5 w-5" />
               </span>
-              {BRAND.name}
+              <span translate="no">{BRAND.name}</span>
             </span>
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-tap items-center font-semibold text-primary-ink underline">
               {t('site_footer_opensource')} ↗

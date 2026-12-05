@@ -52,7 +52,7 @@ export function Welcome() {
             <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-primary text-white">
               <Heart className="h-5 w-5 fill-white" aria-hidden="true" />
             </span>
-            <span className="text-lg font-extrabold tracking-tight">{BRAND.name}</span>
+            <span translate="no" className="text-lg font-extrabold tracking-tight">{BRAND.name}</span>
           </div>
           <button
             type="button"
