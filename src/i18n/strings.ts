@@ -325,8 +325,8 @@ export const STRINGS = {
   site_nav_main: { en: 'Main', sw: 'Kuu' },
   site_skip: { en: 'Skip to content', sw: 'Ruka hadi maudhui' },
   site_cta_screen: { en: 'Try a free self-screen', sw: 'Jaribu kujipima bure' },
+  site_using_app: { en: 'Using the app?', sw: 'Unatumia programu?' },
   site_cta_science: { en: 'See the evidence', sw: 'Ona ushahidi' },
-  site_cta_packages: { en: 'How we scale', sw: 'Jinsi tunavyopanua' },
   site_cta_involved: { en: 'Partner to implement this programme', sw: 'Shirikiana kutekeleza mpango huu' },
   site_cta_fund: { en: 'Fund the programme', sw: 'Fadhili mpango' },
   site_cta_partner: { en: 'Implementing partner', sw: 'Mshirika wa utekelezaji' },
@@ -353,10 +353,6 @@ export const STRINGS = {
   site_cta_docs: { en: 'Read the docs', sw: 'Soma nyaraka' },
   site_contact: { en: 'Talk to us', sw: 'Wasiliana nasi' },
   site_source_label: { en: 'Source', sw: 'Chanzo' },
-  site_seeking: {
-    en: 'A programme seeking funding to implement, validate and scale.',
-    sw: 'Mpango unaotafuta ufadhili wa kutekeleza, kuthibitisha na kupanua.',
-  },
   site_footer_opensource: { en: 'Open source on GitHub', sw: 'Msimbo wa wazi kwenye GitHub' },
   // Landing: track record, theory-of-change teaser, funder alignment
   site_track_title: { en: 'A team already in the field', sw: 'Timu iliyopo nyanjani tayari' },

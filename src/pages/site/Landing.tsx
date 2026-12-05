@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { SiteShell } from '../../components/SiteShell'
-import { HeroArt } from '../../components/Logo'
+import { ProductPreview } from '../../components/site/ProductPreview'
 import { SiteIcon } from '../../components/SiteIcons'
 import { useI18n } from '../../i18n/I18nContext'
 import {
@@ -47,12 +47,15 @@ export function Landing() {
             {CATEGORY[lang]}
           </span>
           <h1
-            className="animate-in mt-5 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl"
+            className="animate-in mt-5 text-balance text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-5xl xl:text-[3.5rem]"
             style={{ animationDelay: '60ms' }}
           >
-            <span className="bg-gradient-to-r from-primary-ink to-secondary-ink bg-clip-text text-transparent">
-              {BRAND.tagline[lang]}
-            </span>
+            {/* One sentence per line: "Protect health." / "Detect early." / "Thrive." */}
+            {BRAND.tagline[lang].split(/(?<=\.)\s+/).map((part) => (
+              <span key={part} className="block bg-gradient-to-r from-primary-ink to-secondary-ink bg-clip-text pb-1 text-transparent">
+                {part}
+              </span>
+            ))}
           </h1>
           <p className="animate-in mt-5 text-lg font-semibold text-ink" style={{ animationDelay: '120ms' }}>
             {BRAND.funderLine[lang]}
@@ -60,8 +63,7 @@ export function Landing() {
           <p className="animate-in mt-3 leading-relaxed text-muted" style={{ animationDelay: '180ms' }}>
             {HERO[lang]}
           </p>
-          <p className="mt-4 text-sm font-semibold text-warn-ink">{t('site_seeking')}</p>
-          <div className="animate-in mt-6 flex flex-wrap gap-3" style={{ animationDelay: '240ms' }}>
+          <div className="animate-in mt-7 flex flex-wrap gap-3" style={{ animationDelay: '240ms' }}>
             <a href={mailto('Funding — Linda Afya')} className="btn-accent rounded-full px-6">
               {t('site_cta_fund')}
               <span aria-hidden="true" className="ml-2">→</span>
@@ -69,25 +71,19 @@ export function Landing() {
             <Link to="/science" className="btn-secondary rounded-full px-6">
               {t('site_cta_science')}
             </Link>
-            <Link
-              to="/approach"
-              className="inline-flex min-h-tap items-center rounded-full px-4 font-semibold text-primary-ink hover:bg-primary-soft"
-            >
-              {t('site_cta_packages')}
-            </Link>
           </div>
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
+          <p className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+            <span>{t('site_using_app')}</span>
             <Link to="/screen/new" className="inline-flex min-h-tap items-center font-semibold text-primary-ink underline underline-offset-2">
               {t('site_cta_screen')}
             </Link>
             <Link to="/app" className="inline-flex min-h-tap items-center font-semibold text-primary-ink underline underline-offset-2">
               {t('site_for_chps')}
             </Link>
-          </div>
+          </p>
         </div>
-        {/* Original illustration (src/components/Logo.tsx), no photos. */}
-        <div className="relative aspect-[4/3] overflow-hidden rounded-3xl bg-gradient-to-br from-primary to-secondary shadow-lg">
-          <HeroArt className="absolute inset-0 h-full w-full" />
+        <div className="animate-in" style={{ animationDelay: '200ms' }}>
+          <ProductPreview lang={lang} />
         </div>
       </section>
 
