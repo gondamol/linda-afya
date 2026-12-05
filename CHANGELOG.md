@@ -4,6 +4,11 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Animated lessons and a clearer home
+
+- **Lessons:** every library topic is now a short lesson, one section per screen, with an animated illustration (beating heart, filling risk meter, half-greens plate, walking figure, BP gauge, waist tape and others). It has a progress bar, Back/Next, swipe and arrow keys, and a finish screen that leads to the next lesson. The illustrations are plain SVG/CSS: they work offline, follow light and dark mode, and stop moving for people who ask their phone for reduced motion. Finished lessons get a tick (kept on the phone).
+- **Home:** a "Learn in 2 minutes" row of lesson cards. The status card now uses the same plain wording and follow-up timings as the result page. It shows a real date for checks more than two months away, a dot and a word for heart risk instead of "Green", and "Not checked" instead of a dash.
+
 ### Fix: installed app stayed on old versions
 
 - The build injected a plain service-worker register script. A new version took over in the background, but nothing reloaded the page, and an installed app on a phone usually resumes rather than reloads. Phones kept an old build (for example the teal header and "Accounts are not enabled on this build") long after deploys.
