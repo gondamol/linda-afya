@@ -12,6 +12,7 @@ import { syncSelfScreens } from '../db/selfSync'
 import { getSmsConsent, saveSmsConsent } from '../db/smsConsent'
 import { normaliseKePhone } from '../db/smsRecall'
 import { useI18n } from '../i18n/I18nContext'
+import { Ico } from '../components/Ico'
 
 /** Public account screen: create an account / sign in to back up and sync the
  *  person's own self-screens and enable re-screen reminders. Fully optional —
@@ -176,7 +177,7 @@ function SmsOptIn() {
 
   return (
     <div className="card mt-4">
-      <h3 className="font-bold">📲 {t('sms_consumer_title')}</h3>
+      <h3 className="font-bold"><Ico e="📲" /> {t('sms_consumer_title')}</h3>
       <p className="mt-1 text-sm text-muted">{t('sms_consumer_hint')}</p>
       <label className="label mt-3" htmlFor="sms-phone">
         {t('sms_consumer_phone')}

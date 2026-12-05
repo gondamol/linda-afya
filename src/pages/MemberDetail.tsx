@@ -21,6 +21,7 @@ import { useI18n } from '../i18n/I18nContext'
 import { du } from '../i18n/dangerUi'
 import { LEVEL_LABELS } from '../i18n/dangerStrings'
 import { listDangerChecksByMember } from '../db/dangerChecks'
+import { Ico } from '../components/Ico'
 
 const LEVEL_KEY: Record<CombinedRiskLevel, 'combined_low' | 'combined_elevated' | 'combined_high'> = {
   low: 'combined_low',
@@ -91,7 +92,7 @@ export function MemberDetail() {
           </div>
           {canEdit ? (
             <Link to={`/member/${member.id}/edit`} className="min-h-tap font-semibold text-primary-ink">
-              ✏️ {t('edit')}
+              <Ico e="✏️" /> {t('edit')}
             </Link>
           ) : null}
         </div>
@@ -102,7 +103,7 @@ export function MemberDetail() {
           to={`/danger-check/${member.id}`}
           className="btn mb-4 w-full border-2 border-risk-urgent bg-surface text-risk-urgent-ink"
         >
-          🚨 {du('start_check', lang)}
+          <Ico e="🚨" /> {du('start_check', lang)}
         </Link>
       ) : null}
 
@@ -169,7 +170,7 @@ export function MemberDetail() {
                 aria-label={t('delete_assessment')}
                 className="min-h-tap min-w-tap text-risk-urgent-ink"
               >
-                🗑
+                <Ico e="🗑" />
               </button>
             ) : null}
           </li>
@@ -177,7 +178,7 @@ export function MemberDetail() {
       </ul>
 
       <Link to={`/assess/${member.id}`} className="btn-primary mt-6 w-full">
-        ➕ {t('new_assessment')}
+        <Ico e="➕" /> {t('new_assessment')}
       </Link>
 
       {canDelete ? (
@@ -185,7 +186,7 @@ export function MemberDetail() {
           onClick={() => void onDeleteMember()}
           className="btn-secondary mt-3 w-full border-risk-urgent text-risk-urgent-ink"
         >
-          🗑 {t('delete_member')}
+          <Ico e="🗑" /> {t('delete_member')}
         </button>
       ) : null}
     </Layout>
@@ -213,7 +214,7 @@ function FollowupBanner({ assessments }: { assessments: Assessment[] }) {
         : t('followup_due_on', { date })
   return (
     <div className={`mb-4 rounded-xl px-4 py-3 text-sm font-semibold ${styles[status]}`}>
-      🔔 {label}
+      <Ico e="🔔" /> {label}
     </div>
   )
 }
@@ -241,7 +242,7 @@ function CareStatus({ assessments, dangerChecks }: { assessments: Assessment[]; 
       </div>
       {uncontrolled ? (
         <p className="mt-2 rounded-xl bg-risk-urgent px-4 py-3 text-sm font-semibold text-risk-on-urgent">
-          ⚠ {t('control_uncontrolled_banner')}
+          <Ico e="⚠" /> {t('control_uncontrolled_banner')}
         </p>
       ) : null}
     </div>
@@ -301,7 +302,7 @@ function SmsReminders({
 
   return (
     <div className="card mb-4">
-      <h3 className="mb-1 font-bold">📲 {t('sms_section')}</h3>
+      <h3 className="mb-1 font-bold"><Ico e="📲" /> {t('sms_section')}</h3>
       {!phone ? (
         <p className="text-sm text-muted">{t('sms_err_no_phone')}</p>
       ) : (

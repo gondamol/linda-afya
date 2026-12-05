@@ -109,7 +109,7 @@ function StepDots({ step }: { step: number }) {
                 {isDone ? <Check className="h-3.5 w-3.5" /> : i + 1}
               </div>
               <span
-                className={`hidden sm:inline-block text-[10px] mt-1 font-semibold ${
+                className={`hidden sm:inline-block text-xs mt-1 font-semibold ${
                   isCurrent ? 'text-primary-ink font-bold' : isDone ? 'text-primary-ink' : 'text-muted'
                 }`}
               >

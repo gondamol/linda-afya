@@ -16,6 +16,7 @@ import { useI18n } from '../i18n/I18nContext'
 import { du } from '../i18n/dangerUi'
 import { buildReferralNote, noteToText, withIdentity, type ReferralNote } from '../referral/note'
 import { polishSummary } from '../referral/polish'
+import { Ico } from '../components/Ico'
 
 export function ReferralNoteView() {
   const { lang } = useI18n()
@@ -138,13 +139,13 @@ export function ReferralNoteView() {
       </article>
 
       <div className="no-print mt-4 grid grid-cols-2 gap-3">
-        <button className="btn-primary" onClick={() => window.print()}>🖨 {du('print', lang)}</button>
+        <button className="btn-primary" onClick={() => window.print()}><Ico e="🖨" /> {du('print', lang)}</button>
         <button className="btn-secondary" onClick={() => void onCopy()}>
           {copied ? `✓ ${du('copied', lang)}` : du('share', lang)}
         </button>
       </div>
       <button className="btn-secondary no-print mt-3 w-full" onClick={() => void onPolish()}>
-        ✨ {du('polish', lang)}
+        <Ico e="✨" /> {du('polish', lang)}
       </button>
       {polishMsg ? <p className="no-print mt-2 text-sm text-muted" role="status">{polishMsg}</p> : null}
 

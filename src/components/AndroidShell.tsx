@@ -329,7 +329,7 @@ export function AndroidShell({
                     <h3 className="font-bold text-sm text-ink">
                       {lang === 'sw' ? `Weka ${BRAND.name} Kwenye Simu` : `Install ${BRAND.name} Android App`}
                     </h3>
-                    <p className="text-[11px] text-muted">
+                    <p className="text-xs text-muted">
                       {lang === 'sw' ? 'Inafanya kazi bila intaneti baada ya kufunguka' : 'Works without internet once loaded'}
                     </p>
                   </div>

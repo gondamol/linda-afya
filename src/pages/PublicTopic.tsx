@@ -2,6 +2,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { Layout } from '../components/Layout'
 import { getTopic } from '../learn/content'
 import { useI18n } from '../i18n/I18nContext'
+import { Ico } from '../components/Ico'
 
 /** Public topic reader — mirrors the CHP LearnTopic view but routed under
  *  /library so it needs no login. */
@@ -22,7 +23,7 @@ export function PublicTopic() {
   return (
     <Layout title={topic.title[lang]} onBack={() => navigate('/library')}>
       <div className={`-mx-4 -mt-4 mb-4 flex items-center gap-3 px-4 py-6 text-white ${topic.accent}`}>
-        <span className="text-4xl">{topic.icon}</span>
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-primary-soft text-primary-ink"><Ico e={topic.icon} className="h-7 w-7" /></span>
         <div>
           <h2 className="text-xl font-extrabold">{topic.title[lang]}</h2>
           <p className="text-sm text-white/80">{topic.summary[lang]}</p>
@@ -48,7 +49,7 @@ export function PublicTopic() {
         ))}
       </div>
 
-      {topic.source ? <p className="mt-4 text-xs text-muted">📚 {topic.source}</p> : null}
+      {topic.source ? <p className="mt-4 text-xs text-muted"><Ico e="📚" /> {topic.source}</p> : null}
     </Layout>
   )
 }

@@ -46,7 +46,7 @@ export function StepProgress({ currentStep, totalSteps, stepLabels, onStepClick 
               type="button"
               disabled={!isClickable}
               onClick={() => isClickable && onStepClick(stepNum)}
-              className={`flex items-center gap-1 text-[11px] font-medium transition ${
+              className={`flex items-center gap-1 text-xs font-medium transition ${
                 isCurrent
                   ? 'text-primary-ink font-bold'
                   : isCompleted
@@ -56,7 +56,7 @@ export function StepProgress({ currentStep, totalSteps, stepLabels, onStepClick 
               title={lang === 'sw' ? s.sw : s.en}
             >
               <div
-                className={`h-5 w-5 rounded-full flex items-center justify-center text-[10px] font-bold border transition ${
+                className={`h-5 w-5 rounded-full flex items-center justify-center text-xs font-bold border transition ${
                   isCurrent
                     ? 'border-primary-ink bg-primary-soft text-primary-ink shadow-sm shadow-black/10'
                     : isCompleted

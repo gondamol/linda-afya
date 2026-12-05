@@ -83,7 +83,7 @@ export function AfricanMealAnalyzer() {
         {/* Header Hero */}
         <div className="rounded-3xl bg-gradient-to-br from-accent-soft via-surface to-risk-high/10 p-5 text-ink shadow-xl border border-accent/50 relative overflow-hidden">
           <div className="space-y-1 relative z-10">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft border border-accent/50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-warn-ink">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft border border-accent/50 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-warn-ink">
               <Sparkles className="h-3 w-3" /> AI African Nutrition Engine
             </div>
             <h1 className="text-xl font-black tracking-tight">
@@ -162,9 +162,9 @@ export function AfricanMealAnalyzer() {
                       <div className="font-bold text-xs text-ink group-hover:text-warn-ink">
                         {preset.name}
                       </div>
-                      <div className="text-[11px] text-muted line-clamp-1">{preset.description}</div>
+                      <div className="text-xs text-muted line-clamp-1">{preset.description}</div>
                     </div>
-                    <span className="rounded-full bg-surface px-2 py-0.5 text-[10px] font-bold text-muted border border-line flex-shrink-0">
+                    <span className="rounded-full bg-surface px-2 py-0.5 text-xs font-bold text-muted border border-line flex-shrink-0">
                       {preset.category}
                     </span>
                   </button>
@@ -179,7 +179,7 @@ export function AfricanMealAnalyzer() {
               <div className="rounded-2xl border-2 border-accent/50 bg-surface p-6 shadow-md space-y-6 animate-in">
                 <div className="flex items-start justify-between border-b pb-4">
                   <div>
-                    <span className="text-[11px] font-extrabold uppercase tracking-wider text-warn-ink">
+                    <span className="text-xs font-extrabold uppercase tracking-wider text-warn-ink">
                       Nutritional Diagnosis
                     </span>
                     <h2 className="text-xl font-black text-ink">{analysis.mealName}</h2>
@@ -203,7 +203,7 @@ export function AfricanMealAnalyzer() {
                 {/* Score Meters */}
                 <div className="grid grid-cols-3 gap-3 text-center">
                   <div className="rounded-xl bg-canvas p-3 border border-line">
-                    <div className="text-[11px] font-semibold text-muted">Glycemic Index</div>
+                    <div className="text-xs font-semibold text-muted">Glycemic Index</div>
                     <div
                       className={`text-base font-extrabold mt-1 ${
                         analysis.glycemicIndex === 'High'
@@ -215,11 +215,11 @@ export function AfricanMealAnalyzer() {
                     >
                       {analysis.glycemicIndex}
                     </div>
-                    <div className="text-[10px] text-muted">GL: {analysis.glycemicLoad || 24}</div>
+                    <div className="text-xs text-muted">GL: {analysis.glycemicLoad || 24}</div>
                   </div>
 
                   <div className="rounded-xl bg-canvas p-3 border border-line">
-                    <div className="text-[11px] font-semibold text-muted">Sodium Impact</div>
+                    <div className="text-xs font-semibold text-muted">Sodium Impact</div>
                     <div
                       className={`text-base font-extrabold mt-1 ${
                         analysis.sodiumRating === 'High'
@@ -231,15 +231,15 @@ export function AfricanMealAnalyzer() {
                     >
                       {analysis.sodiumRating}
                     </div>
-                    <div className="text-[10px] text-muted">BP Vascular Strain</div>
+                    <div className="text-xs text-muted">BP Vascular Strain</div>
                   </div>
 
                   <div className="rounded-xl bg-canvas p-3 border border-line">
-                    <div className="text-[11px] font-semibold text-muted">Est. Energy</div>
+                    <div className="text-xs font-semibold text-muted">Est. Energy</div>
                     <div className="text-base font-extrabold mt-1 text-ink">
                       {analysis.estimatedCalories || 520}
                     </div>
-                    <div className="text-[10px] text-muted">kcal / portion</div>
+                    <div className="text-xs text-muted">kcal / portion</div>
                   </div>
                 </div>
 
@@ -266,7 +266,7 @@ export function AfricanMealAnalyzer() {
                             <ArrowRight className="h-3 w-3" /> {swap.alternative}
                           </span>
                         </div>
-                        <p className="text-[11px] text-muted">{swap.benefit}</p>
+                        <p className="text-xs text-muted">{swap.benefit}</p>
                       </div>
                     ))}
                   </div>

@@ -3,6 +3,7 @@ import type { Assessment } from '../db/types'
 import { useI18n } from '../i18n/I18nContext'
 import type { StringKey } from '../i18n/strings'
 import type { CombinedRiskLevel } from '../scoring/types'
+import { Ico } from './Ico'
 
 const LEVEL_DOT: Record<CombinedRiskLevel, string> = {
   low: 'bg-risk-low',
@@ -84,7 +85,7 @@ export function Trajectory({ assessments }: { assessments: Assessment[] }) {
   return (
     <section className="card mb-4">
       <div className="mb-3 flex items-center justify-between">
-        <h3 className="font-bold">📈 {t('trends_title')}</h3>
+        <h3 className="font-bold"><Ico e="📈" /> {t('trends_title')}</h3>
         <span className={`rounded-full px-3 py-1 text-xs font-bold ${TREND_STYLE[trend]}`}>
           {t(TREND_LABEL[trend])}
         </span>

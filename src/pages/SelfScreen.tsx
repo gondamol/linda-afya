@@ -136,7 +136,7 @@ export function SelfScreen() {
 
   return (
     <AndroidShell
-      title={lang === 'sw' ? 'Kipimo cha Afya cha Haraka' : 'Cardiometabolic Risk Check'}
+      title={lang === 'sw' ? 'Kipimo cha hatari' : 'Risk check'}
       subtitle={lang === 'sw' ? 'Dakika 3 • Bila intaneti' : '3 minutes • Works offline'}
       onBack={() => (step > 1 ? handlePrevStep() : navigate('/'))}
       showBottomNav={false}

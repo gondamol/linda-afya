@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { Activity, ArrowLeft, ArrowRight, HeartPulse, Pill } from 'lucide-react'
 import { useI18n } from '../../i18n/I18nContext'
+import { Ico } from '../Ico'
 
 interface Step3Props {
   hasDiabetes: boolean | null
@@ -77,7 +78,7 @@ export function Step3MedicalHistory({
                 ? 'Je, umewahi kuambiwa na daktari au muuguzi kuwa una kisukari au sukari nyingi kwenye damu?'
                 : 'Have you ever been told by a doctor or nurse that you have diabetes or high blood sugar?'}
             </label>
-            <p className="text-[11px] text-muted mt-0.5">
+            <p className="text-xs text-muted mt-0.5">
               {lang === 'sw'
                 ? 'Hata kama ilikuwa wakati wa ujauzito au uchunguzi wa kawaida.'
                 : 'Including during pregnancy (gestational) or routine clinic checkups.'}
@@ -218,7 +219,7 @@ export function Step3MedicalHistory({
                 ? 'Je, unatumia dawa za shinikizo la damu (Blood Pressure)?'
                 : 'Are you currently taking medication for high blood pressure?'}
             </label>
-            <p className="text-[11px] text-muted mt-0.5">
+            <p className="text-xs text-muted mt-0.5">
               {lang === 'sw'
                 ? 'Mfano: Amlodipine, Losartan, Enalapril, au Hydrochlorothiazide.'
                 : 'Examples: Amlodipine, Losartan, Nifedipine, Enalapril, or HCTZ.'}
@@ -236,7 +237,7 @@ export function Step3MedicalHistory({
                 : 'bg-canvas border-line text-ink hover:border-line'
             }`}
           >
-            <span>💊 {lang === 'sw' ? 'Ndiyo' : 'Yes'}</span>
+            <span><Ico e="💊" /> {lang === 'sw' ? 'Ndiyo' : 'Yes'}</span>
           </button>
 
           <button
@@ -248,7 +249,7 @@ export function Step3MedicalHistory({
                 : 'bg-canvas border-line text-ink hover:border-line'
             }`}
           >
-            <span>🌿 {lang === 'sw' ? 'Hapana' : 'No'}</span>
+            <span><Ico e="🌿" /> {lang === 'sw' ? 'Hapana' : 'No'}</span>
           </button>
 
           <button

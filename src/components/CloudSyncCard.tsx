@@ -4,6 +4,7 @@ import { backfillSyncQueue, flushSyncQueue } from '../db/sync'
 import { currentCloudUserId } from '../db/supabaseAuth'
 import { useSync } from '../hooks/useSync'
 import { useI18n } from '../i18n/I18nContext'
+import { Ico } from './Ico'
 
 /** Diagnostic cloud-sync panel: shows connectivity/auth status and a manual
  *  push that backfills existing local data, with the exact result/error. */
@@ -52,7 +53,7 @@ export function CloudSyncCard() {
     <div className="card mt-4">
       <div className="flex items-center gap-2">
         <span className={`h-2.5 w-2.5 rounded-full ${dot}`} />
-        <h2 className="flex-1 font-bold">☁️ {t('cloud_sync')}</h2>
+        <h2 className="flex-1 font-bold"><Ico e="☁️" /> {t('cloud_sync')}</h2>
         {pending > 0 ? <span className="text-xs text-muted">{t('pending_sync', { n: pending })}</span> : null}
       </div>
       <p className="mt-1 text-sm text-muted">{message ?? status}</p>

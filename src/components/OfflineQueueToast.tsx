@@ -137,7 +137,7 @@ export function OfflineQueueToast() {
                     {toastState === 'offline' ? (
                       <>
                         <span>{lang === 'sw' ? 'Hali ya Nje ya Mtandao' : 'Offline Mode Active'}</span>
-                        <span className="inline-flex items-center gap-1 rounded-md bg-accent-soft px-1.5 py-0.5 text-[9px] font-extrabold text-warn-ink border border-accent/50">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-accent-soft px-1.5 py-0.5 text-xs font-extrabold text-warn-ink border border-accent/50">
                           <Clock className="h-2.5 w-2.5" />
                           {lang === 'sw' ? 'Foleni ya AI' : 'AI Queued'}
                         </span>
@@ -147,7 +147,7 @@ export function OfflineQueueToast() {
                         <span className="text-primary-ink">
                           {lang === 'sw' ? 'Umeunganishwa Mtandaoni' : 'Back Online'}
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-md bg-primary-soft px-1.5 py-0.5 text-[9px] font-extrabold text-primary-ink border border-primary-ink/30">
+                        <span className="inline-flex items-center gap-1 rounded-md bg-primary-soft px-1.5 py-0.5 text-xs font-extrabold text-primary-ink border border-primary-ink/30">
                           <Sparkles className="h-2.5 w-2.5 text-primary-ink" />
                           {lang === 'sw' ? 'Inapakia' : 'Syncing'}
                         </span>
@@ -156,7 +156,7 @@ export function OfflineQueueToast() {
                   </h4>
                 </div>
 
-                <p className="mt-1 text-[11px] text-ink leading-relaxed">
+                <p className="mt-1 text-xs text-ink leading-relaxed">
                   {toastState === 'offline' ? (
                     lang === 'sw' ? (
                       <>
@@ -185,14 +185,14 @@ export function OfflineQueueToast() {
                   <Link
                     to="/doctor"
                     onClick={() => setIsDismissed(true)}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-bold text-primary-ink hover:text-primary-ink transition"
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-primary-ink hover:text-primary-ink transition"
                   >
                     <Bot className="h-3 w-3" />
                     <span>
                       {lang === 'sw' ? 'Fungua Foleni ya Maswali' : 'Open question queue'}
                     </span>
                     {queuedCount > 0 && (
-                      <span className="rounded-full bg-accent text-accent-on px-1.5 py-0.2 text-[9px] font-black">
+                      <span className="rounded-full bg-accent text-accent-on px-1.5 py-0.2 text-xs font-black">
                         {queuedCount}
                       </span>
                     )}
@@ -202,7 +202,7 @@ export function OfflineQueueToast() {
                   <button
                     type="button"
                     onClick={() => setIsDismissed(true)}
-                    className="text-[11px] font-semibold text-muted hover:text-ink px-2 py-0.5 rounded-lg hover:bg-raised transition"
+                    className="text-xs font-semibold text-muted hover:text-ink px-2 py-0.5 rounded-lg hover:bg-raised transition"
                   >
                     {lang === 'sw' ? 'Nimeelewa' : 'Dismiss'}
                   </button>

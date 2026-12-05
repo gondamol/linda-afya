@@ -10,6 +10,7 @@ import { cascadeCounts } from '../db/careCascade'
 import { hasAnyComplication } from '../db/outcomes'
 import type { Assessment } from '../db/types'
 import { useI18n } from '../i18n/I18nContext'
+import { Ico } from '../components/Ico'
 
 export function SupervisorDashboard() {
   const { t } = useI18n()
@@ -169,7 +170,7 @@ export function SupervisorDashboard() {
       <p className="mt-2 text-center text-xs text-muted">{t('export_fhir_hint')}</p>
 
       <button className="btn-secondary mt-3 w-full" onClick={onPushDhis2} disabled={pushing}>
-        ☁ {pushing ? t('loading') : t('dhis2_push')}
+        <Ico e="☁" /> {pushing ? t('loading') : t('dhis2_push')}
       </button>
       <p className="mt-2 text-center text-xs text-muted">{t('dhis2_push_hint')}</p>
       {pushMsg ? (

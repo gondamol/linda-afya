@@ -72,7 +72,7 @@ export function LifestylePlan() {
         <div className="rounded-3xl bg-gradient-to-br from-primary-soft via-surface to-primary-soft p-5 text-ink shadow-xl border border-primary-ink/30 relative overflow-hidden">
           <div className="flex flex-col gap-4">
             <div className="space-y-1 relative z-10">
-              <div className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft border border-primary-ink/30 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-primary-ink">
+              <div className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft border border-primary-ink/30 px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-primary-ink">
                 <Sparkles className="h-3 w-3" /> {lang === 'sw' ? 'Elimu ya afya' : 'Health education'}
               </div>
               <h1 className="text-xl font-black tracking-tight">
@@ -88,7 +88,7 @@ export function LifestylePlan() {
             {/* Streak & Progress Pill */}
             <div className="rounded-2xl bg-surface/80 p-3.5 border border-line flex items-center justify-between">
               <div>
-                <div className="flex items-center gap-1.5 text-warn-ink font-extrabold text-[11px] uppercase tracking-wider">
+                <div className="flex items-center gap-1.5 text-warn-ink font-extrabold text-xs uppercase tracking-wider">
                   <Trophy className="h-3.5 w-3.5" /> {lang === 'sw' ? 'Maendeleo' : 'Your progress'}
                 </div>
                 <div className="text-xl font-black text-ink mt-0.5">

@@ -35,6 +35,7 @@ import { getRecommendedHealthBytes } from '../data/dailyHealthBytes'
 import type { RiskBand } from '../scoring/perCondition'
 import { useI18n } from '../i18n/I18nContext'
 import { BRAND } from '../brand'
+import { Ico } from '../components/Ico'
 
 function relevantTopics(
   diabetes: RiskBand,
@@ -269,10 +270,10 @@ export function SelfResult() {
         <div className={`rounded-3xl bg-gradient-to-br ${hero.bgGradient} p-5 border ${hero.borderColor} shadow-2xl relative overflow-hidden`}>
           <div className="flex items-center justify-between gap-2">
             <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black border ${hero.badgeBg} uppercase tracking-wider`}>
-              <span>{hero.icon}</span>
+              <Ico e={hero.icon} />
               <span>{rec.worst_band.replace('_', ' ')}</span>
             </span>
-            <span className="text-[11px] text-muted font-medium">
+            <span className="text-xs text-muted font-medium">
               {rec.created_at.slice(0, 10)}
             </span>
           </div>
@@ -337,7 +338,7 @@ export function SelfResult() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted">
               {lang === 'sw' ? 'Tathmini ya Kila Ugonjwa' : 'Condition Breakdown'}
             </h3>
-            <span className="text-[11px] text-muted">WHO / FINDRISC</span>
+            <span className="text-xs text-muted">WHO / FINDRISC</span>
           </div>
 
           <div className="bg-surface/80 rounded-2xl p-4 border border-line shadow-md">
@@ -351,7 +352,7 @@ export function SelfResult() {
             <h3 className="text-xs font-bold uppercase tracking-wider text-muted">
               {lang === 'sw' ? 'Hatua Zinazopendekezwa Kwako' : 'Your Personalized Next Steps'}
             </h3>
-            <span className="text-[11px] text-primary-ink font-semibold">Priority</span>
+            <span className="text-xs text-primary-ink font-semibold">Priority</span>
           </div>
 
           {/* CTA 1: AI Doctor Guidance (if raised or worse) */}
@@ -421,7 +422,7 @@ export function SelfResult() {
                   <h4 className="font-bold text-xs text-ink">
                     {lang === 'sw' ? 'Pima Athari ya Vyakula Vyako (Ugali, Chapati, Githeri)' : 'Analyze Your Meal’s Glycemic Impact'}
                   </h4>
-                  <p className="text-[11px] text-muted">
+                  <p className="text-xs text-muted">
                     {lang === 'sw' ? 'Jifunze kubadili wanga ili kudhibiti sukari.' : 'Unrefined traditional grain swaps for blood glucose control.'}
                   </p>
                 </div>
@@ -445,7 +446,7 @@ export function SelfResult() {
                   <h4 className="font-bold text-xs text-ink">
                     {lang === 'sw' ? 'Mpango wa Siku 30 wa Kudhibiti Shinikizo' : '30-Day Blood Pressure Reduction Protocol'}
                   </h4>
-                  <p className="text-[11px] text-muted">
+                  <p className="text-xs text-muted">
                     {lang === 'sw' ? 'Mlo usio na chumvi nyingi na mwongozo wa mazoezi.' : 'Evidence-based sodium reduction and daily activity tracker.'}
                   </p>
                 </div>
@@ -499,7 +500,7 @@ export function SelfResult() {
                   to={`/library/${topicId}`}
                   className="rounded-xl border border-primary-ink/30 bg-primary-soft px-3 py-2 text-xs font-semibold text-primary-ink hover:bg-primary-soft flex items-center gap-1.5 active:scale-95 transition"
                 >
-                  <span>{topic.icon}</span>
+                  <Ico e={topic.icon} />
                   <span>{topic.title[lang]}</span>
                 </Link>
               )
@@ -513,7 +514,7 @@ export function SelfResult() {
             <h4 className="text-xs font-bold text-ink">
               {t('self_recheck_title')}
             </h4>
-            <span className="text-[11px] font-bold text-primary-ink">
+            <span className="text-xs font-bold text-primary-ink">
               {dueDate}
             </span>
           </div>
@@ -531,7 +532,7 @@ export function SelfResult() {
               onClick={() => void enableReminder()}
               className="mt-2 w-full py-2.5 px-3 rounded-xl bg-raised hover:bg-line text-ink text-xs font-bold border border-line active:scale-95 transition"
             >
-              🔔 {t('self_reminder_enable')}
+              <Ico e="🔔" /> {t('self_reminder_enable')}
             </button>
           )}
         </section>

@@ -5,6 +5,7 @@ import type { StringKey } from '../../i18n/strings'
 import type { RiskFactors } from '../../db/riskFactors'
 import { Question, YesNo } from './Controls'
 import type { WizardState } from './types'
+import { Ico } from '../Ico'
 
 interface Props {
   state: WizardState
@@ -46,7 +47,7 @@ export function LifestyleStep({ state, set, onNext, onBack }: Props) {
           onClick={() => toggle('diet')}
           className="flex w-full items-center justify-between font-bold text-ink"
         >
-          <span>🥗 {t('rf_diet_heading')}</span>
+          <span><Ico e="🥗" /> {t('rf_diet_heading')}</span>
           {openSections.diet ? <ChevronUp className="h-5 w-5 text-muted" /> : <ChevronDown className="h-5 w-5 text-muted" />}
         </button>
 
@@ -89,7 +90,7 @@ export function LifestyleStep({ state, set, onNext, onBack }: Props) {
           onClick={() => toggle('activity')}
           className="flex w-full items-center justify-between font-bold text-ink"
         >
-          <span>🏃‍♂️ {t('rf_activity_heading')}</span>
+          <span><Ico e="🏃‍♂️" /> {t('rf_activity_heading')}</span>
           {openSections.activity ? <ChevronUp className="h-5 w-5 text-muted" /> : <ChevronDown className="h-5 w-5 text-muted" />}
         </button>
 
@@ -109,7 +110,7 @@ export function LifestyleStep({ state, set, onNext, onBack }: Props) {
           onClick={() => toggle('substances')}
           className="flex w-full items-center justify-between font-bold text-ink"
         >
-          <span>🚭 {t('rf_substances_heading')}</span>
+          <span><Ico e="🚭" /> {t('rf_substances_heading')}</span>
           {openSections.substances ? <ChevronUp className="h-5 w-5 text-muted" /> : <ChevronDown className="h-5 w-5 text-muted" />}
         </button>
 
@@ -148,7 +149,7 @@ export function LifestyleStep({ state, set, onNext, onBack }: Props) {
           onClick={() => toggle('social')}
           className="flex w-full items-center justify-between font-bold text-ink"
         >
-          <span>💼 {t('rf_social_heading')}</span>
+          <span><Ico e="💼" /> {t('rf_social_heading')}</span>
           {openSections.social ? <ChevronUp className="h-5 w-5 text-muted" /> : <ChevronDown className="h-5 w-5 text-muted" />}
         </button>
 
@@ -207,7 +208,7 @@ export function LifestyleStep({ state, set, onNext, onBack }: Props) {
           onClick={() => toggle('residence')}
           className="flex w-full items-center justify-between font-bold text-ink"
         >
-          <span>🏡 {t('rf_residence_heading')}</span>
+          <span><Ico e="🏡" /> {t('rf_residence_heading')}</span>
           {openSections.residence ? <ChevronUp className="h-5 w-5 text-muted" /> : <ChevronDown className="h-5 w-5 text-muted" />}
         </button>
 
