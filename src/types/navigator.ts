@@ -51,13 +51,13 @@ export interface MealSwap {
   benefit: string
 }
 
+/** Qualitative only: no calories, glycaemic load or scores (see src/data/mealGuide.ts). */
 export interface MealAnalysisResult {
+  source?: 'model' | 'guide'
   mealName: string
-  glycemicIndex: 'Low' | 'Moderate' | 'High'
-  glycemicLoad: number
-  sodiumRating: 'Low' | 'Moderate' | 'High'
-  estimatedCalories: number
-  healthScore: number
+  recognised?: string[]
+  glycemicIndex: 'Low' | 'Moderate' | 'High' | null
+  sodiumRating: 'Low' | 'Moderate' | 'High' | null
   summary: string
   swaps: MealSwap[]
 }

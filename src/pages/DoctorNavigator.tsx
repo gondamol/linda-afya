@@ -1,21 +1,12 @@
 import { useState, useEffect, useMemo, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import {
-  Activity,
   BookOpen,
   Bot,
-  CheckCircle2,
-  ChevronRight,
-  Heart,
-  HelpCircle,
   Pencil,
-  RefreshCw,
   Send,
   ShieldAlert,
-  Sparkles,
-  Utensils,
-  User,
-  WifiOff,
+  Clock,
 } from 'lucide-react'
 import { AndroidShell } from '../components/AndroidShell'
 import { AskExpertSection } from '../components/doctor/AskExpertSection'
@@ -27,8 +18,22 @@ import { emergencyAdvisory, navigatorTriage } from '../ai/triage'
 import { redactIdentifiers, redactTurns } from '../ai/redact'
 import { BRAND } from '../brand'
 import { STORAGE_KEYS } from '../lib/storageKeys'
+import { triageBp } from '../scoring/htn'
+import type { HtnCategory } from '../scoring/types'
 
 const STORAGE_PROFILE_KEY = STORAGE_KEYS.bioProfile
+
+/** BP labels from the app's own triage (src/scoring/htn.ts). */
+const BP_LABEL: Record<HtnCategory, { en: string; sw: string; color: string }> = {
+  crisis: { en: 'Very high', sw: 'Juu sana', color: 'bg-risk-urgent text-risk-on-urgent' },
+  stage2: { en: 'High', sw: 'Juu', color: 'bg-risk-high text-risk-on-high' },
+  stage1: { en: 'Raised', sw: 'Imeongezeka', color: 'bg-risk-moderate text-risk-on-moderate' },
+  elevated: { en: 'Borderline', sw: 'Mpakani', color: 'bg-risk-moderate text-risk-on-moderate' },
+  normal: { en: 'Normal', sw: 'Kawaida', color: 'bg-risk-low text-risk-on-low' },
+}
+
+const newId = (prefix: string) => `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`
+const clockTime = () => new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
 
 export function DoctorNavigator() {
   const { lang } = useI18n()
@@ -124,10 +129,10 @@ export function DoctorNavigator() {
     if (!query || isLoading) return
 
     const userMsg: DoctorMessage = {
-      id: `user-${Date.now()}`,
+      id: newId('user'),
       role: 'user',
       content: query,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: clockTime(),
     }
 
     setMessages((prev) => [...prev, userMsg])
@@ -152,10 +157,10 @@ export function DoctorNavigator() {
 
       if (data.ok && data.text) {
         const assistantMsg: DoctorMessage = {
-          id: `asst-${Date.now()}`,
+          id: newId('asst'),
           role: 'assistant',
           content: data.text,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          timestamp: clockTime(),
           triageStatus: data.triageStatus,
         }
 
@@ -196,7 +201,7 @@ export function DoctorNavigator() {
             triage.status === 'emergency'
               ? `${emergencyAdvisory(lang === 'sw' ? 'sw' : 'en')}\n\n${routineText}`
               : routineText,
-          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          timestamp: clockTime(),
           triageStatus: triage.status,
         },
       ])
@@ -216,14 +221,14 @@ export function DoctorNavigator() {
       id: `user-transfer-${Date.now()}`,
       role: 'user',
       content: `[Transferred from Expert Queue]\n${question}`,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: clockTime(),
     }
 
     const asstMsg: DoctorMessage = {
       id: `asst-transfer-${Date.now()}`,
       role: 'assistant',
       content: answer,
-      timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      timestamp: clockTime(),
     }
 
     setMessages((prev) => [...prev, userMsg, asstMsg])
@@ -240,226 +245,142 @@ export function DoctorNavigator() {
     ? (profile.weightKg / Math.pow(profile.heightCm / 100, 2)).toFixed(1)
     : null
 
-  const bpStage = (sys: number, dia: number) => {
-    if (sys >= 180 || dia >= 120) return { label: 'Hypertensive Crisis', color: 'bg-risk-urgent text-risk-on-urgent' }
-    if (sys >= 140 || dia >= 90) return { label: 'Stage 2 Hypertension', color: 'bg-risk-urgent text-risk-on-urgent' }
-    if (sys >= 130 || dia >= 80) return { label: 'Stage 1 Hypertension', color: 'bg-accent text-accent-on' }
-    if (sys >= 120 && dia < 80) return { label: 'Elevated BP', color: 'bg-accent text-accent-on' }
-    return { label: 'Normal BP', color: 'bg-primary text-white' }
-  }
-
   const hasBp = Boolean(profile.bpSystolic && profile.bpDiastolic)
-  const currentBpStage = hasBp ? bpStage(profile.bpSystolic!, profile.bpDiastolic!) : null
+  const currentBpStage = hasBp ? BP_LABEL[triageBp(profile.bpSystolic!, profile.bpDiastolic!).category] : null
 
   const quickPrompts = [
-    { title: 'Meal Analysis', prompt: 'How does my traditional Kenyan dinner affect my blood sugar and blood pressure?' },
-    { title: 'Lower my BP', prompt: 'What everyday lifestyle steps help lower blood pressure?' },
-    { title: 'Prediabetes', prompt: 'What does prediabetes mean, and which habits lower my chance of getting diabetes?' },
-    { title: 'Review Medications', prompt: 'What side-effects or interactions should I watch out for with my blood pressure medications?' },
+    {
+      title: lang === 'sw' ? 'Mlo wangu' : 'My meals',
+      prompt: lang === 'sw' ? 'Chakula changu cha jioni cha kawaida cha Kenya kinaathiri vipi sukari na shinikizo la damu?' : 'How does my usual Kenyan dinner affect my blood sugar and blood pressure?',
+    },
+    {
+      title: lang === 'sw' ? 'Kupunguza BP' : 'Lower my BP',
+      prompt: lang === 'sw' ? 'Ni hatua gani za kila siku zinazosaidia kupunguza shinikizo la damu?' : 'What everyday steps help lower blood pressure?',
+    },
+    {
+      title: lang === 'sw' ? 'Dalili za awali za kisukari' : 'Prediabetes',
+      prompt: lang === 'sw' ? 'Dalili za awali za kisukari zina maana gani, na ni tabia gani hupunguza hatari ya kupata kisukari?' : 'What does prediabetes mean, and which habits lower my chance of getting diabetes?',
+    },
+    {
+      title: lang === 'sw' ? 'Matokeo yangu' : 'My result',
+      prompt: lang === 'sw' ? 'Matokeo ya kipimo changu yana maana gani, na nifanye nini sasa?' : 'What does my screening result mean, and what should I do next?',
+    },
   ]
+
+  const L = (en: string, sw: string) => (lang === 'sw' ? sw : en)
+  const modes: { id: 'chat' | 'faq' | 'expert'; label: string; icon: typeof Bot }[] = [
+    { id: 'chat', label: L('Chat', 'Mazungumzo'), icon: Bot },
+    { id: 'faq', label: L('Common questions', 'Maswali ya kawaida'), icon: BookOpen },
+    { id: 'expert', label: L('Ask later', 'Uliza baadaye'), icon: Clock },
+  ]
+  const field = 'mt-1 w-full rounded-xl border border-control bg-canvas px-3 py-2.5 text-base'
 
   return (
     <AndroidShell
       activeTab="doctor"
       title={lang === 'sw' ? BRAND.coachName.sw : BRAND.coachName.en}
-      subtitle={lang === 'sw' ? 'Taarifa za afya, si utambuzi' : 'Health information, not a diagnosis'}
+      subtitle={L('Health information, not a diagnosis', 'Taarifa za afya, si utambuzi')}
       onBack={() => navigate('/')}
     >
-      <div className="p-4 space-y-4">
-        {/* Top Header Banner */}
-        <div className="rounded-3xl bg-gradient-to-r from-primary-soft via-surface to-primary-soft p-5 text-ink shadow-xl border border-primary-ink/30 relative overflow-hidden">
-          <div className="space-y-1 relative z-10">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft border border-primary-ink/30 px-2.5 py-0.5 text-xs font-bold tracking-wider text-primary-ink uppercase">
-              <Sparkles className="h-3 w-3" /> {BRAND.coachName.en}
-            </div>
-            <h1 className="text-xl font-black tracking-tight">
-              {lang === 'sw' ? 'Kocha Wako wa Afya ya Moyo na Kisukari' : 'Your heart and diabetes health coach'}
-            </h1>
-            <p className="text-xs text-ink leading-relaxed">
-              {lang === 'sw'
-                ? 'Uchambuzi wa kibinafsi wa kisukari na shinikizo la damu, unaozingatia miongozo ya WHO na vyakula vya Kenya.'
-                : 'Health education on diabetes and blood pressure, grounded in WHO and Kenya MOH guidance. Not a diagnosis.'}
-            </p>
-          </div>
+      <div className="mx-auto max-w-md space-y-4 px-4 pb-24 pt-4 text-ink">
+        <h1 className="sr-only">{lang === 'sw' ? BRAND.coachName.sw : BRAND.coachName.en}</h1>
 
-          {/* Quick Action Navigation Buttons */}
-          <div className="mt-3 flex flex-wrap items-center gap-2 relative z-10">
+        {/* Mode switch */}
+        <div role="tablist" aria-label={L('Coach mode', 'Hali ya kocha')} className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-surface p-1">
+          {modes.map((m) => (
             <button
+              key={m.id}
               type="button"
-              onClick={() => setActiveMode('chat')}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
-                activeMode === 'chat'
-                  ? 'bg-primary text-white shadow-md ring-2 ring-primary-ink/50'
-                  : 'bg-raised hover:bg-line border border-line text-ink'
+              role="tab"
+              aria-selected={activeMode === m.id}
+              onClick={() => setActiveMode(m.id)}
+              className={`relative flex min-h-[48px] flex-col items-center justify-center gap-0.5 rounded-xl px-1 text-sm font-semibold transition ${
+                activeMode === m.id ? 'bg-primary text-white' : 'text-ink hover:bg-raised'
               }`}
             >
-              <Bot className="h-3.5 w-3.5" />
-              {lang === 'sw' ? 'Ongea na Kocha' : 'Coach chat'}
+              <m.icon className="h-4 w-4" aria-hidden="true" />
+              <span className="leading-tight">{m.label}</span>
+              {m.id === 'expert' && queuedCount > 0 ? (
+                <span className="absolute right-1.5 top-1 rounded-full bg-accent px-1.5 text-xs font-bold text-accent-on">{queuedCount}</span>
+              ) : null}
             </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveMode('faq')}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
-                activeMode === 'faq'
-                  ? 'bg-accent text-accent-on shadow-md ring-2 ring-accent/50'
-                  : 'bg-raised hover:bg-line border border-line text-ink'
-              }`}
-            >
-              <BookOpen className="h-3.5 w-3.5" />
-              <span>{lang === 'sw' ? 'Maswali ya Kawaida (Offline)' : 'Common Questions (Offline)'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setActiveMode('expert')}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-bold transition active:scale-95 ${
-                activeMode === 'expert'
-                  ? 'bg-primary text-white shadow-md ring-2 ring-primary-ink/50'
-                  : 'bg-raised hover:bg-line border border-line text-ink'
-              }`}
-            >
-              <Sparkles className="h-3.5 w-3.5 text-warn-ink" />
-              <span>{lang === 'sw' ? 'Uliza Mtaalamu (Queue)' : 'Ask an Expert (Queue)'}</span>
-              {queuedCount > 0 && (
-                <span className="rounded-full bg-accent text-accent-on px-1.5 py-0.2 text-xs font-black animate-pulse">
-                  {queuedCount}
-                </span>
-              )}
-            </button>
-
-            <Link
-              to="/food"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-raised hover:bg-line border border-line px-3 py-1.5 text-xs font-bold text-ink transition active:scale-95"
-            >
-              <Utensils className="h-3.5 w-3.5 text-warn-ink" />
-              {lang === 'sw' ? 'Changanua Chakula' : 'Meal Analyzer'}
-            </Link>
-            <Link
-              to="/twin"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-raised hover:bg-line border border-line px-3 py-1.5 text-xs font-bold text-ink transition active:scale-95"
-            >
-              <Activity className="h-3.5 w-3.5 text-secondary-ink" />
-              {lang === 'sw' ? 'Metabolic Twin' : 'Metabolic Twin'}
-            </Link>
-            <Link
-              to="/plan"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-raised hover:bg-line border border-line px-3 py-1.5 text-xs font-bold text-ink transition active:scale-95"
-            >
-              <Heart className="h-3.5 w-3.5 text-risk-urgent-ink" />
-              {lang === 'sw' ? 'Mpango wa Siku 30' : '30-Day Plan'}
-            </Link>
-          </div>
+          ))}
         </div>
 
-        {/* Emergency Alert Banner if triggered */}
+        {/* Emergency banner */}
         {emergencyAlert && (
-          <div className="flex items-start gap-3 rounded-2xl border-2 border-risk-urgent/50 bg-risk-urgent/10 p-4 text-risk-urgent-ink shadow-sm animate-pop">
-            <ShieldAlert className="h-6 w-6 flex-shrink-0 text-risk-urgent-ink" />
+          <div role="alert" className="flex items-start gap-3 rounded-2xl border-2 border-risk-urgent/50 bg-risk-urgent/10 p-4 text-risk-urgent-ink">
+            <ShieldAlert className="h-6 w-6 shrink-0" aria-hidden="true" />
             <div className="space-y-1">
-              <h2 className="font-bold text-risk-urgent-ink">{lang === 'sw' ? 'Tahadhari ya Matibabu' : 'Urgent Clinical Warning'}</h2>
+              <h2 className="font-bold">{L('Get help now', 'Pata msaada sasa')}</h2>
               <p className="text-sm font-medium">{emergencyAlert}</p>
-              <p className="text-xs text-risk-urgent-ink">
-                Call Kenya National Emergency 999/112 or visit the nearest sub-county level 4/5 hospital immediately.
+              <p className="text-sm">
+                {L(
+                  'Call 999 or 112, or go to the nearest hospital now.',
+                  'Piga 999 au 112, au nenda hospitali iliyo karibu sasa.',
+                )}
               </p>
             </div>
           </div>
         )}
 
-        {/* Main Grid: Biometric Twin (Left) & AI Doctor Consultation (Right) */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          {/* Left Column: Biometric Twin Profile */}
-          <div className="space-y-5 lg:col-span-4">
-            <div className="rounded-2xl border border-line bg-surface p-5 shadow-sm">
-              <div className="flex items-center justify-between border-b border-line pb-3">
-                <div className="flex items-center gap-2">
-                  <User className="h-5 w-5 text-primary-ink" />
-                  <h2 className="font-bold text-ink">
-                    {lang === 'sw' ? 'Wasifu Wako wa Afya' : 'Your Metabolic Profile'}
-                  </h2>
-                </div>
+        {activeMode === 'faq' ? (
+          <section className="rounded-2xl border border-line bg-surface p-4 shadow-sm">
+            <CommonHealthQuestions profile={profile} onConsultAI={handleConsultAIFromFAQ} />
+          </section>
+        ) : activeMode === 'expert' ? (
+          <section className="rounded-2xl border border-line bg-surface p-4 shadow-sm">
+            <AskExpertSection profile={profile} onTransferToChat={handleTransferToChat} />
+          </section>
+        ) : (
+          <>
+            {/* Readings the coach uses */}
+            <section className="rounded-2xl border border-line bg-surface p-4 shadow-sm" aria-labelledby="readings-title">
+              <div className="flex items-center justify-between gap-2">
+                <h2 id="readings-title" className="text-base font-bold">{L('Your readings', 'Vipimo vyako')}</h2>
                 <button
                   type="button"
                   onClick={() => setIsEditingProfile(!isEditingProfile)}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-primary-ink hover:underline"
+                  aria-expanded={isEditingProfile}
+                  className="inline-flex min-h-tap items-center gap-1.5 rounded-lg px-2 text-sm font-semibold text-primary-ink hover:bg-primary-soft"
                 >
-                  <Pencil className="h-3 w-3" />
-                  {isEditingProfile ? 'Done' : 'Edit Vitals'}
+                  <Pencil className="h-4 w-4" aria-hidden="true" />
+                  {isEditingProfile ? L('Close', 'Funga') : L('Update', 'Badilisha')}
                 </button>
               </div>
-
-              {/* Vitals Summary Badges */}
-              <div className="mt-4 space-y-3">
-                <div className="flex items-center justify-between rounded-xl bg-canvas p-3">
-                  <div className="flex items-center gap-2.5">
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-risk-urgent/10 text-risk-urgent-ink font-bold text-xs">
-                      BP
-                    </div>
-                    <div>
-                      <div className="text-xs text-muted font-medium">Blood Pressure</div>
-                      <div className="font-extrabold text-ink">
-                        {hasBp ? (
-                          <>
-                            {profile.bpSystolic}/{profile.bpDiastolic} <span className="text-xs text-muted font-normal">mmHg</span>
-                          </>
-                        ) : (
-                          <span className="text-sm font-medium text-muted">Not recorded yet</span>
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                  {currentBpStage && (
-                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${currentBpStage.color}`}>
-                      {currentBpStage.label}
-                    </span>
-                  )}
+              <dl className="mt-2 grid grid-cols-2 gap-2 text-sm">
+                <div className="rounded-xl bg-canvas p-2.5">
+                  <dt className="text-muted">{L('Blood pressure', 'Shinikizo la damu')}</dt>
+                  <dd className="font-bold">
+                    {hasBp ? `${profile.bpSystolic}/${profile.bpDiastolic}` : '—'}
+                    {currentBpStage ? <span className={`ml-1.5 rounded-full px-2 py-0.5 text-xs font-bold ${currentBpStage.color}`}>{L(currentBpStage.en, currentBpStage.sw)}</span> : null}
+                  </dd>
                 </div>
-
-                <div className="grid grid-cols-2 gap-2">
-                  <div className="rounded-xl bg-canvas p-3">
-                    <div className="text-xs text-muted font-medium">BMI (Body Mass)</div>
-                    <div className="text-base font-bold text-ink">
-                      {bmi ?? '—'} {bmi && <span className="text-xs font-normal text-warn-ink">{bmiLabel(Number(bmi))}</span>}
-                    </div>
-                  </div>
-                  <div className="rounded-xl bg-canvas p-3">
-                    <div className="text-xs text-muted font-medium">Waistline</div>
-                    <div className="text-base font-bold text-ink">{profile.waistCm ?? '—'} <span className="text-xs text-muted font-normal">cm</span></div>
-                  </div>
+                <div className="rounded-xl bg-canvas p-2.5">
+                  <dt className="text-muted">{L('Diabetes risk', 'Hatari ya kisukari')}</dt>
+                  <dd className="font-bold">{profile.findriscScore != null ? `FINDRISC ${profile.findriscScore}` : L('Not checked', 'Haijapimwa')}</dd>
                 </div>
-
-                <div className="flex items-center justify-between rounded-xl bg-canvas p-3">
-                  <div className="flex items-center gap-2">
-                    <Heart className="h-4 w-4 text-risk-urgent-ink" />
-                    <div>
-                      <div className="text-xs text-muted font-medium">FINDRISC T2D Risk</div>
-                      <div className="text-sm font-bold text-ink">{profile.findriscScore != null ? `Score ${profile.findriscScore}` : 'Not screened yet'}</div>
-                    </div>
-                  </div>
-                  {profile.riskCategory && (
-                    <span className="rounded-full bg-risk-high px-2 py-0.5 text-xs font-bold text-risk-on-high">{profile.riskCategory}</span>
-                  )}
+                <div className="rounded-xl bg-canvas p-2.5">
+                  <dt className="text-muted">BMI</dt>
+                  <dd className="font-bold">{bmi ? `${bmi} · ${bmiLabel(Number(bmi))}` : '—'}</dd>
                 </div>
+                <div className="rounded-xl bg-canvas p-2.5">
+                  <dt className="text-muted">{L('Waist', 'Kiuno')}</dt>
+                  <dd className="font-bold">{profile.waistCm ? `${profile.waistCm} cm` : '—'}</dd>
+                </div>
+              </dl>
+              {!hasBp && profile.findriscScore == null ? (
+                <p className="mt-2 text-sm text-muted">
+                  {L('Take the 3-minute check so the coach can use your results.', 'Fanya kipimo cha dakika 3 ili kocha atumie matokeo yako.')}{' '}
+                  <Link to="/screen/new" className="font-semibold text-primary-ink underline">{L('Start', 'Anza')}</Link>
+                </p>
+              ) : null}
 
-                {profile.medications && profile.medications.length > 0 && (
-                  <div className="rounded-xl border border-primary-ink/30 bg-primary-soft p-3">
-                    <div className="text-xs font-bold text-primary-ink mb-1">Current Prescriptions:</div>
-                    <ul className="text-xs text-primary-ink space-y-0.5 list-disc list-inside">
-                      {profile.medications.map((m, i) => (
-                        <li key={i}>{m}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-
-              {/* Edit Vitals Form if toggled */}
               {isEditingProfile && (
                 <form
                   onSubmit={(e) => {
                     e.preventDefault()
-                    const form = e.currentTarget
-                    const formData = new FormData(form)
+                    const formData = new FormData(e.currentTarget)
                     saveProfileUpdates({
                       ...profile,
                       bpSystolic: Number(formData.get('bpSystolic')) || profile.bpSystolic,
@@ -469,294 +390,124 @@ export function DoctorNavigator() {
                       age: Number(formData.get('age')) || profile.age,
                     })
                   }}
-                  className="mt-4 space-y-3 border-t border-line pt-3"
+                  className="mt-3 border-t border-line pt-3"
                 >
-                  <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Update Latest Vitals</h3>
-                  <div className="grid grid-cols-2 gap-2">
-                    <div>
-                      <label htmlFor="doctornavi-f1" className="text-xs font-semibold text-muted">Systolic (mmHg)</label>
-                      <input id="doctornavi-f1"
-                        type="number"
-                        name="bpSystolic"
-                        defaultValue={profile.bpSystolic}
-                        className="w-full rounded-lg border border-control p-2 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="doctornavi-f2" className="text-xs font-semibold text-muted">Diastolic (mmHg)</label>
-                      <input id="doctornavi-f2"
-                        type="number"
-                        name="bpDiastolic"
-                        defaultValue={profile.bpDiastolic}
-                        className="w-full rounded-lg border border-control p-2 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="doctornavi-f3" className="text-xs font-semibold text-muted">Weight (kg)</label>
-                      <input id="doctornavi-f3"
-                        type="number"
-                        name="weightKg"
-                        defaultValue={profile.weightKg}
-                        className="w-full rounded-lg border border-control p-2 text-sm"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="doctornavi-f4" className="text-xs font-semibold text-muted">Waist (cm)</label>
-                      <input id="doctornavi-f4"
-                        type="number"
-                        name="waistCm"
-                        defaultValue={profile.waistCm}
-                        className="w-full rounded-lg border border-control p-2 text-sm"
-                      />
+                  <div className="grid grid-cols-2 gap-3">
+                    <label className="text-sm font-semibold">
+                      {L('Top BP number', 'Namba ya juu ya BP')}
+                      <input type="number" inputMode="numeric" name="bpSystolic" defaultValue={profile.bpSystolic} className={field} />
+                    </label>
+                    <label className="text-sm font-semibold">
+                      {L('Bottom BP number', 'Namba ya chini ya BP')}
+                      <input type="number" inputMode="numeric" name="bpDiastolic" defaultValue={profile.bpDiastolic} className={field} />
+                    </label>
+                    <label className="text-sm font-semibold">
+                      {L('Weight (kg)', 'Uzito (kg)')}
+                      <input type="number" inputMode="decimal" name="weightKg" defaultValue={profile.weightKg} className={field} />
+                    </label>
+                    <label className="text-sm font-semibold">
+                      {L('Waist (cm)', 'Kiuno (cm)')}
+                      <input type="number" inputMode="decimal" name="waistCm" defaultValue={profile.waistCm} className={field} />
+                    </label>
+                  </div>
+                  <button type="submit" className="btn-primary mt-3 min-h-[44px] w-full rounded-xl text-sm">
+                    {L('Save readings', 'Hifadhi vipimo')}
+                  </button>
+                </form>
+              )}
+            </section>
+
+            {/* Chat */}
+            <section className="flex flex-col rounded-2xl border border-line bg-surface shadow-sm" aria-label={L('Chat with the coach', 'Ongea na kocha')}>
+              <div className="max-h-[60vh] min-h-[320px] flex-1 space-y-4 overflow-y-auto p-4" tabIndex={0} role="log" aria-live="polite" aria-label="Chat">
+                {messages.map((msg) => (
+                  <div key={msg.id} className={`flex gap-2.5 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                    {msg.role === 'assistant' && (
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-ink">
+                        <Bot className="h-4 w-4" aria-hidden="true" />
+                      </span>
+                    )}
+                    <div
+                      className={`max-w-[85%] rounded-2xl px-4 py-3 text-base leading-relaxed ${
+                        msg.role === 'user'
+                          ? 'bg-primary text-white'
+                          : msg.triageStatus === 'emergency'
+                            ? 'border border-risk-urgent/50 bg-risk-urgent/10 text-risk-urgent-ink'
+                            : 'border border-line bg-canvas text-ink'
+                      }`}
+                    >
+                      <div className="whitespace-pre-line">{msg.content}</div>
+                      <div className={`mt-1 text-right text-xs ${msg.role === 'user' ? 'text-white/75' : 'text-muted'}`}>{msg.timestamp}</div>
                     </div>
                   </div>
+                ))}
+                {isLoading && (
+                  <div className="flex items-center gap-2.5 text-sm text-muted" role="status">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-soft text-primary-ink">
+                      <Bot className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span className="flex items-center gap-1.5 rounded-2xl border border-line bg-canvas px-4 py-3">
+                      <span className="h-2 w-2 animate-bounce rounded-full bg-primary" />
+                      <span className="h-2 w-2 animate-bounce rounded-full bg-primary [animation-delay:0.2s]" />
+                      <span className="h-2 w-2 animate-bounce rounded-full bg-primary [animation-delay:0.4s]" />
+                      <span className="ml-1">{L('Thinking…', 'Inafikiri…')}</span>
+                    </span>
+                  </div>
+                )}
+                <div ref={chatEndRef} />
+              </div>
+
+              {/* Suggestions */}
+              <div className="flex gap-2 overflow-x-auto border-t border-line px-4 py-3">
+                {quickPrompts.map((qp, i) => (
+                  <button
+                    key={i}
+                    type="button"
+                    onClick={() => handleSendMessage(qp.prompt)}
+                    className="min-h-tap shrink-0 whitespace-nowrap rounded-full border border-line bg-canvas px-3.5 text-sm font-medium hover:border-primary hover:bg-primary-soft"
+                  >
+                    {qp.title}
+                  </button>
+                ))}
+              </div>
+
+              {/* Input */}
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  handleSendMessage()
+                }}
+                className="border-t border-line p-3"
+              >
+                <div className="flex items-center gap-2">
+                  <label htmlFor="coach-input" className="sr-only">{L('Your question', 'Swali lako')}</label>
+                  <input
+                    id="coach-input"
+                    type="text"
+                    value={inputMessage}
+                    onChange={(e) => setInputMessage(e.target.value)}
+                    placeholder={L('Ask about meals, blood pressure or symptoms', 'Uliza kuhusu vyakula, shinikizo la damu au dalili')}
+                    className="min-h-[48px] flex-1 rounded-xl border border-control bg-canvas px-4 text-base focus:border-primary focus:outline-none"
+                  />
                   <button
                     type="submit"
-                    className="w-full rounded-xl bg-primary py-2 text-xs font-bold text-white shadow-sm hover:bg-primary-hover"
+                    disabled={!inputMessage.trim() || isLoading}
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary text-white transition hover:bg-primary-hover disabled:opacity-40"
+                    aria-label={L('Send', 'Tuma')}
                   >
-                    Save & Update AI Context
+                    <Send className="h-5 w-5" aria-hidden="true" />
                   </button>
-                </form>
-              )}
-
-              {/* Prevention evidence teaser */}
-              <div className="mt-5 rounded-2xl bg-gradient-to-br from-primary-soft to-primary-soft p-4 border border-primary-ink/30">
-                <div className="flex items-center gap-2 text-xs font-bold text-primary-ink">
-                  <CheckCircle2 className="h-4 w-4 text-primary-ink" />
-                  {lang === 'sw' ? 'Kinga kupitia mtindo wa maisha' : 'Prevention through lifestyle'}
                 </div>
-                <p className="mt-1 text-xs text-primary-ink leading-relaxed">
-                  {lang === 'sw' ? 'Katika utafiti wa Diabetes Prevention Program, watu wenye dalili za awali za kisukari waliopunguza karibu asilimia 7 ya uzito wao walipunguza hatari ya kupata kisukari kwa asilimia 58.' : 'In the Diabetes Prevention Program, people with prediabetes who lost about 7% of their body weight cut their risk of developing diabetes by 58%.'}
+                <p className="mt-2 px-1 text-sm text-muted">
+                  {L(
+                    'Health information, not a diagnosis. Based on WHO and Kenya guidance. Check any change to treatment with your health worker.',
+                    'Taarifa za afya, si utambuzi. Kwa kuzingatia miongozo ya WHO na Kenya. Thibitisha mabadiliko yoyote ya matibabu na mhudumu wa afya.',
+                  )}
                 </p>
-                <Link
-                  to="/twin"
-                  className="mt-2.5 inline-flex items-center gap-1 text-xs font-bold text-primary-ink underline"
-                >
-                  Explore the illustrative Metabolic Twin <ChevronRight className="h-3 w-3" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Clinical Evidence Card */}
-            <div className="rounded-2xl border border-line bg-surface p-4 text-xs text-muted shadow-sm space-y-2">
-              <div className="flex items-center gap-1.5 font-bold text-ink">
-                <HelpCircle className="h-4 w-4 text-primary-ink" />
-                Clinical Reference Standards
-              </div>
-              <p>
-                Informed by the WHO HEARTS technical package, Kenya national NCD guidelines and the Diabetes Prevention Program.
-              </p>
-            </div>
-          </div>
-
-          {/* Right Column: AI Doctor Consultation / Ask an Expert / Common Questions */}
-          <div className="flex flex-col rounded-2xl border border-line bg-surface shadow-sm lg:col-span-8 min-h-[580px]">
-            {/* Header Tabs: Live Chat vs Common Questions (Offline) vs Ask an Expert (Offline Queue) */}
-            <div className="flex flex-wrap items-center justify-between border-b border-line px-4 py-3 bg-canvas rounded-t-2xl gap-3">
-              {/* Tab Selector */}
-              <div className="flex items-center gap-1.5 p-1 bg-raised rounded-xl overflow-x-auto">
-                <button
-                  type="button"
-                  onClick={() => setActiveMode('chat')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
-                    activeMode === 'chat'
-                      ? 'bg-surface text-ink shadow-xs'
-                      : 'text-muted hover:text-ink'
-                  }`}
-                >
-                  <Bot className="h-3.5 w-3.5 text-primary-ink" />
-                  <span>{lang === 'sw' ? 'Ongea na Kocha' : 'Coach chat'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveMode('faq')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
-                    activeMode === 'faq'
-                      ? 'bg-surface text-warn-ink shadow-xs'
-                      : 'text-muted hover:text-warn-ink'
-                  }`}
-                >
-                  <BookOpen className="h-3.5 w-3.5 text-warn-ink" />
-                  <span>{lang === 'sw' ? 'Maswali ya Kawaida' : 'Common Questions'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setActiveMode('expert')}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition whitespace-nowrap ${
-                    activeMode === 'expert'
-                      ? 'bg-surface text-primary-ink shadow-xs'
-                      : 'text-muted hover:text-primary-ink'
-                  }`}
-                >
-                  <Sparkles className="h-3.5 w-3.5 text-warn-ink" />
-                  <span>{lang === 'sw' ? 'Uliza Mtaalamu (Queue)' : 'Ask an Expert'}</span>
-                  {queuedCount > 0 && (
-                    <span className="rounded-full bg-accent text-accent-on px-1.5 py-0.2 text-xs font-black animate-pulse">
-                      {queuedCount}
-                    </span>
-                  )}
-                </button>
-              </div>
-
-              {activeMode === 'chat' && (
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleSendMessage('Please summarize my key clinical risks and give me top 3 action items')}
-                    className="inline-flex items-center gap-1 rounded-lg border border-line bg-surface px-2.5 py-1.5 text-xs font-semibold text-ink hover:bg-canvas shadow-xs"
-                  >
-                    <RefreshCw className="h-3 w-3 text-primary-ink" /> Auto-Review
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Render Tab Content */}
-            {activeMode === 'faq' ? (
-              <div className="p-4 sm:p-5">
-                <CommonHealthQuestions profile={profile} onConsultAI={handleConsultAIFromFAQ} />
-              </div>
-            ) : activeMode === 'expert' ? (
-              <div className="p-4 sm:p-5">
-                <AskExpertSection profile={profile} onTransferToChat={handleTransferToChat} />
-              </div>
-            ) : (
-              <>
-                {/* Chat Messages Log */}
-                <div className="flex-1 overflow-y-auto p-5 space-y-4 max-h-[500px]" tabIndex={0} role="log" aria-live="polite" aria-label="Chat">
-                  {messages.map((msg) => (
-                    <div
-                      key={msg.id}
-                      className={`flex gap-3 ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
-                    >
-                      {msg.role === 'assistant' && (
-                        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-ink">
-                          <Bot className="h-4 w-4" />
-                        </div>
-                      )}
-
-                      <div
-                        className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
-                          msg.role === 'user'
-                            ? 'bg-primary text-white'
-                            : msg.triageStatus === 'emergency'
-                            ? 'bg-risk-urgent/10 border border-risk-urgent/50 text-risk-urgent-ink'
-                            : 'bg-canvas border border-line text-ink'
-                        }`}
-                      >
-                        {/* Render message with line breaks and markdown format */}
-                        <div className="whitespace-pre-line prose prose-sm max-w-none prose-p:my-1 prose-headings:my-2 prose-ul:my-1">
-                          {msg.content}
-                        </div>
-                        <div
-                          className={`mt-1.5 text-xs text-right font-medium ${
-                            msg.role === 'user' ? 'text-white/70' : 'text-muted'
-                          }`}
-                        >
-                          {msg.timestamp}
-                        </div>
-                      </div>
-
-                      {msg.role === 'user' && (
-                        <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-raised text-ink">
-                          <User className="h-4 w-4" />
-                        </div>
-                      )}
-                    </div>
-                  ))}
-
-                  {isLoading && (
-                    <div className="flex items-center gap-3 text-sm text-muted animate-in">
-                      <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary-soft text-primary-ink">
-                        <Bot className="h-4 w-4 animate-spin" />
-                      </div>
-                      <div className="flex items-center gap-1.5 rounded-2xl bg-canvas px-4 py-3 border border-line">
-                        <div className="h-2 w-2 rounded-full bg-primary animate-bounce" />
-                        <div className="h-2 w-2 rounded-full bg-primary animate-bounce [animation-delay:0.2s]" />
-                        <div className="h-2 w-2 rounded-full bg-primary animate-bounce [animation-delay:0.4s]" />
-                        <span className="text-xs text-muted font-medium ml-1">Analyzing clinical parameters...</span>
-                      </div>
-                    </div>
-                  )}
-                  <div ref={chatEndRef} />
-                </div>
-
-                {/* Quick Prompt Suggestions */}
-                <div className="border-t border-line px-4 py-2.5 bg-canvas">
-                  <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                    <span className="text-xs font-bold text-muted whitespace-nowrap uppercase tracking-wider flex items-center gap-1">
-                      <Sparkles className="h-3 w-3 text-warn-ink" /> Topics:
-                    </span>
-                    {quickPrompts.map((qp, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        onClick={() => handleSendMessage(qp.prompt)}
-                        className="whitespace-nowrap rounded-full border border-line bg-surface px-3 py-1 text-xs font-semibold text-ink hover:border-primary-ink hover:text-primary-ink transition shadow-2xs"
-                      >
-                        {qp.title}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Chat Input Bar */}
-                <form
-                  onSubmit={(e) => {
-                    e.preventDefault()
-                    handleSendMessage()
-                  }}
-                  className="border-t border-line p-3 sm:p-4 bg-surface rounded-b-2xl"
-                >
-                  <div className="flex items-center gap-2">
-                    <input
-                      type="text"
-                      value={inputMessage}
-                      onChange={(e) => setInputMessage(e.target.value)}
-                      placeholder={
-                        lang === 'sw'
-                          ? 'Uliza daktari wako wa AI kuhusu vipimo, chakula, au dalili...'
-                          : `Ask the ${BRAND.coachName.en} about your blood pressure, meals, symptoms, or medications...`
-                      }
-                      className="flex-1 rounded-xl border border-control bg-canvas px-4 py-3 text-sm focus:border-primary-ink focus:bg-surface focus:outline-none"
-                    />
-                    <button
-                      type="submit"
-                      disabled={!inputMessage.trim() || isLoading}
-                      className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-white shadow transition hover:bg-primary-hover disabled:opacity-40"
-                      aria-label="Send message"
-                    >
-                      <Send className="h-5 w-5" />
-                    </button>
-                  </div>
-                  <div className="mt-2 flex items-center justify-between text-xs text-muted px-1 gap-2 flex-wrap">
-                    <span>
-                      The {BRAND.coachName.en} gives health information, not a diagnosis. Check any change to treatment with your health worker.
-                    </span>
-                    <div className="flex items-center gap-3 font-semibold">
-                      <button
-                        type="button"
-                        onClick={() => setActiveMode('faq')}
-                        className="text-warn-ink hover:underline inline-flex items-center gap-1"
-                      >
-                        <BookOpen className="h-3 w-3" /> {lang === 'sw' ? 'Miongozo ya Offline' : 'Offline Q&A'}
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setActiveMode('expert')}
-                        className="text-primary-ink hover:underline inline-flex items-center gap-1"
-                      >
-                        <WifiOff className="h-3 w-3" /> {lang === 'sw' ? 'Foleni ya Maswali' : 'Expert Queue'}
-                      </button>
-                    </div>
-                  </div>
-                </form>
-              </>
-            )}
-          </div>
-        </div>
+              </form>
+            </section>
+          </>
+        )}
       </div>
     </AndroidShell>
   )
