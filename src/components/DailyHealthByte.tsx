@@ -10,13 +10,11 @@ import {
   Bot,
   ChevronDown,
   ChevronUp,
-  Flame,
   Award,
   Zap,
 } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
 import {
-  DAILY_HEALTH_BYTES,
   getDailyHealthByte,
   getRandomHealthByte,
   type HealthByte,
@@ -121,14 +119,9 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
 
   return (
     <div
-      className={`rounded-2xl sm:rounded-3xl bg-gradient-to-br from-surface via-surface to-canvas p-3.5 sm:p-4.5 border border-primary-ink/30 shadow-xl relative overflow-hidden transition-all duration-300 ${className}`}
+      className={`rounded-2xl bg-surface p-5 border border-line shadow-sm relative overflow-hidden transition-all duration-300 ${className}`}
       id="daily-health-byte-card"
     >
-      {/* Background ambient accent glow */}
-      <div
-        className={`absolute -right-12 -top-12 h-36 w-36 sm:h-40 sm:w-40 rounded-full bg-gradient-to-br ${badge.glow} to-transparent blur-2xl pointer-events-none`}
-      />
-
       {/* Header bar */}
       <div className="flex items-center justify-between gap-2 relative z-10">
         <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
@@ -137,12 +130,8 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5 flex-wrap">
-              <span className="text-[10.5px] sm:text-[11px] font-extrabold uppercase tracking-wider text-primary-ink truncate">
-                {lang === 'sw' ? 'Baiti ya Afya ya Leo' : 'Daily Health Byte'}
-              </span>
-              <span className="inline-flex items-center gap-0.5 rounded-full bg-primary-soft px-1.5 py-0.2 text-[9px] font-bold text-primary-ink">
-                <Flame className="h-2.5 w-2.5 text-warn-ink fill-accent" />
-                <span>{DAILY_HEALTH_BYTES.length} {lang === 'sw' ? 'dondoo' : 'tips'}</span>
+              <span className="text-xs font-extrabold uppercase tracking-wider text-primary-ink truncate">
+                {lang === 'sw' ? 'Dondoo ya leo' : 'Tip of the day'}
               </span>
             </div>
           </div>
@@ -196,13 +185,13 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
       {/* Category Pill + Icon */}
       <div className="mt-2.5 sm:mt-3 flex items-center gap-2 flex-wrap relative z-10">
         <span
-          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] sm:text-[11px] font-bold border ${badge.bg} ${badge.border} ${badge.text}`}
+          className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold border ${badge.bg} ${badge.border} ${badge.text}`}
         >
           <span>{currentByte.icon}</span>
           <span>{lang === 'sw' ? currentByte.categoryLabelSw : currentByte.categoryLabelEn}</span>
         </span>
 
-        <span className="text-[10px] text-muted flex items-center gap-1 font-medium">
+        <span className="text-xs text-muted flex items-center gap-1 font-medium">
           <Award className="h-3 w-3 text-warn-ink" />
           <span>{lang === 'sw' ? currentByte.evidenceBadgeSw : currentByte.evidenceBadgeEn}</span>
         </span>
@@ -213,7 +202,7 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
         <h3 className="text-xs sm:text-sm font-black text-ink tracking-tight flex items-center gap-1.5">
           <span>{lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}</span>
         </h3>
-        <p className="text-[11.5px] sm:text-xs text-ink leading-relaxed font-medium">
+        <p className="text-sm text-ink leading-relaxed">
           {lang === 'sw' ? currentByte.tipSw : currentByte.tipEn}
         </p>
       </div>
@@ -223,7 +212,7 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
         <div className="h-4.5 w-4.5 sm:h-5 sm:w-5 rounded-md sm:rounded-lg bg-primary-soft text-primary-ink flex items-center justify-center shrink-0 mt-0.5">
           <Zap className="h-3 w-3" />
         </div>
-        <div className="text-[10.5px] sm:text-[11px] leading-snug">
+        <div className="text-xs leading-snug">
           <span className="font-bold text-primary-ink">
             {lang === 'sw' ? 'Kitendo cha Leo:' : "Today's Action:"}{' '}
           </span>
@@ -238,16 +227,16 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
         <button
           type="button"
           onClick={() => setShowMechanism(!showMechanism)}
-          className="flex items-center justify-between w-full py-0.5 text-[10.5px] sm:text-[11px] font-bold text-muted hover:text-ink transition"
+          className="flex items-center justify-between w-full py-0.5 text-xs font-bold text-muted hover:text-ink transition"
         >
           <span>
-            {lang === 'sw' ? '🔬 Kwa nini inafanya kazi mwilini?' : '🔬 How it works in your body'}
+            {lang === 'sw' ? 'Kwa nini inafanya kazi mwilini?' : 'How it works in your body'}
           </span>
           {showMechanism ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
         </button>
 
         {showMechanism && (
-          <div className="mt-1 p-2 sm:p-2.5 rounded-xl bg-canvas border border-line text-[10.5px] sm:text-[11px] text-ink leading-relaxed animate-in fade-in duration-200">
+          <div className="mt-1 p-2 sm:p-2.5 rounded-xl bg-canvas border border-line text-xs text-ink leading-relaxed animate-in fade-in duration-200">
             {lang === 'sw' ? currentByte.mechanismSw : currentByte.mechanismEn}
           </div>
         )}
@@ -255,14 +244,14 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
 
       {/* Interactive Footer: Ask AI Doctor */}
       <div className="mt-2.5 pt-2 border-t border-line flex items-center justify-between gap-2 relative z-10">
-        <span className="text-[9.5px] sm:text-[10px] text-muted">
+        <span className="text-xs text-muted">
           {lang === 'sw' ? 'Ungependa kujua zaidi?' : 'Want to dive deeper?'}
         </span>
 
         <button
           type="button"
           onClick={handleConsultDoctor}
-          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-primary-soft hover:bg-primary-soft border border-primary-ink/30 text-primary-ink font-bold text-[10.5px] sm:text-[11px] active:scale-95 transition"
+          className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-primary-soft hover:bg-primary-soft border border-primary-ink/30 text-primary-ink font-bold text-xs active:scale-95 transition"
         >
           <Bot className="h-3.5 w-3.5 text-primary-ink" />
           <span>{lang === 'sw' ? `Muulize ${BRAND.coachName.sw}` : `Ask the ${BRAND.coachName.en}`}</span>

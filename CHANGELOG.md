@@ -4,6 +4,14 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Design: app home
+
+- **One column** that fits the phone-width screen. Desktop no longer squeezes cards into five narrow columns.
+- **Clear status card:** risk level with a coloured dot and edge, when the next check is due, three key numbers, and "Full result" / "Check again".
+- **Tools as a readable list** with one-line descriptions, replacing clipped tiles. Descriptions no longer claim a "10-yr CVD trajectory".
+- **No text under 12px**, line icons instead of emoji, and a lighter header. The online badge shows only when offline, the install button is a plain icon, and the "App Mode" bar shows only inside the CHP app.
+- "Daily Health Byte" becomes "Tip of the day", in the same card style as the rest of the page.
+
 ### Design: public home page hero
 
 - The hero picture is now the product itself, drawn in code: a phone showing a self-screen result, with a CHP referral note. All values are made up, and the figure says so.

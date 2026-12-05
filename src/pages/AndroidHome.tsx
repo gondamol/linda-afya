@@ -3,17 +3,18 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import {
   Activity,
   ArrowRight,
+  BookOpen,
   Bot,
   Calendar,
   ChevronRight,
   Clock,
-  History,
   RotateCcw,
-  Sparkles,
+  Siren,
+  TrendingUp,
   User,
   Users,
   Utensils,
-  Zap,
+  type LucideIcon,
 } from 'lucide-react'
 import { AndroidShell } from '../components/AndroidShell'
 import { DailyHealthByte } from '../components/DailyHealthByte'
@@ -27,53 +28,43 @@ import type { RiskBand } from '../scoring/perCondition'
 
 const BAND_META: Record<
   RiskBand,
-  { bg: string; border: string; text: string; icon: string; labelEn: string; labelSw: string; descEn: string; descSw: string }
+  { dot: string; border: string; labelEn: string; labelSw: string; descEn: string; descSw: string }
 > = {
   low: {
-    bg: 'from-primary-soft via-surface to-primary-soft',
-    border: 'border-primary-ink/30',
-    text: 'text-primary-ink',
-    icon: '🟢',
+    border: 'border-l-risk-low',
+    dot: 'bg-risk-low',
     labelEn: 'Low Risk',
     labelSw: 'Hatari Ndogo',
     descEn: 'Metabolic markers are within healthy targets.',
     descSw: 'Vipimo vyako viko kwenye viwango vizuri vya afya.',
   },
   borderline: {
-    bg: 'from-accent-soft via-surface to-accent-soft',
-    border: 'border-accent/50',
-    text: 'text-warn-ink',
-    icon: '🟡',
+    border: 'border-l-risk-moderate',
+    dot: 'bg-risk-moderate',
     labelEn: 'Borderline Risk',
     labelSw: 'Hatari ya Wastani',
-    descEn: 'Early lifestyle adjustments prevent progression.',
-    descSw: 'Mabadiliko ya mapema ya mlo yanazuia matatizo.',
+    descEn: 'Early changes to daily habits can help keep risk down.',
+    descSw: 'Mabadiliko ya mapema ya tabia za kila siku yanaweza kusaidia kupunguza hatari.',
   },
   raised: {
-    bg: 'from-accent-soft via-surface to-risk-high/10',
-    border: 'border-accent/50',
-    text: 'text-warn-ink',
-    icon: '🟠',
+    border: 'border-l-risk-high',
+    dot: 'bg-risk-high',
     labelEn: 'Raised Risk',
     labelSw: 'Hatari Imeongezeka',
     descEn: 'Consult a health worker or CHP for follow-up check.',
     descSw: 'Muone mhudumu wa afya kwa uchunguzi zaidi.',
   },
   high: {
-    bg: 'from-risk-urgent/10 via-surface to-risk-urgent/10',
-    border: 'border-risk-urgent/50',
-    text: 'text-risk-urgent-ink',
-    icon: '🔴',
+    border: 'border-l-risk-urgent',
+    dot: 'bg-risk-urgent',
     labelEn: 'High Risk',
     labelSw: 'Hatari Kubwa',
     descEn: 'Clinical appointment recommended this week.',
     descSw: 'Tembelea kituo cha afya wiki hii kwa matibabu.',
   },
   very_high: {
-    bg: 'from-risk-urgent/10 via-canvas to-risk-urgent/10',
-    border: 'border-risk-urgent/50',
-    text: 'text-risk-urgent-ink',
-    icon: '🔴',
+    border: 'border-l-risk-urgent',
+    dot: 'bg-risk-urgent',
     labelEn: 'Very High Risk',
     labelSw: 'Hatari Kubwa Sana',
     descEn: 'Immediate clinical evaluation recommended.',
@@ -87,358 +78,232 @@ function getDaysUntilDue(dueDateStr: string): number {
   return Math.ceil((target - now) / (1000 * 60 * 60 * 24))
 }
 
+interface Tool {
+  to: string
+  icon: LucideIcon
+  tone: string
+  title: { en: string; sw: string }
+  desc: { en: string; sw: string }
+}
+
+const TOOLS: Tool[] = [
+  { to: '/food', icon: Utensils, tone: 'bg-accent-soft text-warn-ink', title: { en: 'Meal guide', sw: 'Mwongozo wa vyakula' }, desc: { en: 'How Kenyan meals like ugali and githeri affect blood sugar', sw: 'Jinsi vyakula kama ugali na githeri vinavyoathiri sukari' } },
+  { to: '/doctor', icon: Bot, tone: 'bg-primary-soft text-primary-ink', title: { en: 'Health coach', sw: 'Kocha wa afya' }, desc: { en: 'Health information, not a diagnosis', sw: 'Taarifa za afya, si utambuzi' } },
+  { to: '/plan', icon: Calendar, tone: 'bg-primary-soft text-primary-ink', title: { en: '30-day plan', sw: 'Mpango wa siku 30' }, desc: { en: 'Small daily habits for blood sugar and blood pressure', sw: 'Tabia ndogo za kila siku kwa sukari na shinikizo la damu' } },
+  { to: '/twin', icon: TrendingUp, tone: 'bg-secondary/10 text-secondary-ink', title: { en: 'Habits and risk', sw: 'Tabia na hatari' }, desc: { en: 'An illustrative picture of how habits shape risk', sw: 'Picha ya mfano ya jinsi tabia zinavyoathiri hatari' } },
+  { to: '/library', icon: BookOpen, tone: 'bg-secondary/10 text-secondary-ink', title: { en: 'Health library', sw: 'Maktaba ya afya' }, desc: { en: 'Short guides based on WHO and Kenya MoH guidance', sw: 'Miongozo mifupi kutoka WHO na Wizara ya Afya' } },
+]
+
+const card = 'rounded-2xl border border-line bg-surface shadow-sm'
+
 export function AndroidHome() {
   const { lang } = useI18n()
   const { user: chpUser } = useAuth()
   const { user: publicUser } = usePublicSession()
   const navigate = useNavigate()
+  const L = (en: string, sw: string) => (lang === 'sw' ? sw : en)
 
   const history = useLiveQuery(() => listSelfScreens(), [], [])
   const latestScreen = history?.[0]
   const due = latestScreen ? followupStatus(latestScreen.next_screen_at) : 'none'
-
   const daysDue = latestScreen ? getDaysUntilDue(latestScreen.next_screen_at) : 0
   const latestBand = latestScreen?.worst_band ? BAND_META[latestScreen.worst_band] : null
 
+  const greeting = publicUser?.email
+    ? `${L('Welcome', 'Karibu')}, ${publicUser.email.split('@')[0]}`
+    : chpUser
+      ? `${L('CHP', 'CHP')}: ${chpUser.name}`
+      : L('My health', 'Afya yangu')
+
   return (
     <AndroidShell>
-      <div className="p-3 sm:p-4 space-y-3 sm:space-y-3.5 text-ink pb-20 max-w-5xl mx-auto">
-        <h1 className="sr-only">{lang === 'sw' ? 'Afya yangu' : 'My health'}</h1>
-        
-        {/* User Greeting Bar */}
-        <div className="flex items-center justify-between pt-0.5 px-0.5">
-          <div className="flex items-center gap-2.5 min-w-0">
-            <div className="h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-full bg-primary-soft border border-primary-ink/30 flex items-center justify-center text-primary-ink font-black text-xs sm:text-sm shrink-0">
-              {publicUser?.email ? '📧' : chpUser ? '🩺' : '👤'}
-            </div>
+      <div className="mx-auto max-w-md space-y-5 px-4 pb-24 pt-4 text-ink">
+        <h1 className="sr-only">{L('My health', 'Afya yangu')}</h1>
+
+        {/* Greeting */}
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary-soft text-primary-ink">
+              <User className="h-5 w-5" aria-hidden="true" />
+            </span>
             <div className="min-w-0">
-              <div className="text-xs sm:text-sm font-bold text-ink flex items-center gap-1.5 truncate">
-                <span>
-                  {publicUser?.email
-                    ? `${lang === 'sw' ? 'Habari' : 'Welcome'}, ${publicUser.email.split('@')[0]}`
-                    : chpUser
-                    ? `${lang === 'sw' ? 'Afisa' : 'CHP'}: ${chpUser.name}`
-                    : (lang === 'sw' ? 'Wasifu Wangu wa Afya' : 'My Health Profile')}
-                </span>
-              </div>
-              <span className="text-[10.5px] sm:text-[11px] text-muted block truncate">
+              <p className="truncate text-base font-bold">{greeting}</p>
+              <p className="truncate text-sm text-muted">
                 {latestScreen
-                  ? (lang === 'sw' ? `Vipimo vya mwisho: ${latestScreen.created_at.slice(0, 10)}` : `Last screened: ${latestScreen.created_at.slice(0, 10)}`)
-                  : (lang === 'sw' ? 'Bado hujapima afya' : 'No screening recorded yet')}
-              </span>
+                  ? `${L('Last check', 'Kipimo cha mwisho')}: ${latestScreen.created_at.slice(0, 10)}`
+                  : L('No check yet', 'Bado hujapima')}
+              </p>
             </div>
           </div>
-
           <Link
             to={chpUser ? '/app' : '/screen/account'}
-            aria-label={lang === 'sw' ? 'Akaunti' : 'Account'}
-            className="min-h-tap min-w-tap justify-center p-1.5 sm:p-2 rounded-xl bg-surface border border-line text-ink hover:text-ink text-xs font-semibold flex items-center gap-1 shrink-0 active:scale-95 transition"
+            className="inline-flex min-h-tap shrink-0 items-center gap-1.5 rounded-xl border border-line bg-surface px-3 text-sm font-semibold"
           >
-            <User className="h-3.5 w-3.5 text-primary-ink" />
-            <span className="hidden sm:inline">{lang === 'sw' ? 'Akaunti' : 'Account'}</span>
+            <User className="h-4 w-4 text-primary-ink" aria-hidden="true" />
+            {L('Account', 'Akaunti')}
           </Link>
         </div>
 
-        {/* Primary Row: Personalized Risk Status & Daily Health Byte */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 sm:gap-3.5 items-stretch">
-          
-          {/* 1. Personalized Health Status Hero Card (or First Screen Prompt) */}
-          {latestScreen && latestBand ? (
-            <div className={`rounded-2xl sm:rounded-3xl bg-gradient-to-br ${latestBand.bg} p-4 sm:p-4.5 border ${latestBand.border} shadow-xl relative overflow-hidden flex flex-col justify-between`}>
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[11px] sm:text-xs font-black bg-surface/70 border border-line uppercase tracking-wider text-ink">
-                    <span>{latestBand.icon}</span>
-                    <span>{lang === 'sw' ? latestBand.labelSw : latestBand.labelEn}</span>
-                  </span>
-
-                  {/* Countdown badge */}
-                  <div className="flex items-center gap-1 text-[11px] sm:text-xs font-bold px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-canvas border border-line text-ink">
-                    <Clock className="h-3 w-3 text-primary-ink" />
-                    <span>
-                      {due === 'overdue'
-                        ? (lang === 'sw' ? 'Imechelewa!' : 'Overdue')
-                        : daysDue > 0
-                        ? (lang === 'sw' ? `Siku ${daysDue} zimebaki` : `Due in ${daysDue} d`)
-                        : (lang === 'sw' ? 'Leo!' : 'Due today')}
-                    </span>
-                  </div>
-                </div>
-
-                <div className="mt-3 sm:mt-3.5 space-y-1">
-                  <h2 className="text-lg sm:text-xl font-black text-ink tracking-tight leading-snug">
-                    {lang === 'sw' ? latestBand.descSw : latestBand.descEn}
-                  </h2>
-                  <div className="flex flex-wrap gap-1.5 text-[11px] sm:text-xs text-ink pt-0.5">
-                    <span className="bg-surface/70 text-ink px-2 py-0.5 rounded-md font-semibold">FINDRISC: {latestScreen.findrisc_score} pts</span>
-                    <span className="bg-surface/70 text-ink px-2 py-0.5 rounded-md font-semibold">CVD: {latestScreen.cvd_colour}</span>
-                    {latestScreen.sbp && latestScreen.dbp && (
-                      <span className="bg-surface/70 text-ink px-2 py-0.5 rounded-md font-semibold">BP: {latestScreen.sbp}/{latestScreen.dbp}</span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Prominent Action Buttons */}
-              <div className="mt-3.5 sm:mt-4 grid grid-cols-2 gap-2">
-                <button
-                  type="button"
-                  onClick={() => navigate(`/screen/result/${latestScreen.id}`)}
-                  className="py-2.5 px-2.5 rounded-xl sm:rounded-2xl bg-surface/15 hover:bg-surface/25 text-ink font-bold text-xs flex items-center justify-center gap-1 active:scale-95 transition"
-                >
-                  <span className="truncate">{lang === 'sw' ? 'Tazama Matokeo' : 'Full Report'}</span>
-                  <ChevronRight className="h-3.5 w-3.5 shrink-0" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => navigate('/screen/new')}
-                  className="py-2.5 px-2.5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-primary to-primary-hover hover:from-primary hover:to-primary-hover text-white font-black text-xs flex items-center justify-center gap-1 shadow-md active:scale-95 transition"
-                >
-                  <RotateCcw className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{lang === 'sw' ? 'Pima Tena' : 'Re-screen'}</span>
-                </button>
-              </div>
+        {/* Status, or the first check */}
+        {latestScreen && latestBand ? (
+          <section className={`${card} border-l-4 ${latestBand.border} p-5`} aria-labelledby="status-title">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-2 text-sm font-bold">
+                <span className={`h-3 w-3 rounded-full ${latestBand.dot}`} aria-hidden="true" />
+                {L(latestBand.labelEn, latestBand.labelSw)}
+              </span>
+              <span className={`inline-flex items-center gap-1.5 text-sm font-semibold ${due === 'overdue' ? 'text-risk-urgent-ink' : 'text-muted'}`}>
+                <Clock className="h-4 w-4" aria-hidden="true" />
+                {due === 'overdue'
+                  ? L('Next check overdue', 'Kipimo kimechelewa')
+                  : daysDue > 0
+                    ? L(`Next check in ${daysDue} days`, `Kipimo kijacho baada ya siku ${daysDue}`)
+                    : L('Next check due today', 'Kipimo kijacho ni leo')}
+              </span>
             </div>
-          ) : (
-            /* First-Time User Prompt */
-            <div className="rounded-2xl sm:rounded-3xl bg-gradient-to-br from-primary-soft via-surface to-primary-soft p-4 sm:p-4.5 border border-primary-ink/30 shadow-xl relative overflow-hidden flex flex-col justify-between">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-soft border border-primary-ink/30 text-[10.5px] sm:text-[11px] font-bold text-primary-ink">
-                    <Sparkles className="h-3 w-3 text-primary-ink" />
-                    {lang === 'sw' ? 'Uchunguzi wa Bure' : 'Free 3-Min Check'}
-                  </span>
-                  <span className="text-[10.5px] sm:text-[11px] text-muted">{lang === 'sw' ? 'Bila intaneti' : 'Works offline'}</span>
-                </div>
-
-                <h2 className="mt-2.5 text-base sm:text-lg font-black text-ink tracking-tight leading-snug">
-                  {lang === 'sw'
-                    ? 'Jua Hatari Yako ya Kisukari na Shinikizo la Damu'
-                    : 'Check Your Heart & Diabetes Risk Score in 3 Minutes'}
-                </h2>
-                <p className="mt-1 text-[11.5px] sm:text-xs text-ink leading-relaxed">
-                  {lang === 'sw'
-                    ? 'Pata alama yako ya FINDRISC na WHO CVD bila vipimo vya damu maabara, kisha uone mwongozo wa vyakula na taarifa za afya.'
-                    : 'Get your FINDRISC and WHO heart-risk score without a blood test, plus meal guidance and health information.'}
-                </p>
+            <h2 id="status-title" className="mt-3 text-xl font-extrabold leading-snug tracking-tight">
+              {L(latestBand.descEn, latestBand.descSw)}
+            </h2>
+            <dl className="mt-4 grid grid-cols-3 gap-2">
+              <div className="rounded-xl bg-canvas p-3">
+                <dt className="text-xs text-muted">{L('Diabetes', 'Kisukari')}</dt>
+                <dd className="mt-0.5 text-base font-bold">FINDRISC {latestScreen.findrisc_score}</dd>
               </div>
-
-              <div className="mt-3.5 sm:mt-4">
-                <button
-                  type="button"
-                  onClick={() => navigate('/screen/new')}
-                  className="w-full py-3 px-4 rounded-xl sm:rounded-2xl bg-gradient-to-r from-primary via-primary to-primary-hover hover:from-primary hover:to-primary-hover text-white font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-black/10 active:scale-[0.98] transition"
-                >
-                  <Activity className="h-4.5 w-4.5" />
-                  <span>{lang === 'sw' ? 'Anza Uchunguzi wa Bure' : 'Start Free 3-Min Screening'}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+              <div className="rounded-xl bg-canvas p-3">
+                <dt className="text-xs text-muted">{L('Heart risk', 'Hatari ya moyo')}</dt>
+                <dd className="mt-0.5 text-base font-bold capitalize">{latestScreen.cvd_colour}</dd>
               </div>
+              <div className="rounded-xl bg-canvas p-3">
+                <dt className="text-xs text-muted">{L('Blood pressure', 'Shinikizo')}</dt>
+                <dd className="mt-0.5 text-base font-bold">{latestScreen.sbp && latestScreen.dbp ? `${latestScreen.sbp}/${latestScreen.dbp}` : '—'}</dd>
+              </div>
+            </dl>
+            <div className="mt-4 grid grid-cols-2 gap-2">
+              <button type="button" onClick={() => navigate(`/screen/result/${latestScreen.id}`)} className="btn-secondary min-h-tap rounded-xl text-sm">
+                {L('Full result', 'Matokeo kamili')}
+                <ChevronRight className="ml-1 h-4 w-4" aria-hidden="true" />
+              </button>
+              <button type="button" onClick={() => navigate('/screen/new')} className="btn-primary min-h-tap rounded-xl text-sm">
+                <RotateCcw className="mr-1.5 h-4 w-4" aria-hidden="true" />
+                {L('Check again', 'Pima tena')}
+              </button>
             </div>
-          )}
-
-          {/* Daily High-Impact Clinical Health Byte */}
-          <DailyHealthByte className="h-full flex flex-col justify-between" />
-        </div>
+          </section>
+        ) : (
+          <section className={`${card} p-5`} aria-labelledby="first-title">
+            <p className="text-sm font-semibold text-primary-ink">{L('Free · about 3 minutes · works offline', 'Bure · dakika 3 hivi · bila intaneti')}</p>
+            <h2 id="first-title" className="mt-2 text-xl font-extrabold leading-snug tracking-tight">
+              {L('Check your diabetes and heart risk', 'Pima hatari yako ya kisukari na moyo')}
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-muted">
+              {L(
+                'A few questions and, if you have them, your blood pressure readings. No blood test needed.',
+                'Maswali machache na, kama unavyo, vipimo vya shinikizo la damu. Hakuna kipimo cha damu.',
+              )}
+            </p>
+            <button type="button" onClick={() => navigate('/screen/new')} className="btn-primary mt-4 min-h-[48px] w-full rounded-xl text-base">
+              <Activity className="mr-2 h-5 w-5" aria-hidden="true" />
+              {L('Start the check', 'Anza kupima')}
+              <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+            </button>
+          </section>
+        )}
 
         {/* Danger-sign self-check: always one tap from home. */}
         <button
           type="button"
           onClick={() => navigate('/screen/danger')}
-          className="mt-3 flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-risk-urgent/50 bg-risk-urgent/10 px-4 py-3 text-sm font-bold text-risk-urgent-ink active:scale-[0.98] transition"
+          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-risk-urgent/50 bg-risk-urgent/10 px-4 py-3 text-base font-bold text-risk-urgent-ink transition active:scale-[0.98]"
         >
-          🚨 {du('self_cta', lang)}
+          <Siren className="h-5 w-5" aria-hidden="true" />
+          {du('self_cta', lang)}
         </button>
 
-        {/* 2. High-Value Personalized Tools & Quick Services (Optimized 2-Col/3-Col CSS Grid) */}
-        <div className="space-y-2 pt-0.5">
-          <div className="flex items-center justify-between px-0.5">
-            <h3 className="text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
-              <Sparkles className="h-3.5 w-3.5 text-primary-ink" />
-              <span>{lang === 'sw' ? 'Huduma Zako Binafsi' : 'Personalized Health Tools'}</span>
-            </h3>
-            <span className="text-[10.5px] text-muted font-medium">
-              {lang === 'sw' ? 'Vipengele 5 vya Bure' : '5 Core Tools'}
-            </span>
-          </div>
+        {/* Tools */}
+        <section aria-labelledby="tools-title">
+          <h2 id="tools-title" className="mb-2 text-base font-bold">{L('Tools', 'Huduma')}</h2>
+          <ul className={`${card} divide-y divide-line overflow-hidden`}>
+            {TOOLS.map((tool) => (
+              <li key={tool.to}>
+                <button
+                  type="button"
+                  onClick={() => navigate(tool.to)}
+                  className="flex min-h-[64px] w-full items-center gap-3 px-4 py-3 text-left transition hover:bg-canvas"
+                >
+                  <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ${tool.tone}`}>
+                    <tool.icon className="h-5 w-5" aria-hidden="true" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-base font-semibold">{L(tool.title.en, tool.title.sw)}</span>
+                    <span className="block text-sm text-muted">{L(tool.desc.en, tool.desc.sw)}</span>
+                  </span>
+                  <ChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-          {/* Responsive CSS Grid ensuring all personalized cards are visible even on small viewports */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2 sm:gap-2.5">
-            
-            {/* Card 1: African Meal Analyzer */}
-            <button
-              type="button"
-              onClick={() => navigate('/food')}
-              className="p-3 sm:p-3.5 rounded-2xl bg-surface/90 border border-line hover:border-accent/50 active:scale-[0.98] transition flex flex-col justify-between text-left shadow-sm group min-h-[108px] sm:min-h-[120px]"
-            >
-              <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-accent-soft text-warn-ink flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
-                <Utensils className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              </div>
-              <div>
-                <h4 className="font-bold text-xs sm:text-[13px] text-ink flex items-center gap-1">
-                  <span>🥘</span>
-                  <span className="truncate">{lang === 'sw' ? 'Vyakula vya Asili' : 'Meal Analyzer'}</span>
-                </h4>
-                <p className="text-[10px] sm:text-[10.5px] text-muted mt-0.5 line-clamp-2">
-                  {lang === 'sw' ? 'Ugali, Chapati, Githeri' : 'African glycemic guide'}
-                </p>
-              </div>
-            </button>
-
-            {/* Card 2: AI Doctor Navigator */}
-            <button
-              type="button"
-              onClick={() => navigate('/doctor')}
-              className="p-3 sm:p-3.5 rounded-2xl bg-surface/90 border border-line hover:border-primary-ink/30 active:scale-[0.98] transition flex flex-col justify-between text-left shadow-sm group min-h-[108px] sm:min-h-[120px]"
-            >
-              <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-primary-soft text-primary-ink flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
-                <Bot className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              </div>
-              <div>
-                <h4 className="font-bold text-xs sm:text-[13px] text-ink flex items-center gap-1">
-                  <span>🤖</span>
-                  <span className="truncate">{lang === 'sw' ? 'Kocha wa Afya' : 'Health Coach'}</span>
-                </h4>
-                <p className="text-[10px] sm:text-[10.5px] text-muted mt-0.5 line-clamp-2">
-                  {lang === 'sw' ? 'Taarifa za afya, si utambuzi' : 'Health information, not a diagnosis'}
-                </p>
-              </div>
-            </button>
-
-            {/* Card 3: Metabolic Twin Simulator */}
-            <button
-              type="button"
-              onClick={() => navigate('/twin')}
-              className="p-3 sm:p-3.5 rounded-2xl bg-surface/90 border border-line hover:border-secondary-ink/30 active:scale-[0.98] transition flex flex-col justify-between text-left shadow-sm group min-h-[108px] sm:min-h-[120px]"
-            >
-              <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-secondary/10 text-secondary-ink flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
-                <Zap className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              </div>
-              <div>
-                <h4 className="font-bold text-xs sm:text-[13px] text-ink flex items-center gap-1">
-                  <span>🧬</span>
-                  <span className="truncate">{lang === 'sw' ? 'Pacha wa Mwili' : 'Metabolic Twin'}</span>
-                </h4>
-                <p className="text-[10px] sm:text-[10.5px] text-muted mt-0.5 line-clamp-2">
-                  {lang === 'sw' ? 'Tazama miaka 10 mbele' : '10-yr CVD trajectory'}
-                </p>
-              </div>
-            </button>
-
-            {/* Card 4: 30-Day BP Plan */}
-            <button
-              type="button"
-              onClick={() => navigate('/plan')}
-              className="p-3 sm:p-3.5 rounded-2xl bg-surface/90 border border-line hover:border-primary-ink/30 active:scale-[0.98] transition flex flex-col justify-between text-left shadow-sm group min-h-[108px] sm:min-h-[120px]"
-            >
-              <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-primary-soft text-primary-ink flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
-                <Calendar className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              </div>
-              <div>
-                <h4 className="font-bold text-xs sm:text-[13px] text-ink flex items-center gap-1">
-                  <span>📅</span>
-                  <span className="truncate">{lang === 'sw' ? 'Mpango wa Siku 30' : '30-Day Plan'}</span>
-                </h4>
-                <p className="text-[10px] sm:text-[10.5px] text-muted mt-0.5 line-clamp-2">
-                  {lang === 'sw' ? 'Tabia za kila siku' : 'Everyday healthy habits'}
-                </p>
-              </div>
-            </button>
-
-            {/* Card 5: Health Library */}
-            <button
-              type="button"
-              onClick={() => navigate('/library')}
-              className="p-3 sm:p-3.5 rounded-2xl bg-surface/90 border border-line hover:border-secondary-ink/30 active:scale-[0.98] transition flex flex-col justify-between text-left shadow-sm group min-h-[108px] sm:min-h-[120px] col-span-2 sm:col-span-1"
-            >
-              <div className="h-7 w-7 sm:h-8 sm:w-8 rounded-xl bg-secondary/10 text-secondary-ink flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
-                <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-              </div>
-              <div>
-                <h4 className="font-bold text-xs sm:text-[13px] text-ink flex items-center gap-1">
-                  <span>📚</span>
-                  <span className="truncate">{lang === 'sw' ? 'Maktaba ya Afya' : 'Health Library'}</span>
-                </h4>
-                <p className="text-[10px] sm:text-[10.5px] text-muted mt-0.5 line-clamp-2">
-                  {lang === 'sw' ? 'Miongozo ya WHO/MoH' : 'WHO clinical evidence'}
-                </p>
-              </div>
-            </button>
-
-          </div>
-        </div>
-
-        {/* 3. Recent Screening History summary (if screened) */}
+        {/* Earlier checks */}
         {history && history.length > 0 && (
-          <div className="space-y-2 pt-0.5">
-            <div className="flex items-center justify-between px-0.5">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-muted flex items-center gap-1.5">
-                <History className="h-3.5 w-3.5 text-primary-ink" />
-                <span>{lang === 'sw' ? 'Historia ya Vipimo' : 'Screening History'}</span>
-              </h3>
-              <span className="text-[10.5px] text-muted">{history.length} {lang === 'sw' ? 'rekodi' : 'tests'}</span>
+          <section aria-labelledby="history-title">
+            <div className="mb-2 flex items-baseline justify-between">
+              <h2 id="history-title" className="text-base font-bold">{L('Earlier checks', 'Vipimo vya awali')}</h2>
+              <span className="text-sm text-muted">{history.length}</span>
             </div>
-
-            <div className="space-y-1.5 sm:space-y-2">
+            <ul className={`${card} divide-y divide-line overflow-hidden`}>
               {history.slice(0, 3).map((item) => {
                 const b = BAND_META[item.worst_band] || BAND_META.low
                 return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => navigate(`/screen/result/${item.id}`)}
-                    className="w-full p-2.5 sm:p-3 rounded-xl sm:rounded-2xl bg-surface/80 border border-line hover:border-line flex items-center justify-between text-left active:scale-[0.99] transition"
-                  >
-                    <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                      <span className="text-base shrink-0">{b.icon}</span>
-                      <div className="min-w-0">
-                        <div className="text-xs font-bold text-ink truncate">
-                          {lang === 'sw' ? b.labelSw : b.labelEn} • {item.findrisc_score} pts
-                        </div>
-                        <div className="text-[10.5px] text-muted truncate">
-                          {item.created_at.slice(0, 10)} {item.sbp && item.dbp ? `• BP ${item.sbp}/${item.dbp}` : ''}
-                        </div>
-                      </div>
-                    </div>
-                    <ChevronRight className="h-4 w-4 text-muted shrink-0" />
-                  </button>
+                  <li key={item.id}>
+                    <button
+                      type="button"
+                      onClick={() => navigate(`/screen/result/${item.id}`)}
+                      className="flex min-h-[56px] w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-canvas"
+                    >
+                      <span className="flex min-w-0 items-center gap-3">
+                        <span className={`h-3 w-3 shrink-0 rounded-full ${b.dot}`} aria-hidden="true" />
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-semibold">
+                            {L(b.labelEn, b.labelSw)} · FINDRISC {item.findrisc_score}
+                          </span>
+                          <span className="block truncate text-sm text-muted">
+                            {item.created_at.slice(0, 10)}
+                            {item.sbp && item.dbp ? ` · BP ${item.sbp}/${item.dbp}` : ''}
+                          </span>
+                        </span>
+                      </span>
+                      <ChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+                    </button>
+                  </li>
                 )
               })}
-            </div>
-          </div>
+            </ul>
+          </section>
         )}
 
-        {/* 4. CHP Field Station Card */}
-        <div className="rounded-2xl bg-gradient-to-r from-secondary/10 via-surface to-secondary/10 p-3.5 sm:p-4 border border-secondary-ink/30 space-y-2.5 sm:space-y-3 shadow-md">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="h-8.5 w-8.5 sm:h-9 sm:w-9 rounded-xl bg-secondary/10 text-secondary-ink flex items-center justify-center shrink-0">
-                <Users className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
-              </div>
-              <div>
-                <h4 className="font-bold text-xs sm:text-sm text-ink">
-                  {lang === 'sw' ? 'Kitengo cha Mhudumu wa Afya (CHP)' : 'CHP Household Field Station'}
-                </h4>
-                <p className="text-[10px] sm:text-[11px] text-muted">
-                  {lang === 'sw' ? 'Sajili na upime wananchi vijijini bila mtandao' : 'Household screening, offline registry & sync queue'}
-                </p>
-              </div>
-            </div>
-          </div>
+        {/* Daily tip */}
+        <DailyHealthByte />
 
-          <div className="pt-0.5">
-            <button
-              type="button"
-              onClick={() => navigate(chpUser ? '/app' : '/login')}
-              className="w-full py-2 sm:py-2.5 px-3 rounded-xl bg-secondary/10 hover:bg-secondary/10 text-secondary-ink border border-secondary-ink/30 font-bold text-xs flex items-center justify-center gap-1.5 active:scale-95 transition"
-            >
-              <span>{chpUser ? (lang === 'sw' ? 'Fungua Dashibodi ya CHP' : 'Open CHP Station') : (lang === 'sw' ? 'Ingia kama Mhudumu (CHP Login)' : 'CHP Field Worker Login')}</span>
-              <ChevronRight className="h-3.5 w-3.5" />
-            </button>
-          </div>
-        </div>
-
+        {/* For CHPs */}
+        <button
+          type="button"
+          onClick={() => navigate(chpUser ? '/app' : '/login')}
+          className={`${card} flex w-full items-center gap-3 p-4 text-left transition hover:bg-canvas`}
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary/10 text-secondary-ink">
+            <Users className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-base font-semibold">
+              {chpUser ? L('Open the CHP app', 'Fungua programu ya CHP') : L('Are you a Community Health Promoter?', 'Je, wewe ni Mhudumu wa Afya ya Jamii?')}
+            </span>
+            <span className="block text-sm text-muted">
+              {L('Household screening, referrals and follow-up', 'Uchunguzi wa kaya, rufaa na ufuatiliaji')}
+            </span>
+          </span>
+          <ChevronRight className="h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
+        </button>
       </div>
     </AndroidShell>
   )
