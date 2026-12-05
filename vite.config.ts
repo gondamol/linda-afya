@@ -34,6 +34,8 @@ export default defineConfig({
     brandHtml(),
     VitePWA({
       registerType: 'autoUpdate',
+      // Registered from src/lib/pwaUpdate.ts so the page reloads onto new versions.
+      injectRegister: false,
       // Icons are already matched by globPatterns below; letting the plugin add
       // them again produced duplicate precache entries.
       includeManifestIcons: false,

@@ -4,6 +4,11 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Fix: installed app stayed on old versions
+
+- The build injected a plain service-worker register script. A new version took over in the background, but nothing reloaded the page, and an installed app on a phone usually resumes rather than reloads. Phones kept an old build (for example the teal header and "Accounts are not enabled on this build") long after deploys.
+- `src/lib/pwaUpdate.ts` now registers through `virtual:pwa-register` (autoUpdate), which reloads onto the new version once it is active. It also checks for an update when the app returns to the foreground and hourly while open.
+
 ### Default model: Claude Haiku 5.5
 
 - The Claude default is now `claude-haiku-5-5` ($0.10 / $0.50 per million tokens). Production sets the same through `LLM_MODEL`. Checked live:
