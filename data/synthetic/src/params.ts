@@ -80,10 +80,9 @@ export const SBP_DBP_CORRELATION = 0.6
  *  women: "88 percent not on treatment", so 12%. */
 export const ON_BP_MEDS_IF_RAISED: Record<Sex, number> = { male: 0.049, female: 0.12 }
 
-/** Share of treated people whose BP is controlled (< 140/90). Men: 2.2 / 4.9
- *  (STEPS-2015 Table 3.8.8). The women's rows were not used; the men's share is
- *  applied to both sexes. `assumption` for women. */
-export const CONTROLLED_IF_TREATED = 2.2 / 4.9
+/** Share of treated people whose BP is controlled (< 140/90). STEPS-2015
+ *  Table 3.8.8, ages 18–69: men 2.2 / (2.2 + 2.7), women 4.8 / (4.8 + 6.9). */
+export const CONTROLLED_IF_TREATED: Record<Sex, number> = { male: 2.2 / 4.9, female: 4.8 / 11.7 }
 
 /** Visit-to-visit measurement noise in SBP / DBP, mmHg. `assumption`. */
 export const BP_VISIT_NOISE_SD = { sbp: 6, dbp: 4 }
@@ -124,9 +123,10 @@ export const GLUCOSE_SHAPE = {
   readingSd: 0.5,
 }
 
-/** Share of people with diabetes who already know (diagnosed). `assumption`:
- *  not taken from the STEPS report. */
-export const DIABETES_KNOWN = 0.5
+/** Share of people with diabetes who already know (diagnosed). Mohamed et al.
+ *  2018 (BMC Public Health 18:1215, doi:10.1186/s12889-018-6053-x), from the
+ *  same STEPS-2015 data: "Only 43.7% were aware of their glycemic condition". */
+export const DIABETES_KNOWN = 0.437
 
 // ---------------------------------------------------------------------------
 // Body size
@@ -190,7 +190,7 @@ export const LOW_ACTIVITY_PCT: ByStratum = {
 }
 
 // ---------------------------------------------------------------------------
-// Programme behaviour: ALL assumptions (no Kenyan source used)
+// Programme behaviour: assumptions, except `linkage` (sourced, see below)
 // ---------------------------------------------------------------------------
 
 export const PROGRAMME = {
@@ -202,8 +202,11 @@ export const PROGRAMME = {
   missedVisit: 0.1,
   /** Monthly chance of dropping out (moved, died, refused). */
   monthlyDropout: 0.02,
-  /** Chance a referred person reaches a facility, and how long it takes. */
-  linkage: 0.55,
+  /** Chance a referred person reaches a facility: 49%, LARK trial of CHW
+   *  referral in western Kenya (Vedanthan et al. 2019, J Am Coll Cardiol
+   *  74:1897, doi:10.1016/j.jacc.2019.08.003; all arms, facility record or
+   *  self-report). The timing below is an `assumption`. */
+  linkage: 0.49,
   linkageMedianDays: 21,
   linkageSdLog: 0.8,
   /** Once linked: chance of starting BP / diabetes medicine; adherence. */

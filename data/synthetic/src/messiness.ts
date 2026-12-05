@@ -90,6 +90,8 @@ export function applyMessiness(
       }
       assessments.push(dup)
       log('assessments', dup.id, 'duplicate_visit', `copy of ${a.id}`)
+      // A copy of an unsynced visit (or one shifted past the export) is unsynced too.
+      if (Date.parse(dup.updated_at) > exportMs) log('assessments', dup.id, 'late_sync', 'not yet synced at export')
     }
   }
 

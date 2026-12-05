@@ -4,6 +4,12 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Sourced figures replace assumptions
+
+- **Synthetic generator:** the share of treated women whose BP is controlled is now 41% (STEPS 2015 Table 3.8.8, women's rows), not the men's 45%. The share of people with diabetes already diagnosed is 44% (Mohamed et al. 2018), not an assumed 50%. Linkage after referral is 49% (LARK trial, western Kenya), not an assumed 55%.
+- **Evaluation power calculation:** control-arm linkage is 49% (LARK), and the ICCs (0.01, 0.03, 0.05) follow the published distribution for primary-care studies (Adams et al. 2004). The effect size stays a stated design choice.
+- **Fix:** a planted duplicate of a not-yet-synced visit was missing its "not yet synced" note.
+
 ### Test-strip photo reader (research prototype)
 
 - **`src/labs/rdt-reader/`** at `/labs/rdt`, behind a feature flag that is **off by default**. Every screen is labelled "Research prototype. Not for clinical decisions."
