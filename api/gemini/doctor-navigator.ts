@@ -5,9 +5,9 @@
 // Without GEMINI_API_KEY the guideline fallback is served.
 
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { runNavigator } from '../_lib/assistant'
-import { geminiChat } from '../_lib/models'
-import { enforceRateLimit } from '../_lib/rateLimit'
+import { runNavigator } from '../_lib/assistant.js'
+import { geminiChat } from '../_lib/models.js'
+import { enforceRateLimit } from '../_lib/rateLimit.js'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!enforceRateLimit(req, res, 'gemini')) return

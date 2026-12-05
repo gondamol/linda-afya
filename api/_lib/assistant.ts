@@ -13,13 +13,13 @@
 //      softening of a referral or emergency, the requested language. A reply
 //      that fails is thrown away and the safe fallback is used instead.
 
-import { emergencyAdvisory, finalTriageStatus, navigatorTriage, type TriageResult } from '../../src/ai/triage'
-import { redactIdentifiers, redactTurns } from '../../src/ai/redact'
-import { screenModelText, type TextCheckFailure } from '../../src/ai/outputGuards'
-import { FORBIDDEN_KEYS } from '../../src/ai/payload'
-import { BRAND } from '../../src/brand'
-import { clampHistory, clampObject, clampText, type Lang } from './limits'
-import type { ChatFn, Turn } from './models'
+import { emergencyAdvisory, finalTriageStatus, navigatorTriage, type TriageResult } from '../../src/ai/triage.js'
+import { redactIdentifiers, redactTurns } from '../../src/ai/redact.js'
+import { screenModelText, type TextCheckFailure } from '../../src/ai/outputGuards.js'
+import { FORBIDDEN_KEYS } from '../../src/ai/payload.js'
+import { BRAND } from '../../src/brand.js'
+import { clampHistory, clampObject, clampText, type Lang } from './limits.js'
+import type { ChatFn, Turn } from './models.js'
 
 export interface Outcome<B> {
   status: number

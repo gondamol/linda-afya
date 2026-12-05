@@ -12,8 +12,8 @@
 
 import { createClient } from '@supabase/supabase-js'
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { parseSmsCommand } from '../../src/lib/smsCommands'
-import { checkWebhookToken } from '../_lib/webhookAuth'
+import { parseSmsCommand } from '../../src/lib/smsCommands.js'
+import { checkWebhookToken } from '../_lib/webhookAuth.js'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {

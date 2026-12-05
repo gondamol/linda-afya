@@ -6,8 +6,8 @@
 // same BP crisis threshold as the screening engine (triageBp). The model's own
 // wording can still escalate, but can never downgrade, this result.
 
-import { triageBp } from '../scoring/htn'
-import { detectEmergency } from './coach'
+import { triageBp } from '../scoring/htn.js'
+import { detectEmergency } from './coach.js'
 
 export type TriageStatus = 'routine' | 'emergency'
 export type TriageReason = 'symptom_red_flag' | 'danger_sign' | 'bp_crisis'

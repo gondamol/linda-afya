@@ -4,7 +4,7 @@
 // TODO(evidence): source each rate before any real use.
 
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { enforceRateLimit } from '../_lib/rateLimit'
+import { enforceRateLimit } from '../_lib/rateLimit.js'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!enforceRateLimit(req, res, 'gemini')) return

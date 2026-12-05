@@ -1,7 +1,7 @@
 // Typed view of definitions.json, the single source of indicator definitions
 // shared by the app, /api/insights and the analytics pipeline (analytics/).
 
-import defs from './definitions.json'
+import defs from './definitions.json' with { type: 'json' }
 
 export interface IndicatorDefinition {
   id: string

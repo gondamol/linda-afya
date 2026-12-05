@@ -4,6 +4,12 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Fix: every API route crashed on Vercel
+
+- Every serverless function failed on production with `ERR_MODULE_NOT_FOUND`. The project is an ES module package, Vercel compiles each function file on its own, and Node's ESM loader needs explicit file extensions. The coach, guidance, navigator, insights, lifestyle plan and other routes therefore never answered. Their pages fell back to offline content or showed nothing.
+- Relative imports reachable from `api/` now carry `.js` extensions (TypeScript and Vite map them to the `.ts` files), and the JSON import has `with { type: 'json' }`.
+- New `npm run check:api` compiles each function the way Vercel does and loads it with plain Node. CI runs it on every pull request.
+
 ### Design: polish across the app
 
 - **No text under 12px** anywhere in the app: 110 tiny sizes raised across 23 files.

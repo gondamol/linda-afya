@@ -7,9 +7,9 @@
 // its offline fallback.
 
 import type { VercelRequest, VercelResponse } from '@vercel/node'
-import { runCoach } from './_lib/assistant'
-import { claudeChat } from './_lib/models'
-import { enforceRateLimit } from './_lib/rateLimit'
+import { runCoach } from './_lib/assistant.js'
+import { claudeChat } from './_lib/models.js'
+import { enforceRateLimit } from './_lib/rateLimit.js'
 
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (!enforceRateLimit(req, res, 'coach')) return
