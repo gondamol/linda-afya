@@ -62,11 +62,11 @@ export function MemberStep({ state, set, onNext }: Props) {
         </div>
       </Question>
 
-      <Question label={`${t('full_name')} (PII)`}>
+      <Question label={`${t('full_name')} (${t('pii_hint')})`}>
         <input className="field" value={state.name} onChange={(e) => set({ name: e.target.value })} />
       </Question>
 
-      <Question label={`${t('phone')} (PII)`}>
+      <Question label={`${t('phone')} (${t('pii_hint')})`}>
         <input
           className="field"
           type="tel"
@@ -76,7 +76,7 @@ export function MemberStep({ state, set, onNext }: Props) {
         />
       </Question>
 
-      <Question label={`${t('national_id')} (PII)`}>
+      <Question label={`${t('national_id')} (${t('pii_hint')})`}>
         <input
           className="field"
           inputMode="numeric"

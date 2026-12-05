@@ -4,6 +4,12 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Design: CHP screens
+
+- The registration form says "kept on this phone only" instead of "(PII)" next to name, phone and national ID.
+- The member page reads "58 years", not "58 age (years)".
+- Icons drawn with `Ico` keep a small gap before their text: flex layouts were dropping the space ("↻New", "Check danger signs").
+
 ### Design and content fixes: self-check and result
 
 - **Result screen:** one status card with plain wording. The emergency box is calmer, shows only for high and very high risk, has tap-to-call buttons and is titled "When to get help now". One "What to do next" list replaces two overlapping ones, and the 13-tip carousel is gone. Follow-up timings per risk band are unchanged. The page is about 25% shorter.
