@@ -1,4 +1,4 @@
-import { lazy, Suspense, type ComponentType } from 'react'
+import { lazy, Suspense, useEffect, useState, type ComponentType } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { ProtectedRoute } from './components/ProtectedRoute'
@@ -56,14 +56,38 @@ function Protected({ children, roles }: { children: React.ReactNode; roles?: ('c
   return <ProtectedRoute roles={roles}>{children}</ProtectedRoute>
 }
 
-/** Root Gateway: Routes first-time visitors to Welcome and returning/screened/logged-in users to AndroidHome Dashboard */
+/** Opened as an installed app (home-screen icon) rather than in a browser tab. */
+function isInstalledApp(): boolean {
+  if (typeof window === 'undefined') return false
+  const nav = window.navigator as Navigator & { standalone?: boolean }
+  return Boolean(window.matchMedia?.('(display-mode: standalone)').matches || nav.standalone)
+}
+
+/** How long to wait for the on-device database before treating the visitor as new. */
+const LOCAL_DB_WAIT_MS = 1500
+
+/**
+ * Root gateway:
+ * - returning visitors (screened before, or signed in) get the app home;
+ * - first-time visitors in a browser get the public site;
+ * - first-time visitors who opened the installed app get the app welcome.
+ * If the on-device database is slow or unavailable, the visitor is treated as new
+ * instead of waiting on a spinner.
+ */
 function HomeGateway() {
   const { user: chpUser } = useAuth()
   const { user: publicUser } = usePublicSession()
   const screens = useLiveQuery(() => listSelfScreens(), [], null)
+  const [waitedTooLong, setWaitedTooLong] = useState(false)
 
-  // Loading state while checking local DB
-  if (screens === null) {
+  useEffect(() => {
+    const id = window.setTimeout(() => setWaitedTooLong(true), LOCAL_DB_WAIT_MS)
+    return () => window.clearTimeout(id)
+  }, [])
+
+  if (publicUser || chpUser || (screens !== null && screens.length > 0)) return <AndroidHome />
+
+  if (screens === null && !waitedTooLong) {
     return (
       <div className="min-h-screen bg-canvas flex items-center justify-center text-muted text-sm">
         <div className="flex flex-col items-center gap-3">
@@ -74,13 +98,7 @@ function HomeGateway() {
     )
   }
 
-  // If user has screened before, or is authenticated (public or CHP), show the personalized Dashboard
-  if (screens.length > 0 || publicUser || chpUser) {
-    return <AndroidHome />
-  }
-
-  // First time visitor with no local data
-  return <Welcome />
+  return isInstalledApp() ? <Welcome /> : <Landing />
 }
 
 function RouteFallback() {

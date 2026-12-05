@@ -340,7 +340,7 @@ export function AndroidShell({
                       {lang === 'sw' ? `Weka ${BRAND.name} Kwenye Simu` : `Install ${BRAND.name} Android App`}
                     </h3>
                     <p className="text-[11px] text-muted">
-                      {lang === 'sw' ? 'Inafanya kazi bila bando (Offline)' : 'Runs 100% Offline with zero data'}
+                      {lang === 'sw' ? 'Inafanya kazi bila intaneti baada ya kufunguka' : 'Works without internet once loaded'}
                     </p>
                   </div>
                 </div>

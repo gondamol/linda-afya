@@ -4,6 +4,12 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Public site at the root
+
+- **`/` shows the public site** to first-time visitors in a browser. Returning visitors and signed-in users still get the app home, and the installed app still opens on the app welcome. "Open the app" now goes to `/welcome`.
+- **No endless spinner:** if the on-device database does not answer within 1.5 s, `/` treats the visitor as new.
+- **Copy:** removed "validated", "100% offline", "zero data" and "24/7" claims from the app, and the claim that the shortened FINDRISC was validated for Kenya. A test now blocks them.
+
 ### Sourced figures replace assumptions
 
 - **Synthetic generator:** the share of treated women whose BP is controlled is now 41% (STEPS 2015 Table 3.8.8, women's rows), not the men's 45%. The share of people with diabetes already diagnosed is 44% (Mohamed et al. 2018), not an assumed 50%. Linkage after referral is 49% (LARK trial, western Kenya), not an assumed 55%.

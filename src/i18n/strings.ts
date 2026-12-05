@@ -865,8 +865,8 @@ export const STRINGS = {
   self_home_title: { en: 'My health check', sw: 'Uchunguzi wangu wa afya' },
   self_hero_title: { en: 'Know your diabetes & heart risk', sw: 'Jua hatari yako ya kisukari na moyo' },
   self_hero_text: {
-    en: 'A 2-minute self-check using the same validated tools health workers use. Your answers stay on your phone.',
-    sw: 'Uchunguzi wa dakika 2 ukitumia vifaa vilevile vilivyothibitishwa vinavyotumiwa na wahudumu wa afya. Majibu yako hubaki kwenye simu yako.',
+    en: 'A 2-minute self-check using the same screening tools health workers use. Your answers stay on your phone.',
+    sw: 'Uchunguzi wa dakika 2 ukitumia vifaa vilevile vya uchunguzi vinavyotumiwa na wahudumu wa afya. Majibu yako hubaki kwenye simu yako.',
   },
   self_start: { en: 'Start my health check', sw: 'Anza uchunguzi wangu' },
   self_history: { en: 'My past checks', sw: 'Uchunguzi wangu wa awali' },

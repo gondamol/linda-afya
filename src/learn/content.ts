@@ -70,8 +70,8 @@ export const LEARN_TOPICS: LearnTopic[] = [
     sections: [
       {
         p: {
-          en: 'The FINDRISC tool estimates the chance of developing type 2 diabetes in the next 10 years. This app uses a simplified version validated for Kenya using 5 items: age, BMI, waist size, blood-pressure medication, and history of high blood sugar.',
-          sw: 'Kifaa cha FINDRISC hukadiria uwezekano wa kupata kisukari aina ya 2 katika miaka 10 ijayo. Programu hii hutumia toleo rahisi lililothibitishwa kwa Kenya kwa vitu 5: umri, BMI, mzunguko wa kiuno, dawa ya shinikizo la damu, na historia ya sukari nyingi.',
+          en: 'The FINDRISC tool estimates the chance of developing type 2 diabetes in the next 10 years. This app uses a shortened version with 5 items: age, BMI, waist size, blood-pressure medication, and history of high blood sugar. This version has not yet been validated in Kenya.',
+          sw: 'Kifaa cha FINDRISC hukadiria uwezekano wa kupata kisukari aina ya 2 katika miaka 10 ijayo. Programu hii hutumia toleo fupi lenye vitu 5: umri, BMI, mzunguko wa kiuno, dawa ya shinikizo la damu, na historia ya sukari nyingi. Toleo hili bado halijathibitishwa nchini Kenya.',
         },
       },
       {

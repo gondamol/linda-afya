@@ -170,7 +170,7 @@ export function Step4BloodPressure({
               </span>{' '}
               {lang === 'sw'
                 ? 'Tutahesabu hatari yako ya awali bila BP kwa kutumia muundo wa WHO. Unaweza kupima BP bure kwenye zahanati au duka la dawa lililo karibu nawe.'
-                : 'We will compute your baseline non-lab CVD risk using validated WHO tables. You can ask your nearest local pharmacy or dispensary for a free BP check.'}
+                : 'We will estimate your heart risk without a blood test, using the WHO/ISH risk charts. You can ask your nearest local pharmacy or dispensary for a free BP check.'}
             </div>
           </motion.div>
         )}

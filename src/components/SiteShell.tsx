@@ -63,7 +63,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </span>
             <ThemeToggle />
             <Link
-              to="/"
+              to="/welcome"
               className="hidden min-h-tap items-center rounded-full bg-primary px-4 text-sm font-bold text-white transition hover:bg-primary-hover sm:inline-flex"
             >
               {t('site_nav_open_app')}
@@ -96,7 +96,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
             </ul>
             <div className="mt-3 flex flex-wrap items-center gap-3">
               <LangToggle variant="plain" />
-              <Link to="/" className="inline-flex min-h-tap items-center rounded-full bg-primary px-4 text-sm font-bold text-white">
+              <Link to="/welcome" className="inline-flex min-h-tap items-center rounded-full bg-primary px-4 text-sm font-bold text-white">
                 {t('site_nav_open_app')}
               </Link>
               <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-tap items-center text-sm font-semibold text-primary-ink underline">
