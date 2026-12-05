@@ -147,6 +147,83 @@ const Talk = () => (
   </>
 )
 
+
+const Salt = () => (
+  <>
+    <g className="la-shake" style={{ transformOrigin: '100px 60px' }}>
+      <path d="M78 40 h44 l-6 66 h-32 Z" className="fill-surface stroke-line" strokeWidth="3" />
+      <rect x="80" y="28" width="40" height="14" rx="5" className="fill-raised stroke-line" strokeWidth="3" />
+      <circle cx="92" cy="35" r="2" className="fill-muted" />
+      <circle cx="100" cy="35" r="2" className="fill-muted" />
+      <circle cx="108" cy="35" r="2" className="fill-muted" />
+    </g>
+    {[60, 74, 128, 142].map((x, i) => (
+      <circle key={x} cx={x} cy={22} r="3" className={`la-fall la-delay-${i + 1} fill-muted`} />
+    ))}
+    <path d="M40 126 H160" className="stroke-line" strokeWidth="4" strokeLinecap="round" />
+  </>
+)
+
+const SmokeFree = () => (
+  <>
+    <rect x="44" y="64" width="96" height="16" rx="4" className="fill-surface stroke-line" strokeWidth="3" />
+    <rect x="140" y="64" width="16" height="16" rx="3" className="fill-accent" />
+    <path className="la-zz fill-none stroke-muted" strokeWidth="3" strokeLinecap="round" d="M150 56 C 144 46 158 40 150 28" />
+    <circle cx="100" cy="72" r="54" fill="none" className="la-pop stroke-risk-urgent" strokeWidth="8" />
+    <path d="M62 34 L138 110" className="la-draw stroke-risk-urgent" strokeWidth="8" strokeLinecap="round" />
+  </>
+)
+
+const Breathe = () => (
+  <>
+    <circle cx="100" cy="70" r="50" className="fill-primary-soft" />
+    <circle cx="100" cy="70" r="30" className="la-breathe fill-primary" style={{ transformOrigin: '100px 70px' }} />
+    <path d="M60 128 C 80 118 120 118 140 128" className="stroke-line" strokeWidth="4" fill="none" strokeLinecap="round" />
+  </>
+)
+
+const Cup = () => (
+  <>
+    <path d="M62 50 h66 l-8 70 h-50 Z" className="fill-surface stroke-line" strokeWidth="3" />
+    <path d="M128 64 c16 0 16 26 0 26" className="stroke-line" strokeWidth="3" fill="none" />
+    <path d="M66 70 h58 l-5 48 h-48 Z" className="fill-risk-low opacity-60" />
+    {[0, 1, 2].map((i) => (
+      <rect key={i} x={70 + i * 20} y="18" width="14" height="14" rx="3" className={`la-out la-delay-${i + 1} fill-surface stroke-line`} strokeWidth="2" />
+    ))}
+  </>
+)
+
+const Calendar = () => (
+  <>
+    <rect x="40" y="26" width="120" height="98" rx="12" className="fill-surface stroke-line" strokeWidth="3" />
+    <rect x="40" y="26" width="120" height="22" rx="10" className="fill-primary" />
+    {Array.from({ length: 6 }, (_, i) => (
+      <path
+        key={i}
+        d={`M${58 + (i % 3) * 32} ${72 + Math.floor(i / 3) * 30} l6 6 l12 -12`}
+        className={`la-draw la-delay-${(i % 4) + 1} stroke-primary`}
+        strokeWidth="5"
+        fill="none"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    ))}
+  </>
+)
+
+const Foot = () => (
+  <>
+    <path d="M86 20 C 70 20 64 50 66 80 C 68 110 80 126 100 126 C 120 126 128 110 124 92 C 120 74 112 60 112 40 C 112 26 102 20 86 20 Z" className="fill-raised stroke-line" strokeWidth="3" />
+    {[[78, 14], [92, 10], [106, 12], [118, 18]].map(([x, y]) => (
+      <circle key={x} cx={x} cy={y} r="6" className="fill-raised stroke-line" strokeWidth="2" />
+    ))}
+    <g className="la-scan">
+      <circle cx="132" cy="96" r="18" fill="none" className="stroke-primary" strokeWidth="5" />
+      <path d="M145 109 L160 124" className="stroke-primary" strokeWidth="6" strokeLinecap="round" />
+    </g>
+  </>
+)
+
 const SCENES: Record<SceneId, () => ReactElement> = {
   heart: Heart,
   silent: Silent,
@@ -160,6 +237,12 @@ const SCENES: Record<SceneId, () => ReactElement> = {
   plate: Plate,
   walker: Walker,
   talk: Talk,
+  salt: Salt,
+  smokefree: SmokeFree,
+  breathe: Breathe,
+  cup: Cup,
+  calendar: Calendar,
+  foot: Foot,
 }
 
 export function LessonScene({ scene, className = '' }: { scene: SceneId; className?: string }) {

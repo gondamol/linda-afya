@@ -68,3 +68,26 @@ describe('LessonPlayer', () => {
     for (const t of LEARN_TOPICS) t.sections.forEach((_, i) => expect(sceneFor(t.id, i)).toBeTruthy())
   })
 })
+
+describe('lesson content', () => {
+  const texts = (t: (typeof LEARN_TOPICS)[number]) =>
+    [t.title, t.summary, ...t.sections.flatMap((s) => [s.h, s.p, ...(s.bullets ?? [])])].filter(Boolean) as { en: string; sw: string }[]
+
+  it('has 15 lessons, each with at least two steps', () => {
+    expect(LEARN_TOPICS.length).toBe(15)
+    for (const t of LEARN_TOPICS) expect(t.sections.length, t.id).toBeGreaterThanOrEqual(2)
+  })
+
+  it('every text exists in English and Kiswahili', () => {
+    for (const t of LEARN_TOPICS) for (const b of texts(t)) {
+      expect(b.en.trim(), t.id).not.toBe('')
+      expect(b.sw.trim(), t.id).not.toBe('')
+    }
+  })
+
+  it('every lesson names its source, and new lessons are marked for review', () => {
+    for (const t of LEARN_TOPICS) expect(t.source, t.id).toBeTruthy()
+    for (const id of ['salt', 'smoking', 'stress', 'move', 'sugar', 'alcohol', 'medicines', 'bp-reading', 'feet'])
+      expect(getTopic(id)?.reviewStatus, id).toBe('pending')
+  })
+})

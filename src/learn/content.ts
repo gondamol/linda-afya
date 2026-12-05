@@ -3,6 +3,8 @@
 // communities they serve. Kept as data so it can be translated, extended,
 // and (later) paired with animated/audio local-language resources.
 
+import { LIFESTYLE_TOPICS } from './lifestyleTopics'
+
 export interface Bilingual {
   en: string
   sw: string
@@ -22,9 +24,11 @@ export interface LearnTopic {
   summary: Bilingual
   sections: Section[]
   source?: string
+  /** 'pending' until a clinician and a native Kiswahili speaker have reviewed it. */
+  reviewStatus?: 'pending' | 'reviewed'
 }
 
-export const LEARN_TOPICS: LearnTopic[] = [
+const CORE_TOPICS: LearnTopic[] = [
   {
     id: 'ncd-basics',
     icon: '🫀',
@@ -57,6 +61,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
         ],
       },
     ],
+    source: 'WHO fact sheet: Noncommunicable diseases; Kenya STEPwise survey 2015.',
   },
   {
     id: 'findrisc',
@@ -160,6 +165,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
         ],
       },
     ],
+    source: 'WHO (BMI and waist cut-offs); BP bands as used by the app screening rules.',
   },
   {
     id: 'prevent',
@@ -189,6 +195,7 @@ export const LEARN_TOPICS: LearnTopic[] = [
         },
       },
     ],
+    source: 'WHO fact sheets: Healthy diet, Physical activity, Tobacco, Alcohol.',
   },
   {
     id: 'communicate',
@@ -201,17 +208,34 @@ export const LEARN_TOPICS: LearnTopic[] = [
     },
     sections: [
       {
+        h: { en: 'Privacy first', sw: 'Faragha kwanza' },
         bullets: [
-          { en: 'Ask permission and keep results private.', sw: 'Omba ruhusa na uweke matokeo siri.' },
-          { en: 'Explain the colour simply: green good, orange/red means see a clinician.', sw: 'Eleza rangi kwa urahisi: kijani vizuri, machungwa/nyekundu maana yake muone daktari.' },
+          { en: 'Ask permission before sharing a result, and keep it private.', sw: 'Omba ruhusa kabla ya kushiriki matokeo, na uyaweke siri.' },
+          { en: 'Talk somewhere others cannot overhear.', sw: 'Zungumza mahali ambapo wengine hawawezi kusikia.' },
+        ],
+      },
+      {
+        h: { en: 'Explain simply', sw: 'Eleza kwa urahisi' },
+        bullets: [
+          { en: 'Explain the colour simply: green is good; orange or red means see a clinician.', sw: 'Eleza rangi kwa urahisi: kijani ni vizuri; machungwa au nyekundu maana yake muone daktari.' },
+          { en: 'A screening result is not a diagnosis: the clinic confirms it.', sw: 'Matokeo ya uchunguzi si utambuzi: kliniki huthibitisha.' },
+        ],
+      },
+      {
+        h: { en: 'Agree the next step', sw: 'Kubaliana hatua inayofuata' },
+        bullets: [
           { en: 'Give one or two clear next steps, not a long list.', sw: 'Toa hatua moja au mbili wazi, si orodha ndefu.' },
-          { en: 'Be encouraging — small changes work and people can improve.', sw: 'Kuwa wa kutia moyo — mabadiliko madogo hufanya kazi na watu wanaweza kuboreka.' },
-          { en: 'For high-risk or very high BP, help them plan the referral today.', sw: 'Kwa hatari kubwa au shinikizo juu sana, wasaidie kupanga rufaa leo.' },
+          { en: 'Be encouraging: small changes work and people can improve.', sw: 'Kuwa wa kutia moyo: mabadiliko madogo hufanya kazi na watu wanaweza kuboreka.' },
+          { en: 'For high risk or very high BP, help them plan the referral today.', sw: 'Kwa hatari kubwa au shinikizo juu sana, wasaidie kupanga rufaa leo.' },
         ],
       },
     ],
+    source: 'Linda Afya CHP practice guidance.',
   },
 ]
+
+/** All lessons: the core screening topics, then everyday habits. */
+export const LEARN_TOPICS: LearnTopic[] = [...CORE_TOPICS, ...LIFESTYLE_TOPICS]
 
 export function getTopic(id: string): LearnTopic | undefined {
   return LEARN_TOPICS.find((t) => t.id === id)
