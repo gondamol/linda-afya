@@ -281,6 +281,8 @@ Designed for the **Kenya Data Protection Act 2019** and the **Digital Health Act
 - Row-level security in Supabase scopes each CHP to their own records; the service role is used only in server functions.
 - Before processing real patient data at scale, register with the ODPC as a data controller/processor and complete a Data Protection Impact Assessment.
 
+- **Test-strip reader (research prototype, off by default).** Photos are analysed on the phone and never uploaded or stored. EXIF metadata is discarded with the file, and only the CHP-confirmed result is kept, on the phone, unlinked to any member. See [`src/labs/rdt-reader/README.md`](src/labs/rdt-reader/README.md).
+
 ---
 
 ## Testing & CI
