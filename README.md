@@ -153,7 +153,7 @@ All variables are listed in `.env.example`. Variables prefixed `VITE_` are embed
 | Variable | Where | Purpose |
 |---|---|---|
 | `ANTHROPIC_API_KEY` | server | `/api/coach`, `/api/guidance` (Claude). Unset → 503, client falls back offline |
-| `LLM_MODEL` | server | Override the Claude model ID (default `claude-sonnet-5-5`) |
+| `LLM_MODEL` | server | Override the Claude model ID (default `claude-haiku-5-5`) |
 | `GEMINI_API_KEY` | server | `/api/gemini/*`. Unset → guideline fallback responses |
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY` | server | Verify caller tokens in authenticated endpoints |
 | `SUPABASE_SERVICE_ROLE_KEY` | server | Cross-user reads for cron jobs and aggregates. **Never expose.** |

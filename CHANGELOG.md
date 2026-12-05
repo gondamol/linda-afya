@@ -4,6 +4,13 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Default model: Claude Haiku 5.5
+
+- The Claude default is now `claude-haiku-5-5` ($0.10 / $0.50 per million tokens). Production sets the same through `LLM_MODEL`. Checked live:
+  - routine questions in English and Swahili get good answers
+  - the Swahili chest-pain message is flagged as an emergency with the 999/112 advisory first
+  - a request for a medicine dose is declined and sent to a health worker
+
 ### Cheaper default model
 
 - The Claude default is now `claude-sonnet-5-5` ($2 / $10 per million tokens, versus $5 / $25 for `claude-opus-4-8`). Production sets the same through `LLM_MODEL`. The request shape (adaptive thinking, low effort, no temperature) works unchanged. The Swahili chest-pain test still opens with the 999/112 advisory.
