@@ -19,7 +19,7 @@ export interface ChatReply {
 
 export type ChatFn = (system: string, messages: Turn[]) => Promise<ChatReply>
 
-export const CLAUDE_MODEL = process.env.LLM_MODEL || 'claude-sonnet-5-5'
+export const CLAUDE_MODEL = process.env.LLM_MODEL || 'claude-haiku-5-5'
 export const GEMINI_MODEL = 'gemini-3.7-flash'
 
 /** Claude, or null with no ANTHROPIC_API_KEY. */
