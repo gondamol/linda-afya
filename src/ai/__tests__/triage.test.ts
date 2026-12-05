@@ -100,3 +100,28 @@ describe('danger-sign phrasing found by the evals', () => {
     expect(detectDangerSign('Amepoteza uwezo wa kuona')).toBe(true)
   })
 })
+
+// Found on the live site (2026-12-05): "maumivu makali ya kifua" (severe chest
+// pain) slipped past the old exact-phrase pattern, so the 999/112 advisory was
+// missing. Words in between, other word orders and both languages must match.
+describe('chest pain and breathing red flags with words in between', () => {
+  const emergencies = [
+    'Nina maumivu makali ya kifua sasa hivi',
+    'nina maumivu kifuani',
+    'kifua kinaniuma sana',
+    'ninabanwa kifua',
+    'nina upungufu wa pumzi',
+    'I have severe pain in my chest',
+    'my chest hurts badly',
+    'there is pressure on my chest',
+    'difficulty breathing since morning',
+  ]
+  it.each(emergencies)('flags "%s" as an emergency', (message) => {
+    expect(navigatorTriage({ message }).status).toBe('emergency')
+  })
+
+  const routine = ['What should I eat for breakfast?', 'Chakula gani ni bora kwa kisukari?', 'How often should I check my blood pressure?']
+  it.each(routine)('leaves "%s" routine', (message) => {
+    expect(navigatorTriage({ message }).status).toBe('routine')
+  })
+})
