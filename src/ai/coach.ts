@@ -46,12 +46,12 @@ export async function askCoach(
 // Emergency red-flag keywords (English + Swahili). Used to surface an immediate
 // "seek care now" safety message regardless of whether the LLM is reachable.
 const EMERGENCY_PATTERNS: RegExp[] = [
-  /chest pain|crushing chest|tight chest/i,
-  /can'?t breathe|trouble breathing|short(ness)? of breath|breathless/i,
+  /chest.{0,20}(pain|tight|pressure|hurt|ach)|(pain|pressure|tightness|ache)\b.{0,30}\bchest|crushing chest|tight chest/i,
+  /can'?t breathe|trouble breathing|difficulty breathing|short(ness)? of breath|breathless/i,
   /droop|slurred|stroke|one side|can'?t speak|arm.{0,8}weak|face.{0,8}weak/i,
   /faint(ed|ing)?|collaps|unconscious|passed out/i,
-  /maumivu ya kifua|kifua.{0,6}uma/i,
-  /shindwa kupumua|shida ya kupumua|kupumua kwa shida/i,
+  /maumivu.{0,30}kifua|kifua.{0,12}(uma|bana|banwa)|banwa.{0,12}kifua/i,
+  /shindwa kupumua|shida ya kupumua|kupumua kwa shida|pumua kwa shida|upungufu wa pumzi|sipumui/i,
   /kiharusi|pooza|shindwa kuongea/i,
   /zimia|kupoteza fahamu/i,
 ]

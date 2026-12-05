@@ -4,6 +4,11 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Fix: Swahili chest pain missed by emergency triage
+
+- Found on the live site: "Nina maumivu makali ya kifua sasa hivi" (severe chest pain now) was not flagged, so the fixed 999/112 advice was missing. The model happened to advise urgent care, but the rules must not rely on that.
+- Chest-pain and breathing patterns now allow words in between and other word orders, in English ("severe pain in my chest", "my chest hurts") and Swahili ("maumivu makali ya kifua", "kifua kinaniuma", "kubanwa kifua", "upungufu wa pumzi"). Regression tests added. Evals stay at 100%.
+
 ### Design: one app header, lighter CHP home
 
 - **One header style:** the CHP app, library and account pages used a teal gradient header, unlike the white header on the self-check side. `Layout` now uses the same white header, back button, sync dot and language toggle.
