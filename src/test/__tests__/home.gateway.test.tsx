@@ -57,6 +57,6 @@ describe('root gateway', () => {
   it('shows a first-time installed-app user the app welcome', async () => {
     stubDisplayMode(true)
     renderRoot()
-    expect(await screen.findByRole('button', { name: /quick self-test/i }, { timeout: 5000 })).toBeInTheDocument()
+    expect(await screen.findByRole('button', { name: /start the free check/i }, { timeout: 5000 })).toBeInTheDocument()
   })
 })
