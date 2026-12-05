@@ -3,6 +3,7 @@ import { ArrowRight, Calendar, Scale, Ruler, Sparkles } from 'lucide-react'
 import { useI18n } from '../../i18n/I18nContext'
 import { bmiFromMeasurements } from '../../scoring/findrisc'
 import type { Sex } from '../../scoring/types'
+import { Ico } from '../Ico'
 
 interface Step1Props {
   dob: string
@@ -106,7 +107,7 @@ export function Step1Demographics({
                 : 'bg-surface/80 border-line text-ink hover:border-line'
             }`}
           >
-            <span>👨 {lang === 'sw' ? 'Mwanaume (Male)' : 'Male'}</span>
+            <span><Ico e="👨" /> {lang === 'sw' ? 'Mwanaume (Male)' : 'Male'}</span>
           </button>
 
           <button
@@ -118,7 +119,7 @@ export function Step1Demographics({
                 : 'bg-surface/80 border-line text-ink hover:border-line'
             }`}
           >
-            <span>👩 {lang === 'sw' ? 'Mwanamke (Female)' : 'Female'}</span>
+            <span><Ico e="👩" /> {lang === 'sw' ? 'Mwanamke (Female)' : 'Female'}</span>
           </button>
         </div>
       </div>
@@ -169,12 +170,12 @@ export function Step1Demographics({
               <div className="text-xs font-bold">
                 BMI: {bmi.toFixed(1)} kg/m²
               </div>
-              <div className="text-[11px] opacity-90 font-medium">
+              <div className="text-xs opacity-90 font-medium">
                 {lang === 'sw' ? bmiInfo.labelSw : bmiInfo.labelEn}
               </div>
             </div>
           </div>
-          <span className="text-[10px] px-2 py-0.5 rounded-full bg-surface/70 text-ink font-semibold">
+          <span className="text-xs px-2 py-0.5 rounded-full bg-surface/70 text-ink font-semibold">
             {lang === 'sw' ? 'Hesabu ya Moja kwa Moja' : 'Auto-Calculated'}
           </span>
         </div>

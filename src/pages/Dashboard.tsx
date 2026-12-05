@@ -12,6 +12,7 @@ import { useI18n } from '../i18n/I18nContext'
 import type { StringKey } from '../i18n/strings'
 import { du } from '../i18n/dangerUi'
 import { LEVEL_LABELS } from '../i18n/dangerStrings'
+import { Ico } from '../components/Ico'
 
 const LEVEL_DOT: Record<CombinedRiskLevel, string> = {
   low: 'bg-risk-low',
@@ -135,7 +136,7 @@ export function Dashboard() {
       {/* Danger-sign referrals to confirm: most important worklist, so first. */}
       {data && data.dangerPending.length > 0 ? (
         <section className="mt-6">
-          <h2 className="mb-2 font-bold">🚨 {du('worklist', lang)}</h2>
+          <h2 className="mb-2 font-bold"><Ico e="🚨" /> {du('worklist', lang)}</h2>
           <ul className="space-y-2">
             {data.dangerPending.map((d) => (
               <li key={d.id}>
@@ -159,7 +160,7 @@ export function Dashboard() {
       {/* Follow-ups due */}
       {data && data.due.length > 0 ? (
         <section className="mt-6">
-          <h2 className="mb-2 font-bold">🔔 {t('followup_due_title')}</h2>
+          <h2 className="mb-2 font-bold"><Ico e="🔔" /> {t('followup_due_title')}</h2>
           <ul className="space-y-2">
             {data.due.map((d) => (
               <li key={d.member_id}>
@@ -187,7 +188,7 @@ export function Dashboard() {
       {/* Care-cascade worklists */}
       {data && data.uncontrolled.length > 0 ? (
         <Worklist
-          title={`⚠ ${t('dash_uncontrolled')}`}
+          title={t('dash_uncontrolled')}
           items={data.uncontrolled}
           dotClass="bg-risk-urgent"
         />
@@ -242,13 +243,13 @@ export function Dashboard() {
 
       {/* Learn + supervisor */}
       <Link to="/learn" className="card mt-6 flex items-center gap-3 active:bg-canvas">
-        <span className="text-2xl">📚</span>
+        <span className="text-2xl"><Ico e="📚" /></span>
         <span className="flex-1 font-semibold">{t('learn_explore')}</span>
         <span className="text-muted">→</span>
       </Link>
       {user && user.role !== 'chp' ? (
         <Link to="/supervisor" className="card mt-3 flex items-center gap-3 active:bg-canvas">
-          <span className="text-2xl">📊</span>
+          <span className="text-2xl"><Ico e="📊" /></span>
           <span className="flex-1 font-semibold">{t('supervisor_view')}</span>
           <span className="text-muted">→</span>
         </Link>
@@ -299,7 +300,7 @@ function Stat({
   return (
     <div className="stat-card animate-pop">
       <div className="flex items-center justify-between">
-        <span className="text-xl">{icon}</span>
+        <Ico e={icon} className="h-5 w-5" />
         <span className={`text-3xl font-extrabold ${tone ?? 'text-primary-ink'}`}>{value}</span>
       </div>
       <p className="mt-1 text-xs text-muted">{label}</p>

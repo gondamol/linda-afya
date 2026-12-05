@@ -6,6 +6,7 @@ import { LangToggle } from './LangToggle'
 import { Logo } from './Logo'
 import { ThemeToggle } from './ThemeToggle'
 import { BRAND, DISCLAIMER, GITHUB_URL, MISSION } from '../site/content'
+import { Ico } from './Ico'
 
 const NAV: { to: string; key: StringKey; end?: boolean }[] = [
   { to: '/about', key: 'site_nav_home', end: true },
@@ -114,7 +115,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <footer className="mt-12 border-t border-line bg-surface">
         <div className="mx-auto max-w-5xl space-y-4 px-4 py-8 text-sm text-muted">
           <p className="rounded-2xl bg-accent-soft p-4 text-warn-ink">
-            <span aria-hidden="true">⚠ </span>
+            <span aria-hidden="true"><Ico e="⚠" /> </span>
             {DISCLAIMER[lang]}
           </p>
           <div className="flex flex-wrap items-center justify-between gap-2">

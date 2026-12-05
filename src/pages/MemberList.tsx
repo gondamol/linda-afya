@@ -8,6 +8,7 @@ import { followupStatus, memberNextFollowup } from '../db/longitudinal'
 import { findMembers } from '../db/repo'
 import type { CombinedRiskLevel } from '../scoring/types'
 import { useI18n } from '../i18n/I18nContext'
+import { Ico } from '../components/Ico'
 
 const LEVEL_DOT: Record<CombinedRiskLevel, string> = {
   low: 'bg-risk-low',
@@ -66,9 +67,9 @@ export function MemberList() {
                 )}
                 <span className="flex-1 font-semibold">{member.study_id}</span>
                 {due === 'overdue' ? (
-                  <span className="text-sm" title={t('followup_overdue')}>🔔</span>
+                  <span className="text-sm" title={t('followup_overdue')}><Ico e="🔔" /></span>
                 ) : due === 'due_soon' ? (
-                  <span className="text-sm opacity-60" title={t('followup_due')}>🔔</span>
+                  <span className="text-sm opacity-60" title={t('followup_due')}><Ico e="🔔" /></span>
                 ) : null}
                 <span className="text-sm text-muted">{count}×</span>
               </Link>
@@ -78,7 +79,7 @@ export function MemberList() {
       )}
 
       <Link to="/find" className="btn-primary mt-6 w-full">
-        ➕ {t('new_assessment')}
+        <Ico e="➕" /> {t('new_assessment')}
       </Link>
     </Layout>
   )

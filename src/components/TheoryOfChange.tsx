@@ -197,7 +197,7 @@ export function TheoryOfChange() {
                   </h2>
                 </div>
               </div>
-              <span className="mt-1 inline-flex w-fit items-center gap-1.5 text-[11px] font-semibold text-muted">
+              <span className="mt-1 inline-flex w-fit items-center gap-1.5 text-xs font-semibold text-muted">
                 <span className={`h-1.5 w-1.5 rounded-full ${SPHERE_DOT[col.sphere]}`} />
                 {SPHERES.find((s) => s.key === col.sphere)?.label[lang]}
               </span>
@@ -234,7 +234,7 @@ export function TheoryOfChange() {
           <h2 className="text-sm font-extrabold tracking-tight text-ink">
             {SECTION_LABELS.cascade[lang]}
           </h2>
-          <p className="text-[11px] font-semibold uppercase tracking-wide text-muted">
+          <p className="text-xs font-semibold uppercase tracking-wide text-muted">
             {SECTION_LABELS.deliverySpine[lang]}
           </p>
         </div>
@@ -244,7 +244,7 @@ export function TheoryOfChange() {
           {CASCADE.map((step, i) => (
             <li key={i} className="relative flex flex-col items-stretch">
               <div
-                className={`flex min-h-[3.25rem] flex-1 items-center justify-center rounded-xl px-1.5 py-2 text-center text-[11px] font-bold leading-tight text-white sm:text-xs ${
+                className={`flex min-h-[3.25rem] flex-1 items-center justify-center rounded-xl px-1.5 py-2 text-center text-xs font-bold leading-tight text-white sm:text-xs ${
                   step.goal
                     ? 'bg-risk-low shadow-sm ring-2 ring-risk-low/25 ring-offset-2 ring-offset-surface'
                     : 'bg-primary'
@@ -263,7 +263,7 @@ export function TheoryOfChange() {
                 </span>
               ) : null}
               <span
-                className={`mt-1.5 text-center text-[10px] font-bold tabular-nums ${
+                className={`mt-1.5 text-center text-xs font-bold tabular-nums ${
                   step.goal ? 'text-risk-low-ink' : 'text-muted'
                 }`}
               >

@@ -44,7 +44,7 @@ export function ProductPreview({ lang }: { lang: Lang }) {
               <span className="h-2 w-2 rounded-full bg-white/70" />
             </div>
             <div className="space-y-2.5 p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">{T.sample[lang]}</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted">{T.sample[lang]}</p>
               {T.rows.map((r) => (
                 <div key={r.label.en} className="flex items-center justify-between rounded-xl border border-line bg-surface px-3 py-2.5">
                   <div>
@@ -66,7 +66,7 @@ export function ProductPreview({ lang }: { lang: Lang }) {
         <div className="absolute bottom-0 right-0 w-60 rotate-2 rounded-2xl border border-line bg-surface p-4 shadow-xl sm:right-2">
           <div className="flex items-center justify-between">
             <p className="text-xs font-bold uppercase tracking-wider text-muted">{T.note[lang]}</p>
-            <p className="font-mono text-[11px] text-muted">SYN-000123</p>
+            <p className="font-mono text-xs text-muted">SYN-000123</p>
           </div>
           <span className={`mt-2 inline-block rounded-full px-2.5 py-1 text-xs font-bold ${CHIP.urgent}`}>{T.refer[lang]}</span>
           <p className="mt-2 text-sm font-semibold leading-snug text-ink">{T.reason[lang]}</p>

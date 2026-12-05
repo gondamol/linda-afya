@@ -1,6 +1,7 @@
 import { NavLink, useNavigate } from 'react-router-dom'
 import { useI18n } from '../i18n/I18nContext'
 import type { StringKey } from '../i18n/strings'
+import { Ico } from './Ico'
 
 interface Tab {
   to: string
@@ -36,7 +37,7 @@ export function TabBar() {
             className="mb-1 flex h-14 w-14 -translate-y-3 flex-col items-center justify-center rounded-full bg-primary text-white shadow-lg active:scale-95"
           >
             <span className="text-2xl leading-none">＋</span>
-            <span className="text-[10px] font-semibold">{t('nav_screen')}</span>
+            <span className="text-xs font-semibold">{t('nav_screen')}</span>
           </button>
         </div>
 
@@ -59,7 +60,7 @@ function TabLink({ tab }: { tab: Tab }) {
         }`
       }
     >
-      <span className="text-xl leading-none">{tab.icon}</span>
+      <Ico e={tab.icon} className="h-6 w-6" />
       <span>{t(tab.label)}</span>
     </NavLink>
   )

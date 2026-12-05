@@ -8,6 +8,7 @@ import { findMembers } from '../db/repo'
 import type { CombinedRiskLevel } from '../scoring/types'
 import { db } from '../db/db'
 import { useI18n } from '../i18n/I18nContext'
+import { Ico } from '../components/Ico'
 
 const LEVEL_DOT: Record<CombinedRiskLevel, string> = {
   low: 'bg-risk-low',
@@ -83,7 +84,7 @@ export function Find() {
       ) : null}
 
       <Link to="/assess" className="btn-primary mt-6 w-full">
-        ➕ {t('register_new_person')}
+        <Ico e="➕" /> {t('register_new_person')}
       </Link>
     </Layout>
   )

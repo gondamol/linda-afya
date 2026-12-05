@@ -103,7 +103,7 @@ export function Landing() {
                 {s.value}
               </p>
               <p className="mt-1 text-xs leading-snug text-muted">{s.label[lang]}</p>
-              <p className="mt-2 text-[11px] leading-snug text-muted">
+              <p className="mt-2 text-xs leading-snug text-muted">
                 <a href={sourceHref(s.sourceId)} target="_blank" rel="noopener noreferrer" className="underline">
                   {s.source}
                 </a>

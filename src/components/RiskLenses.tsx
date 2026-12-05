@@ -9,6 +9,7 @@ import type { CvdResult, FindriscResult } from '../scoring/types'
 import type { HtnResult } from '../scoring/htn'
 import { useI18n } from '../i18n/I18nContext'
 import type { StringKey } from '../i18n/strings'
+import { Ico } from './Ico'
 
 const COND_LABEL: Record<ConditionKey, StringKey> = {
   diabetes: 'cond_diabetes',
@@ -71,7 +72,7 @@ export function RiskLenses({
 
   return (
     <section className="mt-5">
-      <h3 className="font-bold">🎯 {t('risk_lenses_title')}</h3>
+      <h3 className="font-bold"><Ico e="🎯" /> {t('risk_lenses_title')}</h3>
       <p className="mb-3 text-sm text-muted">{t('risk_lenses_subtitle')}</p>
       <ul className="space-y-3">
         {risks.map(({ condition, band }) => {
@@ -102,7 +103,7 @@ export function RiskLenses({
               <p className="mt-2 text-sm text-ink">{t(explainKey)}</p>
               <div className="mt-2 flex items-start gap-2">
                 <span
-                  className={`mt-0.5 rounded px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wide ${BAND_PILL[band]}`}
+                  className={`mt-0.5 rounded px-1.5 py-0.5 text-xs font-bold uppercase tracking-wide ${BAND_PILL[band]}`}
                 >
                   {t(MODE_LABEL[mode])}
                 </span>

@@ -5,6 +5,7 @@ import type { Lang } from '../../i18n/strings'
 import { LEVEL_LABELS, REASON_LABELS } from '../../i18n/dangerStrings'
 import { du } from '../../i18n/dangerUi'
 import type { DangerReason, ReferralLevel } from '../../scoring/dangerSignTypes'
+import { Ico } from '../Ico'
 
 const TONE: Record<ReferralLevel, string> = {
   URGENT_REFERRAL: 'bg-risk-urgent text-risk-on-urgent',
@@ -31,7 +32,7 @@ export function ReferralBanner({
       className={`rounded-2xl p-5 ${TONE[level]}`}
     >
       <p className={`font-extrabold ${urgent ? 'text-2xl' : 'text-xl'}`}>
-        {urgent ? '🚨 ' : ''}
+        {urgent ? <Ico e="🚨" /> : null}{urgent ? ' ' : ''}
         {l.title[lang]}
       </p>
       <p className="mt-2 text-base">{l.action[lang]}</p>
@@ -53,7 +54,7 @@ export function ReferralBanner({
               href={`tel:${n}`}
               className={`btn ${urgent ? 'bg-white text-risk-urgent' : 'bg-risk-high text-risk-on-high'} text-lg`}
             >
-              📞 {du('call', lang)} {n}
+              <Ico e="📞" /> {du('call', lang)} {n}
             </a>
           ))}
         </div>

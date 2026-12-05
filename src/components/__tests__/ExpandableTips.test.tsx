@@ -140,7 +140,7 @@ describe('ExpandableTips Component', () => {
 
     expect(screen.getByText(/Dondoo za Afya Zinazopanuka/i)).toBeInTheDocument()
     expect(screen.getByText(/Matembezi ya Dakika 10 Baada ya Mlo/i)).toBeInTheDocument()
-    expect(screen.getByText(/⚡ Kitendo cha Leo \(Action Item\):/i)).toBeInTheDocument()
+    expect(screen.getByText(/Kitendo cha leo:/i)).toBeInTheDocument()
     expect(screen.getByText(/Muulize Kocha wa Linda Afya/i)).toBeInTheDocument()
   })
 })

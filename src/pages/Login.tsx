@@ -4,6 +4,7 @@ import { useAuth } from '../auth/AuthContext'
 import { LangToggle } from '../components/LangToggle'
 import { DEMO_CHP, DEMO_SUPERVISOR } from '../db/seed'
 import { useI18n } from '../i18n/I18nContext'
+import { Ico } from '../components/Ico'
 
 export function Login() {
   const { t } = useI18n()
@@ -40,7 +41,7 @@ export function Login() {
       </div>
       <div className="mb-8 mt-8 text-center">
         <div className="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-3xl bg-white/15 text-4xl shadow-lg">
-          ❤️‍🩹
+          <Ico e="❤️‍🩹" />
         </div>
         <h1 className="text-3xl font-extrabold tracking-tight">{t('app_name')}</h1>
         <p className="mx-auto mt-2 max-w-xs text-white/80">{t('app_tagline')}</p>
@@ -93,7 +94,7 @@ export function Login() {
         to="/screen"
         className="card mt-4 flex items-center gap-3 text-ink active:bg-canvas"
       >
-        <span className="text-2xl">🧍</span>
+        <span className="text-2xl"><Ico e="🧍" /></span>
         <span className="flex-1">
           <span className="block font-bold">{t('self_cta_title')}</span>
           <span className="block text-sm text-muted">{t('self_cta_sub')}</span>
@@ -103,7 +104,7 @@ export function Login() {
 
       {/* One-tap demo access */}
       <div className="card mt-4 text-ink">
-        <h3 className="font-bold">🚀 {t('demo_try')}</h3>
+        <h3 className="font-bold"><Ico e="🚀" /> {t('demo_try')}</h3>
         <p className="mb-3 mt-1 text-sm text-muted">{t('demo_hint')}</p>
         <div className="flex gap-3">
           <button
@@ -112,7 +113,7 @@ export function Login() {
             onClick={() => void demoLogin(DEMO_CHP)}
             disabled={busy}
           >
-            👩🏾‍⚕️ {t('demo_as_chp')}
+            <Ico e="👩🏾‍⚕️" /> {t('demo_as_chp')}
           </button>
           <button
             type="button"
@@ -120,7 +121,7 @@ export function Login() {
             onClick={() => void demoLogin(DEMO_SUPERVISOR)}
             disabled={busy}
           >
-            📊 {t('demo_as_supervisor')}
+            <Ico e="📊" /> {t('demo_as_supervisor')}
           </button>
         </div>
         <p className="mt-3 text-center text-xs text-muted">

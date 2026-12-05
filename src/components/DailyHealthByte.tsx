@@ -20,6 +20,7 @@ import {
   type HealthByte,
 } from '../data/dailyHealthBytes'
 import { BRAND } from '../brand'
+import { Ico } from './Ico'
 
 interface DailyHealthByteProps {
   initialByte?: HealthByte
@@ -187,7 +188,7 @@ ${lang === 'sw' ? currentByte.titleSw : currentByte.titleEn}
         <span
           className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold border ${badge.bg} ${badge.border} ${badge.text}`}
         >
-          <span>{currentByte.icon}</span>
+          <Ico e={currentByte.icon} />
           <span>{lang === 'sw' ? currentByte.categoryLabelSw : currentByte.categoryLabelEn}</span>
         </span>
 

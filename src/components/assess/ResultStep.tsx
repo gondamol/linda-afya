@@ -18,6 +18,7 @@ import type { CombinedRiskLevel, FindriscBand, Sex } from '../../scoring/types'
 import { CombinedBanner, CvdBadge } from '../RiskBadge'
 import { RiskLenses } from '../RiskLenses'
 import type { WizardState } from './types'
+import { Ico } from '../Ico'
 
 const FINDRISC_LABEL: Record<FindriscBand, StringKey> = {
   low: 'findrisc_low',
@@ -212,7 +213,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
 
       {htn?.isCrisis ? (
         <p className="mt-3 rounded-xl bg-risk-urgent p-3 text-center font-bold text-risk-on-urgent">
-          ⚠ {t('crisis_warning')}
+          <Ico e="⚠" /> {t('crisis_warning')}
         </p>
       ) : null}
 
@@ -229,7 +230,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
                   controlled ? 'bg-risk-low/15 text-risk-low-ink' : 'bg-risk-urgent/10 text-risk-urgent-ink'
                 }`}
               >
-                {controlled ? `✓ ${t('result_bp_controlled')}` : `⚠ ${t('result_bp_uncontrolled')}`}
+                {controlled ? <><Ico e="✓" /> {t('result_bp_controlled')}</> : <><Ico e="⚠" /> {t('result_bp_uncontrolled')}</>}
               </p>
             )
           })()
@@ -268,7 +269,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
       ) : null}
 
       <section className="mt-5">
-        <h3 className="font-bold">🧭 {t('guidance_title')}</h3>
+        <h3 className="font-bold"><Ico e="🧭" /> {t('guidance_title')}</h3>
         <p className="mb-2 text-sm text-muted">{t('guidance_subtitle')}</p>
         <ul className="space-y-2">
           {topGuidance.map((g) => {
@@ -297,7 +298,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
       </section>
 
       <section className="mt-5">
-        <h3 className="font-bold">✨ {t('ai_title')}</h3>
+        <h3 className="font-bold"><Ico e="✨" /> {t('ai_title')}</h3>
         <input
           className="field mt-2"
           placeholder={t('ai_ask_placeholder')}
@@ -328,7 +329,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
 
       <div className="card mt-4">
         <label className="label" htmlFor="interview-time">
-          🕒 {t('interview_time')}
+          <Ico e="🕒" /> {t('interview_time')}
         </label>
         <input
           id="interview-time"
@@ -341,7 +342,7 @@ export function ResultStep({ state, set, onBack, onSaved }: Props) {
         <p className="mt-1 text-xs text-muted">{t('interview_time_hint')}</p>
 
         <label className="label mt-4" htmlFor="followup-date">
-          🔔 {t('next_followup')}
+          <Ico e="🔔" /> {t('next_followup')}
         </label>
         <input
           id="followup-date"

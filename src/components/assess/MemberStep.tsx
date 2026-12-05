@@ -6,6 +6,7 @@ import { useI18n } from '../../i18n/I18nContext'
 import type { Sex } from '../../scoring/types'
 import { Question } from './Controls'
 import type { WizardState } from './types'
+import { Ico } from '../Ico'
 
 interface Props {
   state: WizardState
@@ -56,7 +57,7 @@ export function MemberStep({ state, set, onNext }: Props) {
             className="btn-secondary whitespace-nowrap px-3"
             onClick={() => set({ study_id: generateStudyId(wardName) })}
           >
-            🔄 {t('regenerate')}
+            <Ico e="🔄" /> {t('regenerate')}
           </button>
         </div>
       </Question>
@@ -120,7 +121,7 @@ export function MemberStep({ state, set, onNext }: Props) {
       </Question>
 
       <button type="button" className="btn-secondary mb-5 w-full" onClick={captureGps}>
-        📍 {state.gps_lat != null ? t('gps_captured') : t('capture_gps')}
+        <Ico e="📍" /> {state.gps_lat != null ? t('gps_captured') : t('capture_gps')}
       </button>
 
       <label className="card mb-5 flex items-start gap-3">

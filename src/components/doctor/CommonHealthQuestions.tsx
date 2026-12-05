@@ -18,6 +18,7 @@ import { useI18n } from '../../i18n/I18nContext'
 import { COMMON_HEALTH_QUESTIONS, type FAQItem } from '../../data/healthFaqs'
 import type { UserBiometricProfile } from '../../types/navigator'
 import { BRAND } from '../../brand'
+import { Ico } from '../Ico'
 
 interface Props {
   profile: UserBiometricProfile
@@ -71,7 +72,7 @@ export function CommonHealthQuestions({ profile, onConsultAI }: Props) {
                 <h2 className="font-bold text-ink text-base leading-tight">
                   {lang === 'sw' ? 'Maswali ya Kawaida ya Afya (Bila Mtandao)' : 'Common Health Questions (works offline)'}
                 </h2>
-                <span className="rounded-full bg-primary-soft text-primary-ink border border-primary-ink/30 px-2 py-0.5 text-[10px] font-bold">
+                <span className="rounded-full bg-primary-soft text-primary-ink border border-primary-ink/30 px-2 py-0.5 text-xs font-bold">
                   {lang === 'sw' ? 'Bila intaneti' : 'No internet needed'}
                 </span>
               </div>
@@ -84,7 +85,7 @@ export function CommonHealthQuestions({ profile, onConsultAI }: Props) {
           </div>
 
           <div className="text-right">
-            <span className="text-[11px] font-semibold text-muted">
+            <span className="text-xs font-semibold text-muted">
               {filteredQuestions.length} {lang === 'sw' ? 'maswali yanapatikana' : 'guides available'}
             </span>
           </div>
@@ -128,7 +129,7 @@ export function CommonHealthQuestions({ profile, onConsultAI }: Props) {
                   : 'bg-surface text-ink hover:bg-canvas border border-line'
               }`}
             >
-              <span>{cat.icon}</span>
+              <Ico e={cat.icon} />
               <span>{lang === 'sw' ? cat.labelSw : cat.labelEn}</span>
             </button>
           ))}
@@ -183,7 +184,7 @@ export function CommonHealthQuestions({ profile, onConsultAI }: Props) {
                 >
                   <div className="space-y-1 flex-1">
                     <div className="flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1 rounded-md bg-canvas px-2 py-0.5 text-[10px] font-bold text-ink uppercase tracking-wider">
+                      <span className="inline-flex items-center gap-1 rounded-md bg-canvas px-2 py-0.5 text-xs font-bold text-ink uppercase tracking-wider">
                         {item.category === 'hypertension' && <Heart className="h-2.5 w-2.5 text-risk-urgent-ink" />}
                         {item.category === 'diabetes' && <Activity className="h-2.5 w-2.5 text-warn-ink" />}
                         {item.category === 'nutrition' && <Utensils className="h-2.5 w-2.5 text-primary-ink" />}
@@ -191,7 +192,7 @@ export function CommonHealthQuestions({ profile, onConsultAI }: Props) {
                         {item.category === 'lifestyle' && <Flame className="h-2.5 w-2.5 text-risk-high-ink" />}
                         <span>{item.category}</span>
                       </span>
-                      <span className="text-[10px] text-primary-ink font-bold bg-primary-soft px-1.5 py-0.2 rounded border border-primary-ink/30">
+                      <span className="text-xs text-primary-ink font-bold bg-primary-soft px-1.5 py-0.2 rounded border border-primary-ink/30">
                         {lang === 'sw' ? 'Jibu la Haraka' : 'Quick Guide'}
                       </span>
                     </div>
@@ -239,7 +240,7 @@ export function CommonHealthQuestions({ profile, onConsultAI }: Props) {
 
                     {/* Action Bar: Consult AI with Bio Profile + Copy Answer */}
                     <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-line">
-                      <div className="text-[11px] text-muted font-medium">
+                      <div className="text-xs text-muted font-medium">
                         {lang === 'sw'
                           ? 'Unahitaji ushauri zaidi unaozingatia vipimo vyako?'
                           : 'Need deeper personalization for your exact profile?'}

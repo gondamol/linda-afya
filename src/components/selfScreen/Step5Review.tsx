@@ -1,6 +1,7 @@
 import { Activity, ArrowLeft, Edit3, Sparkles } from 'lucide-react'
 import { useI18n } from '../../i18n/I18nContext'
 import type { Sex } from '../../scoring/types'
+import { Ico } from '../Ico'
 
 interface Step5Props {
   dob: string
@@ -64,7 +65,7 @@ export function Step5Review({
         {/* Card 1: Demographics & BMI */}
         <div className="p-3.5 rounded-2xl bg-surface/90 border border-line flex items-center justify-between">
           <div className="space-y-0.5">
-            <div className="text-[11px] font-bold text-muted uppercase tracking-wider">
+            <div className="text-xs font-bold text-muted uppercase tracking-wider">
               {lang === 'sw' ? 'Msingi & BMI' : 'Demographics & BMI'}
             </div>
             <div className="text-sm font-bold text-ink">
@@ -88,7 +89,7 @@ export function Step5Review({
         {/* Card 2: Waist & Smoking */}
         <div className="p-3.5 rounded-2xl bg-surface/90 border border-line flex items-center justify-between">
           <div className="space-y-0.5">
-            <div className="text-[11px] font-bold text-muted uppercase tracking-wider">
+            <div className="text-xs font-bold text-muted uppercase tracking-wider">
               {lang === 'sw' ? 'Kiuno & Sigara' : 'Waist & Smoking'}
             </div>
             <div className="text-sm font-bold text-ink">
@@ -96,9 +97,9 @@ export function Step5Review({
             </div>
             <div className="text-xs text-ink">
               {smoker ? (
-                <span className="text-risk-urgent-ink font-bold">🚬 {lang === 'sw' ? 'Mvutaji Sigara' : 'Current Smoker'}</span>
+                <span className="text-risk-urgent-ink font-bold"><Ico e="🚬" /> {lang === 'sw' ? 'Mvutaji Sigara' : 'Current Smoker'}</span>
               ) : (
-                <span className="text-primary-ink font-bold">🌿 {lang === 'sw' ? 'Havuti Sigara' : 'Non-Smoker'}</span>
+                <span className="text-primary-ink font-bold"><Ico e="🌿" /> {lang === 'sw' ? 'Havuti Sigara' : 'Non-Smoker'}</span>
               )}
             </div>
           </div>
@@ -116,7 +117,7 @@ export function Step5Review({
         {/* Card 3: Medical History */}
         <div className="p-3.5 rounded-2xl bg-surface/90 border border-line flex items-center justify-between">
           <div className="space-y-0.5">
-            <div className="text-[11px] font-bold text-muted uppercase tracking-wider">
+            <div className="text-xs font-bold text-muted uppercase tracking-wider">
               {lang === 'sw' ? 'Kisukari & Dawa' : 'Diabetes & Prescriptions'}
             </div>
             <div className="text-sm font-bold text-ink">
@@ -132,7 +133,7 @@ export function Step5Review({
             </div>
             <div className="text-xs text-ink">
               {onBpMeds ? (
-                <span className="text-primary-ink">💊 {lang === 'sw' ? 'Dawa za BP: Ndiyo' : 'BP Meds: Yes'}</span>
+                <span className="text-primary-ink"><Ico e="💊" /> {lang === 'sw' ? 'Dawa za BP: Ndiyo' : 'BP Meds: Yes'}</span>
               ) : (
                 <span>{lang === 'sw' ? 'Dawa za BP: Hapana' : 'BP Meds: No'}</span>
               )}
@@ -152,7 +153,7 @@ export function Step5Review({
         {/* Card 4: Blood Pressure */}
         <div className="p-3.5 rounded-2xl bg-surface/90 border border-line flex items-center justify-between">
           <div className="space-y-0.5">
-            <div className="text-[11px] font-bold text-muted uppercase tracking-wider">
+            <div className="text-xs font-bold text-muted uppercase tracking-wider">
               {lang === 'sw' ? 'Kipimo cha BP' : 'Blood Pressure'}
             </div>
             <div className="text-sm font-bold text-ink">
@@ -177,7 +178,7 @@ export function Step5Review({
       </div>
 
       {/* Security & Offline note */}
-      <div className="p-3 rounded-xl bg-primary-soft border border-primary-ink/30 text-[11px] text-primary-ink flex items-center gap-2">
+      <div className="p-3 rounded-xl bg-primary-soft border border-primary-ink/30 text-xs text-primary-ink flex items-center gap-2">
         <Sparkles className="h-4 w-4 shrink-0 text-primary-ink" />
         <span>
           {lang === 'sw'

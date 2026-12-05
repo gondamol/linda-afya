@@ -4,6 +4,12 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Design: polish across the app
+
+- **No text under 12px** anywhere in the app: 110 tiny sizes raised across 23 files.
+- **One icon set:** a new `Ico` component turns the emoji used as icons (tab bar, CHP dashboard, login, self-check steps, coach categories, library topics, result screens) into matching line icons. The four risk-colour circles become dots in the app's risk colours. Emoji stay only in share messages sent as plain text.
+- The self-check screen title is shortened to "Risk check" so it no longer gets cut off.
+
 ### Design: app welcome
 
 - The installed app's first screen is one clear page, replacing the three-slide carousel and its empty gaps. It has a headline, three short points (check your risk, clear next steps, track over time), "Start the free check" and "Create a free account", then CHP login and About.

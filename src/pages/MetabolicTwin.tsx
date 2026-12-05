@@ -87,7 +87,7 @@ export function MetabolicTwin() {
         {/* Hero Section */}
         <div className="rounded-3xl bg-gradient-to-br from-secondary/10 via-surface to-primary-soft p-5 text-ink shadow-xl border border-secondary-ink/30 relative overflow-hidden">
           <div className="space-y-1 relative z-10">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-secondary/10 border border-secondary-ink/30 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-secondary-ink">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-secondary/10 border border-secondary-ink/30 px-2.5 py-0.5 text-xs font-extrabold uppercase tracking-wider text-secondary-ink">
               <Activity className="h-3 w-3" /> {lang === 'sw' ? 'Mfano wa kielelezo' : 'Illustrative simulation'}
             </div>
             <h1 className="text-xl font-black tracking-tight">
@@ -98,7 +98,7 @@ export function MetabolicTwin() {
                 ? 'Badilisha vipimo vyako vya shinikizo la damu, sukari, na mwendo ili uone jinsi mtindo wako wa maisha unavyobadilisha afya ya moyo wako kwa miaka 10 ijayo.'
                 : 'Move the sliders to see, in broad strokes, how blood pressure, sugar, waist, activity and diet push heart risk up or down over time.'}
             </p>
-            <p role="note" className="mt-2 rounded-xl border border-line bg-surface/80 p-2.5 text-[11px] font-semibold text-ink">
+            <p role="note" className="mt-2 rounded-xl border border-line bg-surface/80 p-2.5 text-xs font-semibold text-ink">
               {lang === 'sw'
                 ? 'Hiki ni kielelezo cha kufundishia tu. Namba si hatari yako halisi wala si utabiri wa kitabibu. Kwa hatari yako, fanya uchunguzi na mhudumu wa afya.'
                 : 'This is an illustrative teaching tool. The numbers are not your real risk and not a clinical prediction. For your risk, get screened by a health worker.'}
@@ -147,7 +147,7 @@ export function MetabolicTwin() {
                 onChange={(e) => setSystolic(Number(e.target.value))}
                 className="w-full accent-primary h-2 bg-raised rounded-lg cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-muted">
+              <div className="flex justify-between text-xs text-muted">
                 <span>110 (Ideal)</span>
                 <span>140 (Hypertension)</span>
                 <span>180+ (Urgent)</span>
@@ -171,7 +171,7 @@ export function MetabolicTwin() {
                 onChange={(e) => setGlucose(Number(e.target.value))}
                 className="w-full accent-primary h-2 bg-raised rounded-lg cursor-pointer"
               />
-              <div className="flex justify-between text-[10px] text-muted">
+              <div className="flex justify-between text-xs text-muted">
                 <span>4.5 (Normal)</span>
                 <span>6.1 (Prediabetes)</span>
                 <span>7.0+ (Diabetes)</span>
@@ -237,13 +237,13 @@ export function MetabolicTwin() {
               <div className="rounded-2xl border border-risk-urgent/50 bg-risk-urgent/10 p-4">
                 <div className="text-xs font-bold text-risk-urgent-ink uppercase">No change (illustrative)</div>
                 <div className="mt-1 text-3xl font-black text-risk-urgent-ink">{futureUnchangedRisk}%</div>
-                <p className="text-[11px] text-risk-urgent-ink mt-1">Illustrative: risk tends to rise if nothing changes.</p>
+                <p className="text-xs text-risk-urgent-ink mt-1">Illustrative: risk tends to rise if nothing changes.</p>
               </div>
 
               <div className="rounded-2xl border border-primary-ink/30 bg-primary-soft p-4">
                 <div className="text-xs font-bold text-primary-ink uppercase">Healthier habits (illustrative)</div>
                 <div className="mt-1 text-3xl font-black text-primary-ink">{futureOptimizedRisk}%</div>
-                <p className="text-[11px] text-primary-ink mt-1">
+                <p className="text-xs text-primary-ink mt-1">
                   <strong>{absoluteRiskDrop}</strong> points lower on this illustrative scale.
                 </p>
               </div>
@@ -255,7 +255,7 @@ export function MetabolicTwin() {
                 <h3 className="font-extrabold text-sm text-ink">
                   Illustrative 10-year heart-risk curve
                 </h3>
-                <span className="text-[11px] text-muted">Illustrative, not validated</span>
+                <span className="text-xs text-muted">Illustrative, not validated</span>
               </div>
 
               <div className="h-64 w-full pt-2">

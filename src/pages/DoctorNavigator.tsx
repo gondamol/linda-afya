@@ -269,7 +269,7 @@ export function DoctorNavigator() {
         {/* Top Header Banner */}
         <div className="rounded-3xl bg-gradient-to-r from-primary-soft via-surface to-primary-soft p-5 text-ink shadow-xl border border-primary-ink/30 relative overflow-hidden">
           <div className="space-y-1 relative z-10">
-            <div className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft border border-primary-ink/30 px-2.5 py-0.5 text-[10px] font-bold tracking-wider text-primary-ink uppercase">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-primary-soft border border-primary-ink/30 px-2.5 py-0.5 text-xs font-bold tracking-wider text-primary-ink uppercase">
               <Sparkles className="h-3 w-3" /> {BRAND.coachName.en}
             </div>
             <h1 className="text-xl font-black tracking-tight">
@@ -322,7 +322,7 @@ export function DoctorNavigator() {
               <Sparkles className="h-3.5 w-3.5 text-warn-ink" />
               <span>{lang === 'sw' ? 'Uliza Mtaalamu (Queue)' : 'Ask an Expert (Queue)'}</span>
               {queuedCount > 0 && (
-                <span className="rounded-full bg-accent text-accent-on px-1.5 py-0.2 text-[10px] font-black animate-pulse">
+                <span className="rounded-full bg-accent text-accent-on px-1.5 py-0.2 text-xs font-black animate-pulse">
                   {queuedCount}
                 </span>
               )}
@@ -474,7 +474,7 @@ export function DoctorNavigator() {
                   <h3 className="text-xs font-bold uppercase tracking-wider text-muted">Update Latest Vitals</h3>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <label htmlFor="doctornavi-f1" className="text-[11px] font-semibold text-muted">Systolic (mmHg)</label>
+                      <label htmlFor="doctornavi-f1" className="text-xs font-semibold text-muted">Systolic (mmHg)</label>
                       <input id="doctornavi-f1"
                         type="number"
                         name="bpSystolic"
@@ -483,7 +483,7 @@ export function DoctorNavigator() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="doctornavi-f2" className="text-[11px] font-semibold text-muted">Diastolic (mmHg)</label>
+                      <label htmlFor="doctornavi-f2" className="text-xs font-semibold text-muted">Diastolic (mmHg)</label>
                       <input id="doctornavi-f2"
                         type="number"
                         name="bpDiastolic"
@@ -492,7 +492,7 @@ export function DoctorNavigator() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="doctornavi-f3" className="text-[11px] font-semibold text-muted">Weight (kg)</label>
+                      <label htmlFor="doctornavi-f3" className="text-xs font-semibold text-muted">Weight (kg)</label>
                       <input id="doctornavi-f3"
                         type="number"
                         name="weightKg"
@@ -501,7 +501,7 @@ export function DoctorNavigator() {
                       />
                     </div>
                     <div>
-                      <label htmlFor="doctornavi-f4" className="text-[11px] font-semibold text-muted">Waist (cm)</label>
+                      <label htmlFor="doctornavi-f4" className="text-xs font-semibold text-muted">Waist (cm)</label>
                       <input id="doctornavi-f4"
                         type="number"
                         name="waistCm"
@@ -593,7 +593,7 @@ export function DoctorNavigator() {
                   <Sparkles className="h-3.5 w-3.5 text-warn-ink" />
                   <span>{lang === 'sw' ? 'Uliza Mtaalamu (Queue)' : 'Ask an Expert'}</span>
                   {queuedCount > 0 && (
-                    <span className="rounded-full bg-accent text-accent-on px-1.5 py-0.2 text-[10px] font-black animate-pulse">
+                    <span className="rounded-full bg-accent text-accent-on px-1.5 py-0.2 text-xs font-black animate-pulse">
                       {queuedCount}
                     </span>
                   )}
@@ -651,7 +651,7 @@ export function DoctorNavigator() {
                           {msg.content}
                         </div>
                         <div
-                          className={`mt-1.5 text-[10px] text-right font-medium ${
+                          className={`mt-1.5 text-xs text-right font-medium ${
                             msg.role === 'user' ? 'text-white/70' : 'text-muted'
                           }`}
                         >
@@ -686,7 +686,7 @@ export function DoctorNavigator() {
                 {/* Quick Prompt Suggestions */}
                 <div className="border-t border-line px-4 py-2.5 bg-canvas">
                   <div className="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none">
-                    <span className="text-[11px] font-bold text-muted whitespace-nowrap uppercase tracking-wider flex items-center gap-1">
+                    <span className="text-xs font-bold text-muted whitespace-nowrap uppercase tracking-wider flex items-center gap-1">
                       <Sparkles className="h-3 w-3 text-warn-ink" /> Topics:
                     </span>
                     {quickPrompts.map((qp, i) => (
@@ -731,7 +731,7 @@ export function DoctorNavigator() {
                       <Send className="h-5 w-5" />
                     </button>
                   </div>
-                  <div className="mt-2 flex items-center justify-between text-[11px] text-muted px-1 gap-2 flex-wrap">
+                  <div className="mt-2 flex items-center justify-between text-xs text-muted px-1 gap-2 flex-wrap">
                     <span>
                       The {BRAND.coachName.en} gives health information, not a diagnosis. Check any change to treatment with your health worker.
                     </span>

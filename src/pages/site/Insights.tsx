@@ -5,6 +5,7 @@ import { useI18n } from '../../i18n/I18nContext'
 import { aggregate, demoAggregate } from '../../insights/demoData'
 import { fetchLiveInsights, type LiveInsights } from '../../insights/liveData'
 import type { StringKey } from '../../i18n/strings'
+import { Ico } from '../../components/Ico'
 
 const pct = (x: number) => `${Math.round(x * 100)}%`
 
@@ -50,7 +51,7 @@ export function Insights() {
         </h1>
         <p className="mt-2 max-w-2xl text-pretty text-muted">{t('insights_subtitle')}</p>
         {isDemo ? (
-          <p className="mt-4 rounded-xl bg-accent-soft p-3 text-xs text-warn-ink">⚠ {t('insights_demo_banner')}</p>
+          <p className="mt-4 rounded-xl bg-accent-soft p-3 text-xs text-warn-ink"><Ico e="⚠" /> {t('insights_demo_banner')}</p>
         ) : (
           <p className="mt-4 rounded-xl bg-primary-soft p-3 text-xs font-semibold text-primary-ink">● {t('insights_live_note')}</p>
         )}

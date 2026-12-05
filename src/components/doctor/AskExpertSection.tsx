@@ -20,6 +20,7 @@ import type { QueuedExpertQuestion, UserBiometricProfile } from '../../types/nav
 import { useI18n } from '../../i18n/I18nContext'
 import { BRAND } from '../../brand'
 import { STORAGE_KEYS } from '../../lib/storageKeys'
+import { Ico } from '../Ico'
 
 const QUEUE_STORAGE_KEY = STORAGE_KEYS.coachQueue
 
@@ -343,7 +344,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
             <button
               type="button"
               onClick={() => setSimulateOffline(!simulateOffline)}
-              className="text-[11px] font-semibold text-muted hover:text-ink px-2 py-1 rounded-md border border-line bg-canvas"
+              className="text-xs font-semibold text-muted hover:text-ink px-2 py-1 rounded-md border border-line bg-canvas"
               title="Toggle to test offline queueing behavior without disconnecting network"
             >
               {simulateOffline ? 'Disable Test Mode' : 'Test Offline Mode'}
@@ -405,7 +406,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
                       : 'bg-canvas text-ink hover:bg-raised border border-line'
                   }`}
                 >
-                  <span>{c.icon}</span>
+                  <Ico e={c.icon} />
                   <span>{lang === 'sw' ? c.labelSw : c.labelEn}</span>
                 </button>
               ))}
@@ -432,7 +433,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
 
           {/* Quick Suggestion Chips */}
           <div className="space-y-1">
-            <span className="text-[11px] font-bold text-muted uppercase tracking-wider flex items-center gap-1">
+            <span className="text-xs font-bold text-muted uppercase tracking-wider flex items-center gap-1">
               <Sparkles className="h-3 w-3 text-warn-ink" />{' '}
               {lang === 'sw' ? 'Mapendekezo ya Maswali:' : 'Sample Inquiries:'}
             </span>
@@ -442,7 +443,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
                   key={idx}
                   type="button"
                   onClick={() => setNewQuestion(q)}
-                  className="rounded-lg border border-line bg-surface px-2.5 py-1 text-[11px] text-muted hover:bg-canvas hover:text-primary-ink text-left transition"
+                  className="rounded-lg border border-line bg-surface px-2.5 py-1 text-xs text-muted hover:bg-canvas hover:text-primary-ink text-left transition"
                 >
                   {q}
                 </button>
@@ -541,10 +542,10 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
                   {/* Item Header */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <span className="rounded-md bg-canvas border border-line px-2 py-0.5 text-[10px] font-bold text-ink uppercase">
+                      <span className="rounded-md bg-canvas border border-line px-2 py-0.5 text-xs font-bold text-ink uppercase">
                         {q.category}
                       </span>
-                      <span className="text-[11px] text-muted">
+                      <span className="text-xs text-muted">
                         {new Date(q.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })} •{' '}
                         {new Date(q.createdAt).toLocaleDateString([], { month: 'short', day: 'numeric' })}
                       </span>
@@ -553,22 +554,22 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
                     {/* Status Pill */}
                     <div className="flex items-center gap-2">
                       {q.status === 'answered' ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft text-primary-ink border border-primary-ink/30 px-2.5 py-0.5 text-[10px] font-bold">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft text-primary-ink border border-primary-ink/30 px-2.5 py-0.5 text-xs font-bold">
                           <CheckCircle2 className="h-3 w-3 text-primary-ink" />
                           {lang === 'sw' ? 'Imejibiwa na Kocha' : 'Answered by the Coach'}
                         </span>
                       ) : q.status === 'sending' ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft text-primary-ink border border-primary-ink/30 px-2.5 py-0.5 text-[10px] font-bold animate-pulse">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-primary-soft text-primary-ink border border-primary-ink/30 px-2.5 py-0.5 text-xs font-bold animate-pulse">
                           <RefreshCw className="h-3 w-3 animate-spin text-primary-ink" />
                           {lang === 'sw' ? 'Inatuma...' : 'Transmitting to AI...'}
                         </span>
                       ) : q.status === 'failed' ? (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-risk-urgent/10 text-risk-urgent-ink border border-risk-urgent/50 px-2.5 py-0.5 text-[10px] font-bold">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-risk-urgent/10 text-risk-urgent-ink border border-risk-urgent/50 px-2.5 py-0.5 text-xs font-bold">
                           <AlertCircle className="h-3 w-3 text-risk-urgent-ink" />
                           {lang === 'sw' ? 'Imeshindwa (Itaendelea)' : 'Offline / Retry Pending'}
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft text-warn-ink border border-accent/50 px-2.5 py-0.5 text-[10px] font-bold">
+                        <span className="inline-flex items-center gap-1 rounded-full bg-accent-soft text-warn-ink border border-accent/50 px-2.5 py-0.5 text-xs font-bold">
                           <Clock className="h-3 w-3 text-warn-ink" />
                           {lang === 'sw' ? 'Foleni ya Nje ya Mtandao' : 'Queued (Offline)'}
                         </span>
@@ -591,7 +592,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
                       "{q.question}"
                     </p>
                     {q.biometricSnapshot && (
-                      <div className="mt-1.5 flex flex-wrap gap-1.5 text-[10px] text-muted font-medium">
+                      <div className="mt-1.5 flex flex-wrap gap-1.5 text-xs text-muted font-medium">
                         <span className="bg-surface/80 border border-line px-1.5 py-0.5 rounded">
                           BP: {q.biometricSnapshot.bp}
                         </span>
@@ -618,7 +619,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
                           <button
                             type="button"
                             onClick={() => handleCopy(q.answer!, q.id)}
-                            className="inline-flex items-center gap-1 text-[11px] font-semibold text-muted hover:text-ink"
+                            className="inline-flex items-center gap-1 text-xs font-semibold text-muted hover:text-ink"
                           >
                             <Copy className="h-3 w-3" />
                             {copiedId === q.id ? 'Copied!' : 'Copy'}
@@ -628,7 +629,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
                             <button
                               type="button"
                               onClick={() => onTransferToChat(q.question, q.answer!)}
-                              className="inline-flex items-center gap-1 text-[11px] font-bold text-primary-ink hover:text-primary-ink"
+                              className="inline-flex items-center gap-1 text-xs font-bold text-primary-ink hover:text-primary-ink"
                             >
                               <CornerDownRight className="h-3 w-3" />
                               {lang === 'sw' ? 'Weka kwenye Mazungumzo' : 'Send to Chat'}
@@ -642,7 +643,7 @@ export function AskExpertSection({ profile, onTransferToChat }: Props) {
                       </div>
 
                       {q.answeredAt && (
-                        <div className="text-[10px] text-muted text-right">
+                        <div className="text-xs text-muted text-right">
                           Processed at: {new Date(q.answeredAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                         </div>
                       )}

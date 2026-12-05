@@ -98,7 +98,7 @@ export function Approach() {
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-base font-bold tracking-tight text-ink">{rung.h[lang]}</h3>
                     {isTrial ? (
-                      <span className="rounded-full bg-surface px-2 ring-1 ring-inset ring-risk-low/40 py-0.5 text-[11px] font-bold uppercase tracking-wide text-risk-low-ink">
+                      <span className="rounded-full bg-surface px-2 ring-1 ring-inset ring-risk-low/40 py-0.5 text-xs font-bold uppercase tracking-wide text-risk-low-ink">
                         {t('approach_trial_tag')}
                       </span>
                     ) : null}

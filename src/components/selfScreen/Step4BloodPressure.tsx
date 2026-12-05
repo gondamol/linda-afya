@@ -62,7 +62,7 @@ export function Step4BloodPressure({
                 ? 'Je, unajua kipimo chako cha hivi karibuni cha Blood Pressure (BP)?'
                 : 'Do you know your recent blood pressure numbers?'}
             </label>
-            <p className="text-[11px] text-muted mt-0.5">
+            <p className="text-xs text-muted mt-0.5">
               {lang === 'sw'
                 ? 'Kwenye kadi ya kliniki au mashine ya kidijitali ya kupima BP.'
                 : 'From a recent clinic card or digital home cuff.'}
@@ -123,7 +123,7 @@ export function Step4BloodPressure({
                   onChange={(e) => setSbp(e.target.value)}
                   className="w-full min-h-[48px] px-4 rounded-xl bg-surface border-2 border-control focus:border-primary-ink text-ink text-base font-semibold focus:outline-none transition"
                 />
-                <span className="text-[10px] text-muted">mmHg (70 - 250)</span>
+                <span className="text-xs text-muted">mmHg (70 - 250)</span>
               </div>
 
               <div className="space-y-1.5">
@@ -138,7 +138,7 @@ export function Step4BloodPressure({
                   onChange={(e) => setDbp(e.target.value)}
                   className="w-full min-h-[48px] px-4 rounded-xl bg-surface border-2 border-control focus:border-primary-ink text-ink text-base font-semibold focus:outline-none transition"
                 />
-                <span className="text-[10px] text-muted">mmHg (40 - 150)</span>
+                <span className="text-xs text-muted">mmHg (40 - 150)</span>
               </div>
             </div>
 

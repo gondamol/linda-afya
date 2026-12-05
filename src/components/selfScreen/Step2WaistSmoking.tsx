@@ -1,5 +1,6 @@
 import { ArrowLeft, ArrowRight, Cigarette, HelpCircle, Ruler } from 'lucide-react'
 import { useI18n } from '../../i18n/I18nContext'
+import { Ico } from '../Ico'
 
 interface Step2Props {
   waist: string
@@ -42,7 +43,7 @@ export function Step2WaistSmoking({
             <Ruler className="h-3.5 w-3.5 text-primary-ink" />
             <span>{lang === 'sw' ? 'Mzunguko wa Kiuno (cm)' : 'Waist Circumference (cm)'}</span>
           </label>
-          <span className="text-[10px] px-2 py-0.5 rounded-full bg-raised text-muted font-medium">
+          <span className="text-xs px-2 py-0.5 rounded-full bg-raised text-muted font-medium">
             {lang === 'sw' ? 'Sio lazima (Optional)' : 'Optional'}
           </span>
         </div>
@@ -69,7 +70,7 @@ export function Step2WaistSmoking({
           </button>
         </div>
 
-        <p className="text-[11px] text-muted flex items-center gap-1">
+        <p className="text-xs text-muted flex items-center gap-1">
           <HelpCircle className="h-3 w-3 text-muted shrink-0" />
           <span>
             {lang === 'sw'
@@ -98,7 +99,7 @@ export function Step2WaistSmoking({
                 : 'bg-surface/80 border-line text-ink hover:border-line'
             }`}
           >
-            <span>🚬 {lang === 'sw' ? 'Ndiyo (Yes)' : 'Yes'}</span>
+            <span><Ico e="🚬" /> {lang === 'sw' ? 'Ndiyo (Yes)' : 'Yes'}</span>
           </button>
 
           <button
@@ -110,7 +111,7 @@ export function Step2WaistSmoking({
                 : 'bg-surface/80 border-line text-ink hover:border-line'
             }`}
           >
-            <span>🌿 {lang === 'sw' ? 'Hapana (No)' : 'No'}</span>
+            <span><Ico e="🌿" /> {lang === 'sw' ? 'Hapana (No)' : 'No'}</span>
           </button>
         </div>
       </div>
