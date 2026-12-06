@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { Layout } from '../components/Layout'
 import {
   publicAuthAvailable,
@@ -8,20 +8,27 @@ import {
   signUpPublic,
 } from '../auth/publicAuth'
 import { usePublicSession } from '../auth/usePublicSession'
+import { accountsRequired, forgetAccount, rememberAccount } from '../auth/accountGate'
 import { syncSelfScreens } from '../db/selfSync'
 import { getSmsConsent, saveSmsConsent } from '../db/smsConsent'
 import { normaliseKePhone } from '../db/smsRecall'
 import { useI18n } from '../i18n/I18nContext'
 import { Ico } from '../components/Ico'
 
-/** Public account screen: create an account / sign in to back up and sync the
- *  person's own self-screens and enable re-screen reminders. Fully optional —
- *  the self-screen app works without it. */
+/** Public account screen: create an account or sign in. When this build has
+ *  accounts, the public app requires one (see RequireAccount); afterwards the
+ *  person returns to where they were going. Sign-up asks for consent to store
+ *  their checks in the account. */
 export function SelfAccount() {
   const { t } = useI18n()
+  const location = useLocation()
   const navigate = useNavigate()
+  const returnTo = (location.state as { from?: string } | null)?.from ?? '/'
   const { user, ready } = usePublicSession()
-  const [mode, setMode] = useState<'signin' | 'signup'>('signin')
+  const [consent, setConsent] = useState(false)
+  const [mode, setMode] = useState<'signin' | 'signup'>(
+    (location.state as { mode?: string } | null)?.mode === 'signup' ? 'signup' : 'signin',
+  )
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [busy, setBusy] = useState(false)
@@ -32,6 +39,10 @@ export function SelfAccount() {
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (mode === 'signup' && !consent) {
+      setErr(t('self_acct_consent_needed'))
+      return
+    }
     setBusy(true)
     setErr(null)
     setMsg(null)
@@ -48,18 +59,23 @@ export function SelfAccount() {
     // Signed in — reconcile their history, then return home.
     const { getPublicUser } = await import('../auth/publicAuth')
     const u = await getPublicUser()
-    if (u) await syncSelfScreens(u.id)
-    navigate('/screen')
+    if (u) {
+      rememberAccount(u.id)
+      await syncSelfScreens(u.id)
+    }
+    navigate(returnTo, { replace: true })
   }
 
   async function onSignOut() {
     setBusy(true)
     await signOutPublic()
+    forgetAccount()
     setBusy(false)
+    navigate('/', { replace: true })
   }
 
   return (
-    <Layout title={t('self_acct_title')} onBack={() => navigate('/screen')}>
+    <Layout title={t('self_acct_title')} onBack={() => navigate('/')}>
       {!available ? (
         <p className="text-sm text-muted">{t('self_acct_unavailable')}</p>
       ) : !ready ? (
@@ -84,7 +100,7 @@ export function SelfAccount() {
         </div>
       ) : (
         <form onSubmit={onSubmit}>
-          <p className="mb-4 text-sm text-muted">{t('self_acct_intro')}</p>
+          <p className="mb-4 text-sm text-muted">{t(accountsRequired() ? 'self_acct_intro_required' : 'self_acct_intro')}</p>
 
           <label className="label" htmlFor="email">{t('self_acct_email')}</label>
           <input
@@ -108,6 +124,19 @@ export function SelfAccount() {
             minLength={6}
             required
           />
+
+          {mode === 'signup' ? (
+            <label className="mt-4 flex items-start gap-3 text-sm leading-relaxed" htmlFor="consent">
+              <input
+                id="consent"
+                type="checkbox"
+                className="mt-1 h-5 w-5 shrink-0 accent-[rgb(var(--c-primary))]"
+                checked={consent}
+                onChange={(e) => setConsent(e.target.checked)}
+              />
+              <span>{t('self_acct_consent')}</span>
+            </label>
+          ) : null}
 
           {err ? <p className="mt-3 text-sm font-semibold text-risk-urgent-ink">{err}</p> : null}
           {msg ? <p className="mt-3 text-sm font-semibold text-primary-ink">{msg}</p> : null}

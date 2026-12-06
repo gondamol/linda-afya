@@ -98,6 +98,7 @@ export function AndroidShell({
     location.pathname.startsWith('/supervisor')
   const isProfileActive =
     location.pathname.startsWith('/screen/account') ||
+    location.pathname.startsWith('/me') ||
     location.pathname.startsWith('/login') ||
     location.pathname.startsWith('/register') ||
     isChpActive ||
@@ -299,7 +300,7 @@ export function AndroidShell({
               {/* 4. Profile / Account */}
               <button
                 type="button"
-                onClick={() => navigate(user ? '/app' : '/screen/account')}
+                onClick={() => navigate(user ? '/app' : '/me')}
                 className={`flex flex-col items-center justify-center w-full py-1 rounded-xl transition ${
                   isProfileActive ? 'text-primary-ink font-bold' : 'text-muted hover:text-ink'
                 }`}

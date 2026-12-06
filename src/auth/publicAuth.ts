@@ -18,10 +18,18 @@ export function publicAuthAvailable(): boolean {
   return isSupabaseConfigured && !!supabase
 }
 
+/** Version of the sign-up consent text, stored with the account. Bump it when
+ *  the wording in SelfAccount changes. */
+export const CONSENT_VERSION = '2026-12-06'
+
 export async function signUpPublic(email: string, password: string): Promise<PublicAuthResult> {
   if (!supabase) return { ok: false, error: 'unconfigured' }
   try {
-    const { data, error } = await supabase.auth.signUp({ email: email.trim(), password })
+    const { data, error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: { data: { consent_version: CONSENT_VERSION, consented_at: new Date().toISOString() } },
+    })
     if (error) return { ok: false, error: error.message }
     // No session means email confirmation is enabled — user must confirm first.
     return { ok: true, needsConfirm: !data.session }

@@ -905,6 +905,18 @@ export const STRINGS = {
     en: 'Save your checks, see them on any device, and get re-screen reminders. Your data stays private to you.',
     sw: 'Hifadhi uchunguzi wako, uone kwenye kifaa chochote, na upate ukumbusho wa kupima tena. Data yako hubaki yako binafsi.',
   },
+  self_acct_intro_required: {
+    en: 'Sign in or create a free account to use the app. Your checks are saved to your account, so you can see them on any phone and get reminders for your next check.',
+    sw: 'Ingia au fungua akaunti ya bure ili kutumia programu. Vipimo vyako huhifadhiwa kwenye akaunti yako, ili uvione kwenye simu yoyote na upate ukumbusho wa kipimo kijacho.',
+  },
+  self_acct_consent: {
+    en: 'I agree that Linda Afya stores my email and my check results in my account. They are kept private to my account, are not sold or shared for advertising, and I can ask for them to be deleted.',
+    sw: 'Nakubali Linda Afya ihifadhi barua pepe yangu na matokeo ya vipimo vyangu kwenye akaunti yangu. Huwekwa siri kwa akaunti yangu, haviuzwi wala kushirikiwa kwa matangazo, na naweza kuomba vifutwe.',
+  },
+  self_acct_consent_needed: {
+    en: 'Please tick the box to agree before creating your account.',
+    sw: 'Tafadhali weka alama kwenye kisanduku kukubali kabla ya kufungua akaunti.',
+  },
   self_acct_email: { en: 'Email', sw: 'Barua pepe' },
   self_acct_password: { en: 'Password', sw: 'Nenosiri' },
   self_acct_create: { en: 'Create account', sw: 'Fungua akaunti' },
