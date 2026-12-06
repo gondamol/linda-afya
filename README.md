@@ -1,7 +1,25 @@
 # Linda Afya
 
+[![CI](https://github.com/gondamol/linda-afya/actions/workflows/ci.yml/badge.svg)](https://github.com/gondamol/linda-afya/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Live app](https://img.shields.io/badge/live-lindaafya.vercel.app-0f766e)](https://lindaafya.vercel.app)
+![Languages](https://img.shields.io/badge/languages-Kiswahili%20%7C%20English-f59e0b)
+
 **Offline-first cardiometabolic (type 2 diabetes, hypertension, CVD) screening and self-care for Kenya.**
 A Progressive Web App that installs on low-cost Android phones and works with zero connectivity after first load.
+
+**[Try the live app →](https://lindaafya.vercel.app)** (open in Chrome on Android and tap *Install app*)
+
+<p align="center">
+  <img src="docs/screenshots/design-refresh/app-result-coach.jpg" alt="Linda Afya screening result and bilingual AI coach, light and dark themes" width="760">
+</p>
+
+## At a glance
+
+- **Works with no internet.** Validated risk scores (FINDRISC, WHO/ISH CVD), blood-pressure triage and danger-sign referral rules all run on the phone.
+- **AI that cannot override safety.** Deterministic emergency triage runs before any model call, and every LLM reply is screened in code: replies that name a medicine or dose, soften a referral or answer in the wrong language are discarded. A 63-case English/Swahili eval harness runs in CI.
+- **Built for Kenya's health system.** Community Health Promoter workflow, care cascade, SMS recall, FHIR R4 export and DHIS2 (KHIS) push.
+- **Engineered to be trusted.** 740+ tests, Row Level Security tests on real Postgres, WCAG 2.1 AA checks in both themes, and CI on every push.
 
 Linda Afya serves four audiences from one codebase:
 
