@@ -1,7 +1,9 @@
 import { BRAND } from '../brand'
 import { useNavigate } from 'react-router-dom'
-import { Activity, ArrowRight, Bot, Heart, ShieldCheck, TrendingUp, Users, type LucideIcon } from 'lucide-react'
+import { Activity, ArrowRight, Bot, Heart, ShieldCheck, Siren, TrendingUp, Users, type LucideIcon } from 'lucide-react'
 import { useI18n } from '../i18n/I18nContext'
+import { du } from '../i18n/dangerUi'
+import { accountsRequired } from '../auth/accountGate'
 
 // First screen of the installed app: one clear page, no carousel.
 
@@ -93,24 +95,48 @@ export function Welcome() {
 
         {/* Actions */}
         <div className="mt-10 space-y-3">
+          {accountsRequired() ? (
+            <>
+              <button
+                type="button"
+                onClick={() => navigate('/screen/account', { state: { mode: 'signup' } })}
+                className="btn-primary min-h-[52px] w-full rounded-2xl text-base"
+              >
+                {L('Create a free account', 'Fungua akaunti ya bure')}
+                <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => navigate('/screen/account', { state: { mode: 'signin' } })}
+                className="btn-secondary min-h-[52px] w-full rounded-2xl text-base"
+              >
+                {L('I have an account: sign in', 'Nina akaunti: ingia')}
+              </button>
+            </>
+          ) : (
+            <button
+              type="button"
+              onClick={() => navigate('/screen/new')}
+              className="btn-primary min-h-[52px] w-full rounded-2xl text-base"
+            >
+              {L('Start the free check', 'Anza kipimo cha bure')}
+              <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
+            </button>
+          )}
+          {/* Danger signs never need an account. */}
           <button
             type="button"
-            onClick={() => navigate('/screen/new')}
-            className="btn-primary min-h-[52px] w-full rounded-2xl text-base"
+            onClick={() => navigate('/screen/danger')}
+            className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-2xl border-2 border-risk-urgent/50 bg-risk-urgent/10 px-4 text-base font-bold text-risk-urgent-ink"
           >
-            {L('Start the free check', 'Anza kipimo cha bure')}
-            <ArrowRight className="ml-2 h-5 w-5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => navigate('/screen/account')}
-            className="btn-secondary min-h-[52px] w-full rounded-2xl text-base"
-          >
-            {L('Create a free account', 'Fungua akaunti ya bure')}
+            <Siren className="h-5 w-5" aria-hidden="true" />
+            {du('self_cta', lang)}
           </button>
           <p className="flex items-center justify-center gap-1.5 pt-1 text-sm text-muted">
             <ShieldCheck className="h-4 w-4 text-primary-ink" aria-hidden="true" />
-            {L('Your results stay on this phone', 'Matokeo yako hubaki kwenye simu hii')}
+            {accountsRequired()
+              ? L('Your results are private to your account', 'Matokeo yako ni siri ya akaunti yako')
+              : L('Your results stay on this phone', 'Matokeo yako hubaki kwenye simu hii')}
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-1 pt-1 text-sm">
             <button

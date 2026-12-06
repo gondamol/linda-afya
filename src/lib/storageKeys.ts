@@ -22,6 +22,10 @@ export const STORAGE_KEYS = {
   /** Progress through the 30-day lifestyle plan. */
   planProgress: 'linda-afya:plan-progress',
   lessonsDone: 'linda-afya:lessons-done',
+  /** Id of the public account last signed in on this phone. Lets the person
+   *  keep using the app offline after their online session token expires.
+   *  Cleared on sign-out. */
+  publicAccount: 'linda-afya:public-account',
   /** Colour theme choice: 'light' | 'dark'. Absent = follow the phone. */
   theme: 'linda-afya:theme',
   /** Research prototype flag: 'on' enables the test-strip reader on this device. */

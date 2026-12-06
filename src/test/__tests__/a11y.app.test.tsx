@@ -8,6 +8,7 @@ import { ThemeProvider } from '../../theme/ThemeContext'
 import { AuthProvider } from '../../auth/AuthContext'
 import { db } from '../../db/db'
 import { AndroidHome } from '../../pages/AndroidHome'
+import { MyProfile } from '../../pages/MyProfile'
 import { Welcome } from '../../pages/Welcome'
 import { SelfScreen } from '../../pages/SelfScreen'
 import { SelfResult } from '../../pages/SelfResult'
@@ -51,6 +52,7 @@ const SCREENS: [string, string, string, ComponentType][] = [
   ['/food', '/food', 'Meal analyser', AfricanMealAnalyzer],
   ['/twin', '/twin', 'Metabolic twin', MetabolicTwin],
   ['/plan', '/plan', '30-day plan', LifestylePlan],
+  ['/me', '/me', 'My profile', MyProfile],
 ]
 
 function renderAt(path: string, pattern: string, Page: ComponentType) {

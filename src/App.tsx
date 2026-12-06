@@ -11,6 +11,8 @@ import { listSelfScreens } from './db/selfScreen'
 import { SelfScreen } from './pages/SelfScreen'
 import { SelfResult } from './pages/SelfResult'
 import { BRAND } from './brand'
+import { RequireAccount } from './auth/RequireAccount'
+import { accountsRequired, hasRememberedAccount } from './auth/accountGate'
 
 // Route-level code splitting: only the home + self-screening path ships in the
 // entry chunk; everything else loads on demand. All chunks are still precached
@@ -23,6 +25,7 @@ const AfricanMealAnalyzer = page(() => import('./pages/AfricanMealAnalyzer'), 'A
 const MetabolicTwin = page(() => import('./pages/MetabolicTwin'), 'MetabolicTwin')
 const LifestylePlan = page(() => import('./pages/LifestylePlan'), 'LifestylePlan')
 const SelfAccount = page(() => import('./pages/SelfAccount'), 'SelfAccount')
+const MyProfile = page(() => import('./pages/MyProfile'), 'MyProfile')
 const Assess = page(() => import('./pages/Assess'), 'Assess')
 const Dashboard = page(() => import('./pages/Dashboard'), 'Dashboard')
 const Find = page(() => import('./pages/Find'), 'Find')
@@ -68,7 +71,8 @@ const LOCAL_DB_WAIT_MS = 1500
 
 /**
  * Root gateway:
- * - returning visitors (screened before, or signed in) get the app home;
+ * - signed-in people get the app home (when accounts are required, only them;
+ *   without account support, anyone who has screened before too);
  * - first-time visitors in a browser get the public site;
  * - first-time visitors who opened the installed app get the app welcome.
  * If the on-device database is slow or unavailable, the visitor is treated as new
@@ -76,7 +80,7 @@ const LOCAL_DB_WAIT_MS = 1500
  */
 function HomeGateway() {
   const { user: chpUser } = useAuth()
-  const { user: publicUser } = usePublicSession()
+  const { user: publicUser, ready: publicReady } = usePublicSession()
   const screens = useLiveQuery(() => listSelfScreens(), [], null)
   const [waitedTooLong, setWaitedTooLong] = useState(false)
 
@@ -85,20 +89,29 @@ function HomeGateway() {
     return () => window.clearTimeout(id)
   }, [])
 
-  if (publicUser || chpUser || (screens !== null && screens.length > 0)) return <AndroidHome />
-
-  if (screens === null && !waitedTooLong) {
-    return (
-      <div className="min-h-screen bg-canvas flex items-center justify-center text-muted text-sm">
-        <div className="flex flex-col items-center gap-3">
-          <div className="h-8 w-8 rounded-full border-2 border-primary-ink border-t-transparent animate-spin" />
-          <span className="text-xs text-muted">{BRAND.name}...</span>
-        </div>
-      </div>
-    )
+  if (publicUser || chpUser) return <AndroidHome />
+  if (accountsRequired()) {
+    // Accounts are required: only people who have signed in get the app home.
+    if (hasRememberedAccount()) return <AndroidHome />
+    if (!publicReady && !waitedTooLong) return <GatewaySpinner />
+    return isInstalledApp() ? <Welcome /> : <Landing />
   }
+  if (screens !== null && screens.length > 0) return <AndroidHome />
+
+  if (screens === null && !waitedTooLong) return <GatewaySpinner />
 
   return isInstalledApp() ? <Welcome /> : <Landing />
+}
+
+function GatewaySpinner() {
+  return (
+    <div className="min-h-screen bg-canvas flex items-center justify-center text-muted text-sm">
+      <div className="flex flex-col items-center gap-3">
+        <div className="h-8 w-8 rounded-full border-2 border-primary-ink border-t-transparent animate-spin" />
+        <span className="text-xs text-muted">{BRAND.name}...</span>
+      </div>
+    </div>
+  )
 }
 
 function RouteFallback() {
@@ -117,22 +130,23 @@ export default function App() {
         {/* Linda Afya Android Mobile Root */}
         <Route path="/" element={<HomeGateway />} />
         <Route path="/welcome" element={<Welcome />} />
-        <Route path="/dashboard" element={<AndroidHome />} />
+        <Route path="/dashboard" element={<RequireAccount><AndroidHome /></RequireAccount>} />
         <Route path="/screen" element={<Navigate to="/" replace />} />
-        <Route path="/screen/new" element={<SelfScreen />} />
-        <Route path="/screen/result/:id" element={<SelfResult />} />
+        <Route path="/screen/new" element={<RequireAccount><SelfScreen /></RequireAccount>} />
+        <Route path="/screen/result/:id" element={<RequireAccount><SelfResult /></RequireAccount>} />
         <Route path="/screen/account" element={<SelfAccount />} />
+        <Route path="/me" element={<RequireAccount><MyProfile /></RequireAccount>} />
         <Route path="/screen/danger" element={<DangerSelfCheck />} />
         <Route path="/labs/rdt" element={<RdtReaderPage />} />
       
         {/* AI Doctor Clinical Navigator */}
-        <Route path="/doctor" element={<DoctorNavigator />} />
-        <Route path="/coach" element={<DoctorNavigator />} />
+        <Route path="/doctor" element={<RequireAccount><DoctorNavigator /></RequireAccount>} />
+        <Route path="/coach" element={<RequireAccount><DoctorNavigator /></RequireAccount>} />
 
         {/* Nutrition & lifestyle */}
-        <Route path="/food" element={<AfricanMealAnalyzer />} />
-        <Route path="/twin" element={<MetabolicTwin />} />
-        <Route path="/plan" element={<LifestylePlan />} />
+        <Route path="/food" element={<RequireAccount><AfricanMealAnalyzer /></RequireAccount>} />
+        <Route path="/twin" element={<RequireAccount><MetabolicTwin /></RequireAccount>} />
+        <Route path="/plan" element={<RequireAccount><LifestylePlan /></RequireAccount>} />
 
         {/* Public programme site */}
         <Route path="/about" element={<Landing />} />

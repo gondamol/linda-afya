@@ -3,6 +3,25 @@ import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { BRAND } from './src/brand.ts'
+import { readFileSync } from 'node:fs'
+import { execSync } from 'node:child_process'
+
+/** Shown in the app as "Version 1.0.0 · 2026-12-06 · abc1234", so anyone can
+ *  tell which build a phone is running. Vercel provides the commit sha. */
+function buildInfo(): { version: string; build: string } {
+  const version = (JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string }).version
+  let sha = process.env.VERCEL_GIT_COMMIT_SHA ?? ''
+  if (!sha) {
+    try {
+      sha = execSync('git rev-parse HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim()
+    } catch {
+      sha = ''
+    }
+  }
+  const date = new Date().toISOString().slice(0, 10)
+  return { version, build: sha ? `${date} · ${sha.slice(0, 7)}` : date }
+}
+const BUILD = buildInfo()
 
 /** Fills the %BRAND_*% placeholders in index.html from src/brand.ts, so the
  *  page title and meta tags follow the brand config like everything else. */
@@ -25,6 +44,10 @@ function brandHtml(): Plugin {
 
 // https://vite.dev/config/
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(BUILD.version),
+    __APP_BUILD__: JSON.stringify(BUILD.build),
+  },
   server: {
     host: '0.0.0.0',
     port: 3000,

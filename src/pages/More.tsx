@@ -6,6 +6,7 @@ import { useI18n } from '../i18n/I18nContext'
 import type { Role } from '../db/types'
 import { BRAND } from '../brand'
 import { Ico } from '../components/Ico'
+import { AppVersionCard } from '../components/AppVersionCard'
 
 const ROLE_KEY: Record<Role, 'role_chp' | 'role_supervisor' | 'role_chp'> = {
   chp: 'role_chp',
@@ -72,6 +73,10 @@ export function More() {
         <p className="mt-1 text-sm text-muted">{t('privacy_text')}</p>
       </div>
 
+      <div className="mt-4">
+        <AppVersionCard />
+      </div>
+
       <button
         className="btn-secondary mt-6 w-full border-risk-urgent text-risk-urgent-ink"
         onClick={() => {
@@ -82,7 +87,7 @@ export function More() {
         {t('logout')}
       </button>
 
-      <p className="mt-4 text-center text-xs text-muted">{BRAND.name} · v1.0</p>
+      <p className="mt-4 text-center text-xs text-muted">{BRAND.name}</p>
     </Layout>
   )
 }

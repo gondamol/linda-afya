@@ -20,7 +20,7 @@ import { RiskLenses } from '../components/RiskLenses'
 import { guidanceEngine } from '../ai/guidance'
 import { ageFromDob } from '../db/ids'
 import { followupStatus } from '../db/longitudinal'
-import { getSelfScreen, listSelfScreens } from '../db/selfScreen'
+import { getSelfScreen } from '../db/selfScreen'
 import { getTopic } from '../learn/content'
 import { RISK_BAND_RANK } from '../scoring/perCondition'
 import { notificationPermission, requestNotifications, showNotification } from '../lib/notify'
@@ -122,7 +122,6 @@ export function SelfResult() {
   const [reminderOn, setReminderOn] = useState(notificationPermission() === 'granted')
   const [copied, setCopied] = useState(false)
 
-  const allScreens = useLiveQuery(() => listSelfScreens(), [], [])
   const rec = useLiveQuery(() => getSelfScreen(id), [id])
 
   if (rec === undefined) {
@@ -192,7 +191,6 @@ export function SelfResult() {
   const overdue = followupStatus(rec.next_screen_at) === 'overdue'
   const isHighRisk = rec.worst_band === 'high' || rec.worst_band === 'very_high'
   const isRaisedOrWorse = RISK_BAND_RANK[rec.worst_band] >= RISK_BAND_RANK.raised
-  const isFirstScreen = allScreens && allScreens.length <= 1
 
   async function enableReminder() {
     const perm = await requestNotifications()
@@ -251,7 +249,7 @@ export function SelfResult() {
     isRaisedOrWorse && { to: '/doctor', icon: Bot, tone: 'bg-primary-soft text-primary-ink', title: L('Ask the health coach', 'Muulize kocha wa afya'), desc: L('Questions about these results, in English or Kiswahili', 'Maswali kuhusu matokeo haya, kwa Kiswahili au Kiingereza') },
     (rec.has_diabetes || findrisc.score >= 12) && { to: '/food', icon: Utensils, tone: 'bg-accent-soft text-warn-ink', title: L('Check your meals', 'Kagua milo yako'), desc: L('How Kenyan meals affect blood sugar, with easy swaps', 'Jinsi vyakula vya Kenya vinavyoathiri sukari, na mbadala rahisi') },
     (rec.on_antihypertensives || (rec.sbp != null && rec.sbp >= 140)) && { to: '/plan', icon: Calendar, tone: 'bg-primary-soft text-primary-ink', title: L('Start the 30-day plan', 'Anza mpango wa siku 30'), desc: L('Small weekly steps: less salt, more activity', 'Hatua ndogo za kila wiki: chumvi kidogo, mazoezi zaidi') },
-    (!publicUser || isFirstScreen) && { to: '/screen/account', icon: UserPlus, tone: 'bg-secondary/10 text-secondary-ink', title: L('Save your results', 'Hifadhi matokeo yako'), desc: L('Free account: keep your history and get reminders', 'Akaunti ya bure: hifadhi historia na upate ukumbusho') },
+    !publicUser && { to: '/screen/account', icon: UserPlus, tone: 'bg-secondary/10 text-secondary-ink', title: L('Save your results', 'Hifadhi matokeo yako'), desc: L('Free account: keep your history and get reminders', 'Akaunti ya bure: hifadhi historia na upate ukumbusho') },
   ].filter(Boolean) as { to: string; icon: typeof Bot; tone: string; title: string; desc: string }[]
 
   return (

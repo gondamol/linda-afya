@@ -4,6 +4,13 @@ All notable changes to Linda Afya are recorded here. Dates are ISO 8601.
 
 ## Unreleased
 
+### Accounts required, a plain home page, and app updates
+
+- **Accounts are now required** for the public app whenever the build has accounts (Supabase configured). Signed-out visitors are sent to sign in or create an account, then back to where they were going. Sign-up has a required consent box; the consent version and time are stored with the account. The danger-sign check, the health library and the public site stay open to everyone. Builds without Supabase (local, CI, demo) still work without an account.
+- Someone who signed in on a phone can keep using it offline after their session token expires; signing out clears this.
+- **The app opens on home, not on the last result.** Results and earlier checks moved to a new **My profile** page (`/me`), reached from home, the header and the Profile tab.
+- **App version and "Check for updates"** on My profile and on the CHP settings screen. The version shows the release, build date and commit, so you can tell which build a phone runs.
+
 ### Nine new lessons (15 in all)
 
 - New animated lessons: cut the salt, stop smoking, handle stress, move more, less sugar and more vegetables, alcohol, taking your medicines (no medicine names), getting a good BP reading, and foot care for diabetes. Six new illustrations: salt shaker, smoke-free sign, breathing circle, sugar cup, medicine calendar, foot check.
